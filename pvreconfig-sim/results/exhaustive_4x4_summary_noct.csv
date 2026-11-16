@@ -1,0 +1,5 @@
+metric,n_patterns,n_equal,tct_within_0p5,win_SP,win_TCT,win_BL,win_HC,win_other,need,fixed_best,switch_vs_fixed_mean_pct,switch_vs_fixed_n_over5,switch_vs_fixed_max_pct,switch_vs_TCT_mean_pct,switch_vs_TCT_n_over5,switch_vs_TCT_max_pct
+13 V,2508,87,771,652,2,0,0,1767,23,SP,2.835,181,26.79,6.694,709,49.49
+26 V,2508,2508,2508,0,0,0,0,0,1,SP,NaN,0,NaN,NaN,0,NaN
+28.8 V,2508,2508,2508,0,0,0,0,0,1,SP,NaN,0,NaN,NaN,0,NaN
+Pmax,2508,0,2096,268,44,0,0,2196,10,TCT,0.493,48,11.78,0.493,48,11.78

@@ -1,0 +1,102 @@
+
+	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
+
+    ----------------------------------------------------
+	Your license will expire in 3 days.
+	Please contact your system administrator or
+	go to MathWorks.com to renew this license.
+    ----------------------------------------------------
+
+4 x 4, 25 øC mi tm, che 300 W/mý, <= 4 tm b che
+Kiu che gc: 2516; sau gp i xng: 652 i din; b 4 lp tm thng (8 kiu gc)
+T kim tra i xng: t
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 12 workers.
+Xong 652 kiu che x 512 trng th i trong 1226 s
+
+=== T¢m tt 4 x 4, 25 øC mi tm, che 300 W/mý, <= 4 tm che: 2508 kiu gc (652 i din), b 8 kiu tm thng ===
+Ch tiˆu nh.nhau TCT t |    SP   TCT    BL    HC  kh c |  cn | c nh     i>c    >5%    max |  hnTCT    >5%    max
+13 V        264     18% |  2006     0     0     0   238 |   10 | SP          +1.53%    183 +19.7% |  +8.07%    744 +52.1%
+26 V          0    100% |     0    20     0     0  2488 |    1 | TCT         +0.00%      0  +0.0% |  +0.00%      0  +0.0%
+28.8 V     2508    100% |     0     0     0     0     0 |    1 | SP            NaN%      0   NaN% |    NaN%      0   NaN%
+Pmax          0     78% |   412    36     0     0  2060 |   14 | TCT         +0.89%     84 +13.3% |  +0.89%     84 +13.3%
+
+Pmax theo s tm b che:
+k    n gc  nh.nhau  TCT t   hnTCT      >5%      max
+1       16        0     100%   +0.00%        0    +0.0%
+2      120        0      80%   +0.95%        0    +4.7%
+3      560        0      71%   +1.05%        0    +3.9%
+4     1812        0      79%   +0.85%       84   +13.3%
+
+Pmax, trng th i thng nhiu nht (theo kiu che gc, kh“ng t¡nh "nh nhau"):
+  SP           0 c“ng tc ¢ng    412 kiu
+  000111111    6 c“ng tc ¢ng    372 kiu
+  000000111    3 c“ng tc ¢ng    176 kiu
+  000001111    4 c“ng tc ¢ng    104 kiu
+  001000111    4 c“ng tc ¢ng     56 kiu
+  111000111    6 c“ng tc ¢ng     56 kiu
+  000010111    4 c“ng tc ¢ng     40 kiu
+  000011111    5 c“ng tc ¢ng     40 kiu
+  000110111    5 c“ng tc ¢ng     40 kiu
+  TCT          9 c“ng tc ¢ng     36 kiu
+  011011000    4 c“ng tc ¢ng     32 kiu
+  011011011    6 c“ng tc ¢ng     28 kiu
+  (158 trng th i c¢ l£c thng; tp "cn" 14 trng th i: TCT SP 000111000 011000011 110000110 000000111 000011000 000110000 111000000 111000111 000111111 011011011 110110110 111111000)
+
+Pmax, 10 kiu che hn TCT nhiu nht:
+  [0 0 0 0;0 0 0 1;1 1 1 0;0 0 0 0]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;0 0 0 0;0 0 0 1;1 1 1 0]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;0 0 0 0;0 0 1 0;1 1 0 1]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;0 0 0 0;0 1 1 1;1 0 0 0]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;0 0 0 0;1 0 1 1;0 1 0 0]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;0 0 0 1;0 0 0 0;1 1 1 0]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;0 0 1 0;0 0 0 0;1 1 0 1]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;0 0 1 0;1 1 0 1;0 0 0 0]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;0 1 1 1;0 0 0 0;1 0 0 0]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+  [0 0 0 0;1 0 1 1;0 0 0 0;0 1 0 0]  k=4  TCT 154.1 W, tt nht 174.5 W (SP)  +13.3%
+
+4 x 4, ngo…i tri 30 øC, NOCT 45 øC, che 300 W/mý, <= 4 tm b che
+Kiu che gc: 2516; sau gp i xng: 652 i din; b 4 lp tm thng (8 kiu gc)
+T kim tra i xng: t
+Xong 652 kiu che x 512 trng th i trong 1247 s
+
+=== T¢m tt 4 x 4, ngo…i tri 30 øC, NOCT 45 øC, che 300 W/mý, <= 4 tm che: 2508 kiu gc (652 i din), b 8 kiu tm thng ===
+Ch tiˆu nh.nhau TCT t |    SP   TCT    BL    HC  kh c |  cn | c nh     i>c    >5%    max |  hnTCT    >5%    max
+13 V         87     31% |   652     2     0     0  1767 |   23 | SP          +2.83%    181 +26.8% |  +6.69%    709 +49.5%
+26 V       2508    100% |     0     0     0     0     0 |    1 | SP            NaN%      0   NaN% |    NaN%      0   NaN%
+28.8 V     2508    100% |     0     0     0     0     0 |    1 | SP            NaN%      0   NaN% |    NaN%      0   NaN%
+Pmax          0     84% |   268    44     0     0  2196 |   10 | TCT         +0.49%     48 +11.8% |  +0.49%     48 +11.8%
+
+Pmax theo s tm b che:
+k    n gc  nh.nhau  TCT t   hnTCT      >5%      max
+1       16        0     100%   +0.00%        0    +0.0%
+2      120        0      80%   +0.72%        0    +3.6%
+3      560        0      71%   +0.32%        0    +2.6%
+4     1812        0      87%   +0.54%       48   +11.8%
+
+Pmax, trng th i thng nhiu nht (theo kiu che gc, kh“ng t¡nh "nh nhau"):
+  SP           0 c“ng tc ¢ng    268 kiu
+  001111111    7 c“ng tc ¢ng    268 kiu
+  001001111    5 c“ng tc ¢ng    196 kiu
+  001110111    6 c“ng tc ¢ng    116 kiu
+  001000111    4 c“ng tc ¢ng     64 kiu
+  000001111    4 c“ng tc ¢ng     56 kiu
+  001011111    6 c“ng tc ¢ng     48 kiu
+  TCT          9 c“ng tc ¢ng     44 kiu
+  111000111    6 c“ng tc ¢ng     38 kiu
+  000000111    3 c“ng tc ¢ng     36 kiu
+  010010111    5 c“ng tc ¢ng     32 kiu
+  010101111    6 c“ng tc ¢ng     32 kiu
+  (167 trng th i c¢ l£c thng; tp "cn" 10 trng th i: TCT SP 011011011 110110110 000111000 000000111 111000000 111000111 000111111 111111000)
+
+Pmax, 10 kiu che hn TCT nhiu nht:
+  [0 0 0 1;0 0 0 0;0 0 0 0;1 1 1 0]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 1 0;0 0 0 0;0 0 0 0;1 1 0 1]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 0 0;0 0 0 0;0 0 0 1;1 1 1 0]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 0 0;0 0 0 0;0 0 1 0;1 1 0 1]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 0 0;0 0 0 0;0 1 1 1;1 0 0 0]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 0 0;0 0 0 0;1 0 1 1;0 1 0 0]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 0 0;0 0 0 1;0 0 0 0;1 1 1 0]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 0 0;0 0 0 1;1 1 1 0;0 0 0 0]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 0 0;0 0 1 0;0 0 0 0;1 1 0 1]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
+  [0 0 0 0;0 0 1 0;1 1 0 1;0 0 0 0]  k=4  TCT 131.1 W, tt nht 146.5 W (SP)  +11.8%
