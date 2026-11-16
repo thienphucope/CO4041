@@ -1,0 +1,7 @@
+metric,n_equal,win_SP,win_TCT,win_BL,win_HC,win_other,gainSP_mean_pct,gainSP_n_over5,gainSP_max_pct,fixed_best,switch_vs_fixed_mean_pct,switch_vs_fixed_n_over5,switch_vs_fixed_max_pct
+12.5 V,59,122,9,4,9,309,11.71,252,78.9,SP,11.71,252,78.9
+13.0 V,59,90,14,18,20,311,12.19,292,79.3,TCT,9.83,271,34.4
+13.5 V,59,90,46,16,20,281,24.81,246,106.6,TCT,1.57,62,11.7
+14.0 V,59,0,69,32,42,310,31.89,246,146.5,TCT,0.00,0,0.0
+14.3 V,59,0,69,32,42,310,31.99,246,147.4,TCT,0.00,0,0.0
+Pmax,14,45,101,13,13,326,16.32,367,76.1,TCT,1.52,55,11.9

@@ -1,0 +1,68 @@
+
+	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
+
+
+[1/8] sang-chieu 7-9/15-17: tm nng 40 øC, xong 303 s
+  12.5 V  cn  1 trng th i |  p o nht 57.7 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.0 V  cn  1 trng th i |  p o nht 56.6 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.5 V  cn  1 trng th i |  p o nht 54.4 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  14.0 V  cn  1 trng th i |  p o nht 54.2 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  Pmax    cn 12 trng th i |  p o nht 30.9 % | c nh tt nht TCT    | i hn c nh  +1.8 % (>5 %:  87, max +12.7 %)
+
+[2/8] giua 9-11/13-15: tm nng 55 øC, xong 260 s
+  12.5 V  cn  1 trng th i |  p o nht 55.7 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.0 V  cn  1 trng th i |  p o nht 55.4 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.5 V  cn  1 trng th i |  p o nht 54.4 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  14.0 V  cn  1 trng th i |  p o nht 54.8 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  Pmax    cn 10 trng th i |  p o nht 31.1 % | c nh tt nht TCT    | i hn c nh  +1.1 % (>5 %:  27, max  +8.1 %)
+
+[3/8] trua 11-13: tm nng 64 øC, xong 262 s
+  12.5 V  cn  1 trng th i |  p o nht 55.2 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.0 V  cn  1 trng th i |  p o nht 54.0 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.5 V  cn  1 trng th i |  p o nht 54.8 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  14.0 V  cn  1 trng th i |  p o nht 53.8 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  Pmax    cn 10 trng th i |  p o nht 31.3 % | c nh tt nht TCT    | i hn c nh  +0.8 % (>5 %:  18, max  +6.2 %)
+
+[4/8] T tam 35 C, 1000 W/m2: tm nng 35 øC, xong 312 s
+  12.5 V  cn 16 trng th i |  p o nht 16.3 % | c nh tt nht TCT    | i hn c nh  +9.5 % (>5 %: 271, max +33.7 %)
+  13.0 V  cn 12 trng th i |  p o nht 25.8 % | c nh tt nht TCT    | i hn c nh  +1.1 % (>5 %:  41, max +10.6 %)
+  13.5 V  cn  1 trng th i |  p o nht 56.7 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  14.0 V  cn  1 trng th i |  p o nht 56.9 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  Pmax    cn 10 trng th i |  p o nht 30.7 % | c nh tt nht TCT    | i hn c nh  +1.5 % (>5 %:  87, max +10.9 %)
+
+[5/8] T tam 40 C, 1000 W/m2: tm nng 40 øC, xong 257 s
+  12.5 V  cn 12 trng th i |  p o nht 21.6 % | c nh tt nht TCT    | i hn c nh  +5.9 % (>5 %: 243, max +29.0 %)
+  13.0 V  cn  1 trng th i |  p o nht 56.5 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.2 %)
+  13.5 V  cn  1 trng th i |  p o nht 56.7 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  14.0 V  cn  1 trng th i |  p o nht 55.7 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  Pmax    cn 10 trng th i |  p o nht 30.7 % | c nh tt nht TCT    | i hn c nh  +1.6 % (>5 %:  87, max +10.4 %)
+
+[6/8] T tam 45 C, 1000 W/m2: tm nng 45 øC, xong 343 s
+  12.5 V  cn 10 trng th i |  p o nht 32.1 % | c nh tt nht TCT    | i hn c nh  +0.7 % (>5 %:  27, max  +9.3 %)
+  13.0 V  cn  1 trng th i |  p o nht 55.6 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.5 V  cn  1 trng th i |  p o nht 54.5 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  14.0 V  cn  1 trng th i |  p o nht 54.5 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  Pmax    cn 10 trng th i |  p o nht 30.9 % | c nh tt nht TCT    | i hn c nh  +1.6 % (>5 %:  87, max  +9.9 %)
+
+[7/8] T tam 50 C, 1000 W/m2: tm nng 50 øC, xong 223 s
+  12.5 V  cn  1 trng th i |  p o nht 56.5 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.1 %)
+  13.0 V  cn  1 trng th i |  p o nht 54.5 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.5 V  cn  1 trng th i |  p o nht 55.1 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  14.0 V  cn  1 trng th i |  p o nht 54.0 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  Pmax    cn 10 trng th i |  p o nht 30.9 % | c nh tt nht TCT    | i hn c nh  +1.6 % (>5 %:  87, max  +9.5 %)
+
+[8/8] T tam 55 C, 1000 W/m2: tm nng 55 øC, xong 346 s
+  12.5 V  cn  1 trng th i |  p o nht 55.1 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.0 V  cn  1 trng th i |  p o nht 55.7 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  13.5 V  cn  1 trng th i |  p o nht 54.8 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  14.0 V  cn  1 trng th i |  p o nht 53.6 % | c nh tt nht TCT    | i hn c nh  +0.0 % (>5 %:   0, max  +0.0 %)
+  Pmax    cn 10 trng th i |  p o nht 31.5 % | c nh tt nht TCT    | i hn c nh  +1.6 % (>5 %:  93, max  +9.9 %)
+
+ans = 
+
+  18 struct array with fields:
+
+    sc
+    P
+    Tsun
+

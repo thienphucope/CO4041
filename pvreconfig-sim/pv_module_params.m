@@ -45,10 +45,11 @@ end
 
 % ------------------------------------------------------------------------
 function d = default_datasheet()
-% Tấm mono 6 V / 15 W (TEKI 35x35 cm). Voc, Isc là GIẢ THIẾT (1,2*Vmp; 1,1*Imp)
-% -> thay bằng datasheet / số đo khi có.
+% Tấm mono 6 V / 15 W (TEKI 35x35 cm). Thông số người bán TEKI (04/11/2026):
+% Pmax 15 W, Vmp 6 V, Imp 2,5 A, Voc 7,2 V, Isc 2,7 A. Chưa đo trên tấm thật.
+% (Trước 04/11/2026 dùng Isc = 2,75 A giả thiết; chênh 1,8 %, kết quả cũ không chạy lại.)
 d.Vmp = 6.0;     d.Imp = 2.5;
-d.Voc = 7.2;     d.Isc = 2.75;
+d.Voc = 7.2;     d.Isc = 2.7;
 d.Ns  = 12;      % số cell nối tiếp trong tấm
 d.n   = 1.3;     % hệ số lý tưởng diode (chọn)
 d.ki  = 0.0005;  % hệ số nhiệt của Isc [1/K] (tương đối)

@@ -61,6 +61,8 @@ Khi bức xạ đều, bốn cấu hình nhóm A cho cùng 135 W; chúng chỉ k
 | 9P (toàn song song) | 6 V | 24,75 A | 135 W | Áp quá thấp, không sạc được pin 12 V |
 | 9S (toàn nối tiếp) | 54 V | 2,75 A | 135 W | V_oc ≈ 64,8 V vượt giới hạn vào PV của bộ sạc (ảnh ghi 50 V max) → cấm |
 
+**Cập nhật 04/11/2026, thông số người bán TEKI** (chưa đo trên tấm thật): Pmax 15 W, Vmp 6 V, Imp 2,5 A, **Voc 7,2 V**, Isc 2,7 A; 350 × 350 × 17 mm, 0,8 kg, IP68. Khớp giả thiết trên, trừ Isc 2,7 A (giả thiết 2,75 A).
+
 ### Cần kiểm tra
 - Datasheet ST-S1230: là **PWM hay MPPT**, giới hạn V_oc đầu vào PV, dòng PV tối đa. Chưa tìm được datasheet trên mạng; cần đọc nhãn/hướng dẫn kèm thiết bị.
 - Nếu là PWM: dàn PV bị kéo về điện áp pin (≈ 12,5–14,4 V) chứ không chạy ở 18 V → công suất thực thấp hơn 135 W, và khi so các cấu hình dưới bóng che phải tính công suất **tại V_pin**, không chỉ tại điểm MPP toàn cục. Mô hình MATLAB nên xuất cả hai.
