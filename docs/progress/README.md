@@ -2,7 +2,7 @@
 
 GĐ1 (môn CO4041): **PCB mạch chuyển cấu hình dàn PV 3 × 3 + mô phỏng thuật toán trên MATLAB** (chốt 05/10/2026, xem [`docs/info/qa2.md`](../info/qa2.md)).
 
-**Cập nhật:** 31/10/2026 (góp ý thầy: thử 4 × 4, quét hết kiểu che 3 × 3) · **Cài MATLAB:** [`docs/info/cai-dat-matlab.md`](../info/cai-dat-matlab.md)
+**Cập nhật:** 17/11/2026 (thầy trả lời 08/11: xem bảng 4 × 4, thử PWM 24 V; đang quét đủ 2^16 kiểu che 4 × 4) · **Cài MATLAB:** [`docs/info/cai-dat-matlab.md`](../info/cai-dat-matlab.md)
 
 **Quy ước:**
 - Mỗi task là một file Markdown. `done/` chứa việc đã xong, `undone/` chứa việc còn lại.

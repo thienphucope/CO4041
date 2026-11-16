@@ -10,7 +10,8 @@ function S = exhaustive_4x4_summary(R)
 %   Ghi results/exhaustive_4x4_summary<suffix>.csv.
 
 tolW = 0.005;  tolEq = 0.01;
-R.P = max(R.P, 0);                        % áp cao hơn Voc dàn: P âm, coi như 0
+R.P = max(double(R.P), 0);                % áp cao hơn Voc dàn: P âm, coi như 0
+if ~isfield(R, 'name'), R.name = ['exhaustive_4x4' R.th.suffix]; end
 [nU, nS, nM] = size(R.P);
 L = size(R.SmAll, 1);
 w = R.w(:);  W = sum(w);
@@ -53,17 +54,18 @@ for m = 1:nM
     tctOK = sum(w(ok(:, named(2))));
 
     % "cần": tập phủ trên kiểu che gốc (mỗi đại diện bung ra các ảnh lật khác nhau)
-    cover = false(0, nS);
+    cover = false(4 * nU, nS);  nr = 0;
     for u = 1:nU
         B = dec16(R.codes(u));
         cs = [R.codes(u), enc16(flipud(B)), enc16(fliplr(B)), enc16(rot90(B, 2))];
         [~, gi] = unique(cs, 'stable');
         good = find(ok(u, :));
         for g = gi(:)'
-            row = false(1, nS);  row(perm(good, g)) = true;
-            cover(end+1, :) = row; %#ok<AGROW>
+            nr = nr + 1;
+            cover(nr, perm(good, g)) = true;
         end
     end
+    cover = cover(1:nr, :);
     need = greedy_cover(cover);
 
     meanP = (w' * P) / W;
@@ -110,7 +112,7 @@ for j = 1:min(10, nU)
 end
 
 outdir = fullfile(fileparts(mfilename('fullpath')), '..', 'results');
-fid = fopen(fullfile(outdir, ['exhaustive_4x4_summary' R.th.suffix '.csv']), 'w');
+fid = fopen(fullfile(outdir, [strrep(R.name, 'exhaustive_4x4', 'exhaustive_4x4_summary') '.csv']), 'w');
 fprintf(fid, 'metric,n_patterns,n_equal,tct_within_0p5,win_SP,win_TCT,win_BL,win_HC,win_other,need,fixed_best,switch_vs_fixed_mean_pct,switch_vs_fixed_n_over5,switch_vs_fixed_max_pct,switch_vs_TCT_mean_pct,switch_vs_TCT_n_over5,switch_vs_TCT_max_pct\n');
 for m = 1:nM
     fprintf(fid, '%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%s,%.3f,%d,%.2f,%.3f,%d,%.2f\n', S(m).metric, W, S(m).n_equal, ...

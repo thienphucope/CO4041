@@ -230,14 +230,23 @@ Kèm 1–2 hình kiểu bóng làm TCT thua.
 
 ### Việc tiếp theo: quét đủ 2^16 kiểu che
 
-- [ ] Kích hoạt lại license MATLAB. License dùng thử đã hết: ngày 17/11/2026, `matlab -batch` báo Licensing Error 9 (mã −9.2).
-- [ ] Sửa `run_exhaustive_4x4.m` để lưu theo đợt (khoảng 1000 kiểu che mỗi đợt), bị ngắt thì chạy tiếp được.
-- [ ] Chạy đủ 2^16 kiểu che:
-  - Khoảng 16 560 đại diện × 512 trạng thái, tức khoảng 8,5 triệu đường I-V.
-  - Ước khoảng 9 h mỗi mức nhiệt độ (12 worker), có thể 10–12 h vì che nặng thì Newton hội tụ chậm hơn.
-  - Cả 25 °C và tấm nóng: khoảng 18–24 h.
-- [ ] File `.mat` ước khoảng 55 MB mỗi mức nhiệt độ (đã nén): cân nhắc lưu dạng `single` hoặc không đưa vào git.
-- [ ] Trình bày theo 2 bảng trên, tách theo số tấm che (k = 1–15) để sau chọn trọng số.
+- [x] **License MATLAB** (17/11/2026): trial cũ hết hạn 11/11 (Licensing Error 9, mã −9.2). Đã kích hoạt trial mới, hết hạn 16/12/2026, login name `Admin`. Cách làm ghi ở [cai-dat-matlab](cai-dat-matlab.md).
+  - Đã kiểm tra: MATLAB, Simulink (chạy model nhỏ), Simscape, Simscape Electrical (`ee_lib`), Parallel (`parpool`) đều chạy được.
+- [x] **Lưu theo đợt** (17/11): `run_exhaustive_4x4(th, Gsh, kmax, chunk, nw)`.
+  - Mỗi đợt khoảng 1000 kiểu che, lưu vào `results/cache/<tên>/chunk_XXXX.mat` (thư mục này không đưa vào git). Bị ngắt thì chạy lại đúng lệnh, các đợt đã xong được nạp lại.
+  - P lưu dạng `single`. Kết quả full ghi ra file riêng `exhaustive_4x4_full*`, không đè bản ≤ 4 tấm.
+  - Test với ≤ 2 tấm che: khớp bản 08/11 (Pmax lệch tối đa 7,6·10⁻⁶ W), lần chạy thứ hai nạp cache ra kết quả y hệt.
+- [ ] **Đang chạy đủ 2^16 kiểu che** (bắt đầu 17/11/2026 01:26): `grid/run_exhaustive_4x4_full.m`, tấm nóng (NOCT) trước rồi 25 °C.
+  - 65 535 kiểu che, gộp đối xứng còn 16 558 đại diện (bỏ 29 kiểu tầm thường), chia 17 đợt, × 512 trạng thái, tức khoảng 8,5 triệu đường I-V.
+  - Chạy tách khỏi Claude Code, ưu tiên Below Normal, log ở `results/exhaustive_4x4_full_log.txt`. Log in thời gian ước còn lại sau mỗi đợt.
+  - Ước khoảng 9–12 h mỗi mức nhiệt độ; số thật xem trong log sau đợt 1.
+  - **Lưu ý RAM:** lần chạy này dùng 8 worker và làm máy (13,7 GB) lên 98–99 % bộ nhớ cam kết, có nguy cơ đơ. Script đã sửa sang **5 worker** cho lần chạy sau. Muốn đổi ngay thì dừng MATLAB (`taskkill /F /IM MATLAB.exe`) rồi chạy lại; các đợt đã lưu không mất.
+  - Lệnh chạy lại (cmd, trong thư mục `pvreconfig-sim`):
+    ```
+    start "" /belownormal /min matlab -batch "run('grid/run_exhaustive_4x4_full.m')" -logfile results/exhaustive_4x4_full_log.txt
+    ```
+  - Khi xong: `results/exhaustive_4x4_full_noct.mat`, `exhaustive_4x4_full.mat`, `exhaustive_4x4_summary_full_noct.csv`, `exhaustive_4x4_summary_full.csv`. Mỗi file `.mat` ước khoảng 30–55 MB; quyết định sau có đưa vào git không.
+- [ ] Viết script dựng 2 bảng trình bày ở trên từ file `.mat` full, tách theo số tấm che (k = 1–15) để sau chọn trọng số.
 - [ ] Gửi thầy bảng 4 × 4 và kết quả PWM 24 V.
 
 ## Việc còn mở
@@ -253,5 +262,6 @@ Kèm 1–2 hình kiểu bóng làm TCT thua.
 | 3 × 3 và 4 × 4, 9 ca chuẩn + 40 ca ngẫu nhiên | `pvreconfig-sim/grid/run_grid_all.m` | `results/grid_*.csv`, `grid_log.txt` |
 | 512 kiểu che, 25 °C và NOCT | `pvreconfig-sim/reference/run_exhaustive.m`, `exhaustive_summary.m` | `results/exhaustive_3x3*.mat`, `exhaustive_summary*.csv` |
 | Theo khung giờ và nhiệt độ tấm | `pvreconfig-sim/reference/run_timeslots.m` | `results/timeslots.csv`, `timeslots.mat`, `timeslots_log.txt` |
-| 4 × 4, ≤ 4 tấm che × 512 trạng thái, 25 °C và NOCT (08/11) | `pvreconfig-sim/grid/run_exhaustive_4x4_all.m`, `run_exhaustive_4x4.m`, `exhaustive_4x4_summary.m` | `results/exhaustive_4x4*.mat`, `exhaustive_4x4_summary*.csv`, `exhaustive_4x4_log.txt` |
+| 4 × 4, ≤ 4 tấm che × 512 trạng thái, 25 °C và NOCT (08/11) | `pvreconfig-sim/grid/run_exhaustive_4x4_all.m`, `run_exhaustive_4x4.m`, `exhaustive_4x4_summary.m` | `results/exhaustive_4x4.mat`, `exhaustive_4x4_noct.mat`, `exhaustive_4x4_summary.csv`, `exhaustive_4x4_summary_noct.csv`, `exhaustive_4x4_log.txt` |
+| 4 × 4, đủ 2^16 kiểu che × 512 trạng thái, NOCT rồi 25 °C (đang chạy từ 17/11) | `pvreconfig-sim/grid/run_exhaustive_4x4_full.m` | `results/exhaustive_4x4_full*.mat`, `exhaustive_4x4_summary_full*.csv`, `exhaustive_4x4_full_log.txt` |
 | Phân bố 16 trạng thái, vùng thắng SP/BL/HC, DES trên 512 kiểu che | script tạm (chưa đưa vào repo) | — |

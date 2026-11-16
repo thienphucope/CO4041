@@ -118,9 +118,17 @@ Khi tấm mát (25 °C, 13 V), mỗi cấu hình có vùng thắng riêng (thắ
 - Voc giả thiết 7,2 V. Voc thật cao hơn thì vùng "tấm mát" kéo dài tới nhiệt độ cao hơn → cần đo ([undone/03](03-xac-nhan-thong-so.md)).
 - Nhiệt độ tấm theo mô hình NOCT giả thiết (45 °C); chưa có số đo.
 
+## Phản hồi của thầy (08/11/2026) và quét 4 × 4 MPPT
+
+Nguyên văn câu thầy, kết quả và việc tiếp theo ghi đủ ở [qa3, mục "Phản hồi của thầy"](../../info/qa3.md#phản-hồi-của-thầy). Tóm tắt:
+
+- **08/11:** quét 4 × 4, ≤ 4 tấm che × 512 trạng thái. Với MPPT, TCT nằm trong 0,5 % tốt nhất ở 78 % kiểu che (25 °C) / 84 % (nóng); đổi cấu hình lợi trung bình +0,9 % / +0,5 %, max +13 %. PWM 26 V (hệ 24 V): 25 °C TCT luôn tốt nhất, tấm nóng 0 W.
+- **17/11:** kích hoạt lại license MATLAB; sửa script lưu theo đợt; bắt đầu quét đủ 2^16 kiểu che (tấm nóng trước). Đang chạy, xem log `pvreconfig-sim/results/exhaustive_4x4_full_log.txt`.
+
 ## Việc cần làm
 
-- [ ] Báo lại thầy theo mục "Nói với thầy"; ghi ý kiến thầy vào file này.
+- [x] Báo lại thầy theo mục "Nói với thầy"; ghi ý kiến thầy vào file này (thầy trả lời 08/11, xem mục trên).
+- [ ] Quét đủ 2^16 kiểu che 4 × 4 xong thì dựng bảng trình bày và gửi thầy (chi tiết ở qa3).
 - [ ] (Tuỳ ý kiến thầy) quét 3 mức che (1000 / 600 / 300 W/m², 3⁹ = 19 683 kiểu), hoặc trọng số kiểu che theo bóng thực tế.
 - [ ] Đưa bảng "Kết quả 2" vào slide / báo cáo ([undone/10](10-bao-cao-ket-qua.md)).
 - [ ] Sau khi đo Voc và nhiệt độ tấm: chạy lại `run_exhaustive` để biết thực tế tấm "mát" hay "nóng" bao nhiêu thời gian.
