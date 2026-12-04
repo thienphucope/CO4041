@@ -42,6 +42,9 @@ Số liệu: `results/*_noct.csv`, `results/sensitivity_voc.csv`; slide "nhiệt
 
 ## Việc cần làm
 
+- [ ] **Đo tấm thật theo [`docs/info/huong-dan-do-tam-pv.md`](../../info/huong-dan-do-tam-pv.md)** (soạn 01/12/2026): nhãn, số cell và diode bypass; đường I–V của 2 tấm lúc nóng và lúc mát; Voc, Isc của cả 9 tấm; tỉ lệ che; sụt áp dây; áp pin khi sạc. Đã biết Voc 8,1–8,3 V kể cả lúc nóng (người bán ghi 7,2 V); còn thiếu Vmp. 04/12/2026 báo thêm: **Voc mát 8,55 V, nóng 8,2 V** (chưa có nhiệt độ mặt sau, giờ đo, Isc kèm theo). Ảnh nhãn [`pv-nhan.jpg`](../../info/pv-nhan.jpg) (TK 6V-15W: Pmax 15 W, Voc 7,20 V, Isc 2,70 A, Vmp 6 V, Imp 2,50 A, Mono-si; trùng số người bán, Voc trên nhãn thấp hơn đo thật khoảng 1 V) và mặt trước [`pv-mat-truoc.jpg`](../../info/pv-mat-truoc.jpg) (6 hàng cell cắt dải, mỗi hàng chia 2 nửa ở giữa; nhìn đường ribbon thì có vẻ 12 cell nối tiếp, khớp `Ns = 12`, cần xác nhận). Số đo I–V đang ghi ở [`do-tam/so-lieu.csv`](../../info/do-tam/so-lieu.csv).
+  - **Lượt nóng 04/12/2026** (phơi từ 10:45, 12:42 mặt sau 60 °C, Voc 8,02–8,03 V): 8 điểm hợp lệ 15 → 3,2 Ω, **Pmax khoảng 7,6 W ở 5,4–5,5 V** (3,75 Ω: 5,39 V, 1,42 A). Isc chưa đo đúng (2,21 A là đo nhầm); khớp mô hình ra Isc khoảng 1,6–1,8 A, tức tấm chỉ nhận khoảng 60 % nắng (chưa quay vuông góc mặt trời). Đường cong mềm (hệ số điền đầy khoảng 0,55–0,6). **Nếu Vmp lúc nóng chỉ khoảng 5,5 V (dưới ngưỡng khoảng 6,3 V) thì mức lợi +7 % ở 13 V có thể mất**; chưa chốt vì nắng dao động trong lượt. Cần một lượt lặp lại với tấm vuông góc mặt trời, Isc đầu và cuối lượt lệch ≤ 3 %, rồi bàn trước khi chạy lại mô phỏng.
+
 - [ ] Hỏi thầy phạm vi đo khi mở bộ sạc: chỉ phía PV, thêm phía pin, hay cả trạng thái bên trong (giai đoạn sạc, lúc đóng ngắt PWM). Đã đưa vào câu 3 slide câu hỏi.
 
 - [x] Kiểu bộ sạc: **PWM**; ngưỡng sạc B01 axit-chì 14,3 V, B02 Li-ion 12,7 V, B03 LiFePO4 14,6 V (29/10/2026).

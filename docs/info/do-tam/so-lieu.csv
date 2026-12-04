@@ -1,0 +1,27 @@
+ngay,gio,tam,muc,diem,R_ohm,V,I,T_sau_C,T_khongkhi_C,G_Wm2,ghi_chu
+2026-12-04,,,B,Voc,ho,8.55,0,,,,mat (bao ngay 04/12; chua co nhiet do)
+2026-12-04,,,B,Voc,ho,8.2,0,,,,nong (bao ngay 04/12; chua co nhiet do)
+2026-12-04,,,B,thêm1,15,7.61,,,,,lan nong do lien tuc; I do sau (ban dau bao nham 10 ohm)
+2026-12-04,,,B,thêm2,6.8,6.33,,,,,BI CHE khi do - bo
+2026-12-04,,,B,thêm3,6 (10//15),6.09,,,,,BI CHE khi do - bo
+2026-12-04,,,B,thêm4,10,7.22,,,,,lan nong do lien tuc; I chua do
+2026-12-04,,,B,thêm5,5,6.2,,,,,lan nong do lien tuc; I chua do
+2026-12-04,,,B,Isc2,ngan,,0.81,,,,do trong BONG RAM (user xac nhan) - khong thuoc lan nong; dung cho ti le che khi co Isc nang
+2026-12-04,,,B,Voc2,ho,8.02,0,,,,chua ro do trong nang hay bong ram
+2026-12-04,,,B,thêm6,6,6.26,,,,,I chua do; chua ro cung luot voi 15/10/5 ohm
+2026-12-04,,,B,Voc3,ho,8.22,0,,,,luot moi?
+2026-12-04,,,B,thêm7,5,6.12,,,,,I chua do; cung luot voi Voc 8.22?
+2026-12-04,,,B,thêm8,4.7,6.13,,,,,I chua do; V gan bang diem 5 ohm -> nang manh len giua 2 lan doc
+2026-12-04,,,B,Voc4,ho,8.2,0,,,,
+2026-12-04,12:42,,B,Voc5,ho,8.025,0,60,,,phoi nang tu 10:45 (TP.HCM); Voc 8.02-8.03; chua co Isc cung luc
+2026-12-04,12:4x,,B,Isc5,ngan,,2.21,60,,,SAI - user bao do nham Isc; khong dung
+2026-12-04,12:4x,,B,L2-1,15,7.41,0.47,,,,luot moi luc nong 60 C; P=3.48 W
+2026-12-04,12:4x,,B,L2-2,10,7.12,0.69,,,,P=4.91 W
+2026-12-04,12:4x,,B,L2-3,6.8,6.69,0.96,,,,P=6.42 W
+2026-12-04,12:4x,,B,L2-4,6,6.42,2.20,,,,NGHI SAI: V/I=2.92 ohm khac 6 ohm; I ~ Isc -> R bi noi tat/doc nham; do lai
+2026-12-04,12:4x,,B,L2-5,6?,6.23,1.90,,,,NGHI: V/I=3.28 ohm -> tai that ~3.1 ohm (6.8 ohm con noi song song?); khong khop diem 6.8 ohm cung luot
+2026-12-04,12:4x,,B,L2-6,6,6.24,1.02,,,,V/I=6.12 hop le; P=6.36 W; dong bi gioi han ~1.05-1.1 A (che mot phan / may?)
+2026-12-04,12:4x,,B,L2-7,5,5.88,1.15,,,,V/I=5.11 hop le; P=6.76 W
+2026-12-04,12:4x,,B,L2-8,4.7,5.8,1.22,,,,V/I=4.75 hop le; P=7.08 W
+2026-12-04,12:4x,,B,L2-9,3.75,5.39,1.42,,,,V/I=3.80 hop le; P=7.65 W
+2026-12-04,12:4x,,B,L2-10,3.2,4.7,1.47,,,,V/I=3.20 hop le; P=6.91 W (P bat dau giam)
