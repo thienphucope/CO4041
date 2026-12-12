@@ -1,0 +1,27 @@
+﻿﻿Ngày,Giờ,Lượt,Tấm,Mục,Điểm,R tải (Ω),V (V),I (A),P (W),T mặt sau (°C),T không khí (°C),G (W/m²),Trạng thái,Ghi chú
+2026-12-04,,mát,,B,Voc,hở,8.55,0,,,,,dùng,Báo ngày 04/12; chưa có nhiệt độ
+2026-12-04,,nóng,,B,Voc,hở,8.20,0,,,,,bỏ,Báo ngày 04/12; chưa có nhiệt độ; trùng lượt nóng 2 (dùng số đo 12:42)
+2026-12-04,,nóng 1,,B,thêm1,15,7.61,,,,,,bỏ,Đo liên tục; I đo sau; ban đầu báo nhầm là 10 Ω; trùng lượt đo lại (nóng 2)
+2026-12-04,,nóng 1,,B,thêm2,6.8,6.33,,,,,,bỏ,Bị che khi đo
+2026-12-04,,nóng 1,,B,thêm3,6 (10 // 15),6.09,,,,,,bỏ,Bị che khi đo
+2026-12-04,,nóng 1,,B,thêm4,10,7.22,,,,,,bỏ,Đo liên tục; I chưa đo; trùng lượt đo lại (nóng 2)
+2026-12-04,,nóng 1,,B,thêm5,5,6.20,,,,,,bỏ,Đo liên tục; I chưa đo; trùng lượt đo lại (nóng 2)
+2026-12-04,,bóng râm,,B,Isc2,ngắn mạch,,0.81,,,,,dùng,Đo trong bóng râm (đã xác nhận); dùng tính tỉ lệ che so với Isc nắng
+2026-12-04,,?,,B,Voc2,hở,8.02,0,,,,,bỏ,Chưa rõ đo trong nắng hay bóng râm; đo hỏng
+2026-12-04,,?,,B,thêm6,6,6.26,,,,,,bỏ,I chưa đo; trùng lượt đo lại (nóng 2)
+2026-12-04,,?,,B,Voc3,hở,8.22,0,,,,,bỏ,Chưa rõ lượt; đo hỏng
+2026-12-04,,?,,B,thêm7,5,6.12,,,,,,bỏ,I chưa đo; trùng lượt đo lại (nóng 2)
+2026-12-04,,?,,B,thêm8,4.7,6.13,,,,,,bỏ,I chưa đo; V gần bằng điểm 5 Ω → nắng mạnh lên giữa 2 lần đọc; trùng lượt đo lại (nóng 2)
+2026-12-04,,?,,B,Voc4,hở,8.20,0,,,,,bỏ,Chưa rõ lượt; đo hỏng
+2026-12-04,12:42,nóng 2,,B,Voc,hở,8.025,0,,60,,,dùng,Phơi nắng từ 10:45 (TP.HCM); Voc dao động 8.02–8.03 V
+2026-12-04,12:4x,nóng 2,,B,Isc,ngắn mạch,,2.21,,60,,,dùng,Isc nắng thật (đã xác nhận); đo đầu lượt
+2026-12-04,12:4x,nóng 2,,B,1,15,7.41,0.47,3.48,,,,dùng,Tấm nóng 60 °C
+2026-12-04,12:4x,nóng 2,,B,2,10,7.12,0.69,4.91,,,,dùng,
+2026-12-04,12:4x,nóng 2,,B,3,6.8,6.69,0.96,6.42,,,,dùng,
+2026-12-04,12:4x,nóng 2,,B,4,6,6.42,2.20,,,,,bỏ,Cắm nhầm thành đo Isc (đã xác nhận)
+2026-12-04,12:4x,nóng 2,,B,5,6?,6.23,1.90,,,,,nghi ngờ,V/I = 3.28 Ω → tải thật khoảng 3.1 Ω (6.8 Ω còn nối song song?); không khớp điểm 6.8 Ω cùng lượt
+2026-12-04,12:4x,nóng 2,,B,6,6,6.24,1.02,6.36,,,,dùng,V/I = 6.12 Ω
+2026-12-04,12:4x,nóng 2,,B,7,5,5.88,1.15,6.76,,,,dùng,V/I = 5.11 Ω
+2026-12-04,12:4x,nóng 2,,B,8,4.7,5.80,1.22,7.08,,,,dùng,V/I = 4.75 Ω
+2026-12-04,12:4x,nóng 2,,B,9,3.75,5.39,1.42,7.65,,,,dùng,V/I = 3.80 Ω; P lớn nhất của lượt
+2026-12-04,12:4x,nóng 2,,B,10,3.2,4.70,1.47,6.91,,,,dùng,V/I = 3.20 Ω; P bắt đầu giảm

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu đo tấm PV</title>
+<meta name="claude:search" content="Trang nhập số đo tấm pin mặt trời theo phiếu giấy: chọn tấm và khối điều kiện nhiệt độ × nắng, gõ Voc, Isc, V, I cho từng tải. Trang tự tính công suất, V/I, kiểm tra quy tắc điểm dưới 4 V và trên 7 V, vẽ đường I–V và tô màu bản đồ khối đã đo. Có phiếu chung cho Voc/Isc nhiều tấm, tỉ lệ che, sụt áp dây, áp pin khi sạc, và xuất CSV. Giống một phiếu ghi số liệu hiện trường dạng bảng kẻ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a field data sheet, dense, ruled, calm
+   IDEA the printed measurement form filled in pen, with a live I–V plot clipped beside it
+   PICTURE block map (temperature × sun, filled when done) and the I–V curve of the open block with the 3x3/4x4 working voltages
+   COLOUR stone ground, white sheet, black rules and ink, brick only for a failed check
+   TYPE Schibsted Grotesk 700 + Schibsted Grotesk
+   LAYOUT laptop: tabs, then map | curve | checks, then the full-width entry sheet; phone: map, curve, checks, rows as cards */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--paper:light-dark(#fff,#211f1c);--ink:light-dark(#141414,#efebe5);--mute:light-dark(#5d5850,#aaa398);--hair:light-dark(#d6d1c9,#3b3732);--rule:light-dark(#141414,#cfc8bd);--brick:light-dark(#c8371e,#f0705a);--tint:light-dark(#f2f0ec,#2a2723);--zone:light-dark(#ece8e1,#2d2a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(3vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between;padding-block:22px 10px}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:22px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:16px;margin:0 0 6px}
+.lede{color:var(--mute);font-size:14px;margin:4px 0 0;max-width:70ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.st{font-size:14px;padding:6px 10px;border:1px solid var(--hair);background:var(--paper);white-space:nowrap}
+.st.ok::before{content:"✓ "}.st.warn{border-color:var(--brick);color:var(--brick)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{background:var(--paper);border:1px solid var(--hair);border-radius:0;padding:6px 8px;min-height:40px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+button{cursor:pointer;background:var(--paper);border:1px solid var(--rule);padding:8px 12px;min-height:44px}
+button:hover{background:var(--tint)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tabs button{border-bottom:0;min-width:88px;background:transparent;border-color:var(--hair)}
+.tabs button[aria-pressed=true]{background:var(--paper);border-color:var(--rule);font-weight:700;position:relative;top:1px}
+.sheet{background:var(--paper);border:1px solid var(--rule)}
+.sec{padding:18px clamp(14px,2.4vw,28px);border-top:1px solid var(--hair)}
+.sec:first-child{border-top:0}
+.top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,260px);gap:22px}
+.mapg{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:4px}
+.mh{font-size:13px;font-weight:700;align-self:end;line-height:1.2}.mh small{display:block;font-weight:400;color:var(--mute)}
+.rh{align-self:center}
+.cb{display:grid;align-content:start;text-align:left;gap:0;padding:6px 7px;min-height:60px;border:1px solid var(--hair);background:var(--paper);line-height:1.2}
+.cb b{font-size:16px}.cb small{font-size:13px;color:var(--mute)}.cb i{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums}
+.cb.dang{border-color:var(--ink)}
+.cb.dat{background:var(--ink);color:var(--paper);border-color:var(--ink)}.cb.dat small{color:inherit;opacity:.75}
+.cb.warn{border-color:var(--brick);box-shadow:inset 0 0 0 1px var(--brick)}
+.cb.on{outline:3px solid var(--ink);outline-offset:2px}
+.dline{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.sum{font-size:14px;margin:10px 0 0;color:var(--mute)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;font-family:inherit}
+.gr{stroke:var(--hair)}.ax{stroke:var(--rule)}.tk{fill:var(--mute);font-size:13px}.zn{fill:var(--zone)}
+.ref{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:3 3}.cur{fill:none;stroke:var(--ink);stroke-width:2}
+.pt{fill:var(--ink)}.pt.bad{fill:var(--brick)}.mpp{fill:none;stroke:var(--ink);stroke-width:1.5}
+.op{stroke:var(--ink);stroke-dasharray:5 4;opacity:.55}.opl{fill:var(--ink);font-size:13px}
+.leg{font-size:13px;color:var(--mute);margin:6px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px;margin-top:10px}
+.figs div{border-top:2px solid var(--ink);padding-top:4px}.figs b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}.figs span{font-size:13px;color:var(--mute)}
+.ck{list-style:none;margin:0;padding:0;font-size:14px}.ck li{display:grid;grid-template-columns:1.3em 1fr;padding:5px 0;border-bottom:1px solid var(--hair)}
+.ck .y::before{content:"✓"}.ck .n{color:var(--brick)}.ck .n::before{content:"✕"}.ck .q{color:var(--mute)}.ck .q::before{content:"○"}
+.cell{font-size:14px;margin:10px 0 0}.cell.bad{color:var(--brick)}
+.hf{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:8px 10px;margin:10px 0 14px}
+.hf label,.r label,.gs label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.hf .nw{display:flex;gap:4px}.hf .nw button{min-height:40px;padding:4px 8px;font-size:14px;flex:none}
+.rows{border-top:2px solid var(--rule)}
+.r,.rh2{display:grid;grid-template-columns:56px 60px 74px repeat(4,minmax(58px,1fr)) 68px 60px minmax(100px,1.4fr) 128px;gap:0 6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--hair)}
+.rh2{font-size:13px;font-weight:700;padding:6px 0;border-bottom:1px solid var(--rule)}
+.r label span{display:none}
+.r.nk{background:var(--tint)}
+.c-m b{font-size:16px}.c-m em,.c-r em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.15}
+.c-r{font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-d{font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums}.c-d .bad{color:var(--brick)}
+details{margin:0}summary{cursor:pointer;font-weight:700;padding:4px 0}
+.iq{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:8px 12px;margin-top:10px}
+.iq label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:15px}.chk label{display:flex;gap:6px;align-items:center}
+.chk input{width:20px;min-height:20px}
+.gs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr)) 110px;gap:4px 6px;align-items:end;padding:4px 0;border-bottom:1px solid var(--hair)}
+.gs.hd{font-size:13px;font-weight:700;border-bottom:1px solid var(--rule)}.gs label span{display:none}
+.gs .dv{font-size:14px;font-variant-numeric:tabular-nums;padding-bottom:8px}
+.note{font-size:14px;color:var(--mute);margin:2px 0 8px;max-width:75ch}
+.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ex select{width:auto}
+pre{overflow-x:auto;font-size:13px;background:var(--tint);padding:10px;margin:10px 0 0;max-height:260px}
+footer{font-size:13px;color:var(--mute);padding-block:14px 30px}
+@media(max-width:1000px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.top .pl{grid-column:1/-1;order:-1}}
+@media(max-width:900px){.rh2{display:none}.r{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 0}.r label span{display:block}.c-m,.c-r{order:0}.c-d{order:1;grid-column:span 2}.c-voc,.c-isc,.c-v,.c-i{order:2}.c-gio,.c-isa,.c-t,.c-note{order:3}.r input{min-height:44px}}
+@media(max-width:700px){.gs{grid-template-columns:repeat(2,minmax(0,1fr))}.gs.hd{display:none}.gs label span{display:block}.gs .dv{grid-column:1/-1;padding:0}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.top .pl{order:0}.top .mp{order:-1}.fig{min-height:260px}}
+@media(prefers-reduced-motion:no-preference){.cb{transition:background .25s,color .25s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Phiếu đo tấm PV</h1><p class="lede">Gõ số theo phiếu giấy. Khối xếp theo ưu tiên, tải xếp theo thứ tự đo; trang tự tính P, V/I và kiểm tra quy tắc. Số lưu cùng trang nên lượt sau Claude đọc thẳng để đưa vào repo.</p></div>
+  <div class="tools"><label for="date" class="st">Buổi đo</label><input id="date" type="date" style="width:auto"><span id="st" class="st">Đang kết nối…</span></div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Phiếu"></nav>
+<main class="sheet" id="view"></main>
+<footer>Bộ tải ghép từ 4,7; 5; 6,8; 10; 15 Ω: T1 = 6,8 // 5 // 4,7 · T2 = 5 // 4,7 · T3 = 6,8 // 4,7 · T4 = 10 // 4,7 · T5 = 15 // 5 · T6 = 10 // 6,8 · T11 = 15 + 10. Đường chấm xám trên biểu đồ là lượt nóng 04/12 (60 °C, kẹp V ở đầu tải) để so dáng.</footer>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=x=>{if(x===undefined||x===null)return NaN;const s=String(x).trim().replace(',','.');return s===''?NaN:Number(s)};
+const ok=Number.isFinite;
+const fm=(v,d=2)=>ok(v)?v.toFixed(d).replace('.',','):'–';
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const mean=a=>{a=a.filter(ok);return a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN};
+const LAD={T1:['1,79','6.8//5//4.7'],T2:['2,42','5//4.7'],T3:['2,78','6.8//4.7'],T4:['3,20','10//4.7'],T5:['3,75','15//5'],T6:['4,05','10//6.8'],T7:['4,7','4.7'],T8:['6,8','6.8'],T9:['10','10'],T10:['15','15'],T11:['25','15+10']};
+const NK='nk';
+const SETS={
+ manh:[['T1','lo'],['T5'],['T9','hi'],['T8'],['T3'],['T7'],['T4',NK],['T2',NK],['T10',NK],['']],
+ full:[['T1','lo'],['T5'],['T9','hi'],['T8'],['T3'],['T10'],['T2'],['T7'],['T4'],['T6',NK],['T11',NK]],
+ v45:[['T2','lo'],['T7'],['T11','hi'],['T9'],['T5'],['T8'],['T10',NK],['T3',NK],['']],
+ v65:[['T4','lo'],['T8'],['T11','hi'],['T10'],['T9'],['T7'],[''],['']],
+ free:Array.from({length:11},()=>[''])
+};
+const TEMPS=[['Mát','dưới 40 °C'],['Ấm','40–50 °C'],['Nóng','50–60 °C'],['Rất nóng','từ 60 °C']];
+const SUNS=[['mạnh','vuông góc'],['vừa','lệch 45°'],['yếu','lệch 65°']];
+const PRIO={L1:1,L7:1,L8:1,L9:1,L10:2,L4:2};
+const DEF={};
+TEMPS.forEach((t,ti)=>SUNS.forEach((s,si)=>{const c='L'+(ti*3+si+1),full=si===0&&ti>=2;DEF[c]={c,ti,si,t:t[0],s:s[0],h:s[1],full,set:full?'full':['manh','v45','v65'][si],p:PRIO[c]||3}}));
+['D1','D2'].forEach(c=>{DEF[c]={c,d:1,set:'free',p:0}});
+const ORDER=['L1','L7','L8','L9','L10','L4','L2','L3','L5','L6','L11','L12','D1','D2'];
+const RF=[['gio','Giờ'],['voc','Voc (V)'],['isc','Isc (A)'],['v','V (V)'],['i','I (A)'],['isa','Isc sau (A)'],['t','T mặt sau (°C)'],['note','Ghi chú']];
+const REF=[[0,2.21],[4.70,1.47],[5.39,1.42],[5.80,1.22],[5.88,1.15],[6.24,1.02],[6.69,0.96],[7.12,0.69],[7.41,0.47],[8.025,0]];
+const CH={
+ C:{t:'C. Voc, Isc của các tấm',n:'Tấm 1 đo lặp lại để biết nắng có đổi trong lúc đo. Hiện có 2 tấm: đo xen kẽ 1, 2, 1, 2. Cột cuối là Isc chia cho Isc trung bình của tấm 1.',h:[['ma','Mã lượt'],['g1','Giờ bắt đầu'],['g2','Giờ kết thúc'],['troi','Trời'],['huong','Hướng, góc']],c:[['tam','Tấm',1],['gio','Giờ',1],['t','T mặt sau (°C)'],['voc','Voc (V)'],['isc','Isc (A)'],['note','Ghi chú',1]],init:()=>['1','2','1','2'].map(t=>({tam:t}))},
+ D:{t:'D. Tỉ lệ che',n:'Isc ngoài nắng, che kín cả tấm rồi đo, bỏ che đo lại. Tỉ lệ = Isc che / trung bình hai lần nắng.',h:[['ma','Mã lượt']],c:[['vat','Vật che',1],['tam','Tấm',1],['n1','Isc nắng 1 (A)'],['ch','Isc che (A)'],['n2','Isc nắng 2 (A)'],['note','Ghi chú',1]],init:()=>[{},{}]},
+ E:{t:'E. Sụt áp trên dây nối',n:'Đúng loại dây sẽ lắp thật. V1 ở cực tấm, V2 ở đầu dây phía xa. R dây = (V1 trung bình − V2) / I, cả đi lẫn về.',h:[['ma','Mã lượt']],c:[['day','Loại dây',1],['tiet','Tiết diện (mm²)'],['dai','Dài một chiều (m)'],['tai','Tải',1],['i','I (A)'],['v1a','V1 lần 1 (V)'],['v2','V2 (V)'],['v1b','V1 lần 2 (V)']],init:()=>[{}]},
+ F:{t:'F. Áp pin khi sạc',n:'Nối pin vào bộ sạc trước, rồi mới nối tấm; tháo thì ngược lại. Cứ 30 phút ghi một lần.',h:[['ma','Mã lượt'],['che','Chế độ pin'],['tai','Pin có nối tải'],['dan','Dàn nối']],c:[['gio','Giờ',1],['vp','V pin (V)'],['vpv','V PV tại bộ sạc (V)'],['is','I sạc (A)'],['t','T mặt sau (°C)'],['den','Đèn, màn hình',1],['troi','Trời',1]],init:()=>[{gio:'nghỉ'},{},{},{}]}
+};
+let S={D:today(),tab:'1',open:{},P:{},C:{}};
+let db=null,DL=null,U=[],subK={},loadT=0,RO=false;
+const DIRTY=new Set(),Q={};
+const panel=k=>S.P[k]||(S.P[k]={info:{},b:{}});
+const plist=()=>[...new Set(['1','2',...Object.keys(S.P)])].sort((a,b)=>a-b);
+const cur=k=>S.open[k]||'L1';
+function blk(k,c){const p=panel(k);if(!p.b[c])p.b[c]={h:{},rows:SETS[DEF[c].set].map(([m])=>({m,r:m?LAD[m][0]:''}))};return p.b[c]}
+function chs(s){if(!S.C[s])S.C[s]={h:{},rows:CH[s].init()};return S.C[s]}
+const tagOf=(c,ri,r)=>{const s=SETS[DEF[c].set][ri];return s&&s[0]&&s[0]===r.m?(s[1]||''):''};
+function evalB(k,c){
+ const d=DEF[c],b=blk(k,c),h=b.h,huong=d.d?h.huong:d.h,hiV=huong==='lệch 65°'?6.5:7;
+ const P=b.rows.map((r,ri)=>({ri,m:r.m,R:N(r.r),voc:N(r.voc),isc:N(r.isc),v:N(r.v),i:N(r.i),tag:tagOf(c,ri,r)})).filter(p=>ok(p.v)&&ok(p.i));
+ P.forEach(p=>{p.p=p.v*p.i;p.vi=p.i>0?p.v/p.i:NaN;p.dR=ok(p.R)&&ok(p.vi)?p.vi-p.R:NaN;p.bad=ok(p.dR)&&(p.dR<-0.05||p.dR>0.3)});
+ const must=d.d?[]:b.rows.map((r,ri)=>({r,tag:tagOf(c,ri,r)})).filter(x=>x.r.m&&x.tag!==NK);
+ const nM=must.filter(x=>['voc','isc','v','i'].every(f=>ok(N(x.r[f])))).length;
+ const any=P.length>0||Object.values(h).some(v=>v!==''&&v!=null&&v!==false);
+ const ch=[],A=(s,t)=>ch.push({s,t}),td=N(h.td),tc=N(h.tc);
+ A(h.ma&&h.g1&&ok(td)&&ok(tc)?true:null,'Mã lượt, giờ, nhiệt độ mặt sau đầu và cuối');
+ A(d.d?(P.length>=5||null):(nM===must.length||null),d.d?`Từ 5 điểm: có ${P.length}`:`Đủ tải bắt buộc: ${nM}/${must.length}`);
+ const rule=(tag,f,txt)=>{const t=P.find(p=>p.tag===tag);A(P.some(f)?true:(t?false:null),txt)};
+ const vs=P.map(p=>p.v);
+ rule('lo',p=>p.v<4,`Có điểm V dưới 4 V${P.length?' (thấp nhất '+fm(Math.min(...vs))+' V)':''}`);
+ rule('hi',p=>p.v>hiV,`Có điểm V trên ${fm(hiV,1).replace(',0','')} V${P.length?' (cao nhất '+fm(Math.max(...vs))+' V)':''}`);
+ A(P.length?P.every(p=>ok(p.voc)&&ok(p.isc)):null,'Mỗi điểm đủ Voc, Isc, V, I');
+ const nb=P.filter(p=>p.bad).length;
+ A(P.length?nb===0:null,nb?`${nb} điểm V/I lệch R quá 0,3 Ω: xem lại cách ghép tải`:'V/I khớp R (lớn hơn 0,05–0,2 Ω là bình thường)');
+ const iscs=b.rows.map(r=>N(r.isc)).filter(ok);
+ const drift=iscs.length>1?Math.abs(iscs[iscs.length-1]-iscs[0])/iscs[0]:NaN;
+ if(huong==='vuông góc')A(ok(drift)?drift<=0.03:null,`Isc đầu và cuối lệch ${ok(drift)?fm(drift*100,1)+' %':'–'} (tối đa 3 %)`);
+ const pm=P.length?P.reduce((a,p)=>p.p>a.p?p:a):null;
+ if(d.full){A(pm?['T4','T5','T6'].includes(pm.m):null,`P lớn nhất rơi vào T4–T6${pm?' (đang ở '+pm.m+')':''}`);
+  A(ok(N(h.vt))||(c==='L10'&&ok(N(blk(k,'L7').h.vt)))?true:null,'V tại tải (một lần mỗi tấm)')}
+ if(d.ti===0)A(ok(td)?td<40:null,`Mặt sau lúc đầu dưới 40 °C${ok(td)?' ('+fm(td,1)+' °C)':''}`);
+ const st=!any?'trong':ch.every(x=>x.s===true)?'dat':'dang';
+ const T=ok(td)&&ok(tc)?(td+tc)/2:td,I=mean(P.map(p=>p.isc));
+ let cell='',cellBad=false;
+ if(ok(T)&&ok(I)){const ti=T<40?0:T<50?1:T<60?2:3,si=I>=1.9?0:I>=1.2?1:2;cell=`${TEMPS[ti][0]} (${fm(T,1)} °C), nắng ${SUNS[si][0]} (Isc ${fm(I)} A)`;cellBad=!d.d&&(ti!==d.ti||si!==d.si)}
+ const Voc=mean(P.map(p=>p.voc));
+ return{P,ch,st,warn:ch.some(x=>x.s===false),hiV,pm,Voc,Isc:I,ff:pm&&ok(Voc)&&ok(I)?pm.p/(Voc*I):NaN,cell,cellBad,nM,nMust:must.length,drift};
+}
+function status(t,c){const e=$('#st');e.textContent=t;e.className='st '+(c||'')}
+const pI=k=>`buoi/${S.D}/tam/${k}`,pB=(k,c)=>`buoi/${S.D}/tam/${k}/khoi/${c}`,pC=s=>`buoi/${S.D}/chung/${s}`;
+function touch(path,get){
+ DIRTY.add(path);const q=Q[path]||(Q[path]={});q.get=get;clearTimeout(q.t);
+ if(!db){clearTimeout(touch.ls);touch.ls=setTimeout(saveLS,500);DIRTY.delete(path);return}
+ status('Đang lưu…');q.pending=true;q.t=setTimeout(()=>{q.pending=false;flush(path)},700);
+}
+async function flush(path){
+ const q=Q[path];if(q.busy){q.again=true;return}q.busy=true;let good=true;
+ try{await db.doc(path).set(JSON.parse(JSON.stringify(q.get())))}
+ catch(e){good=false;const c=e&&e.code;status(c==='quota_exceeded'?'Hết dung lượng lưu':c==='invalid_argument'?'Không có quyền lưu':'Lỗi lưu, đang thử lại','warn');if(c!=='invalid_argument'&&c!=='quota_exceeded')setTimeout(()=>flush(path),4000)}
+ q.busy=false;if(q.again){q.again=false;flush(path);return}
+ if(good&&!q.pending)DIRTY.delete(path);
+ if(good&&!DIRTY.size)status('Đã lưu','ok');
+}
+function saveLS(){try{localStorage.setItem('pvphieu:'+S.D,JSON.stringify({P:S.P,C:S.C}))}catch(e){}}
+function loadLS(){try{const x=JSON.parse(localStorage.getItem('pvphieu:'+S.D)||'null');if(x){S.P=x.P||{};S.C=x.C||{}}}catch(e){}}
+function nextMa(){let mx=0;const f=h=>{const m=/-(\d+)$/.exec(h&&h.ma||'');if(m)mx=Math.max(mx,+m[1])};
+ Object.values(S.P).forEach(p=>Object.values(p.b).forEach(b=>f(b.h)));Object.values(S.C).forEach(x=>f(x.h));
+ return S.D.replace(/-/g,'')+'-'+(mx+1)}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const copy=x=>JSON.parse(JSON.stringify(x||{}));
+function errSub(e){status(e&&e.code==='revoked'?'Mất kết nối lưu trữ':'Không đọc được dữ liệu','warn');clearTimeout(loadT)}
+function subscribe(){
+ U.forEach(f=>{try{f()}catch(e){}});U=[];subK={};if(!db)return;const D=S.D;
+ clearTimeout(loadT);loadT=setTimeout(()=>status('Chưa kết nối được máy chủ; số đang nhập vẫn giữ trên trang','warn'),10000);
+ U.push(db.collection(`buoi/${D}/tam`).onSnapshot(sn=>{if(D!==S.D)return;if(!sn.metadata.fromCache){clearTimeout(loadT);if(!DIRTY.size)status('Đã lưu','ok')}
+  let ch=false;sn.docs.forEach(d=>{const k=d.id;if(!S.P[k]){panel(k);ch=true}subB(k);if(DIRTY.has(pI(k)))return;const info=copy((d.data()||{}).info);if(!same(info,panel(k).info)){S.P[k].info=info;if(S.tab===k)ch=true}});if(ch)render(true)},errSub));
+ U.push(db.collection(`buoi/${D}/chung`).onSnapshot(sn=>{if(D!==S.D)return;let ch=false;sn.docs.forEach(d=>{if(!CH[d.id]||DIRTY.has(pC(d.id)))return;const x=copy(d.data());if(!same(x,S.C[d.id])){S.C[d.id]={h:x.h||{},rows:x.rows||CH[d.id].init()};ch=true}});if(ch&&S.tab==='chung')render(true)},errSub));
+ plist().forEach(subB);
+}
+function subB(k){if(subK[k]||!db)return;subK[k]=1;const D=S.D;
+ U.push(db.collection(`buoi/${D}/tam/${k}/khoi`).onSnapshot(sn=>{if(D!==S.D)return;let ch=false;sn.docs.forEach(d=>{if(!DEF[d.id]||DIRTY.has(pB(k,d.id)))return;const x=copy(d.data());const b={h:x.h||{},rows:x.rows||blk(k,d.id).rows};if(!same(b,panel(k).b[d.id])){panel(k).b[d.id]=b;ch=true}});if(ch&&S.tab===k)render(true)},errSub))}
+function fld(dk,id,lab,val,o={}){
+ if(o.sel)return `<label>${esc(lab)}<select id="${id}" data-k="${dk}">${o.sel.map(x=>`<option${x===val?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+ const inp=`<input id="${id}" data-k="${dk}" value="${esc(val)}" inputmode="${o.txt?'text':'decimal'}" autocomplete="off"${o.ph?` placeholder="${esc(o.ph)}"`:''}>`;
+ return `<label>${esc(lab)}${o.now?`<span class="nw">${inp}<button type="button" data-act="now" data-t="${id}">Bây giờ</button></span>`:inp}</label>`}
+function cellBtn(k,c){const e=evalB(k,c),d=DEF[c],on=cur(k)===c;
+ return `<button class="cb ${e.st}${e.warn?' warn':''}${on?' on':''}" data-act="open" data-c="${c}" aria-pressed="${on}"><b>${c}</b><small>${d.p?'ưu tiên '+d.p:'dự phòng'}</small><i>${e.P.length?e.P.length+' điểm':'trống'}</i></button>`}
+function mapH(k){
+ let h=`<div class="mapg"><span></span>${SUNS.map(s=>`<span class="mh">${s[0]}<small>${s[1]}</small></span>`).join('')}`;
+ TEMPS.forEach((t,ti)=>{h+=`<span class="mh rh">${t[0]}<small>${t[1]}</small></span>`+SUNS.map((s,si)=>cellBtn(k,'L'+(ti*3+si+1))).join('')});
+ const p1=['L1','L7','L8','L9'].filter(c=>evalB(k,c).st==='dat').length,n=ORDER.filter(c=>evalB(k,c).st!=='trong').length;
+ return h+`</div><div class="dline"><span class="mh rh">Dự phòng</span>${cellBtn(k,'D1')}${cellBtn(k,'D2')}</div><p class="sum">Ưu tiên 1 đạt ${p1}/4 · đã nhập ${n} khối. Ô đen là khối đạt, viền đỏ là khối có kiểm tra không đạt.</p>`}
+function rowH(k,c,r,ri){
+ const s0=SETS[DEF[c].set][ri],tag=tagOf(c,ri,r),pre=!!(s0&&s0[0])&&r.m===s0[0],id=`r${k}-${ri}`;
+ const tg=tag==='lo'?'cần V < 4 V':tag==='hi'?(DEF[c].si===2?'cần V > 6,5 V':'cần V > 7 V'):tag===NK?'nếu kịp':'';
+ const m=pre?`<div class="c-m"><b>${esc(r.m)}</b>${tg?`<em>${tg}</em>`:''}</div>`:`<label class="c-m"><span>Mã tải</span><input id="${id}-m" data-k="b|${k}|${c}|${ri}|m" value="${esc(r.m)}" placeholder="T…" autocomplete="off"></label>`;
+ const rr=pre?`<div class="c-r">${esc(r.r)} Ω<em>${esc(LAD[r.m]?.[1]||'')}</em></div>`:`<label class="c-r"><span>R (Ω)</span><input id="${id}-r" data-k="b|${k}|${c}|${ri}|r" value="${esc(r.r)}" inputmode="decimal" autocomplete="off"></label>`;
+ return `<div class="r${tag===NK?' nk':''}">${m}${rr}${RF.map(([f,l])=>`<label class="c-${f}"><span>${l}</span><input id="${id}-${f}" data-k="b|${k}|${c}|${ri}|${f}" value="${esc(r[f])}" inputmode="${f==='note'||f==='gio'?'text':'decimal'}" autocomplete="off"${f==='gio'?' placeholder="hh:mm"':''}></label>`).join('')}<div class="c-d" id="d${k}-${ri}"></div></div>`}
+function derRows(k,c){const e=evalB(k,c),b=blk(k,c);b.rows.forEach((r,ri)=>{const el=$(`#d${k}-${ri}`);if(!el)return;const p=e.P.find(x=>x.ri===ri);
+ el.innerHTML=p?`P ${fm(p.p)} W<br><span class="${p.bad?'bad':''}">V/I ${fm(p.vi)} Ω${ok(p.dR)?' ('+(p.dR>=0?'+':'')+fm(p.dR)+')':''}</span>`:'';})}
+function panelV(k){
+ const c=cur(k),d=DEF[c],b=blk(k,c),h=b.h,info=panel(k).info;
+ const title=d.d?`${c}. Dự phòng`:`${c}. ${d.t}, nắng ${d.s} (${d.h})`;
+ const hf=[['ma','Mã lượt',{txt:1,ph:'tự cấp khi nhập'}],['g1','Giờ bắt đầu',{txt:1,now:1,ph:'hh:mm'}],['g2','Giờ kết thúc',{txt:1,now:1,ph:'hh:mm'}],['goc','Góc nghiêng (°)'],['kk','Không khí (°C)'],['troi','Trời',{sel:['','quang','mây mỏng','mây trôi','âm u']}],['td','Mặt sau đầu (°C)'],['tc','Mặt sau cuối (°C)'],['tu',d.ti===0?'Trong bóng râm từ':'Phơi nắng từ',{txt:1,ph:'hh:mm'}]];
+ if(d.full)hf.push(['vt','V tại tải, lúc nối T1 (V)']);
+ if(d.d){hf.unshift(['thay','Khối thay cho',{txt:1}]);hf.push(['huong','Hướng',{sel:['','vuông góc','lệch 45°','lệch 65°']}])}
+ const nq=['bình thường','kính nứt','cell nứt, vỡ','vết cháy nâu','hộp nối lỏng','dây dập'];
+ const empty=!Object.values(info).some(v=>v);
+ return `<section class="sec"><div class="top">
+  <div class="mp"><h3>Khối của tấm ${esc(k)}</h3>${mapH(k)}</div>
+  <div class="pl"><h2 id="ptitle">${esc(title)}</h2><div class="fig"><svg id="chart" role="img" aria-label="Đường I–V của khối đang mở"></svg></div>
+   <p class="leg">Chấm đen: điểm đo (đỏ là V/I lệch R) · vòng tròn: P lớn nhất · nét đứt đứng: áp mỗi tấm khi sạc 13 V · vùng tô: cần ít nhất một điểm ở mỗi vùng.</p><div class="figs" id="figs"></div></div>
+  <div><h3>Kiểm tra</h3><ul class="ck" id="checks"></ul><p class="cell" id="cell"></p></div>
+ </div></section>
+ <section class="sec"><h2>${esc(title)}</h2><p class="note">Đo từ trên xuống. Ba tải đầu trải đều đường cong; hàng nền xám là "nếu kịp". Hàng 1 phải cho V dưới 4 V, hàng 3 trên ${d.si===2?'6,5':'7'} V; không đạt thì thêm tải vào dòng trống.</p>
+  <div class="hf">${hf.map(([f,l,o])=>fld(`bh|${k}|${c}|${f}`,`bh-${f}`,l,h[f],o||{})).join('')}</div>
+  <div class="rows"><div class="rh2"><span>Mã</span><span>R</span>${RF.map(x=>`<span>${x[1]}</span>`).join('')}<span>P, V/I</span></div>${b.rows.map((r,ri)=>rowH(k,c,r,ri)).join('')}</div></section>
+ <section class="sec"><details${empty?' open':''}><summary>Thông tin tấm ${esc(k)} và kiểm tra không cần nắng (mục 1)</summary>
+  <div class="iq">${[['nguoi','Người đo',{txt:1}],['noi','Nơi đo',{txt:1}],['dhv','Đồng hồ V',{txt:1}],['dha','Đồng hồ A',{txt:1}],['sodh','Số đồng hồ',{sel:['','1','2']}],['nk','Nhiệt kế',{sel:['','hồng ngoại','đầu dò K']}],['day','Dây cực tấm tới tải (m)'],['cell','Số cell (12 theo ảnh)',{sel:['','đúng 12','khác']}],['cellk','Nếu khác: bao nhiêu',{txt:1}],['bp','Diode bypass',{txt:1,ph:'chưa lắp, sẽ lắp Schottky'}],['vet','Vệt nghi nứt đầu phải hàng trên',{sel:['','có','không thấy']}],['ghi','Ghi chú, số ảnh',{txt:1}]].map(([f,l,o])=>fld(`i|${k}|${f}`,`i-${f}`,l,info[f],o||{})).join('')}</div>
+  <div class="chk"><label><input type="checkbox" data-k="i|${k}|kep" id="i-kep"${info.kep?' checked':''}>Kẹp V ở cực tấm</label>${nq.map((x,j)=>`<label><input type="checkbox" id="i-nq${j}" data-k="i|${k}|nq${j}"${info['nq'+j]?' checked':''}>${x}</label>`).join('')}</div></details></section>
+ ${expH(['luot','diem'])}`}
+function chungV(){
+ return Object.entries(CH).map(([s,o])=>{const x=chs(s),n=o.c.length;
+  return `<section class="sec"><h2>${o.t}</h2><p class="note">${o.n}</p><div class="hf">${o.h.map(([f,l])=>fld(`ch|${s}|${f}`,`ch-${s}-${f}`,l,x.h[f],{txt:1})).join('')}</div>
+  <div class="gs hd" style="--n:${n}">${o.c.map(c=>`<span>${c[1]}</span>`).join('')}<span>${s==='C'?'Isc / tấm 1':s==='D'?'Tỉ lệ che':s==='E'?'R dây':''}</span></div>
+  ${x.rows.map((r,ri)=>`<div class="gs" style="--n:${n}">${o.c.map(([f,l,t])=>`<label><span>${l}</span><input id="c-${s}-${ri}-${f}" data-k="c|${s}|${ri}|${f}" value="${esc(r[f])}" inputmode="${t?'text':'decimal'}" autocomplete="off"></label>`).join('')}<div class="dv" id="cd-${s}-${ri}"></div></div>`).join('')}
+  <p><button type="button" data-act="addrow" data-s="${s}">Thêm dòng</button></p></section>`}).join('')+expH(['chung','sac'])}
+function derChung(){
+ const C=chs('C').rows,ref=mean(C.filter(r=>String(r.tam).trim()==='1').map(r=>N(r.isc)));
+ C.forEach((r,ri)=>{const e=$(`#cd-C-${ri}`);if(e)e.textContent=ok(N(r.isc))&&ok(ref)?fm(N(r.isc)/ref*100,1)+' %':''});
+ chs('D').rows.forEach((r,ri)=>{const e=$(`#cd-D-${ri}`),m=mean([N(r.n1),N(r.n2)]);if(e)e.textContent=ok(N(r.ch))&&ok(m)?fm(N(r.ch)/m*100,1)+' %':''});
+ chs('E').rows.forEach((r,ri)=>{const e=$(`#cd-E-${ri}`),v1=mean([N(r.v1a),N(r.v1b)]);if(e)e.textContent=ok(v1)&&ok(N(r.v2))&&N(r.i)>0?fm((v1-N(r.v2))/N(r.i),3)+' Ω':''})}
+const EXN={luot:'luot.csv của tấm',diem:'diem.csv của tấm',chung:'diem.csv mục C, D, E',sac:'sac-pin.csv mục F'};
+function expH(ks){return `<section class="sec"><h3>Xuất CSV (theo hàng, như trong repo)</h3><div class="ex"><select id="ex">${ks.map(x=>`<option value="${x}">${EXN[x]}</option>`).join('')}</select><button type="button" data-act="copy">Chép</button>${DL?'<button type="button" data-act="dl">Tải về</button>':''}<span id="exm" class="note"></span></div><details><summary>Xem trước</summary><pre id="exp"></pre></details></section>`}
+const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const T=(f,cols)=>f.map((x,i)=>[x,...cols.map(c=>c[i])].map(q).join(',')).join('\n')+'\n';
+const dot=x=>{const v=N(x);return ok(v)?String(v):(x??'')};
+function csvOf(kind){const k=S.tab;
+ if(kind==='luot'){const p=panel(k);return T(['Mã lượt','Ngày','Giờ bắt đầu','Giờ kết thúc','Loại','Tấm','Người đo','Hướng','Góc nghiêng (°)','Trời','T không khí (°C)','T mặt sau đầu (°C)','T mặt sau cuối (°C)','Chỗ kẹp V','Dài dây (m)','Số đồng hồ','Trạng thái','Ghi chú'],
+  ORDER.filter(c=>p.b[c]&&evalB(k,c).st!=='trong').map(c=>{const d=DEF[c],h=p.b[c].h,e=evalB(k,c);return[h.ma,S.D,h.g1,h.g2,d.full||(d.d&&e.P.length>=9)?'B đầy đủ':'B rút gọn',k,p.info.nguoi,d.d?h.huong:d.h,dot(h.goc),h.troi,dot(h.kk),dot(h.td),dot(h.tc),p.info.kep?'cực tấm':'',dot(p.info.day),p.info.sodh,e.st==='dat'?'đạt':'một phần',`Khối ${c}`+(d.d&&h.thay?` (thay ${h.thay})`:'')+(e.cell?`; ô thật: ${e.cell}`:'')]}))}
+ if(kind==='diem'){const p=panel(k),cols=[];ORDER.forEach(c=>{if(!p.b[c])return;const d=DEF[c],b=p.b[c],e=evalB(k,c);let n=0;b.rows.forEach((r,ri)=>{if(!['voc','isc','v','i'].some(f=>ok(N(r[f]))))return;const pt=e.P.find(x=>x.ri===ri);
+  cols.push([b.h.ma,++n,r.gio,k,r.m,dot(r.r),LAD[r.m]?.[1]||'',dot(r.voc),dot(r.isc),dot(r.v),dot(r.i),dot(r.isa),dot(r.t),d.full&&r.m==='T1'?dot(b.h.vt):'',pt&&pt.bad?'nghi ngờ':'dùng',r.note])})});
+  return T(['Mã lượt','STT','Giờ','Tấm','Mã tải','R (Ω)','Cách ghép','Voc (V)','Isc (A)','V (V)','I (A)','Isc sau (A)','T mặt sau (°C)','V tại tải (V)','Trạng thái','Ghi chú'],cols)}
+ if(kind==='chung'){const cols=[],C=chs('C'),D=chs('D'),E=chs('E');
+  C.rows.forEach((r,i)=>{if(ok(N(r.voc))||ok(N(r.isc)))cols.push([C.h.ma,i+1,r.gio,r.tam,'','','',dot(r.voc),dot(r.isc),'','','',dot(r.t),'','dùng',r.note])});
+  let n=0;D.rows.forEach(r=>[['nắng','n1'],['che','ch'],['nắng','n2']].forEach(([m,f])=>{if(ok(N(r[f])))cols.push([D.h.ma,++n,'',r.tam,m,'','','',dot(r[f]),'','','','','','dùng',r.vat])}));
+  E.rows.forEach((r,i)=>{const v1=mean([N(r.v1a),N(r.v1b)]);if(ok(v1))cols.push([E.h.ma,i+1,'','','dây','','','','',String(+v1.toFixed(4)),dot(r.i),'','',dot(r.v2),'dùng',[r.day,r.tiet&&r.tiet+' mm²',r.dai&&r.dai+' m một chiều',r.tai].filter(Boolean).join('; ')])});
+  return T(['Mã lượt','STT','Giờ','Tấm','Mã tải','R (Ω)','Cách ghép','Voc (V)','Isc (A)','V (V)','I (A)','Isc sau (A)','T mặt sau (°C)','V tại tải (V)','Trạng thái','Ghi chú'],cols)}
+ const F=chs('F');return T(['Mã lượt','Giờ','V pin (V)','V PV (V)','I sạc (A)','T mặt sau (°C)','Bộ sạc','Trời','Ghi chú'],F.rows.filter(r=>Object.values(r).some(v=>v&&v!=='nghỉ')||ok(N(r.vp))).map(r=>[F.h.ma,r.gio,dot(r.vp),dot(r.vpv),dot(r.is),dot(r.t),r.den,r.troi,[F.h.che,F.h.tai&&'tải: '+F.h.tai,F.h.dan].filter(Boolean).join('; ')]))}
+function prev(){const e=$('#exp'),s=$('#ex');if(e&&s)e.textContent=csvOf(s.value)}
+function draw(){
+ const s=$('#chart');if(!s||!/^\d+$/.test(S.tab))return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const k=S.tab,c=cur(k),e=evalB(k,c),P=e.P,m={l:46,r:14,t:24,b:30};
+ const xM=Math.ceil(Math.max(8.6,...P.map(p=>p.v),...P.map(p=>p.voc).filter(ok))+0.2),yM=Math.ceil(Math.max(2.3,...P.map(p=>p.i),...P.map(p=>p.isc).filter(ok))*1.06*2)/2;
+ const X=v=>m.l+v/xM*(W-m.l-m.r),Y=i=>H-m.b-i/yM*(H-m.t-m.b),ph=H-m.t-m.b;
+ let g=`<rect class="zn" x="${X(0)}" y="${m.t}" width="${X(4)-X(0)}" height="${ph}"/><rect class="zn" x="${X(e.hiV)}" y="${m.t}" width="${X(xM)-X(e.hiV)}" height="${ph}"/>`;
+ for(let i=0;i<=yM+1e-9;i+=0.5)g+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${Y(i)}" y2="${Y(i)}"/><text class="tk" x="${m.l-6}" y="${Y(i)+4}" text-anchor="end">${fm(i,1)}</text>`;
+ for(let v=0;v<=xM;v++){if(W<520&&v%2&&v!==xM)continue;g+=`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${H-m.b}" y2="${H-m.b+4}"/><text class="tk" x="${X(v)}" y="${H-m.b+18}" text-anchor="${v===xM?'end':'middle'}">${v===xM?v+' V':v}</text>`}
+ g+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}"/><line class="ax" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}"/><text class="tk" x="4" y="${m.t-8}">I (A)</text>`;
+ [[3.25,'4x4'],[4.33,'3x3'],[6.76,'có tấm che']].forEach(([v,l])=>{g+=`<line class="op" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="opl" x="${X(v)}" y="${m.t-8}" text-anchor="middle">${l}</text>`});
+ g+=`<polyline class="ref" points="${REF.map(([v,i])=>X(v)+','+Y(i)).join(' ')}"/>`;
+ if(P.length){const sp=[...P].sort((a,b)=>a.v-b.v),pts=[];if(ok(e.Isc))pts.push([0,e.Isc]);sp.forEach(p=>pts.push([p.v,p.i]));if(ok(e.Voc))pts.push([e.Voc,0]);
+  g+=`<polyline class="cur" points="${pts.map(([v,i])=>X(v)+','+Y(i)).join(' ')}"/>`;
+  if(e.pm)g+=`<circle class="mpp" cx="${X(e.pm.v)}" cy="${Y(e.pm.i)}" r="9"/>`;
+  g+=sp.map(p=>`<circle class="pt${p.bad?' bad':''}" cx="${X(p.v)}" cy="${Y(p.i)}" r="4.5"><title>${esc(p.m||'')}: ${fm(p.v)} V, ${fm(p.i)} A, ${fm(p.p)} W</title></circle>`).join('')}
+ s.innerHTML=g}
+const ro=new ResizeObserver(()=>draw());
+function refresh(){
+ if(S.tab==='chung'){derChung();prev();return}
+ const k=S.tab,c=cur(k),e=evalB(k,c);
+ const mp=$('.mp');if(mp){const a=document.activeElement;mp.innerHTML=`<h3>Khối của tấm ${esc(k)}</h3>${mapH(k)}`;if(a&&a.dataset&&a.dataset.act==='open'){const b=mp.querySelector(`[data-c="${a.dataset.c}"]`);b&&b.focus()}}
+ $('#checks').innerHTML=e.ch.map(x=>`<li class="${x.s===true?'y':x.s===false?'n':'q'}"><span>${esc(x.t)}</span></li>`).join('');
+ const ce=$('#cell');ce.className='cell'+(e.cellBad?' bad':'');ce.textContent=e.cell?`Ô thật: ${e.cell}.${e.cellBad?' Khác ô của khối: vẫn giữ số, khi nhập repo xếp theo ô thật.':''}`:'Ô thật: chờ nhiệt độ mặt sau và Isc.';
+ $('#figs').innerHTML=[[e.pm?fm(e.pm.p)+' W':'–','P lớn nhất'],[e.pm?fm(e.pm.v)+' V':'–','Vmp'],[ok(e.Voc)?fm(e.Voc)+' V':'–','Voc trung bình'],[ok(e.Isc)?fm(e.Isc)+' A':'–','Isc trung bình'],[fm(e.ff),'FF']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ derRows(k,c);draw();prev()}
+function render(keep){
+ const a=keep&&document.activeElement,id=a&&a.id,ss=a&&a.selectionStart;
+ $('#date').value=S.D;
+ $('#tabs').innerHTML=plist().map(k=>`<button type="button" data-act="tab" data-t="${esc(k)}" aria-pressed="${S.tab===k}">Tấm ${esc(k)}</button>`).join('')+`<button type="button" data-act="tab" data-t="chung" aria-pressed="${S.tab==='chung'}">Phiếu chung</button><button type="button" data-act="addp">Thêm tấm</button>`;
+ if(S.tab!=='chung'&&!/^\d+$/.test(S.tab))S.tab='1';
+ $('#view').innerHTML=S.tab==='chung'?chungV():panelV(S.tab);
+ ro.disconnect();const s=$('#chart');if(s)ro.observe(s);
+ refresh();
+ if(id){const e=document.getElementById(id);if(e){e.focus();try{if(ss!=null&&e.setSelectionRange)e.setSelectionRange(ss,ss)}catch(x){}}}}
+function onEdit(el){
+ const k=el.dataset.k;if(!k)return;const v=el.type==='checkbox'?el.checked:el.value,a=k.split('|');
+ if(a[0]==='b'||a[0]==='bh'){const [,p,c]=a,b=blk(p,c);
+  if(a[0]==='b'){const r=b.rows[+a[3]];r[a[4]]=v;if(a[4]==='m'&&LAD[v.trim().toUpperCase()]&&!r.r){r.m=v.trim().toUpperCase();r.r=LAD[r.m][0];const re=document.getElementById(`r${p}-${a[3]}-r`);if(re)re.value=r.r}}
+  else b.h[a[3]]=v;
+  if(!b.h.ma&&a[3]!=='ma'){b.h.ma=nextMa();const me=$('#bh-ma');if(me)me.value=b.h.ma}
+  touch(pB(p,c),()=>({h:b.h,rows:b.rows}))}
+ else if(a[0]==='i'){const info=panel(a[1]).info;info[a[2]]=v;touch(pI(a[1]),()=>({info}))}
+ else{const s=a[1],x=chs(s);if(a[0]==='c')x.rows[+a[2]][a[3]]=v;else x.h[a[2]]=v;
+  if(!x.h.ma&&a[2]!=='ma'){x.h.ma=nextMa();const me=$(`#ch-${s}-ma`);if(me)me.value=x.h.ma}
+  touch(pC(s),()=>({h:x.h,rows:x.rows}))}
+ refresh()}
+document.addEventListener('input',e=>{if(e.target.matches('input:not([type=checkbox]):not(#date)'))onEdit(e.target)});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='date'){if(!t.value)return;S.D=t.value;S.P={};S.C={};if(!db)loadLS();subscribe();render();return}if(t.id==='ex'){prev();return}if(t.matches('select,input[type=checkbox]'))onEdit(t)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+ if(act==='tab'){S.tab=b.dataset.t;render()}
+ else if(act==='open'){S.open[S.tab]=b.dataset.c;render();const t=$('#ptitle');t&&t.scrollIntoView({block:'nearest'})}
+ else if(act==='addp'){const n=Math.max(0,...plist().map(Number))+1;if(n>16)return;const k=String(n),info=panel(k).info;S.tab=k;touch(pI(k),()=>({info}));subB(k);render()}
+ else if(act==='addrow'){const s=b.dataset.s,x=chs(s);x.rows.push({});touch(pC(s),()=>({h:x.h,rows:x.rows}));render()}
+ else if(act==='now'){const t=document.getElementById(b.dataset.t);if(t){t.value=nowHM();onEdit(t)}}
+ else if(act==='copy'){const txt=csvOf($('#ex').value);try{await navigator.clipboard.writeText(txt);$('#exm').textContent='Đã chép.'}catch(x){$('#exm').textContent='Không chép được; mở "Xem trước" để chọn và chép tay.'}}
+ else if(act==='dl'&&DL){const kind=$('#ex').value,name=(kind==='luot'||kind==='diem')?`${kind}-tam${S.tab}-${S.D}.csv`:kind==='chung'?`diem-chung-${S.D}.csv`:`sac-pin-${S.D}.csv`;
+  try{await DL.save({filename:name,data:'﻿'+csvOf(kind)});$('#exm').textContent='Đã gửi tệp.'}catch(x){$('#exm').textContent='Tải về bị từ chối; dùng nút Chép.'}}});
+async function connect(){
+ let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(x){d=null}
+ if(!d){loadLS();status('Chỉ lưu trên máy này','warn');render(true)}else{db=d;status('Đang tải…');subscribe()}
+ try{DL=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(x){DL=null}
+ if(DL)render(true)}
+function start(hd){if(hd&&hd.D){S.D=hd.D;S.tab=hd.tab||'1';S.open=hd.open||{}}render();connect()}
+try{window.claude?.hot?.snapshot?.(()=>({D:S.D,tab:S.tab,open:S.open}))}catch(x){}
+const hot=window.claude&&window.claude.hot;hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>
