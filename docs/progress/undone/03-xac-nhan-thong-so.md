@@ -110,7 +110,7 @@ Tấm thật có Voc cao hơn nhãn khoảng 1,6 V, Vmp bằng nhãn, nhưng Imp
 
 ### Khớp thử mô hình 1 diode (09/12/2026)
 
-Khớp trên lượt `20261209-1` (tấm 1, nóng 52–58 °C, vuông góc, 10 điểm cộng Isc và Voc; I quy về Isc 2,05 A), bằng Python: [`pvreconfig-sim/uoc-nhanh/khop_1diode.py`](../../../pvreconfig-sim/uoc-nhanh/khop_1diode.py). Mô hình 1 diode coi tấm gồm nguồn dòng do nắng (Iph), diode (cell, hệ số lý tưởng n, dòng bão hoà I0), điện trở rò song song Rsh và điện trở nối tiếp Rs. Cell silicon bình thường có n khoảng 1–2, Rs dưới 0,3 Ω, Rsh hàng trăm Ω.
+Khớp trên lượt `20261209-1` (tấm 1, nóng 50–58 °C, vuông góc, 10 điểm cộng Isc và Voc; I quy về Isc 2,05 A), bằng Python: [`pvreconfig-sim/uoc-nhanh/khop_1diode.py`](../../../pvreconfig-sim/uoc-nhanh/khop_1diode.py). Mô hình 1 diode coi tấm gồm nguồn dòng do nắng (Iph), diode (cell, hệ số lý tưởng n, dòng bão hoà I0), điện trở rò song song Rsh và điện trở nối tiếp Rs. Cell silicon bình thường có n khoảng 1–2, Rs dưới 0,3 Ω, Rsh hàng trăm Ω.
 
 **Một lượt vuông góc cho hai nghiệm khớp ngang nhau:**
 

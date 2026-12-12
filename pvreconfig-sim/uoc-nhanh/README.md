@@ -15,7 +15,7 @@ Chạy trong thư mục này: `py -I khop_1diode.py`, `py -I uoc_3x3.py`, `py -I
 
 ## Giả định
 
-- Mọi tấm dùng chung một đường (tấm 1, mặt sau 52–58 °C); không xét lệch giữa các tấm, không đổi nhiệt độ.
+- Mọi tấm dùng chung một đường (tấm 1, mặt sau 50–58 °C); không xét lệch giữa các tấm, không đổi nhiệt độ.
 - Bộ sạc PWM ghim áp dàn bằng áp pin (13 V nếu không ghi khác); bỏ qua điện trở dây và công tắc.
 - Mỗi tấm có diode bypass sụt cố định 0,52 V. Tấm bị che nhận 30 % nắng (300 W/m², như `run_exhaustive`). 512 hoặc 2^16 kiểu che tính đều trọng số.
 - Nắng yếu: đường đo chỉ có ở nắng mạnh nên dựng bằng hai cách tay ("tỉ lệ nắng", "rò 12 Ω") để bao; hai nghiệm khớp A, B thì nhân Iph theo nắng.

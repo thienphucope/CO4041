@@ -137,7 +137,7 @@ Nguyên văn câu thầy, kết quả và việc tiếp theo ghi đủ ở [qa3,
 
 ## Ước nhanh theo đường đo tấm thật (09/12/2026)
 
-Ước bằng Python, chưa phải sim MATLAB: [`pvreconfig-sim/uoc-nhanh/`](../../../pvreconfig-sim/uoc-nhanh/README.md) (`uoc_3x3.py`, `uoc_4x4.py`). Dùng thẳng đường I–V lượt `20261209-1` (tấm 1, nóng 52–58 °C, vuông góc, V ở cực tấm; Vmp khoảng 5,2 V, Imp khoảng 1,45 A, FF 0,46, xem [03](03-xac-nhan-thong-so.md#khớp-thử-mô-hình-1-diode-09122026)) cho mọi tấm. PWM ghim áp dàn bằng áp pin, bypass 0,52 V, tấm che 300 W/m², kiểu che tính đều trọng số.
+Ước bằng Python, chưa phải sim MATLAB: [`pvreconfig-sim/uoc-nhanh/`](../../../pvreconfig-sim/uoc-nhanh/README.md) (`uoc_3x3.py`, `uoc_4x4.py`). Dùng thẳng đường I–V lượt `20261209-1` (tấm 1, nóng 50–58 °C, vuông góc, V ở cực tấm; Vmp khoảng 5,2 V, Imp khoảng 1,45 A, FF 0,46, xem [03](03-xac-nhan-thong-so.md#khớp-thử-mô-hình-1-diode-09122026)) cho mọi tấm. PWM ghim áp dàn bằng áp pin, bypass 0,52 V, tấm che 300 W/m², kiểu che tính đều trọng số.
 
 Nắng yếu (tấm bị che) chưa đo nên chạy 4 cách: hai cách dựng tay ("tỉ lệ nắng", "rò 12 Ω") và hai nghiệm khớp 1 diode A, B. Mức lợi tính là cấu hình tốt nhất so với giữ TCT cố định, trung bình trên mọi kiểu che.
 

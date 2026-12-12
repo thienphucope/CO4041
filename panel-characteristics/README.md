@@ -108,7 +108,7 @@ Hàng: Mã lượt, Giờ, V pin (V), V PV (V), I sạc (A), T mặt sau (°C), 
 
 | Đại lượng | Nhãn (25 °C, 1000 W/m²) | Đo được | Điều kiện đo |
 |---|---|---|---|
-| Voc | 7,2 V | 8,55 V lúc mát; 7,9–8,2 V lúc nóng | Mặt sau 60 °C (04/12), 52–58 °C (09/12); 07/12 chưa có nhiệt độ |
+| Voc | 7,2 V | 8,55 V lúc mát; 7,9–8,2 V lúc nóng | Mặt sau 60 °C (04/12), 50–58 °C (09/12); 07/12 chưa có nhiệt độ |
 | Isc | 2,7 A | 1,8–2,2 A; 2,0–2,3 A vuông góc (09/12) | Trưa tháng 12 |
 | Vmp | 6 V | 5,0–5,5 V (04/12, 07/12); **khoảng 5,2 V** (09/12, mô hình khớp) | Tấm nóng; 04/12, 07/12 V kẹp ở đầu tải hoặc chưa rõ; 09/12 V ở cực tấm |
 | Imp | 2,5 A | **khoảng 1,45 A** (09/12, mô hình khớp, Isc 2,05 A) | Như trên |
