@@ -1,0 +1,27 @@
+\section{Mô phỏng trên MATLAB}
+\label{sec:mo-phong}
+
+% Nguồn: pvreconfig-sim/ (README, grid/, reference/, results/),
+% docs/progress/undone/11-phan-hoa-cau-hinh.md, docs/info/qa3.md,
+% report/proposal/chapters/06-ke-hoach-mo-phong.tex.
+% Mọi số lấy từ file kết quả trong pvreconfig-sim/results/, ghi tên file ở chú thích bảng.
+
+\subsection{Mô hình tấm và dàn}
+
+\dien{mô hình một diode cho tấm, ghép tấm thành dàn theo trạng thái công tắc, diode bypass, điện trở công tắc, bộ sạc PWM ghim áp pin; hai cận tham số (theo nhãn và theo số đo)}
+
+\subsection{Các ca che bóng và tiêu chí so sánh}
+
+\dien{quét hết 512 kiểu che 3x3 và \(2^{16}\) kiểu che 4x4; mức che (hiện giả định 300 W/m\(^2\)) và nhiệt độ tấm; tiêu chí: công suất, mức lợi so với giữ TCT cố định}
+
+\subsection{Kết quả dàn \texorpdfstring{\(3\times3\)}{3x3}}
+
+\dien{bảng mức lợi theo nhiệt độ và áp pin; nêu kết luận kèm điều kiện đúng}
+
+\subsection{Kết quả dàn \texorpdfstring{\(4\times4\)}{4x4}}
+
+\dien{bảng mức lợi theo số tấm che; cơ chế (áp mỗi tấm so với Vmp); số công tắc cần}
+
+\subsection{Thảo luận}
+
+\dien{vì sao 3x3 và 4x4 khác nhau; phụ thuộc vào Vmp, nhiệt độ, MPPT hay PWM; hạn chế của mô phỏng (che theo tỉ lệ diện tích là lạc quan, mọi tấm giống nhau, chưa có điện trở dây)}

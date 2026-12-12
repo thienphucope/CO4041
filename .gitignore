@@ -10,6 +10,15 @@ report/proposal/*.toc
 report/proposal/*.fls
 report/proposal/*.fdb_latexmk
 report/proposal/*.synctex.gz
+report/final/*.aux
+report/final/*.log
+report/final/*.out
+report/final/*.toc
+report/final/*.lof
+report/final/*.lot
+report/final/*.fls
+report/final/*.fdb_latexmk
+report/final/*.synctex.gz
 
 # MATLAB/Simulink cache
 slprj/

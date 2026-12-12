@@ -1,0 +1,86 @@
+% ============================================================
+%  Báo cáo cuối kỳ (final) - Đồ án môn học Kỹ thuật Máy tính (CO4041)
+%  Đề tài HK261-DAGD1-133
+%  Dựng từ khung của report/proposal. Biên dịch: pdflatex report.tex (chạy 3 lần
+%  cho mục lục + tham chiếu; không cần bibtex vì chương 09 dùng thebibliography).
+%
+%  Chỗ cần viết đánh dấu bằng \dien{...} (hiện chữ đỏ trong ngoặc vuông).
+%  Tìm hết chỗ còn trống:  grep -rn "dien{" chapters/
+%  Trước khi nộp: xoá định nghĩa \dien (hoặc đổi thành \newcommand{\dien}[1]{})
+%  rồi kiểm tra lại không còn chữ đỏ.
+% ============================================================
+\documentclass[oneside,final]{hcmut-report}
+
+% Bảng và toán
+\usepackage{amsmath}
+\usepackage{array,longtable,multirow,tabularx}
+\usepackage{enumitem}
+
+% Sơ đồ khối (block diagram)
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\tikzset{
+  blk/.style={draw, rounded corners=2pt, align=center, inner sep=4pt,
+              minimum height=9mm, font=\footnotesize},
+  fl/.style={-{Latex[length=2mm]}, thick},
+  fl2/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, thick},
+}
+
+% Hình ảnh
+\usepackage{caption,float}
+\usepackage[export]{adjustbox}
+
+% Tham chiếu chéo: dùng \Cref{}
+\usepackage[nameinlink]{cleveref}
+\crefname{table}{bảng}{các bảng}
+\Crefname{table}{Bảng}{Các bảng}
+\crefname{section}{mục}{các mục}
+\Crefname{section}{Mục}{Các mục}
+\crefname{figure}{hình}{các hình}
+\Crefname{figure}{Hình}{Các hình}
+
+% Chỗ còn phải viết: chữ đỏ trong ngoặc vuông
+\newcommand{\dien}[1]{{\color{red}[Điền: #1]}}
+
+% ------------------------------------------------------------
+% Cấu hình trang bìa
+% ------------------------------------------------------------
+\coursename{Đồ án chuyên ngành / Đồ án môn học Kỹ thuật Máy tính}
+\coursecode{CO4041 - HK261}
+\reporttype{BÁO CÁO CUỐI KỲ}
+\topiccode{HK261-DAGD1-133}
+\title{Thiết kế và phát triển hệ thống microgrid sử dụng năng lượng mặt trời với chi phí tối ưu kết hợp nền tảng IoT}
+\advisor{ThS. Phạm Công Thái, TS. Lê Trọng Nhân}
+\reportplace{Tp. Hồ Chí Minh}
+\reporttime{Tháng 12/2026}
+\footertext{Đồ án môn học Kỹ thuật Máy tính - CO4041 - HK261}
+
+\begin{document}
+\coverpage%
+
+\clearpage
+\input{chapters/00-thong-tin}
+
+\clearpage
+\tableofcontents
+
+% Bỏ dấu % ở hai dòng dưới nếu báo cáo có nhiều hình, bảng cần mục lục riêng
+%\clearpage\listoffigures
+%\clearpage\listoftables
+
+\clearpage
+
+\input{chapters/01-gioi-thieu}
+\input{chapters/02-co-so-ly-thuyet}
+\input{chapters/03-dac-tinh-tam-pv}
+\input{chapters/04-mo-phong-matlab}
+\input{chapters/05-thiet-ke-pcb}
+\input{chapters/06-dieu-khien-firmware}
+\input{chapters/07-thuc-nghiem}
+\input{chapters/08-ket-luan}
+\input{chapters/09-tai-lieu-tham-khao}
+
+\appendix
+\input{chapters/10-phu-luc}
+
+\end{document}

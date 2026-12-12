@@ -1,0 +1,31 @@
+\section{Đặc tính tấm PV và bộ sạc đo được}
+\label{sec:dac-tinh}
+
+% Nguồn: panel-characteristics/ (kế hoạch, hướng dẫn, số theo ngày),
+% docs/progress/undone/03-xac-nhan-thong-so.md, pvreconfig-sim/uoc-nhanh/.
+% Số liệu lấy từ panel-characteristics/tam-*/<ngày>/diem.csv và tom-tat.md.
+
+\subsection{Tấm pin và bộ sạc}
+
+\dien{bảng thông số theo nhãn (6 V/15 W: Voc 7,2 V, Isc 2,7 A, Vmp 6 V, Imp 2,5 A) và theo số đo, 12 cell nối tiếp, không có diode bypass; ST-S1230: PWM, 12/24 V, 30 A, áp PV tối đa 50 V}
+
+\subsection{Phương pháp đo}
+
+\dien{tải điện trở bậc thang, mỗi điểm đo bộ 4 số (Voc, Isc, V, I) trong khoảng 30 s; V kẹp ở cực tấm; ghi nhiệt độ mặt sau; cách tạo nắng yếu bằng lệch góc; cách che; sai số của đồng hồ và điện trở}
+
+\subsection{Đường I--V lúc nóng, vuông góc}
+\label{sec:iv-nong}
+
+\dien{bảng và hình lượt 20261209-1 (10 điểm, mặt sau 50--58 \(^\circ\)C): Pmax khoảng 7,5 W, FF khoảng 0,46, Vmp khoảng 5,2 V, Imp khoảng 1,45 A; dòng ở 6,6 V và ở 3,67 V so với Isc}
+
+\subsection{Ảnh hưởng của nắng, nhiệt độ và che}
+
+\dien{quét Voc--Isc theo góc (D1), lượt lệch 65\(^\circ\) (L9), lượt mát (L1), số che bằng vật đục (tấm không rò, Rsh $\geq$ khoảng 500 \(\Omega\)), bóng đặc và bóng cây (D2). Ghi rõ lượt nào chưa đo}
+
+\subsection{Khớp mô hình một diode}
+
+\dien{kết quả khớp, sai số, các nghiệm bị loại và vì sao; hạn chế: một tấm, một nhiệt độ, nắng suy từ Isc nhãn}
+
+\subsection{So với nhãn và ý nghĩa cho cấu hình dàn}
+
+\dien{Voc cao hơn nhãn khoảng 1 V, Vmp gần nhãn, đường cong mềm; hệ quả lên điểm làm việc 3x3 (khoảng 4,3 V/tấm) và 4x4 (khoảng 3,25 V/tấm) ở 13 V}
