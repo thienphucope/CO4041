@@ -208,7 +208,7 @@ Lợi TB theo số tấm che k (13 V):
 
 - Mới có 1 tấm, 1 lượt nóng; coi mọi tấm giống nhau, không đổi nhiệt độ; tấm che 300 W/m², kiểu che tính đều trọng số; bỏ điện trở dây và công tắc.
 - 3x3 chỉ so SP, TCT; 4x4 dò 92/512 trạng thái.
-- Nắng yếu chưa đo: chờ L9 (tấm nóng, lệch 65°) để chọn A hay B ([03](03-xac-nhan-thong-so.md#khớp-thử-mô-hình-1-diode-09122026)).
+- Nắng yếu chưa đo. (Trước ghi chờ L9 để chọn A hay B; 10/12 cả hai nghiệm đã bị loại, xem [03](03-xac-nhan-thong-so.md#khớp-thử-mô-hình-1-diode-09122026). Buổi đo tới: quét Voc–Isc, bóng đặc, che từng cell.)
 
 ## Việc cần làm
 
@@ -219,4 +219,5 @@ Lợi TB theo số tấm che k (13 V):
 - [ ] Sau khi đo Voc và nhiệt độ tấm: chạy lại `run_exhaustive` để biết thực tế tấm "mát" hay "nóng" bao nhiêu thời gian.
 - [ ] Khi có mô hình khớp số đo ([03](03-xac-nhan-thong-so.md)): chạy lại quét 3 × 3 (512 kiểu che) và 4 × 4 (2^16) ở 13 V và dải 12,5–14,3 V, với hai cận (nhãn, khớp số đo). Bàn với nhóm trước khi chạy.
 - [ ] Sửa mục "Nói với thầy" theo phần đính chính 07/12 trước khi báo lại thầy. Thêm kết quả ước nhanh 09/12: 3x3 nóng TCT cố định là đủ; 4x4 lợi khoảng 8 %, kể cả khi che ít.
-- [ ] Khi có L9 (chọn nghiệm A/B) và L1 (hệ số nhiệt): đưa mô hình khớp vào MATLAB, chạy quét đủ 3x3 (512 × 16) và 4x4 (2^16 × 512) ở 12,5–14,3 V với hai cận (nhãn, khớp số đo), để thay số ước nhanh 09/12. Sao lưu `results/` trước khi chạy; bàn với nhóm trước.
+- [ ] Khi có số đo bóng và che từng cell (12/12; thêm L9 nếu làm) và L1 (hệ số nhiệt): đưa mô hình khớp vào MATLAB, chạy quét đủ 3x3 (512 × 16) và 4x4 (2^16 × 512) ở 12,5–14,3 V với hai cận (nhãn, khớp số đo), để thay số ước nhanh 09/12. Sao lưu `results/` trước khi chạy; bàn với nhóm trước.
+- [ ] **Độ nhạy theo mức che (lập 12/12/2026).** Sim đang giả định tấm che nhận 300 W/m². Khi có tỉ lệ r = Isc trong bóng / Isc ngoài nắng đo từ bóng thật ([03](03-xac-nhan-thong-so.md), mục "Cập nhật 12/12/2026"), chạy 3x3 và 4x4 ở vài mức G_sh = r × 1000 W/m² (dự kiến khoảng 5 %, 30 %, 50 % hoặc theo khoảng r đo được) với hai cận, để xem mức lợi của đổi cấu hình phụ thuộc G_sh bao nhiêu (mức che gần 0 nghĩa là tấm chết, đi qua bypass). `run_exhaustive_4x4(th, Gsh, kmax, ...)` đã có tham số `Gsh`, tên file kết quả thêm hậu tố `_G<giá trị>`. Kiểm lại cách quy che một phần (hiện theo tỉ lệ diện tích, lạc quan) bằng số che từng cell. Bàn với nhóm trước khi chạy; sao lưu `results/` trước.

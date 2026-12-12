@@ -266,7 +266,32 @@ Isc tỉ lệ thuận với lượng nắng tới tấm, nên tỉ lệ Isc khi 
 4. Bỏ vật che, đo **Isc khi nắng** lần 2.
 5. Tỉ lệ = Isc khi che / trung bình hai lần Isc khi nắng.
 
-Bóng thật (bóng cây, bóng nhà): đo Isc khi tấm nằm trọn trong bóng, rồi chuyển ra chỗ nắng ngay cạnh đó đo Isc. Ghi loại bóng.
+### Bóng thật: Isc, Voc và I–V (bóng tường, bóng nhà)
+
+Làm ngay sau lượt nóng để tấm còn nóng. Phần bắt buộc chỉ là Isc và Voc (bước 1, 2, 5); I–V (bước 3, 4) là phần thêm, nhưng là đường cong của tấm bị che thật mà sim cần nhất.
+
+1. Ngoài nắng, tấm chính diện: đo Isc, Voc; ghi giờ và nhiệt độ mặt sau (đầu).
+2. Đưa trọn tấm vào bóng, cách mép bóng ít nhất 0,5 m, giữ tư thế chính diện. Đo Isc, Voc ngay.
+3. Chọn bộ tải theo Isc trong bóng ([B2](#b2-thang-tải)): Isc 0,3–0,7 A thì đo 41,5 Ω, T7, T10, T11, T9, T8; Isc 0,7–1,2 A thì đo T4, T8, T11, T10, T9, T7. Mỗi điểm đo bộ 4 số như [B4](#b4-thứ-tự-một-lượt), V kẹp ở cực tấm.
+4. Cả phần I–V xong trong 4 phút vì tấm nguội dần trong bóng. Ghi nhiệt độ mặt sau lúc đầu và lúc cuối (khối D2 của phiếu tấm).
+5. Ra chỗ nắng ngay cạnh, đo Isc, Voc lần cuối. Tỉ lệ nắng = Isc trong bóng / trung bình hai lần Isc ngoài nắng.
+6. Chụp một ảnh cho thấy bóng phủ lên tấm. Ghi loại bóng (tường hay nhà) vào phiếu chung mục D.
+
+Bóng cây không đo I–V: bóng lốm đốm nên là che một phần, Isc bị cell tối nhất kéo xuống và nhảy theo gió. Nếu đo, đọc Isc 5 lần cách nhau khoảng 5 s và ghi cây thưa hay rậm.
+
+### Che từng cell bằng bìa đục
+
+Tấm có 12 cell nối tiếp và chưa có diode bypass, nên một cell bị che kéo dòng cả tấm xuống. Sim đang quy che một phần về nắng tương đương theo tỉ lệ diện tích, lạc quan hơn thực tế; phép đo này kiểm chỗ đó. Tấm đã phơi nóng, vuông góc.
+
+1. Không che: đo Isc, Voc (nắng lần 1).
+2. **Che kín 1 cell** bằng bìa đục: mép bìa trùng mép cell, không để ánh sáng lọt vào cell bị che, không che cell bên cạnh. Chụp ảnh. Đo Isc, Voc, rồi hai điểm tải sao cho V ở khoảng 4 V và 5 V (chọn tải theo Isc đo được, như bước 3 của phần bóng thật).
+3. **Che một nửa diện tích của cùng cell đó** (mép bìa cắt thẳng, ghi bìa che nửa theo chiều nào). Đo như bước 2.
+4. Bỏ bìa, đo Isc, Voc (nắng lần 2).
+5. Ghi vào phiếu chung mục D: vật che ghi "bìa che 1 cell" hoặc "bìa che nửa cell"; các điểm tải ghi ở khối D2 của phiếu tấm, ô ghi chú nêu kiểu che.
+
+Isc khi che 1 cell kín rất thấp là kết quả đúng, không phải đo sai. Tỉ lệ Isc che / Isc nắng so với phần diện tích bị che cho biết dòng của tấm có bị cell yếu nhất giới hạn hay không.
+
+Chưa che "1 hàng" hay "nửa tấm" bằng vật đục: số che một phần ngày 10/12 (Isc 0,08 A, diện tích che lúc đó không ghi) gợi ý che đục một phần đã làm dòng gần bằng 0, nên các kiểu che lớn hơn nhiều khả năng không cho thêm thông tin.
 
 ## E. Sụt áp trên dây nối
 

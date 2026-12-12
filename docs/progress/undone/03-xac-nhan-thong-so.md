@@ -42,11 +42,40 @@ Số liệu: `results/*_noct.csv`, `results/sensitivity_voc.csv`; slide "nhiệt
 
 ## Bàn giao cho lượt sau (09/12/2026)
 
+**Cập nhật 12/12/2026 (bàn xong danh sách đo buổi tới; chưa nhập số mới, chưa chạy sim):**
+
+- **Sửa số tấm 1, lượt `20261209-1`** (commit `320e5ed`): Voc hàng 6 = 7,93 V, hàng 10 = 8,22 V; giờ hàng 5 = 13:02 (xác nhận, không theo thứ tự bảng), hàng 10 = 12:48; nhiệt độ mặt sau hàng 1 = 50 °C, hàng 5 = 52 °C. Ghi chú trong `diem.csv` nêu ô nào sửa. `duong_do.py` và `khop_1diode.py` đọc thẳng file này nhưng chưa chạy lại (Voc lệch 0,02 V, không đáng kể).
+- **Mục đích cả đợt đo:** (1) mô hình tấm đúng ở nắng yếu và khi bị che; (2) biết tấm làm việc ở đâu so với Vmp, vì ngưỡng của mình hẹp (3x3 khoảng 4,3 V/tấm, 4x4 khoảng 3,25 V/tấm ở 13 V, Vmp khoảng 5,2 V). Hai thứ này quyết định kết luận "3x3 không lợi, 4x4 lợi khoảng 8 %" có đứng không.
+- **Buổi tới, 12–15 phút, 3 mục** (thứ tự làm; chi tiết ở "Đo tiếp trên tấm 1 (sửa 12/12)" trong "Việc cần làm", cách làm ở [hướng dẫn đo, mục D](../../../panel-characteristics/huong-dan-do.md#d-tỉ-lệ-che)):
+
+  | # | Đo gì | Để làm gì |
+  |---|---|---|
+  | 1 | Quét Voc–Isc (D1) ở lệch 0°, 45°, 65°, 75° (thêm 80–85° nếu được); **chỉ Voc và Isc** | Độ dốc Voc theo ln(Isc) cho n, rồi Rs; Voc và Vmp tụt bao nhiêu khi nắng còn 30–70 % |
+  | 2 | Bóng đặc (tường, nhà). Bắt buộc: Isc, Voc ngoài nắng, trong bóng, ngoài nắng. Thêm: I–V trong bóng (5 điểm tải, 4 phút) | Tỉ lệ nắng thật của tấm bị che, thay mức 30 % giả định; đường I–V tấm bị che thật, thứ sim cần nhất |
+  | 3 | Che từng cell bằng bìa đục: che kín 1 cell, rồi che nửa diện tích cell đó. Isc, Voc và 2 điểm tải ở khoảng 4 V và 5 V | Kiểm giả định "che một phần quy về nắng tương đương theo diện tích" (lạc quan). Tấm không có bypass nên 1 cell tối kéo dòng cả tấm xuống |
+
+- **Cách ghi bóng:** không cố chuẩn hoá bóng, vì bóng nhà, tường chỉ chặn tia trực tiếp còn ánh sáng khuếch tán vẫn vào, nên mức che phụ thuộc tấm nhìn thấy bao nhiêu trời. Mỗi lần tính **r = Isc trong bóng / Isc ngoài nắng** (đo cách nhau dưới 1 phút; Isc tỉ lệ với nắng nên r là phần nắng còn lại) và ghi kèm loại bóng, khoảng cách tới mép bóng, ảnh bầu trời nhìn từ tấm. **Isc mới là chỉ số mức che**; Voc chỉ phụ thuộc logarit vào nắng (còn khoảng 5–6 V khi Isc gần 0), không dùng Voc để suy mức che. Hai đầu đã biết: vật đục áp sát kính chặn cả ánh sáng khuếch tán nên r gần 0 (10/12); bóng râm 04/12 cho r khoảng 37 % (Isc 0,81 A). Bóng nhà, tường chưa đo. Đo vài loại để biết khoảng r thực tế.
+- **Hệ quả cho sim:** mức che thành tham số G_sh = r × 1000 W/m². Chạy ở vài mức quanh khoảng r đo được (dự kiến khoảng 5 %, 30 %, 50 %) thay vì tin một mức 30 %. Việc này ghi ở [11](11-phan-hoa-cau-hinh.md), mục "Độ nhạy theo mức che".
+- **Lệch góc và giờ trong ngày** cùng là một biến: nắng còn bao nhiêu phần trăm so với giữa trưa. Dùng r = Isc lệch / Isc vuông góc (đo liên tiếp trong vài giây), **không tính bằng cos** (kính phản xạ nhiều hơn ở góc lớn, ánh sáng khuếch tán vẫn vào). Khác giờ thật ở chỗ tấm vẫn nóng, nên tách được nắng khỏi nhiệt độ; tấm mát vẫn cần L1. "100 %" là giữa trưa hôm đó, không phải 1000 W/m² (Isc vuông góc khoảng 2,05 A, nhãn 2,7 A); "76 % nắng" trong docs là giả định suy từ Isc nhãn. Khung giờ trong sim dùng nắng lý thuyết, chưa đo; muốn có đường nắng thật thì ghi Isc tấm 1 vuông góc mỗi 30 phút trong một ngày quang (tuỳ chọn, chưa làm).
+- **L9 (I–V lệch 65°) hạ xuống tuỳ chọn.** Sau khi loại A/B, việc của nó là: (1) phép thử ngoài mẫu của mô hình khớp ở khoảng 40 % nắng; (2) tách nguyên nhân đường cong mềm: nếu Rs lớn thì nắng yếu đường cong vuông hơn (I × Rs nhỏ đi), nếu cell yếu hoặc nứt thì vẫn mềm. D1 chỉ cho n, không cho dáng đường cong khi có tải. Làm nếu còn 4 phút, hoặc nếu Isc trong bóng thấp hơn khoảng 20 % Isc ngoài nắng (khi đó thiếu một mức che trung bình có kiểm soát). Chỉ kịp một thì chọn bóng thật có I–V trước.
+- **Không làm được:** điểm tải 1,52 Ω (4,7 // 5 // 6,8 // 10 Ω), vì nhóm không ghép được 4 điện trở song song. Điểm thấp nhất vẫn là 1,79 Ω (3,67 V); đoạn 3,25–3,67 V của 4x4 nội suy giữa điểm này và Isc, gần thẳng nên sai số nhỏ.
+- **Che theo "1 hàng" hay "nửa tấm" bằng vật đục:** chưa dùng; số che một phần 10/12 (Isc 0,08 A, diện tích che lúc đó không ghi) gợi ý che đục một phần đã làm dòng gần bằng 0, nên nhiều khả năng các kiểu che lớn hơn không cho thêm thông tin.
+- **Việc sau khi có số, theo thứ tự:**
+  1. Nhập số: `panel-characteristics/tam-1/<ngày>/` (`luot.csv`, `diem.csv`, `tom-tat.md`) và `chung/<ngày>/` mục D (vật che ghi rõ "bóng tường", "bóng nhà", "bìa che 1 cell", "bìa che nửa cell"; ghi r).
+  2. Khớp lại mô hình (`pvreconfig-sim/uoc-nhanh/khop_1diode.py`): n và Rs từ D1; so dự đoán I–V với số đo trong bóng (và L9 nếu có). Khớp thì tin mô hình ở mọi mức nắng; lệch thì dùng thẳng đường đo cho tấm bị che.
+  3. Bàn với nhóm, rồi mới chạy sim: 3x3 và 4x4 ở nhiều G_sh × hai cận (nhãn, khớp số đo). Sao lưu `results/` trước khi chạy.
+- **Còn treo, chưa làm:**
+  - Số che 10/12 chưa nhập vào `panel-characteristics/` (thiếu giờ, nhiệt độ mặt sau, vật che, diện tích che, Isc nắng đối chiếu).
+  - Phiếu in và trang nhập số chưa có ô cho kiểu che từng cell; ghi tạm vào ô ghi chú của khối D2.
+  - `luot.csv` lượt `20261209-1` còn trống "Giờ kết thúc" (điểm muộn nhất 13:02).
+  - Các chỗ ghi "2 tấm" trong docs và `panel-characteristics/` chưa sửa; thư mục `chua-ro-tam/` (04/12, 07/12) thực ra là tấm 1, chưa dời sang `tam-1/` (chờ đồng ý).
+  - L1 (tấm mát), mục C, E, F, I–V tấm che một phần sau khi lắp diode Schottky: để buổi khác.
+
 **Cập nhật 10/12/2026:**
 
 - Từ trước tới nay chỉ đo **1 tấm (tấm 1)**, kể cả 04/12 và 07/12; tấm 2 khác loại nên đã bỏ. Các chỗ ghi "2 tấm" trong file này và trong `panel-characteristics/` chưa sửa (chờ đồng ý).
 - Đã che tấm 1 bằng vật đục (số chưa nhập vào `panel-characteristics/`). Che kín: Isc < 0,01 A (thang 10 A đọc 0, có lúc lọt 0,0x–0,1x A), Voc khoảng 5 V. Che một phần: Isc 0,08 A, Voc 7,08 V. Vậy **tấm không rò** (Rsh ≥ khoảng 500 Ω), **loại cả nghiệm A (Rsh 11,7 Ω) lẫn nghiệm B (n 7,5)**. Đường cong mềm lúc nắng mạnh là do Rs lớn hoặc cell yếu, nứt. Vật đục làm Isc còn 0–5 %, khác xa mức 30 % sim đang giả định.
-- **Buổi tới đo tiếp theo mục "Đo tiếp trên tấm 1 (lập 10/12/2026)"** trong "Việc cần làm".
+- **Buổi tới đo tiếp theo mục "Đo tiếp trên tấm 1 (lập 10/12/2026, sửa 12/12/2026)"** trong "Việc cần làm"; lý do và quy ước ở mục "Cập nhật 12/12/2026" ngay trên.
 
 **Đang làm:** nhóm đo tấm thật buổi 09/12/2026, 10:30 tới khoảng 12:00, theo lịch ở [kế hoạch đo, mục 6](../../../panel-characteristics/ke-hoach-do.md#6-buổi-đo-mẫu). **Hiện chỉ có 2 tấm** (tấm 1, tấm 2); 7 tấm còn lại chưa có.
 
@@ -146,17 +175,18 @@ Cả hai cho Pmax 7,5–7,6 W ở khoảng 5,2 V, 1,45 A. **Lúc nắng mạnh h
   - [x] Số cell: 12 nối tiếp, xác định từ ảnh mặt trước (08/12/2026); nhìn lại trên tấm thật khi đo.
   - [ ] Bổ sung thông tin còn thiếu của 3 lượt 07/12. Bộ điện trở: nhóm xác nhận 09/12 chỉ có bộ như lần trước (4,7; 5; 6,8; 10; 15 Ω), dùng cho thang tải T1–T11.
   - [ ] Khớp mô hình 1 diode (n, I0, Rs, Rsh, hệ số nhiệt) theo số đo. Bàn với nhóm, rồi chạy lại 3 × 3 và 4 × 4 với hai cận (nhãn, khớp số đo).
-    - 09/12: đã khớp thử bằng Python trên lượt nóng vuông góc, ra hai nghiệm A, B (mục "Khớp thử mô hình 1 diode" ở trên). Chờ L9 để chọn nghiệm, chờ L1 để có hệ số nhiệt. Còn phải viết script khớp trong MATLAB (hoặc đưa A/B vào `pv_module_params.m`) rồi mới chạy sim chính thức.
-  - [ ] **Đo tiếp trên tấm 1 (lập 10/12/2026), nhắc nhóm buổi tới.** Danh sách này thay bảng 09/12 ngay dưới: bỏ L7 tấm 2 (tấm 2 khác loại), thay L8 bằng quét nhanh D1.
-    1. **Quét nhanh Voc–Isc** (2 phút, ghi vào khối D1): ở các góc lệch 0°, 45°, 65°, 75°, mỗi góc đo Voc rồi đo Isc ngay sau. Tấm đã biết không rò nên dãy số này cho thẳng độ mềm của diode.
-    2. **L9, lệch 65°** (4 phút, ghi vào khối L9): đo theo thứ tự tải T4, T8, T11, T10, T9, T7. Dự đoán Voc khoảng 7,6–7,8 V.
-    3. **Bóng đặc** (bóng tường, bóng nhà):
-       - Tỉ lệ che (phiếu chung mục D; ô vật che ghi "bóng tường" hoặc "bóng nhà"): ngoài nắng đo Isc, Voc. Đưa trọn tấm vào bóng, cách mép bóng ít nhất 0,5 m, đo Isc, Voc. Ra nắng đo lại. Tấm giữ tư thế chính diện.
-       - I–V trong bóng (khối D2): làm luôn, xong trong 4 phút vì tấm nguội dần trong bóng. Ghi nhiệt độ mặt sau lúc đầu và lúc cuối. Chọn bộ tải theo Isc trong bóng: Isc 0,3–0,7 A thì đo 41,5 Ω, T7, T10, T11, T9, T8; Isc 0,7–1,2 A thì đo T4, T8, T11, T10, T9, T7. **Đây là đường I–V tấm bị che thật, thứ sim cần nhất.**
-    4. **Bóng cây** (phiếu chung mục D, mỗi lần đọc ghi một dòng): đặt trọn tấm trong bóng cây, đọc Isc 5 lần cách nhau khoảng 5 s, đo Voc một lần, rồi ra chỗ nắng ngay cạnh đo Isc. Ghi cây thưa hay rậm, có gió không. Không đo I–V: bóng cây lốm đốm nên là che một phần, Isc bị cell tối nhất kéo xuống và nhảy theo gió.
-    - Mỗi loại bóng chụp một ảnh cho thấy bóng phủ lên tấm thế nào.
-    - Để buổi khác: L1 (tấm mát, sáng sớm, để lấy hệ số nhiệt); mục C (Voc, Isc từng tấm, khi đã mua đủ tấm); mục E, F (sụt áp dây, áp pin khi sạc thật).
-    - Có số rồi thì sim dùng hai mức che (bóng đặc, bóng cây) thay mức 30 % đang giả định. **Bàn với nhóm trước** khi ước lại 3x3 và 4x4.
+    - 09/12: đã khớp thử bằng Python trên lượt nóng vuông góc, ra hai nghiệm A, B (mục "Khớp thử mô hình 1 diode" ở trên). (10/12: A/B đã bị loại; L9 chỉ còn là phép thử ngoài mẫu, tuỳ chọn, xem "Cập nhật 12/12/2026".) Chờ L1 để có hệ số nhiệt. Còn phải viết script khớp trong MATLAB (hoặc đưa A/B vào `pv_module_params.m`) rồi mới chạy sim chính thức.
+  - [ ] **Đo tiếp trên tấm 1 (lập 10/12/2026, sửa 12/12/2026), nhắc nhóm buổi tới.** Danh sách này thay bảng 09/12 ngay dưới: bỏ L7 tấm 2 (tấm 2 khác loại), thay L8 bằng quét nhanh D1. Cả buổi khoảng 12–15 phút, tấm đã phơi nóng, làm theo thứ tự dưới đây. Cách làm chi tiết: [huong-dan-do, mục D](../../../panel-characteristics/huong-dan-do.md#d-tỉ-lệ-che).
+    1. **Quét nhanh Voc–Isc** (2 phút, ghi vào khối D1): ở các góc lệch 0°, 45°, 65°, 75° (thêm 80–85° nếu được), mỗi góc đo Voc rồi đo Isc ngay sau. **Chỉ đo Voc và Isc**, không đo I–V. Tấm đã biết không rò nên dãy số này cho thẳng độ mềm của diode (n, Rs) và cho biết Voc, Vmp tụt bao nhiêu khi nắng còn 30–70 %.
+    2. **Bóng đặc** (bóng tường, bóng nhà):
+       - **Bắt buộc, chỉ Isc và Voc** (phiếu chung mục D; ô vật che ghi "bóng tường" hoặc "bóng nhà"): ngoài nắng đo Isc, Voc. Đưa trọn tấm vào bóng, cách mép bóng ít nhất 0,5 m, đo Isc, Voc. Ra nắng đo lại. Tấm giữ tư thế chính diện. Isc trong bóng chia cho Isc ngoài nắng là tỉ lệ nắng thật, thay cho mức 30 % đang giả định.
+       - **Thêm, I–V trong bóng** (khối D2): làm luôn, xong trong 4 phút vì tấm nguội dần trong bóng. Ghi nhiệt độ mặt sau lúc đầu và lúc cuối. Chọn bộ tải theo Isc trong bóng: Isc 0,3–0,7 A thì đo 41,5 Ω, T7, T10, T11, T9, T8; Isc 0,7–1,2 A thì đo T4, T8, T11, T10, T9, T7. **Đây là đường I–V tấm bị che thật, thứ sim cần nhất.**
+    3. **Che từng cell bằng bìa đục** (mới 12/12/2026): tấm 12 cell nối tiếp, chưa có diode bypass, nên một cell bị che sẽ kéo dòng cả tấm xuống. Sim đang quy che về nắng tương đương theo tỉ lệ diện tích (lạc quan hơn thực tế); phép đo này kiểm chỗ đó. Che kín 1 cell, rồi che một nửa diện tích của cùng cell; mỗi kiểu đo Isc, Voc và hai điểm tải ở khoảng 4 V và 5 V. Chưa dùng "1 hàng" hay "nửa tấm" bằng vật đục: số che một phần 10/12 (Isc 0,08 A, diện tích che lúc đó không ghi) gợi ý che đục một phần đã làm dòng gần bằng 0; nếu đúng thì các kiểu che lớn hơn không cho thêm thông tin.
+    - **Bỏ khỏi buổi này (12/12):** L9 lệch 65° (D1 và bóng thật đã đảm nhận phần kiểm mô hình ở nắng yếu; làm thêm nếu Isc trong bóng thấp hơn khoảng 20 % Isc ngoài nắng, vì khi đó không còn đường I–V có kiểm soát ở khoảng 40 % nắng) và bóng cây (là che một phần, mục 3 đã bao).
+    - **Không làm được (12/12):** điểm tải 1,52 Ω (4,7 // 5 // 6,8 // 10 Ω): nhóm không ghép được 4 điện trở song song. Điểm thấp nhất vẫn là 1,79 Ω (3,67 V). Đoạn 3,25–3,67 V của 4x4 vẫn nội suy giữa điểm này và Isc; đoạn này gần thẳng nên sai số nhỏ, ghi vào hạn chế.
+    - Mỗi lần che chụp một ảnh cho thấy bóng hoặc bìa phủ lên tấm thế nào.
+    - Để buổi khác: L1 (tấm mát, sáng sớm, để lấy hệ số nhiệt); mục C (Voc, Isc từng tấm, khi đã mua đủ tấm); mục E, F (sụt áp dây, áp pin khi sạc thật); I–V tấm che một phần sau khi lắp diode Schottky.
+    - Có số rồi thì sim dùng mức che đo từ bóng đặc thay mức 30 % đang giả định, và kiểm lại cách quy che một phần. **Bàn với nhóm trước** khi ước lại 3x3 và 4x4.
   - [ ] **Đo tiếp, ưu tiên cho 4x4 (lập 09/12/2026; đã thay bằng danh sách 10/12 ở trên, giữ để tham khảo).** 3x3 nóng đã gần như hết lợi nên các ô đo phục vụ riêng 3x3 hạ ưu tiên; thứ tự dưới đây theo mức ảnh hưởng tới sim 4x4 (tấm nóng, PWM 12,5–14,3 V):
 
     | # | Đo gì | Để làm gì | Thời gian |
@@ -169,7 +199,7 @@ Cả hai cho Pmax 7,5–7,6 W ở khoảng 5,2 V, 1,45 A. **Lúc nắng mạnh h
     | 6 | L1: mát, vuông góc | Hệ số nhiệt, để chạy 25 °C và khung giờ; không quyết định kết luận lúc nóng | 3 phút sáng sớm |
 
     - Mục 1–3 làm gọn trong một buổi trưa: phơi 30 phút, rồi L7 tấm 2, L9 và L8 tấm 1, khoảng 15 phút.
-    - Lượt vuông góc tới đây thêm một điểm khoảng 2,7–3 V: ghép 4,7 // 5 // 6,8 // 10 Ω (khoảng 1,52 Ω), để phủ vùng 3,25 V/tấm của 4x4.
+    - Lượt vuông góc tới đây thêm một điểm khoảng 2,7–3 V: ghép 4,7 // 5 // 6,8 // 10 Ω (khoảng 1,52 Ω), để phủ vùng 3,25 V/tấm của 4x4. (12/12: bỏ, nhóm không ghép được 4 trở song song.)
     - Có thể bỏ: các ô ấm (L4–L6), lệch góc lúc mát hoặc ấm (L2, L3, L5, L6), rất nóng lệch góc (L11, L12), mục C đủ 9 tấm (đo khi có đủ tấm).
   - [ ] **Quy ước góc (thống nhất 09/12/2026), sửa vào phiếu và hướng dẫn:**
     - "Lệch 0° / 45° / 65°" là góc giữa tia nắng và pháp tuyến mặt tấm; mốc 0° là tư thế vuông góc mặt trời (bóng bút dựng theo pháp tuyến chỉ còn một chấm). Bóng bút dài bằng bút là 45° (còn khoảng cos 45° ≈ 70 % nắng), dài khoảng 2,1 lần bút là 65° (khoảng 42 %). Ghi tư thế vuông góc là "lệch 0°", không ghi "90°".
