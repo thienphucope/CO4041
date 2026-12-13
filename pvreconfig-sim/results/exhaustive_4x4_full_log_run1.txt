@@ -1,0 +1,18 @@
+
+	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
+
+
+4 x 4, ngoài trời 30 °C, NOCT 45 °C, che 300 W/m², <= 16 tấm bị che -> exhaustive_4x4_full_noct
+Kiểu che gốc: 65535; sau gộp đối xứng: 16558 đại diện; bỏ 17 lớp tầm thường (29 kiểu gốc); 17 đợt
+Tự kiểm tra đối xứng: đạt
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 8 workers.
+Đợt 1/17: 1000 kiểu che trong 3893 s; còn 15558 kiểu, ước 16.8 h  [17/11 02:31]
+Đợt 2/17: 1000 kiểu che trong 3337 s; còn 14558 kiểu, ước 14.6 h  [17/11 03:27]
+Đợt 3/17: 1000 kiểu che trong 3528 s; còn 13558 kiểu, ước 13.5 h  [17/11 04:25]
+Đợt 4/17: 1000 kiểu che trong 3534 s; còn 12558 kiểu, ước 12.5 h  [17/11 05:24]
+Đợt 5/17: 1000 kiểu che trong 3571 s; còn 11558 kiểu, ước 11.5 h  [17/11 06:24]
+Đợt 6/17: 1000 kiểu che trong 3488 s; còn 10558 kiểu, ước 10.4 h  [17/11 07:22]
+Đợt 7/17: 1000 kiểu che trong 3392 s; còn 9558 kiểu, ước 9.4 h  [17/11 08:19]
+Đợt 8/17: 1000 kiểu che trong 3405 s; còn 8558 kiểu, ước 8.4 h  [17/11 09:15]
+Đợt 9/17: 1000 kiểu che trong 3532 s; còn 7558 kiểu, ước 7.4 h  [17/11 10:14]

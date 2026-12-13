@@ -6,7 +6,7 @@ Thư mục làm việc của toàn bộ phần mô phỏng. Trong MATLAB, `cd` v
 run_all        % mọi mức; phần Simulink tự bỏ qua nếu thiếu toolbox
 ```
 
-Cần: MATLAB + Simulink + Simscape + Simscape Electrical. Tùy chọn: Parallel Computing Toolbox (`parsim`), Stateflow. Danh sách đầy đủ và cách kiểm tra: [`docs/info/cai-dat-matlab.md`](../docs/info/cai-dat-matlab.md). Đặc tả thông số và số liệu tham chiếu: [`docs/info/simulink-handoff-pv3x3.md`](../docs/info/simulink-handoff-pv3x3.md).
+Cần: MATLAB + Simulink + Simscape + Simscape Electrical. Tùy chọn: Parallel Computing Toolbox (`parsim`), Stateflow. Danh sách đầy đủ và cách kiểm tra: [`docs/info/guides/cai-dat-matlab.md`](../docs/info/guides/cai-dat-matlab.md). Đặc tả thông số và số liệu tham chiếu: [`docs/info/guides/simulink-handoff-pv3x3.md`](../docs/info/guides/simulink-handoff-pv3x3.md).
 
 > **Trạng thái (30/10/2026):** `matlab -batch "run_all"` chạy đủ trên MATLAB R2026b (khoảng 12 phút); mọi CSV trùng lần chạy 13/10.
 > - Mức 1 tĩnh, ứng suất công tắc, DES tĩnh: kiểm chứng bằng mô hình tham chiếu, số liệu ở `results/`.
@@ -115,6 +115,7 @@ Các bảng trên ở 25 °C. Ngoài trời, `pv_thermal('noct')` cho nhiệt đ
 | `reference/` | Mô hình vật lý tham chiếu (MATLAB thuần): `pv_module_current`, `pv_array_iv` (4 công tắc, giải KCL), `pv_des_*` (DES), `pv_switch_stress`; `run_reference`, `run_compare`, `verify_sp`, `verify_des`, `run_stress`, `run_sensitivity`, `plot_cases` |
 | `algo/` | Mức 2 và DES: `shadow_profiles` (4 kịch bản bóng), `arr05_table`, `simulate_algo` (bộ mô phỏng thời gian), `run_arr05`, `des_partitions`, `des_assign`, `run_des`, `plot_arr05` |
 | `simulink/` | Dựng model bằng code + chạy: `sl_build_model` (dựng `pv1`, `pv3x3`, `pv3x3_tr`, `pv3x3_des`), `sl_calibrate_ports`, `sl_module_tests`, `sl_run_compare`, `sl_compare`, `sl_transient_tests`, `sl_des_check`, `sl_sweep_batch`, `sl_run_all` |
+| `uoc-nhanh/` | Ước nhanh bằng Python theo đường I–V đo của tấm thật (09/12/2026): khớp thử 1 diode, lợi đổi cấu hình 3x3 và 4x4. Không phải sim chính thức, xem README trong thư mục |
 | `models/` | Các `.slx` được tạo ra (+ `portmap.mat`) |
 | `results/` | CSV, MAT, `fig/` |
 

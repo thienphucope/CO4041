@@ -139,9 +139,8 @@ fprintf('Xong %d kiểu che x %d trạng thái trong %.0f s\n', nU, nS, toc(t0))
 
 R.P = P;  R.codes = codes;  R.w = wts;  R.k = kk;  R.Vbat = Vbat;
 R.th = th;  R.Gsh = Gsh;  R.kmax = kmax;  R.nTriv = nTriv;  R.nTrivW = nTrivW;
-R.SmAll = SmAll;
+R.SmAll = SmAll;  R.name = name;
 save(fullfile(outdir, [name '.mat']), '-struct', 'R');
-R.name = name;
 exhaustive_4x4_summary(R);
 end
 
