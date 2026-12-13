@@ -1,7 +1,7 @@
 # Hướng dẫn mô phỏng dàn PV 3 × 3 trên MATLAB/Simulink
 
 > **Mục tiêu:** dựng mô hình Simulink của dàn 9 tấm 6 V/15 W với 4 công tắc nối chéo S1–S4 (đúng như PCB trong báo cáo, Hình 4.1), quét đường I–V/P–V cho từng trạng thái công tắc dưới các ca che bóng, rồi so công suất giữa SP / TCT / BL / HC.
-> **Liên quan:** [phạm vi & bảng cấu hình](qa2.md) · [lý thuyết reconfiguration](core-pv-reconfig.md) · báo cáo `report/proposal/chapters/05-cau-hinh-pv-3x3.tex`, `06-ke-hoach-mo-phong.tex`.
+> **Liên quan:** [phạm vi & bảng cấu hình](../qa2.md) · [lý thuyết reconfiguration](core-pv-reconfig.md) · báo cáo `report/proposal/chapters/05-cau-hinh-pv-3x3.tex`, `06-ke-hoach-mo-phong.tex`.
 
 ---
 
@@ -39,7 +39,7 @@ Không có Simulink thì vẫn làm được mô hình bằng script `.m` thuầ
 ```
 
 - Mỗi cột luôn là **3 tấm nối tiếp**, đấu cứng. Chỉ S1–S4 thay đổi.
-- `S = [0 0 0 0]` → **SP**; `S = [1 1 1 1]` → **TCT**; các tổ hợp còn lại → nối chéo một phần (BL, HC…). Mẫu S cụ thể của BL/HC lấy theo Fig. 4 của Ref 3 ([hình](../references/extracted/03-pv-reconfig/images/p06-img01-x157.png)). Ta quét đủ **16 trạng thái**, nên dù gán nhãn thế nào cũng không bỏ sót trạng thái nào.
+- `S = [0 0 0 0]` → **SP**; `S = [1 1 1 1]` → **TCT**; các tổ hợp còn lại → nối chéo một phần (BL, HC…). Mẫu S cụ thể của BL/HC lấy theo Fig. 4 của Ref 3 ([hình](../../references/extracted/03-pv-reconfig/images/p06-img01-x157.png)). Ta quét đủ **16 trạng thái**, nên dù gán nhãn thế nào cũng không bỏ sót trạng thái nào.
 - Mỗi tấm có **diode bypass** mắc ngược song song. Thiếu diode này thì khi một tấm bị che, cả cột bị “bóp” dòng, solver dễ lỗi, và kết quả không giống thực tế.
 - Đầu ra nối với **nguồn áp điều khiển** quét từ 0 V đến quá V_oc của dàn. Đo dòng ở mỗi điểm sẽ cho đường I–V, từ đó tính P = V·I.
 
@@ -130,7 +130,7 @@ save('ket-qua-pv3x3.mat', 'cases', 'states', 'Pmax', 'Pbat');
 
 Lưu ý: `states(1,:) = [0 0 0 0]` là SP và `states(16,:) = [1 1 1 1]` là TCT. Có Parallel Computing Toolbox thì thay vòng lặp trong bằng một mảng `SimulationInput` rồi gọi `parsim` để chạy nhanh hơn.
 
-`sim/pv_shading_cases.m`: các mẫu che theo Ref R2/R3 trong [references](../references/references.md). Giá trị G tính bằng W/m², hàng 1 là hàng trên cùng.
+`sim/pv_shading_cases.m`: các mẫu che theo Ref R2/R3 trong [references](../../references/references.md). Giá trị G tính bằng W/m², hàng 1 là hàng trên cùng.
 
 ```matlab
 function c = pv_shading_cases()

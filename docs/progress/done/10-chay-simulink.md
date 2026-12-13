@@ -2,7 +2,7 @@
 
 **Trạng thái:** xong phần chính, còn 1 ca DES lệch và vài việc phụ (chuyển sang [undone/01](../undone/01-hoan-thien-simulink.md)) · **Ngày:** 13/10/2026
 **Phụ trách:** mô phỏng · **Máy:** MATLAB R2026b (trial) + Simulink, Simscape, Simscape Electrical, Parallel Computing, Stateflow
-**Code:** `pvreconfig-sim/simulink/` · **Log:** `pvreconfig-sim/results/matlab_log2.txt` · **Chi tiết:** [`simulink-handoff-pv3x3.md` mục 10.1](../../info/simulink-handoff-pv3x3.md)
+**Code:** `pvreconfig-sim/simulink/` · **Log:** `pvreconfig-sim/results/matlab_log2.txt` · **Chi tiết:** [`simulink-handoff-pv3x3.md` mục 10.1](../../info/guides/simulink-handoff-pv3x3.md)
 
 ## Kết quả
 

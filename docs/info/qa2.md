@@ -40,7 +40,7 @@ Thay đổi theo shading, dùng mosfet để quét nhanh hoặc chiến thuật 
 
 ### Các cấu hình 3 × 3 khả thi với ST-S1230
 
-Nguồn: ảnh chụp kết quả hỏi AI (`Screenshot 2026-10-05 231654.png`, `…231845.png`), chưa kiểm chứng bằng datasheet. Giả thiết mỗi tấm: V_mp = 6 V, V_oc ≈ 7,2 V, I_mp = 2,5 A, I_sc ≈ 2,75 A. Cột V là V_mp của dàn, P là P_mp khi bức xạ đều (STC).
+Nguồn: ảnh chụp kết quả hỏi AI ([231654](images/Screenshot%202026-10-05%20231654.png), [231845](images/Screenshot%202026-10-05%20231845.png)), chưa kiểm chứng bằng datasheet. Giả thiết mỗi tấm: V_mp = 6 V, V_oc ≈ 7,2 V, I_mp = 2,5 A, I_sc ≈ 2,75 A. Cột V là V_mp của dàn, P là P_mp khi bức xạ đều (STC).
 
 **Nhóm A — sạc được qua ST-S1230** (V ≈ 18 V, V_oc ≈ 21,6 V, đúng hệ 12 V):
 

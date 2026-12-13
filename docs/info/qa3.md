@@ -230,13 +230,31 @@ Kèm 1–2 hình kiểu bóng làm TCT thua.
 
 ### Việc tiếp theo: quét đủ 2^16 kiểu che
 
-- [x] **License MATLAB** (17/11/2026): trial cũ hết hạn 11/11 (Licensing Error 9, mã −9.2). Đã kích hoạt trial mới, hết hạn 16/12/2026, login name `Admin`. Cách làm ghi ở [cai-dat-matlab](cai-dat-matlab.md).
+- [x] **License MATLAB** (17/11/2026): trial cũ hết hạn 11/11 (Licensing Error 9, mã −9.2). Đã kích hoạt trial mới, hết hạn 16/12/2026, login name `Admin`. Cách làm ghi ở [cai-dat-matlab](guides/cai-dat-matlab.md).
   - Đã kiểm tra: MATLAB, Simulink (chạy model nhỏ), Simscape, Simscape Electrical (`ee_lib`), Parallel (`parpool`) đều chạy được.
 - [x] **Lưu theo đợt** (17/11): `run_exhaustive_4x4(th, Gsh, kmax, chunk, nw)`.
   - Mỗi đợt khoảng 1000 kiểu che, lưu vào `results/cache/<tên>/chunk_XXXX.mat` (thư mục này không đưa vào git). Bị ngắt thì chạy lại đúng lệnh, các đợt đã xong được nạp lại.
   - P lưu dạng `single`. Kết quả full ghi ra file riêng `exhaustive_4x4_full*`, không đè bản ≤ 4 tấm.
   - Test với ≤ 2 tấm che: khớp bản 08/11 (Pmax lệch tối đa 7,6·10⁻⁶ W), lần chạy thứ hai nạp cache ra kết quả y hệt.
-- [ ] **Đang chạy đủ 2^16 kiểu che** (bắt đầu 17/11/2026 01:26): `grid/run_exhaustive_4x4_full.m`, tấm nóng (NOCT) trước rồi 25 °C.
+- [ ] **Quét đủ 2^16 kiểu che: tấm nóng (NOCT) đã xong 18/11 05:20; 25 °C đang chạy** (bắt đầu 17/11/2026 01:26, tạm dừng 10:14 vì làm chậm máy, chạy lại 18/11 00:20): `grid/run_exhaustive_4x4_full.m`, tấm nóng (NOCT) trước rồi 25 °C.
+  - **Kết quả NOCT (18/11, đủ 65 506 kiểu che, 16 558 đại diện):** file `results/exhaustive_4x4_full_noct.mat`, `exhaustive_4x4_summary_full_noct.csv`. Số liệu theo trọng số đều theo kiểu che gốc, nên nghiêng về che nặng (k = 7–9 chiếm đa số).
+    - **Pmax (MPPT):** TCT nằm trong 0,5 % tốt nhất ở 74 % kiểu che; đổi cấu hình lợi TB +0,95 % so với TCT, 3364 kiểu lợi > 5 % (5 %), max +18,5 %; cần 72 trạng thái. Với k ≤ 4 khớp bản 08/11 (48 kiểu > 5 %, max +11,8 %). Lợi > 5 % tập trung ở k = 4–8 (k = 6–7: 13–17 % kiểu che).
+    - **PWM 13 V (hệ 12 V):** công suất TB TCT 84 W, tốt nhất 91 W. Đổi cấu hình lợi TB +8 % so với TCT, 17 523 kiểu (27 %) lợi > 5 %; cần 86 trạng thái. Lợi nằm ở k = 2–10 (TB 6–13 %, max 19–49 %); k ≥ 11 hầu như bằng nhau. **Khác với kết luận "4 × 4 không giúp" ở trên:** kết luận đó dựa trên 4 cấu hình (SP/TCT/BL/HC) và 40 ca ngẫu nhiên; khi quét đủ 512 trạng thái (9 công tắc) thì 4 × 4 nóng ở 13 V có phân hoá. Chưa so với 3 × 3 cùng 512 kiểu che × cùng số trạng thái, và 9 công tắc không phải mạch 4 công tắc của PCB; cần bàn trước khi sửa kết luận.
+    - **PWM 26 V và 28,8 V:** mọi kiểu che, mọi trạng thái đều 0 W (khớp bản 08/11).
+  - **Tiến độ (18/11 10:10):** NOCT xong (17/17 đợt, 18 025 s, tức 5 h khi chạy 5 worker, nhanh hơn ước). 25 °C đang ở đợt 7/17 lúc 09:29, khoảng 35–37 phút/đợt, ước xong khoảng 15–16 h hôm nay. Lần quét này lưu cả Pmax lẫn P tại 13 / 26 / 28,8 V, nên có luôn số PWM 24 V.
+  - (Ghi chú cũ 17/11 20:00: NOCT đã lưu `chunk_0001`–`0009`, còn 7558 kiểu che; bảng ước 30–37 h bên dưới là ước quá, thực tế 5 worker nhanh hơn dự kiến.)
+  - **Ước thời gian còn lại**, theo tốc độ đợt 2–9 (8 worker, trung bình 3,47 s/kiểu che, tức khoảng 58 phút/đợt); 25 °C giả sử chạy nhanh như NOCT:
+
+    | | 8 worker (đã đo) | 5 worker (ước, chậm hơn 1,3–1,6 lần, chưa đo) |
+    |---|---|---|
+    | NOCT còn lại | 7,3 h | 9,5–11,7 h |
+    | 25 °C | 16,0 h | 21–26 h |
+    | Tổng | khoảng 23 h | khoảng 30–37 h |
+
+    Nếu chỉ chạy qua đêm (khoảng 8–10 h/đêm) với 5 worker thì cần khoảng 3–4 đêm. Mỗi lần ngắt chỉ mất đợt đang dở (tối đa khoảng 1–1,5 h).
+  - **Lần chạy lại thử 17/11 20:01 (đã dừng, chưa tính thêm đợt nào):** `parpool(c, 5)` báo lỗi khởi động, script chuyển sang chạy tuần tự, rồi `parfor` tự mở pool mặc định **6 worker** (profile `Processes` có NumWorkers = 6). Nguyên nhân có thể là thiếu RAM: 18/11 lúc mở Chrome và VS Code chỉ còn 1,2 GB RAM trống, bộ nhớ cam kết 24,8 / 28,3 GB.
+  - **Đang chạy lại từ 18/11/2026 00:20**, 5 worker, ưu tiên Below Normal. Đã đóng Chrome trước khi chạy (còn 4,7 GB trống). Pool mở đúng 5 worker, đợt 1–9 nạp lại từ cache, đang tính đợt 10/17. Log của lần chạy 17/11 01:26–10:14 lưu ở `results/exhaustive_4x4_full_log_run1.txt`.
+  - MATLAB được mở bằng WMI (`Win32_Process.Create`) nên không phụ thuộc phiên Claude Code. Lần 20:01 mở bằng `start` trong tool PowerShell, và MATLAB tắt theo khi tool bị ngắt.
   - 65 535 kiểu che, gộp đối xứng còn 16 558 đại diện (bỏ 29 kiểu tầm thường), chia 17 đợt, × 512 trạng thái, tức khoảng 8,5 triệu đường I-V.
   - Chạy tách khỏi Claude Code, ưu tiên Below Normal, log ở `results/exhaustive_4x4_full_log.txt`. Log in thời gian ước còn lại sau mỗi đợt.
   - Ước khoảng 9–12 h mỗi mức nhiệt độ; số thật xem trong log sau đợt 1.
@@ -246,12 +264,36 @@ Kèm 1–2 hình kiểu bóng làm TCT thua.
     start "" /belownormal /min matlab -batch "run('grid/run_exhaustive_4x4_full.m')" -logfile results/exhaustive_4x4_full_log.txt
     ```
   - Khi xong: `results/exhaustive_4x4_full_noct.mat`, `exhaustive_4x4_full.mat`, `exhaustive_4x4_summary_full_noct.csv`, `exhaustive_4x4_summary_full.csv`. Mỗi file `.mat` ước khoảng 30–55 MB; quyết định sau có đưa vào git không.
+  - **Kết quả được lưu ra đĩa thế nào** (đọc lại được ở session sau):
+    - Sau mỗi đợt: `results/cache/exhaustive_4x4_full_noct/chunk_0001.mat` … `chunk_0017.mat` (25 °C: `cache/exhaustive_4x4_full/`).
+    - Xong mỗi mức nhiệt độ: ghi file `.mat` tổng **trước**, rồi mới in tóm tắt ra CSV và log. Nếu bước tóm tắt lỗi (vd thiếu RAM) thì số liệu vẫn còn; chạy lại riêng phần tóm tắt:
+      ```
+      matlab -batch "run('setup_path.m'); addpath('grid'); exhaustive_4x4_summary(load('results/exhaustive_4x4_full_noct.mat'));"
+      ```
+    - Log `results/exhaustive_4x4_full_log.txt`: tiến độ từng đợt (số kiểu còn lại, giờ ước) và bảng tóm tắt cuối.
+  - **Khi nào mất, mất gì:**
+
+    | Trường hợp | Mất gì | Xử lý |
+    |---|---|---|
+    | MATLAB bị tắt, máy khởi động lại hoặc tắt máy | Chỉ đợt đang chạy dở | Chạy lại lệnh ở trên, các đợt đã lưu được nạp lại |
+    | Máy sleep | Không mất, chỉ tạm dừng | Thức dậy thì chạy tiếp; nên tắt sleep khi chạy qua đêm |
+    | License hết hạn 16/12/2026 | Không liên quan, còn dư thời gian | — |
+
+  - **Kiểm tra nhanh còn chạy không:** có tiến trình MATLAB trong Task Manager, và log có thêm dòng "Đợt …/17". Đếm số file `chunk_*.mat` trong thư mục cache để biết đã xong bao nhiêu đợt.
+  - **Việc làm tiếp khi xong:** viết script dựng 2 bảng (mục dưới), cập nhật mục "Phản hồi của thầy" bằng số full, so với bản ≤ 4 tấm.
 - [ ] Viết script dựng 2 bảng trình bày ở trên từ file `.mat` full, tách theo số tấm che (k = 1–15) để sau chọn trọng số.
 - [ ] Gửi thầy bảng 4 × 4 và kết quả PWM 24 V.
+- [ ] **Đánh giá sau khi quét 25 °C xong (18/11; chưa đánh giá, chờ sim hết rồi mới tính).** Các điểm cần xem lại:
+  - **4 × 4 ở 13 V có phân hoá hay không.** Số NOCT (+8 % TB so với TCT, 27 % kiểu che lợi > 5 %) khác kết luận cũ "4 × 4 không giúp" (dựa trên 4 cấu hình SP/TCT/BL/HC và 40 ca ngẫu nhiên). Cần xem thêm số 25 °C, rồi mới sửa mục "Kết luận" và "Nói với thầy".
+  - **Mạch 4 công tắc của PCB (16 trạng thái) lấy được bao nhiêu** trong mức lợi trên: tính lại từ cùng file `.mat`, chỉ giữ 16 trạng thái. Hiện 9 công tắc, 512 trạng thái, không phải mạch của PCB.
+  - **So với 3 × 3** cùng kiểu che và cùng số trạng thái (hiện 3 × 3 và 4 × 4 chưa cùng phạm vi).
+  - **PWM 24 V:** tấm nóng 0 W ở 26 V và 28,8 V (Voc 4 tấm khoảng 25,2 V < 26 V). Số 26 V ở 25 °C chưa có; 28,8 V = 4 × 7,2 V nên 0 W. Muốn 24 V dùng được cần khoảng 5 tấm/cột hoặc tấm Voc cao hơn, chưa mô phỏng, nằm ngoài PCB hiện tại.
+  - **Trọng số kiểu che:** số TB đang tính đều theo kiểu che gốc nên nghiêng về che nặng (k = 7–9); cần quyết định có đổi trọng số theo bóng thực tế không. Chỉ có 1 mức che (300 W/m²) và 2 mức nhiệt độ.
+  - **Bảng 1 và bảng 2** trình bày cho thầy (đề xuất ở trên) dựng sau khi có đủ hai file `.mat`.
 
 ## Việc còn mở
 
-- [ ] Đo Voc, Isc và nhiệt độ mặt sau của 1 tấm TEKI thật ngoài nắng (thông số người bán có thể điền theo mẫu).
+- [ ] Đo tấm TEKI thật theo [`panel-characteristics/huong-dan-do.md`](../../panel-characteristics/huong-dan-do.md). 01/12/2026: đo được Voc 8,1–8,3 V kể cả lúc nóng (người bán ghi 7,2 V); còn thiếu Vmp, Isc và nhiệt độ mặt sau.
 - [ ] Quét Voc 7,2–8,4 V ở tấm 40–45 °C, nắng 400–750 W/m² để xác nhận khoảng Voc 7,4–7,8 V.
 - [ ] (Tuỳ ý kiến thầy) 4 × 4 với tấm Voc khoảng 5,2–5,5 V; che nhiều mức bức xạ; trọng số kiểu che theo bóng thực tế.
 

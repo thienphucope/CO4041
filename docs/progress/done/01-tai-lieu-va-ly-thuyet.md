@@ -9,12 +9,12 @@
   - Vòng 1 (28/08): [`docs/info/qa1.md`](../../info/qa1.md).
   - Họp 23/09 và cập nhật chốt phạm vi ngày 05/10: [`docs/info/qa2.md`](../../info/qa2.md).
 - Viết các file lý thuyết, mục lục ở [`docs/info/info.md`](../../info/info.md):
-  - Mô hình tấm PV: [`core-pv-model.md`](../../info/core-pv-model.md).
-  - Che bóng một phần, hotspot, diode bypass: [`core-partial-shading.md`](../../info/core-partial-shading.md).
-  - PV array reconfiguration (TCT, DES, EI, DP–SC): [`core-pv-reconfig.md`](../../info/core-pv-reconfig.md).
-  - Thuật ngữ: [`glossary.md`](../../info/glossary.md).
+  - Mô hình tấm PV: [`core-pv-model.md`](../../info/guides/core-pv-model.md).
+  - Che bóng một phần, hotspot, diode bypass: [`core-partial-shading.md`](../../info/guides/core-partial-shading.md).
+  - PV array reconfiguration (TCT, DES, EI, DP–SC): [`core-pv-reconfig.md`](../../info/guides/core-pv-reconfig.md).
+  - Thuật ngữ: [`glossary.md`](../../info/guides/glossary.md).
 - Hub tài liệu PV reconfiguration [`docs/references/references.md`](../../references/references.md): R0 (Ngô & Nguyễn 2018, thầy cung cấp) đến R5. Có PDF và bản trích text theo trang trong `docs/references/extracted/`.
-- Ghi chú ba nút thắt (quan sát, thực hiện, lợi ích ròng) để kiểm chứng độc lập: [`pv-reconfig-verify-astra.md`](../../info/pv-reconfig-verify-astra.md).
+- Ghi chú ba nút thắt (quan sát, thực hiện, lợi ích ròng) để kiểm chứng độc lập: [`pv-reconfig-verify-astra.md`](../../info/guides/pv-reconfig-verify-astra.md).
 
 ## Ghi chú
 

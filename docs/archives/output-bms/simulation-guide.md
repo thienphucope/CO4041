@@ -4,7 +4,7 @@
 
 **Báo cáo liên quan:** [proposal.md](proposal.md)
 
-**Yêu cầu gốc:** [Q&A với giảng viên](../info/qa1.md)
+**Yêu cầu gốc:** [Q&A với giảng viên](../../info/qa1.md)
 
 **Ngày cập nhật:** 10/09/2026
 
@@ -289,9 +289,9 @@ Khi có kết quả, cập nhật proposal hoặc báo cáo mốc tiếp theo b�
 
 Các số [1]–[7] dùng cùng danh mục trong proposal:
 
-1. [Mô hình PV trên Proteus, Yaqoob và cộng sự](https://doi.org/10.1016/j.jclepro.2021.130074); [bản trích nội bộ](../references/extracted/01-pv-proteus/01-pv-proteus.md).
-2. [BMS tích hợp IoT, Kulkarni và cộng sự](https://doi.org/10.57647/j.mjee.2025.1902.31); [bản trích nội bộ](../references/extracted/02-bms-iot/02-bms-iot.md).
-3. [PV reconfiguration, Ngô Ngọc Thành và Nguyễn Phùng Quang](https://doi.org/10.15625/1813-9663/34/2/9194); [bản trích nội bộ](../references/extracted/03-pv-reconfig/03-pv-reconfig.md).
+1. [Mô hình PV trên Proteus, Yaqoob và cộng sự](https://doi.org/10.1016/j.jclepro.2021.130074); [bản trích nội bộ](../../references/extracted/01-pv-proteus/01-pv-proteus.md).
+2. [BMS tích hợp IoT, Kulkarni và cộng sự](https://doi.org/10.57647/j.mjee.2025.1902.31); [bản trích nội bộ](../../references/extracted/02-bms-iot/02-bms-iot.md).
+3. [PV reconfiguration, Ngô Ngọc Thành và Nguyễn Phùng Quang](https://doi.org/10.15625/1813-9663/34/2/9194); [bản trích nội bộ](../../references/extracted/03-pv-reconfig/03-pv-reconfig.md).
 4. [PVPMC: Single Diode Equivalent Circuit Models](https://pvpmc.sandia.gov/modeling-guide/2-dc-module-iv/single-diode-equivalent-circuit-models/).
 5. [TI: Battery Gauging Algorithm Comparison](https://www.ti.com/lit/an/sluaar3/sluaar3.pdf).
 6. [TI: Cell Balancing With BQ769x2 Battery Monitors](https://www.ti.com/lit/sluaa81).

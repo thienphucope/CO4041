@@ -2,7 +2,9 @@
 
 **Ưu tiên:** cao (trả lời góp ý của thầy) · **Phụ trách:** mô phỏng · **Ngày:** 31/10/2026 · **Chờ:** báo lại thầy
 
-> **Kết luận hiện tại (09/12/2026, ước nhanh theo đường đo tấm thật, chưa phải sim chính thức):** với tấm thật và bộ sạc PWM, **3x3 nóng gần như không lợi** khi đổi cấu hình (+0,3–0,8 % ở 13 V), đấu cứng TCT là đủ. **4x4 nóng vẫn lợi khoảng +6–8 %** (mạng 9 công tắc), và có lợi cả khi chỉ che 1–2 tấm. Chi tiết ở mục [Ước nhanh theo đường đo tấm thật](#ước-nhanh-theo-đường-đo-tấm-thật-09122026). Các mục cũ bên dưới dùng thông số nhãn hoặc giả định, đọc kèm phần đính chính.
+> **Cập nhật MATLAB 13/12/2026** — [Quét 512 mã 4 × 4 với linh kiện dự kiến](../../pcb/4x4-ca-thu.md) ở 13 V theo đường nóng tấm 1 cho gain trung bình 3,53–3,83% trên 9 ca chuẩn so với TCT, che chéo 12,79–13,17%. Chưa trừ quét. Hai bộ thông số thay cả điện trở khóa và đặc tuyến diode. Tập ca khác ước tính 09/12. [Thực nghiệm](07-thuc-nghiem.md) còn chờ phần cứng.
+
+> **Ước tính trước đây (09/12/2026, ước nhanh theo đường đo tấm thật, chưa phải sim chính thức):** với tấm thật và bộ sạc PWM, **3x3 nóng gần như không lợi** khi đổi cấu hình (+0,3–0,8 % ở 13 V), đấu cứng TCT là đủ. **4x4 nóng vẫn lợi khoảng +6–8 %** (mạng 9 công tắc), và có lợi cả khi chỉ che 1–2 tấm. Chi tiết ở mục [Ước nhanh theo đường đo tấm thật](#ước-nhanh-theo-đường-đo-tấm-thật-09122026). Các mục cũ bên dưới dùng thông số nhãn hoặc giả định, đọc kèm phần đính chính.
 
 ## Góp ý của thầy (buổi báo cáo tiến độ 31/10/2026)
 

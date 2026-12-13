@@ -1,9 +1,9 @@
 # Core — Mô hình hoá tấm pin PV & mô phỏng trên Proteus
 
 > **Cái gì:** cách mô tả tấm pin mặt trời bằng toán (single-diode model) rồi dựng lại trong Proteus để vẽ đường **I–V / P–V** dưới mọi điều kiện bức xạ G và nhiệt độ T — **trước khi** làm phần cứng.
-> **Tại sao quan trọng với đồ án:** thầy chốt dùng **Proteus** mô phỏng cả BMS lẫn tấm pin ([`qa1.md`](qa1.md) §A4). Đây là khuôn mẫu PV.
-> **Nguồn chính:** Ref 1 — Yaqoob et al. 2022 ([`../references/extracted/01-pv-proteus/01-pv-proteus.md`](../references/extracted/01-pv-proteus/01-pv-proteus.md)).
-> Liên quan: [[core-partial-shading]] · [[core-pv-reconfig]]
+> **Tại sao quan trọng với đồ án:** thầy chốt dùng **Proteus** mô phỏng cả BMS lẫn tấm pin ([`qa1.md`](../qa1.md) §A4). Đây là khuôn mẫu PV.
+> **Nguồn chính:** Ref 1 — Yaqoob et al. 2022 ([`../../references/extracted/01-pv-proteus/01-pv-proteus.md`](../../references/extracted/01-pv-proteus/01-pv-proteus.md)).
+> Liên quan: [core-partial-shading](core-partial-shading.md) · [core-pv-reconfig](core-pv-reconfig.md)
 
 ---
 
@@ -47,7 +47,7 @@ I = I_PH − I_D − I_RSH
 ```
 
 Mạch tương đương: nguồn dòng I_PH // diode // R_SH, nối tiếp R_S ra tải.
-→ Xem **Fig. 1** (Ref 1, Trang 3): [`../references/extracted/01-pv-proteus/images/p03-img01-x37.jpeg`](../references/extracted/01-pv-proteus/images/p03-img01-x37.jpeg)
+→ Xem **Fig. 1** (Ref 1, Trang 3): [`../../references/extracted/01-pv-proteus/images/p03-img01-x37.jpeg`](../../references/extracted/01-pv-proteus/images/p03-img01-x37.jpeg)
 
 ### Các thành phần (Ref 1 §2.1–2.3)
 
@@ -124,8 +124,8 @@ Kết quả gói thành **sub-circuit**: 2 input (G, T) + 2 output (±). Xem sơ
 
 ## 5. Áp dụng vào đồ án
 - **Ở proposal (bắt buộc):** nêu **phương pháp** mô phỏng PV trên Proteus theo khuôn Ref 1 (6 block, AVCVS/AVCCS, DC sweep). Chưa cần chạy xong schematic đầy đủ (kế hoạch cũ `docs/plan/proposal.md` (đã xoá 30/10/2026) A1, checklist 4).
-- **Thông số pin của nhóm chưa chốt** → tạm lấy 1 tấm mẫu (SM55 đơn giản) để minh hoạ; chốt sau khi có BOM ([[core-pv-reconfig]] B3).
-- Đường I–V/P–V mô phỏng là **đầu vào** để hiểu shading ([[core-partial-shading]]) và reconfiguration ([[core-pv-reconfig]]).
+- **Thông số pin của nhóm chưa chốt** → tạm lấy 1 tấm mẫu (SM55 đơn giản) để minh hoạ; chốt sau khi có BOM ([core-pv-reconfig](core-pv-reconfig.md) B3).
+- Đường I–V/P–V mô phỏng là **đầu vào** để hiểu shading ([core-partial-shading](core-partial-shading.md)) và reconfiguration ([core-pv-reconfig](core-pv-reconfig.md)).
 
 ## 6. Còn mở / cần tự tìm thêm
 - Proteus **không có** tấm pin sẵn → phải tự dựng bằng phương trình (đúng như Ref 1). Cần thử trong Proteus bản nhóm đã cài.

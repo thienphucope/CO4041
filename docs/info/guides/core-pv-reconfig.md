@@ -1,11 +1,11 @@
 # Core — PV array reconfiguration (TCT + DES + irradiance equalization)
 
-> **Cập nhật phạm vi 23/09/2026:** Thầy đã chốt PV reconfiguration là trọng tâm GĐ1: dàn 3 × 3, PCB chuyển cấu hình và mô phỏng MATLAB. Các đoạn dưới mô tả kế hoạch proposal cũ; xem [ghi nhận buổi họp](qa2.md) và [hub tài liệu PV mới](../references/references.md) để thiết kế tiếp.
+> **Cập nhật phạm vi 23/09/2026:** Thầy đã chốt PV reconfiguration là trọng tâm GĐ1: dàn 3 × 3, PCB chuyển cấu hình và mô phỏng MATLAB. Các đoạn dưới mô tả kế hoạch proposal cũ; xem [ghi nhận buổi họp](../qa2.md) và [hub tài liệu PV mới](../../references/references.md) để thiết kế tiếp.
 
 > **Cái gì:** thuật toán **đổi nối dàn pin** lúc vận hành để cân bằng bức xạ giữa các hàng → giảm tổn hao do bóng râm → tăng công suất.
-> **Tại sao quan trọng với đồ án:** chính là **"thuật toán PV array configuration"** thầy dặn **tìm hiểu** ([`qa1.md`](qa1.md) §A1, §B.1). Ở mốc proposal chỉ cần *tìm hiểu* (lý thuyết + tóm tắt), chưa bắt buộc mô phỏng (kế hoạch cũ `docs/plan/proposal.md` (đã xoá 30/10/2026) A1.4, B2).
-> **Nguồn chính:** Ref 3 — Ngo & Nguyen 2018 ([`../references/extracted/03-pv-reconfig/03-pv-reconfig.md`](../references/extracted/03-pv-reconfig/03-pv-reconfig.md)).
-> Liên quan: [[core-partial-shading]] · [[core-pv-model]]
+> **Tại sao quan trọng với đồ án:** chính là **"thuật toán PV array configuration"** thầy dặn **tìm hiểu** ([`qa1.md`](../qa1.md) §A1, §B.1). Ở mốc proposal chỉ cần *tìm hiểu* (lý thuyết + tóm tắt), chưa bắt buộc mô phỏng (kế hoạch cũ `docs/plan/proposal.md` (đã xoá 30/10/2026) A1.4, B2).
+> **Nguồn chính:** Ref 3 — Ngo & Nguyen 2018 ([`../../references/extracted/03-pv-reconfig/03-pv-reconfig.md`](../../references/extracted/03-pv-reconfig/03-pv-reconfig.md)).
+> Liên quan: [core-partial-shading](core-partial-shading.md) · [core-pv-model](core-pv-model.md)
 
 ---
 
@@ -22,7 +22,7 @@
 | **DP** | Dynamic Programming | Quy hoạch động (bài toán Subset-Sum / Knapsack) tìm cấu hình. |
 | **SC** | Smart Choice | Thuật toán bổ trợ khắc phục ca đặc biệt của DP. |
 | **Hybrid algorithm** | DP + SC | Thuật toán lai Ref 3 dùng để tìm cấu hình tối ưu. |
-| **MPP / MPPT** | Maximum Power Point (Tracking) | (xem [[core-pv-model]]). |
+| **MPP / MPPT** | Maximum Power Point (Tracking) | (xem [core-pv-model](core-pv-model.md)). |
 
 ---
 
@@ -32,7 +32,7 @@ Dưới bức xạ **không đồng đều** (non-homogeneous), mỗi module nh�
 
 ## 3. Các kiểu nối dàn pin (Ref 3 §2.4, Fig. 4)
 Series (a), Parallel (b), Series-Parallel/SP (c), **Total-Cross-Tied/TCT (d)**, Bridge-Link/BL (e), Honey-Comb/HC (f).
-→ Fig. 4: [`../references/extracted/03-pv-reconfig/images/p06-img01-x157.png`](../references/extracted/03-pv-reconfig/images/p06-img01-x157.png)
+→ Fig. 4: [`../../references/extracted/03-pv-reconfig/images/p06-img01-x157.png`](../../references/extracted/03-pv-reconfig/images/p06-img01-x157.png)
 TCT là nền vì nó gồm nhiều **hàng song song**, mỗi hàng là các tấm nối cross-tied → đổi tấm giữa các hàng là cân bằng được bức xạ hàng.
 
 ## 4. Thuật toán cân bằng bức xạ (Ref 3 §3)
@@ -64,19 +64,19 @@ EI = max_i(G_i) − min_i(G_i)
 - **DP (Dynamic Programming):** giải như bài Subset-Sum trong Knapsack — gán mỗi tấm vào hàng sao cho tổng bức xạ hàng cân bằng. Tốt gần như mọi ca.
 - **SC (Smart Choice):** xử lý các ca đặc biệt DP làm chưa tốt.
 - **Hybrid = DP + SC** → kết quả tốt hơn các phương pháp trước.
-→ Sơ đồ thuật toán lai Fig. 7: [`../references/extracted/03-pv-reconfig/images/p09-img01-x189.png`](../references/extracted/03-pv-reconfig/images/p09-img01-x189.png)
+→ Sơ đồ thuật toán lai Fig. 7: [`../../references/extracted/03-pv-reconfig/images/p09-img01-x189.png`](../../references/extracted/03-pv-reconfig/images/p09-img01-x189.png)
 
 ## 5. Ma trận chuyển mạch DES (Ref 3 §4.3)
 Mỗi module nối vào **3 hàng qua các switch**. Đổi module từ hàng x → y: **mở** switch hàng x, **đóng** switch hàng y. Qua đóng/mở, dàn pin chuyển từ TCT ban đầu sang **bất kỳ** TCT đến 3 hàng.
-→ Kết quả trước/sau reconfiguration (9 module) Fig. 14: [`../references/extracted/03-pv-reconfig/images/p13-img01-x262.png`](../references/extracted/03-pv-reconfig/images/p13-img01-x262.png)
+→ Kết quả trước/sau reconfiguration (9 module) Fig. 14: [`../../references/extracted/03-pv-reconfig/images/p13-img01-x262.png`](../../references/extracted/03-pv-reconfig/images/p13-img01-x262.png)
 
 ## 6. Công cụ mô phỏng
 Ref 3 mô phỏng bằng **MATLAB–Simulink** (input data + PV modules + hybrid algorithm + DES switching matrix). Theo buổi họp 23/09/2026, mô phỏng thuật toán trên MATLAB là **sản phẩm GĐ1**, đi cùng PCB chuyển cấu hình.
 
 ## 7. Áp dụng vào đồ án
-- **GĐ1 hiện tại:** xác định những cấu hình PCB 3 × 3 thực hiện được; dựng mô hình MATLAB cho đúng các trạng thái đó; so công suất dưới các dạng bóng che; sau đó đối chiếu phép đo thực nghiệm. [Hub tài liệu](../references/references.md) tách rõ cách nối dây cố định, đổi vài topology và đổi nhóm từng tấm.
+- **GĐ1 hiện tại:** xác định những cấu hình PCB 3 × 3 thực hiện được; dựng mô hình MATLAB cho đúng các trạng thái đó; so công suất dưới các dạng bóng che; sau đó đối chiếu phép đo thực nghiệm. [Hub tài liệu](../../references/references.md) tách rõ cách nối dây cố định, đổi vài topology và đổi nhóm từng tấm.
 
-- **Ràng buộc từ bộ sạc ST-S1230 (05/10/2026):** chỉ các cấu hình 3 tấm nối tiếp × 3 nhánh (SP, TCT, BL, HC; 18 V, 135 W ở STC) sạc được; 9P (6 V) và 9S (V_oc ≈ 64,8 V) bị loại. Bảng chi tiết ở [qa2](qa2.md#các-cấu-hình-3--3-khả-thi-với-st-s1230).
+- **Ràng buộc từ bộ sạc ST-S1230 (05/10/2026):** chỉ các cấu hình 3 tấm nối tiếp × 3 nhánh (SP, TCT, BL, HC; 18 V, 135 W ở STC) sạc được; 9P (6 V) và 9S (V_oc ≈ 64,8 V) bị loại. Bảng chi tiết ở [qa2](../qa2.md#các-cấu-hình-3--3-khả-thi-với-st-s1230).
 
 ## 8. Còn mở
 - Chưa chốt PCB chuyển **vài topology** (SP/TCT/BL/HC) hay cho phép **đổi nhóm từng module** (TCT + DES); hai hướng cần số switch và thuật toán khác nhau.

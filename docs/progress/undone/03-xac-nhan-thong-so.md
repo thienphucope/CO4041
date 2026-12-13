@@ -8,8 +8,8 @@
 
 ## Vì sao cần
 
-- **Đã xác nhận 29/10/2026: ST-S1230 là PWM** (ảnh mặt trước, [`docs/info/charger.jpg`](../../info/charger.jpg)). Dàn bị kéo về điện áp pin, nên chỉ tiêu chính là **P(V_pin)**, Pmax chỉ để tham khảo.
-- **Pin:** ắc quy axit-chì 12 V 20 Ah XUPAI SUPER-30 (6-DZF-20) ([`docs/info/pin.jpg`](../../info/pin.jpg)); dùng axit-chì vì không cần cân bằng cell. Đặt bộ sạc ở **B01 (14,3 V)**. Trong lúc sạc, áp pin đi từ khoảng 12,5 V lên 14,3 V.
+- **Đã xác nhận 29/10/2026: ST-S1230 là PWM** (ảnh mặt trước, [`docs/info/images/charger.jpg`](../../info/images/charger.jpg)). Dàn bị kéo về điện áp pin, nên chỉ tiêu chính là **P(V_pin)**, Pmax chỉ để tham khảo.
+- **Pin:** ắc quy axit-chì 12 V 20 Ah XUPAI SUPER-30 (6-DZF-20) ([`docs/info/images/pin.jpg`](../../info/images/pin.jpg)); dùng axit-chì vì không cần cân bằng cell. Đặt bộ sạc ở **B01 (14,3 V)**. Trong lúc sạc, áp pin đi từ khoảng 12,5 V lên 14,3 V.
 - Mô phỏng đang cố định V_pin = 13 V. Ca `mot-tam` có SP tốt nhất ở 13 V, nhưng từ 14 V trở lên TCT đã hơn (mô hình tham chiếu), nên cấu hình tốt nhất có thể đổi khi áp pin tăng trong lúc sạc. Cần tính P trên cả dải 12,5–14,3 V; kết luận này còn rất nhạy với V_oc/V_mp thật.
 - Các kết quả mô phỏng 3 × 3 ban đầu dùng **thông số tấm giả thiết** (V_oc = 1,2·V_mp, I_sc = 1,1·I_mp).
 
@@ -39,7 +39,7 @@
 
 **Kết luận cho PCB** — Số đo phù hợp với bộ sạc chung dương. Xếp ESP32 cấp USB vào miền BAT−. Giữ PV− tách khỏi GND_USB trên PCB và cách ly nguồn cùng I²C của INA228 theo [kế hoạch](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo). Chưa xác nhận thời điểm đóng ngắt hay biên độ áp giữa PV− và BAT− khi sạc.
 
-Nếu đo lại, ngắt PV, ắc quy, tải và USB, kiểm tra hết điện áp dư bằng thang V DC trước khi đo Ω. Dùng chân GND USB, tránh lấy vỏ cổng làm chuẩn. Ghi điện trở hai que khi chập và đo từng cặp theo cả hai chiều. Xem [ảnh bộ sạc](../../info/charger.jpg) và [hướng dẫn Fluke](https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-test-for-continuity).
+Nếu đo lại, ngắt PV, ắc quy, tải và USB, kiểm tra hết điện áp dư bằng thang V DC trước khi đo Ω. Dùng chân GND USB, tránh lấy vỏ cổng làm chuẩn. Ghi điện trở hai que khi chập và đo từng cặp theo cả hai chiều. Xem [ảnh bộ sạc](../../info/images/charger.jpg) và [hướng dẫn Fluke](https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-test-for-continuity).
 
 ### Bước 2 — Xác minh khi PWM hoạt động
 
@@ -246,6 +246,6 @@ Cả hai cho Pmax 7,5–7,6 W ở khoảng 5,2 V, 1,45 A. **Lúc nắng mạnh h
 - [x] Nhóm xác nhận ngày 04/12 tấm không có diode bypass sẵn. Kế hoạch 9 diode trước đây áp dụng cho 3 × 3. Dàn 4 × 4 dùng 16 diode ngoài. Đã [thử đặc tuyến STPS10L60D trong MATLAB](../../pcb/4x4-ca-thu.md), còn kiểm nhiệt và chọn mã thực.
 - [ ] Xem nhãn pin XUPAI 6-DZF-20: dòng sạc tối đa, đối chiếu với dòng dàn 4 × 4 qua PWM. Mốc tính 11 A/bus trước dự phòng chưa phải dòng sạc cho phép.
 - [ ] Sửa `pvreconfig-sim/pv_module_params.m` (hàm `default_datasheet()`), rồi chạy lại mọi mức: `run_all`.
-- [ ] Cập nhật bảng số trong [`docs/info/simulink-handoff-pv3x3.md`](../../info/simulink-handoff-pv3x3.md), README và các file `done/`.
+- [ ] Cập nhật bảng số trong [`docs/info/guides/simulink-handoff-pv3x3.md`](../../info/guides/simulink-handoff-pv3x3.md), README và các file `done/`.
 - [ ] Đo hoặc ước lượng điện dung tấm (Cpv) cho mô phỏng quá độ ở mức 3.
 - [ ] Chốt công suất tải (tải tĩnh).

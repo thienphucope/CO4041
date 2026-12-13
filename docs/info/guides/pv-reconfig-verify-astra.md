@@ -18,9 +18,9 @@
 
 ## Tài liệu để đối chiếu
 
-- [Hub nghiên cứu PV reconfiguration](../references/references.md), gồm PDF và bản extract theo trang.
-- [Ngô & Nguyễn 2018](../references/extracted/03-pv-reconfig/03-pv-reconfig.md): TCT 9 module, EI, thuật toán DP–SC, ma trận DES trong MATLAB.
-- [Vicente et al. 2015](../references/extracted/04-vicente-2015/04-vicente-2015.md): phép đo dòng ngắn mạch có khoảng ngắt, các hoán vị tương đương điện, relay thực nghiệm.
-- [Ng & Ertugrul 2025](../references/extracted/07-ng-ertugrul-2025/07-ng-ertugrul-2025.md): đánh đổi số switch/cảm biến với độ linh hoạt, điện áp chịu đựng của switch, đo đường P–V.
+- [Hub nghiên cứu PV reconfiguration](../../references/references.md), gồm PDF và bản extract theo trang.
+- [Ngô & Nguyễn 2018](../../references/extracted/03-pv-reconfig/03-pv-reconfig.md): TCT 9 module, EI, thuật toán DP–SC, ma trận DES trong MATLAB.
+- [Vicente et al. 2015](../../references/extracted/04-vicente-2015/04-vicente-2015.md): phép đo dòng ngắn mạch có khoảng ngắt, các hoán vị tương đương điện, relay thực nghiệm.
+- [Ng & Ertugrul 2025](../../references/extracted/07-ng-ertugrul-2025/07-ng-ertugrul-2025.md): đánh đổi số switch/cảm biến với độ linh hoạt, điện áp chịu đựng của switch, đo đường P–V.
 
 *Ghi chú để kiểm chứng độc lập, 23/09/2026.*

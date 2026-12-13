@@ -55,6 +55,6 @@ cd D:\Documents\261\4041\pvreconfig-sim
 run_all             % mọi mức mô phỏng
 ```
 
-Chi tiết các mức và kết quả: [`pvreconfig-sim/README.md`](../../pvreconfig-sim/README.md). Kết quả chạy lần đầu (R2026b, 13/10/2026) và các chỗ đã sửa: [`docs/progress/done/10-chay-simulink.md`](../progress/done/10-chay-simulink.md).
+Chi tiết các mức và kết quả: [`pvreconfig-sim/README.md`](../../../pvreconfig-sim/README.md). Kết quả chạy lần đầu (R2026b, 13/10/2026) và các chỗ đã sửa: [`docs/progress/done/10-chay-simulink.md`](../../progress/done/10-chay-simulink.md).
 
 > Không dùng GNU Octave cho dự án nữa (từ 12/10/2026): Octave không có Simulink/Simscape.

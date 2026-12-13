@@ -572,6 +572,6 @@ Các thử nghiệm cuối dự kiến gồm thay đổi mức tải, thay đổ
 
 ### 12.2. Tài liệu xác định yêu cầu
 
-[8] *Chi tiết đề tài HK261-DAGD1-133: Thiết kế và phát triển hệ thống microgrid sử dụng năng lượng mặt trời với chi phí tối ưu kết hợp nền tảng IoT*, mô tả và yêu cầu học phần HK261. [Bản lưu nội bộ](../specifications/specs.md).
+[8] *Chi tiết đề tài HK261-DAGD1-133: Thiết kế và phát triển hệ thống microgrid sử dụng năng lượng mặt trời với chi phí tối ưu kết hợp nền tảng IoT*, mô tả và yêu cầu học phần HK261. [Bản lưu nội bộ](../../specifications/specs.md).
 
-[9] *Q&A với giảng viên, vòng 1 về proposal GĐ1*, trao đổi ngày 28/08/2026. [Bản lưu nội bộ](../info/qa1.md).
+[9] *Q&A với giảng viên, vòng 1 về proposal GĐ1*, trao đổi ngày 28/08/2026. [Bản lưu nội bộ](../../info/qa1.md).
