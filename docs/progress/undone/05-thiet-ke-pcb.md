@@ -8,6 +8,12 @@ Dùng dàn **4 × 4** với 9 khóa theo [quy ước MATLAB](../../pcb/4x4-plan.
 
 **Kết quả thông mạch Suoer** — [Nhóm đo](03-xac-nhan-thong-so.md#kiểm-tra-mass-usb-của-suoer) GND_USB thông với BAT−, không thông với PV−. PV+, BAT+ và LOAD+ thông nhau. Với nguồn USB Suoer, giữ mass ESP32 riêng với PV−. INA228 tham chiếu PV−, dùng nguồn và giao tiếp cách ly. Còn kiểm tra chênh áp khi PWM hoạt động.
 
+**Phase 2** — Dùng [kiến trúc](../../pcb/4x4-phase-2.md), [BOM](../../pcb/4x4-bom-phase-2.csv) và [bảng kiểm footprint](../../pcb/4x4-project-log.md#bảng-kiểm-footprint-phase-2) khi sửa KiCad ở Phase 5. Các bảng rà schematic cũ bên dưới chỉ phản ánh phiên bản cũ.
+
+**Phase 3** — [Pinout và netlist mục tiêu](../../pcb/4x4-phase-3.md) đã đạt thử phần mềm 512/512. Ở Phase 5, đối chiếu netlist KiCad với [108 net](../../pcb/phase3/netlist.csv), kể cả chân 1–4 VOM, ba chân MOSFET, cặp Kelvin, nguồn USB và PV, I²C, cực diode và biến thể J3. Kết quả ERC của schematic 07/12 chỉ áp dụng cho bản cũ.
+
+**Phase 4** — [Quy tắc KiCad đã áp dụng](../../pcb/4x4-phase-4.md). Khi sửa schematic, giữ tên net đích, kiểm reference PS_ISO hoặc đổi điều kiện tương ứng trong DRU. Thay TO-92_Inline bằng phương án chân rộng cho MCP1702 nếu tạo hình chân được. Rà vành đồng ≥ 0,26 mm, khe chân INA228 và vùng Kelvin.
+
 **Rà cuối Phase 1** — [Bảo vệ, nhiệt và chi phí](../../pcb/4x4-phan-tich-phase-1.md). Không giữ 1.5KE36A. Chưa chốt F1. Chừa không gian cho thử nhiệt đồng thời tám diode, kiểm cách điện các tab và cân nhắc kích thước tản trước layout.
 
 ## Đầu vào cũ của dàn 3 × 3
@@ -79,13 +85,13 @@ Mở bằng KiCad 10.0.6 (MCP `kicad`). "4x4 PV Array Reconfiguration Matrix", A
 ### Việc cần làm với schematic
 
 - [x] Chốt thiết kế 4 × 4 và quy ước MATLAB.
-- [ ] Rà lại SB540 và dòng thiết kế trước khi chọn footprint. [Mô phỏng 4 × 4](../../pcb/4x4-stress.md) cho D22 đạt 5,42 A và S11 đạt 4,05 A trong một số ca. Đánh giá lại nhiệt cho cách lắp thực tế.
-- [ ] Thay hai header 15 chân bằng hai hàng 22 chân theo [mẫu ESP32-S3 N16R8 nhóm chọn trên Shopee](../../pcb/esp32-s3-n16r8.md). Kiểm tra phương án J3 lắp ở 22,86 hoặc 25,40 mm. Lập lại bảng GPIO và đối chiếu nhãn trước khi cấp điện.
-- [ ] **TVS 1.5KE36A** (V_WM 30,8 V, V_BR 34,2–37,8 V): dàn 4 × 4 lúc mát có Voc khoảng 4 × 8,55 ≈ 34,2 V, sáng lạnh còn cao hơn, nên TVS dẫn liên tục mỗi khi bộ sạc ngắt rồi nóng và hỏng (thường hỏng chập, cầu chì 15 A không đứt). Nếu 4 × 4: đổi loại V_WM khoảng 40 V (1.5KE47A, SMBJ40A); áp ghim khi xung lớn khoảng 65 V, cao hơn 50 V đầu vào bộ sạc (đánh đổi). Nếu 3 × 3 (khoảng 25,7 V): giữ 1.5KE36A.
+- [ ] Thay SB540 bằng STPS10L60D trên mẫu. Kiểm hướng K/A, tản và cách điện từng tab theo [bảng kiểm](../../pcb/4x4-project-log.md#bảng-kiểm-footprint-phase-2).
+- [ ] Thay hai header 15 chân bằng hai hàng 22 chân theo [mẫu ESP32-S3 N16R8 nhóm chọn trên Shopee](../../pcb/esp32-s3-n16r8.md). Kiểm tra phương án J3 lắp ở 22,86 hoặc 25,40 mm. Đối chiếu nhãn với [bảng GPIO Phase 3](../../pcb/phase3/pinout.csv) trước khi cấp điện.
+- [ ] Loại 1.5KE36A. Chưa gán mã TVS hay cầu chì khi chưa đủ bằng chứng P1-A/F. Giữ vị trí logic như [Phase 2](../../pcb/4x4-phase-2.md#đo-và-bảo-vệ).
 - [ ] Thay module INA226 bằng IC INA228 hàn trực tiếp, shunt R005 3 W và đường đo Kelvin. Tham khảo nhánh `pcb/de-xuat-board-chung`.
 - [ ] **Thư viện:** `libs/` chỉ có `PV_Custom.pretty`, không có file symbol `PV_Lib` (symbol chỉ nằm nhúng trong schematic) và không có `sym-lib-table`. Footprint `TerminalBlock:TerminalBlock_bornier-2_P5.08mm` không còn trong KiCad 10, đổi loại khác. Đây là nguồn chính của 106 cảnh báo ERC.
-- [ ] **Đánh số:** `kicad-cli` báo lỗi annotation, có thể do tên `Q11A`/`Q11B` (KiCad hiểu là unit A/B). Đánh số lại trước khi làm PCB.
+- [ ] **Đánh số:** `kicad-cli` báo lỗi annotation, có thể do tên `Q11A`/`Q11B` (KiCad hiểu là unit A/B). Đánh số lại trước khi làm PCB. Lưu bảng đối chiếu tên logic → reference và so từng chân với [netlist Phase 3](../../pcb/phase3/netlist.csv).
 - [ ] Bỏ nhánh 12 V → PS1 cấp ESP32. Giữ F1 phía PV. Chừa chỗ cắm USB và kiểm tra sụt áp khi Wi-Fi phát. Tách net GND_ISO cũ, bỏ đường nối mass ESP32 với PV− qua NT1, kiểm tra nguồn, I²C và ALERT theo [phương án cách ly khối đo](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo).
 - [ ] Sửa footprint VOM1271 do sai khác với [bản vẽ hãng](../../pcb/4x4-plan.md#các-điểm-cần-sửa-ở-bản-thử).
-- [ ] **Bật chậm:** VOM1271 chỉ cấp khoảng 15 µA, gate 2 × IRLB3034 khoảng 200 nC, nên mỗi lần bật mất cỡ vài chục ms. Có lợi (không có xung dòng lớn), nhưng firmware phải đợi trước khi đo ([06](06-firmware-esp32.md)). Muốn nhanh hơn thì chọn MOSFET 40 V có Qg nhỏ hơn (R_on 5–10 mΩ vẫn dư).
+- [ ] Thay IRLB3034 và tầng kích cũ bằng [kênh thử Phase 2](../../pcb/4x4-phase-2.md#một-kênh-và-linh-kiện-công-suất). Đo theo P1-D trước khi chốt thời gian chờ.
 - [ ] (Tuỳ chọn) Đo áp các nút N1_x, N2_x bằng ADC ngoài (ADS1115) để biết tấm nào bị che mà không cần quét thử cấu hình.

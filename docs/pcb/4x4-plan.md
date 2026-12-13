@@ -2,7 +2,7 @@
 
 **Chốt ngày 13/12/2026** — Dùng dàn **4 × 4** và quy ước **MATLAB** cho cả KiCad, firmware và phiếu đo. Dàn 3 × 3 là mốc so sánh. Khả năng dùng chung bo cho 3 × 3 nằm ngoài tiêu chí nghiệm thu.
 
-**Trạng thái** — Đã [tổng kết phần tính Phase 1](4x4-phan-tich-phase-1.md), còn nghiệm thu phần cứng. Project KiCad cục bộ ở `PV_Reconfig_4x4/`. Tham khảo bố trí và thư viện ở nhánh `pcb/de-xuat-board-chung` (commit `5027156`). Nhánh này chưa được gộp. Mỗi phase kết thúc bằng một mục trong [nhật ký](4x4-project-log.md) và chờ nhóm xác nhận trước khi chuyển phase. Ghi mục tiêu, trạng thái, giả định, phép tính có đơn vị, quyết định và lý do, file đã sửa, cùng từng sự cố, nguyên nhân, cách xử lý và ảnh hưởng đến bước sau. Chỉ dẫn dưới đây thay cho các quy ước cũ trong log.
+**Trạng thái** — Đã lập [kiến trúc và BOM Phase 2](4x4-phase-2.md), [pinout và netlist Phase 3](4x4-phase-3.md) và kiểm 512 mã trên MATLAB. Đã thiết lập [quy tắc Phase 4](4x4-phase-4.md) cho 2 oz và kiểm phương án 1 oz. Còn nghiệm thu phần cứng [Phase 1](4x4-phan-tich-phase-1.md). Project KiCad cục bộ ở `PV_Reconfig_4x4/`. Tham khảo bố trí và thư viện ở nhánh `pcb/de-xuat-board-chung` (commit `5027156`). Nhánh này chưa được gộp. Mỗi phase kết thúc bằng một mục trong [nhật ký](4x4-project-log.md) và chờ nhóm xác nhận trước khi chuyển phase. Ghi mục tiêu, trạng thái, giả định, phép tính có đơn vị, quyết định và lý do, file đã sửa, cùng từng sự cố, nguyên nhân, cách xử lý và ảnh hưởng đến bước sau. Chỉ dẫn dưới đây thay cho các quy ước cũ trong log.
 
 ## Vì sao chọn 4 × 4
 
@@ -71,7 +71,7 @@ Firmware lưu cả mã 9 bit và tên nếu có. Phần cứng cho phép 512 tr�
 
 ## Shunt và hiệu chuẩn INA228
 
-**Chọn R005, 5 mΩ, 3 W**. Dùng shunt ngoài trên PV+, lấy hai đường Kelvin riêng từ hai đầu shunt tới IN+ và IN−. Chọn mã linh kiện ở Phase 2 theo sai số, hệ số nhiệt, giảm công suất theo nhiệt độ và yêu cầu diện tích đồng. Giữ cùng điểm lấy VBUS khi so các cấu hình.
+**Chọn R005, 5 mΩ, 3 W**. Dùng shunt ngoài trên PV+, lấy hai đường Kelvin riêng từ hai đầu shunt tới IN+ và IN−. Phase 2 chọn [Bourns CRE2512-FZ-R005E-3](4x4-phase-2.md#đo-và-bảo-vệ) cho mẫu. Kiểm nhiệt và diện tích đồng khi thiết kế đường công suất. Giữ cùng điểm lấy VBUS khi so các cấu hình.
 
 | Shunt | Sụt áp ở 10,8 A | Tỏa nhiệt | ADCRANGE | Giới hạn đo theo ADC |
 |---|---:|---:|---:|---:|
@@ -87,7 +87,7 @@ Theo [TI INA228, mục 8.1.2 và công thức 2–5](https://www.ti.com/lit/ds/s
 
 Nhóm chưa mua MOSFET, driver hoặc diode bypass. Xem [so sánh ba MOSFET, VOM1271T và phương án thay SB540](4x4-linh-kien-thu.md) trước khi chốt BOM.
 
-**Đề xuất thử một kênh** — [DMN2056U nhận lệnh GPIO, đóng LED VOM1271T qua 270 Ω từ 5 V](4x4-kich-gate.md). Hai CSD18533KCS dùng Rg 100 Ω riêng, ban đầu chưa lắp Cgs ngoài. Kiểm reset, dòng LED thực và hai chiều đóng ngắt trước khi nhân chín. So TLP3906 nếu cần tăng dòng nạp. Chưa chốt linh kiện hay thời gian chờ.
+**Mẫu một kênh Phase 2** — [DMN2056U nhận lệnh GPIO, đóng LED VOM1271T qua 270 Ω từ 5 V](4x4-kich-gate.md). Hai CSD18533KCS dùng Rg 100 Ω riêng, ban đầu chưa lắp Cgs ngoài. Kiểm reset, dòng LED thực và hai chiều đóng ngắt trước khi nhân chín. So TLP3906 nếu cần tăng dòng nạp. Chưa duyệt lắp cả dàn hay chốt thời gian chờ.
 
 1. **Nhiệt độ, suy hao và $R_{DS(on)}$ của MOSFET:**
    - Tính tổn hao dẫn ($P_{cond} = I^2 \cdot R_{DS(on)}$) cho cả 2 MOSFET mắc nối tiếp trong mỗi khóa hai chiều, **có xét đến hệ số tăng $R_{DS(on)}$ theo nhiệt độ mối nối ($T_j$)**.
@@ -127,4 +127,4 @@ Nhóm chưa mua MOSFET, driver hoặc diode bypass. Xem [so sánh ba MOSFET, VOM
 | **5. Schematic** | Sửa thư viện dự án theo bảng Phase 2, dùng sheet phân cấp cho các kênh lặp, đặt nhãn theo MATLAB, thêm điểm đo và gán footprint. Viết script Python kiểm pinout, netlist và xuất BOM. Chạy ERC, xử lý cảnh báo, đồng bộ sang PCB và đối chiếu từng chân. |
 | **6. Layout và kiểm thử** | Tận dụng phần phù hợp của bản thử. Kiểm tra Edge.Cuts, chỗ đấu 32 dây, cơ khí S3, vùng cách ly và bố trí INA228 sát shunt. Đi tay một kênh, kiểm tra rồi nhân bản. Hoàn thiện bus, via, vùng đồng, in lụa. Kiểm DRC, kết nối, đối chiếu schematic và cơ khí trước khi xuất Gerber, drill, BOM tương tác và PDF bằng bộ công cụ trên. Lập quy trình kiểm nguồn, từng khóa, hiệu chuẩn đo và đối chiếu TCT sau khi lắp. |
 
-**Tiến độ Phase 1** — [Kết quả, giả định và mục cần đo](4x4-phan-tich-phase-1.md). MATLAB đã kiểm tĩnh, nhiệt đồng thời và phép tính công suất trên dạng sóng giả lập. Chưa xác minh xung chuyển mạch, dòng nạp bình, nhiệt thực và hiệu chuẩn. Chờ nhóm xác nhận trước khi sang Phase 2.
+**Tiến độ Phase 2–4** — Đã lập [kiến trúc và BOM](4x4-phase-2.md) và [bảng kiểm footprint](4x4-project-log.md#bảng-kiểm-footprint-phase-2). Theo yêu cầu của nhóm, các phép đo và điều kiện nghiệm thu Phase 1 được giữ mở tại [P1-A đến P1-G](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). [Bảng 44 chân và 108 net](4x4-phase-3.md) đã qua kiểm thử phần mềm. [Quy tắc đi dây](4x4-phase-4.md) đã qua kiểm thử trên hai bo tạm. Chờ xác nhận trước Phase 5.

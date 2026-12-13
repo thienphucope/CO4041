@@ -4,6 +4,69 @@
 
 ---
 
+## Phase 4 — Quy tắc thiết kế PCB ngày 13–14/12/2026
+
+**Mục tiêu và kết quả.** Phân [108 net Phase 3](phase3/netlist.csv) vào 10 nhóm, cập nhật [project chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [22 quy tắc](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Chọn 2 oz làm phương án chính. Với ρ = 0,021 Ω·mm²/m, bus 100 mm rộng 10 mm dày 70 µm có R = 3 mΩ, sụt 41,25 mV và tỏa 0,567 W ở 13,75 A. Đồng 35 µm tăng rộng lên 20 mm để giữ tiết diện. [Phép tính, via và ngoại lệ](4x4-phase-4.md) dùng giả định để kiểm hình học. Chưa nghiệm thu nhiệt thực.
+
+| Sự cố | Nguyên nhân | Xử lý và ảnh hưởng |
+|---|---|---|
+| ISS-4.1 · Net công suất rơi vào Default | Mẫu PV_PLUS* cũ không nhận PV_ARRAY_PLUS và PV_SHUNT_OUT, thiếu SRC_* | Đổi mẫu tên theo CSV, thử nhãn toàn cục và đường dẫn sheet. Kiểm lại sau khi đồng bộ Phase 5. |
+| ISS-4.2 · Net chung mang nhiều mức dòng | PV_MINUS vừa có dòng dàn vừa nối IC. R005 có hai nhánh Kelvin. SRC_* vừa dẫn giữa hai MOSFET vừa hồi về VOM. | Giữ ngưỡng đường công suất, chỉ giảm cho đoạn nằm trọn trong vùng được đặt tên. Kiểm tiết diện vùng đồng và đường hồi bằng mắt sau fill. |
+| ISS-4.3 · Khe và vành đồng | Chân DGS có khe 0,20 mm, Mornsun còn 0,84 mm, vành TO-92_Inline chỉ 0,15 mm | Giới hạn ngoại lệ ở INA_FINE và pad PS_ISO. Thử TO-92_Inline_Wide bước 2,54 với chân tạo hình, vành 0,35 mm. Kiểm lại với xưởng. |
+| ISS-4.4 · Bo chính chưa có đường mạch | DRC không thể xác nhận áp dụng quy tắc trên bo chỉ có đường bao | Tạo hai bo tạm. KiCad 10.0.6 bắt đủ 124 ca sai mỗi bo, không có lỗi hình học ngoài dự kiến. Chạy lại DRC trên layout thật ở Phase 6. |
+
+**Bàn giao.** Đã thêm [mã kiểm và dữ liệu](phase4/), cập nhật kế hoạch, báo cáo Phase 3–4 và [progress](../progress/done/13-pcb-4x4-phase-4.md). Đã thử xuất cấu hình 1 oz sang thư mục mới. Giữ nguyên schematic, layout và thư viện. Chờ nhóm xác nhận trước Phase 5.
+
+## Phase 3 — Pinout và netlist ngày 13/12/2026
+
+**Kết quả.** Theo yêu cầu chuyển Phase 3, đã lập [sơ đồ khối và bảng chân](4x4-phase-3.md), [netlist mục tiêu](phase3/netlist.csv) và [ánh xạ khóa](phase3/switches.csv). Điều khiển mức cao. GPIO từ S11 đến S33 theo hàng là 4, 5, 6, 7, 10, 11, 12, 13, 14. Dành 8/9 cho SDA/SCL. Mặt nạ TCT bằng tổng 2^GPIO của chín chân, tức 31.984 = 0x7CF0. Hai dãy 22 chân có 21 × 2,54 = 53,34 mm giữa hai đầu. Giữ hai vị trí J3 theo [bản tham chiếu](esp32-s3-n16r8.md).
+
+| Vấn đề | Nguyên nhân và cách xử lý | Bàn giao |
+|---|---|---|
+| ISS-3.1 · Xung khởi động | Danh sách thử Phase 1 có GPIO18. [Espressif, bảng 2-2](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=18) nêu xung cao điển hình 60 µs. Bỏ chân này, tập trung tín hiệu trên J1. | Đo P1-D trên bo thật, không bảo đảm SP chỉ từ kéo xuống. |
+| ISS-3.2 · Đảo chân hoặc đảo hàng | Socket J3 đếm từ trên xuống, pad footprint nguyên bo đếm ngược. MATLAB đọc trạng thái theo hàng dù lưu ma trận theo cột. | Đối chiếu 44 chân, từng cặp nút và [512 mặt nạ](phase3/states.csv). Thử đảo Q11A.2 và Q21A.2 trên bản sao, kiểm thử báo đúng Q11A.2 ở N1_1. |
+| ISS-3.3 · Khác biệt giữa thiết kế và PCB hiện tại | Schematic cũ có 30 chân và NT1. J1.21 chưa biết khả năng cấp dòng trên biến thể shop. | Giữ 5V_USB qua J1.21 có điều kiện P1-B. Kiểm cáp, hai mass, 3V3 và I²C khi mất nguồn. Phase 5 xuất netlist KiCad để so lại. |
+
+**Kiểm thử.** [Python](phase3/generate.py) kiểm BOM và sinh bốn CSV tại `docs/pcb/phase3/`. [MATLAB R2026b](../../pvreconfig-sim/grid/test_pinout_4x4.m) đạt 108 net, 423 điểm nối, 16 tấm, 9/9 khóa đơn, SP/TCT/BL/HC và 512/512 SmAll. Đã cập nhật kế hoạch, tài liệu S3, Phase 2–3, [progress](../progress/README.md), hai mục done và task 05/06/12. Tại thời điểm bàn giao Phase 3, chưa đổi KiCad.
+
+## Phase 2 — Kiến trúc, BOM và thư viện ngày 13/12/2026
+
+**Mục tiêu và trạng thái.** Đã lập [kiến trúc](4x4-phase-2.md), [BOM thiết kế](4x4-bom-phase-2.csv) và bảng kiểm dưới đây theo yêu cầu chuyển phase. Giữ [P1-A đến P1-G](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) mở. Bản này thay lựa chọn linh kiện cũ và đã được dùng ở [Phase 3](4x4-phase-3.md).
+
+**Căn cứ.** Dàn 4S4P, 9 × 2 = 18 MOSFET, 16 diode, 16 + 1 = 17 domino. Với 13,75 A dự phòng, R005 tỏa 13,75² × 0,005 ≈ 0,945 W. Chọn CRE2512-FZ-R005E-3 vì có bảng giảm công suất, thông số trôi nhiệt và hướng dẫn lấy tín hiệu riêng. Mẫu đầu dùng CSD18533KCS, VOM1271T, DMN2056U-7 và STPS10L60D theo ca mô phỏng Phase 1. Giữ nguồn USB, cách ly DC-DC và I²C. [Phép tính và lựa chọn bảo vệ](4x4-phase-2.md#đo-và-bảo-vệ) chưa đủ để phê duyệt F1 hay TVS.
+
+| Sự cố | Nguyên nhân | Xử lý và ảnh hưởng |
+|---|---|---|
+| ISS-2.1 · BOM cũ sai phiên bản | Schematic vẫn có 18 IRLB3034, 16 SB540, 9 trở 180 Ω, module INA226, hai socket 15 chân và nguồn 12 V | Dùng BOM Phase 2. Phase 5 thay các nhóm trên, bỏ J_BAT, F2, D_REV, PS1 và tụ nhánh cũ, gỡ NT1 và tách hai miền nguồn. Đổi hai kéo lên 4,7 kΩ thành bốn trở 2,2 kΩ, bổ sung đệm và Rg. |
+| ISS-2.2 · Cùng tên vỏ nhưng pad khác | Footprint cục bộ của VOM và footprint mặc định của R005, INA228 khác bản vẽ | Lưu kích thước đích bên dưới. Phase 5 sửa trên bản sao trong project, in 1:1 và đối chiếu chân trước khi nhân kênh. |
+| ISS-2.3 · Đế cầu chì sai dòng sản phẩm | Đế cũ ATO/ATC bước 10,16, ứng viên là MINI | Giữ FH, F15, F20 và TVS ngoài danh sách mua. Rà lỗ và rãnh theo bản vẽ FL1 đúng phiên bản, chờ P1-F. |
+| ISS-2.4 · Tản và domino chiếm nhiều diện tích | 16 tản nếu lắp riêng có diện tích chiếu bằng 16 × 32 × 14 = 7.168 mm² trước khoảng hở, tùy hướng lắp | Không lấy kích thước layout thử làm ràng buộc. Phase 6 kiểm lối dây và cách điện vít, tab, chân tản. Chờ thử nhiệt cụm. |
+
+### Bảng kiểm footprint Phase 2
+
+Đơn vị mm. Đã đọc schematic, `PV_Custom.pretty` và pad thư viện KiCad 10 cài trên máy. Số pad và lỗ ở cột KiCad là kích thước thư viện hoặc đề xuất được ghi rõ. Ø lỗ là đường kính hoàn thiện cần xác nhận với xưởng. SMD không khoan. Chiều cao ghi theo thân hoặc bản vẽ, cần cộng khoảng cách lắp. Chưa nhập hay tự vẽ footprint mới.
+
+| BOM và nguồn hãng | Bước chân, lỗ, pad và đối chiếu KiCad | Thứ tự chân, đường bao và chiều cao |
+|---|---|---|
+| U · [Vishay tr. 5](https://www.vishay.com/docs/83469/vom1271.pdf#page=5) | SOP-4 bước 2,54. Tâm hai hàng (7,40 + 5,10)/2 = 6,25, pad 1,15 × 0,90. **Sửa** `PV_Custom:SOP-4_VOM1271` đang 7,50 và 1,90 × 1,20. | 1 A, 2 K, 3 OUT−, 4 OUT+. Symbol nhúng đúng thứ tự. Chừa bao rộng 7,20 theo chân, dài 4,92, cao tới 2,32. Vẽ lại dấu 1 và courtyard theo pad mới. |
+| Q · [TI KCS0003B tr. 12–13](https://www.ti.com/lit/ds/symlink/csd18533kcs.pdf#page=13) | Bước 2,54. `TO-220-3_Vertical` lỗ 1,10 pad 1,905 × 2. Bản vẽ TI ví dụ lỗ 1,20 pad 1,70. Dùng lỗ 1,20 làm mốc và kiểm vành đồng Phase 4. | 1 G, 2 D và tab, 3 S. Rộng tối đa 10,36, hình bao cao 19,65. In hướng tab, cách ly tab khác nút. |
+| QB · [Diodes tr. 7](https://www.diodes.com/datasheet/download/DMN2056U.pdf#page=7) | `SOT-23` bước 0,95, pad 1,475 × 0,60. Hãng ghi C 2,0, X 0,8, X1 1,35, Y 0,9, Y1 2,9. Dựng theo hình hãng và kiểm hướng trục. | 1 G, 2 S, 3 D. Bao tối đa 3,00 × 2,55, cao 1,15. Đánh dấu chân 1. |
+| D, HS · [ST tr. 1 và 5–6](https://www.st.com/resource/en/datasheet/stps10l60.pdf), [Assmann](https://www.assmann-wsw.com/uploads/datasheets/ASS_0871_HS.pdf) | `TO-220-2_Vertical` bước 5,08 trong dải 4,95–5,15, lỗ 1,10 pad 2 × 2. Tiết diện cực đại 0,88 × 0,70 có đường chéo 1,12. Rà lỗ ≥ 1,20 và dung sai. | K/tab về cực dương, A về âm. Xác minh số chân nhìn từ mặt chữ trước khi gán. Thân rộng tới 10,4, dày 4,6. Dự trù bao tản 32 × 14, cao 25. Chờ chốt lỗ chân tản, vít, chiều cao lắp và khoảng cách điện. |
+| SH · [Bourns tr. 1–2](https://www.bourns.com/docs/product-datasheets/cre.pdf) | Nhóm R005–R009, A/B/L = 4,0/2,1/4,1. Hai pad 2,1 × 4,0, khe 4,1. **Thay** `R_2512_6332Metric` có pad 1,225 × 3,35, khe 4,70. | Quy ước 1 phía dàn, 2 phía F1. Lấy Kelvin riêng tại hai đầu. Thân tới 6,60 × 3,40, cao 1,10. Giữ chỗ đồng tản và cặp sense. |
+| INA · [TI tr. 3 và 46](https://www.ti.com/lit/ds/symlink/ina228.pdf#page=46) | `Sensor_Energy:INA228` gợi ý `TSSOP-10_3x3mm_P0.5mm`. Bước 0,50, pad 1,45 × 0,30 đúng, tâm hàng 4,30 so với DGS0010A 4,40. Tạo bản DGS theo TI. | 1–10 lần lượt A1, A0, ALERT, SDA, SCL, VS, GND, VBUS, IN−, IN+. Thân 3 × 3 danh nghĩa, cao 1,10 tối đa. Chừa chỗ hàn và dấu 1 phía A1. |
+| ISO · [TI ISO1640B](https://www.ti.com/lit/ds/symlink/iso1640.pdf), [D0008A](https://www.ti.com/lit/ml/msoi002k/msoi002k.pdf#page=2) | Bước 1,27. `SOIC-8_3.9x4.9mm_P1.27mm` pad 1,95 × 0,60 tâm hàng 4,95. Ưu tiên mẫu TI 1,55 × 0,60 tâm 5,40 để giữ khoảng cách bên trong. | 1–4 VCC1/SDA1/SCL1/GND1, 5–8 GND2/SCL2/SDA2/VCC2. Thân 3,91 × 4,90, cao tới 1,75. Đánh dấu miền USB, không đổ đồng nối qua ranh giới. |
+| PS · [Mornsun](https://www.mornsun.cn/public/uploads/pdf/B_S-1WR3.pdf?t=20260611), [bản vẽ tr. 4](https://hubtronics.in/docs/B0505S-1WR3.pdf#page=4) | SIP-4 bước 2,54 lỗ 1,00, đề xuất pad 1,70. Kiểm hình top view, bỏ footprint VRB. | 1 GND_USB, 2 Vin, 3 PV_MINUS, 4 V_RAW. 11,60 × 6,00 × 10,16 danh nghĩa. Đánh dấu 1, kiểm biên cách ly giữa 2 và 3. |
+| LDO · [Microchip tr. 11 và 25](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP1702-Data-Sheet-DS20002008.pdf#page=25) | `TO-92_Inline` bước 1,27 lỗ 0,75 pad 1,05 × 1,50. Kiểm dung sai chân và vành đồng trước duyệt. | 1 GND, 2 VIN, 3 VOUT. Ký hiệu mặt phẳng, bao thân tới 5,21 × 4,19, chiều dài thân tới 5,34. |
+| J · [Phoenix 1711725](https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-3-2-508-1711725) | `TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal` bước 5,08 lỗ 1,30 đúng hãng, pad 2,60. Chân vuông 0,90. Kiểm lỗ sau mạ. | 1 +, 2 − theo dự án. 10,16 × 11,2, cao lắp 18. In cực tính nhìn từ cạnh đấu, chừa tua vít và lối dây. |
+| MCU, HDR · [Espressif](esp32-s3-n16r8.md), [Sullins 10492](https://www.sullinscorp.com/drawings/78_P%28N%29PxCxxxLFBN-RC%2C_10492-H.pdf) | `PinSocket_1x22_P2.54mm_Vertical` lỗ 1,00 so với 1,02 ±0,05, pad 1,70. Bước 2,54, hai vị trí J3 cách J1 22,86 hoặc 25,40. | Dùng bảng J1/J3 của nhóm, chỉ lắp 2 thanh. Thanh dài 56,38, cao 8,50. Chừa USB-C, anten và nút ở cả hai vị trí. Chờ xác nhận chiều cao cả cụm. |
+| FH, F1 · [Littelfuse FL1](https://www.littelfuse.com/assetdocs/mini-fl1-datasheet?assetguid=86e3ab08-0473-4acb-98d6-4cf3dbe2f0fa) | **Loại** `Fuseholder_Blade_Auto_15A` bước 10,16 lỗ 1,80 pad 3,60. MINI FL1 hỗ trợ bước 7,62. Chờ bản vẽ đế để chốt rãnh, lỗ phụ và pad. | Hai đầu nối tiếp, chừa vùng rút cầu chì. Chưa duyệt chiều cao có cầu chì và courtyard. |
+| TVS · [Vishay tr. 5](https://www.vishay.com/docs/88301/15ke.pdf#page=5) | `D_DO-201AD_P15.24mm_Horizontal` bước 15,24 lỗ 1,60 pad 3,20. Chân Ø tới 1,07. Kiểm khoảng uốn. | K về dương, vạch K trên lụa. Thân dài tới 9,5, Ø 5,3 lớn hơn mốc 5,2 thư viện. Chờ duyệt mã và độ nâng khỏi bo. |
+| R, C, LED · [mã hàng trong CSV](4x4-bom-phase-2.csv) | Pad KiCad R0805 1,025 × 1,4, R1206 1,125 × 1,75, RL 2512 1,225 × 3,35. C0805 1 × 1,45, C1206 1,15 × 1,8. LED0805 0,975 × 1,4. | Điện trở và MLCC không cực, LED đánh dấu K. Đối chiếu chiều cao từng mã, khe hàn, lụa và courtyard sau khi chốt nguồn hàng. Không dùng pad RL cho SH. |
+
+**Thư viện cần bổ sung ở Phase 5.** Dùng `Sensor_Energy:INA228`, `Transistor_FET:DMN2056U`, các symbol Device và đầu nối chuẩn khi khớp chân. Tạo thư viện symbol cục bộ cho VOM, CSD18533KCS, STPS10L60D, ISO1640BDR, MCP1702 và Mornsun nếu không có bản đúng chân. Có thể lấy mẫu từ [SnapEDA](https://www.snapeda.com/) hoặc [Ultra Librarian](https://www.ultralibrarian.com/) qua impart GUI, đối chiếu lại với bản vẽ hãng. Lưu bản sửa trong `PV_Custom.pretty`. Không dùng bản Q5A cho KCS. Rà pin 1, hướng nhìn, pad, lỗ, mask, lụa, F.CrtYd, chiều cao và hình in 1:1 trước khi gán hàng loạt.
+
+**Tệp liên quan.** Thêm `4x4-phase-2.md`, `4x4-bom-phase-2.csv`. Cập nhật nhật ký, kế hoạch, kết luận Phase 1, mục bàn giao và task 05, 12. Không sửa schematic, PCB hoặc thư viện.
+
 ## Cập nhật 13/12/2026 — rà lại Phase 1
 
 **Đã chốt** dàn 4 × 4, ESP32-S3 N16R8 44 chân cấp trực tiếp từ USB 5 V của Suoer ST-S1230 và INA228 hàn trực tiếp với shunt ngoài R005 5 mΩ 3 W. Dùng TCT cố định làm mốc so sánh. Xem [kế hoạch hiện hành](4x4-plan.md). Giữ hai miền mass riêng. Còn chọn linh kiện cách ly khối đo, MOSFET, bảo vệ và thời gian quét.
@@ -86,7 +149,7 @@ Nhóm chưa mua linh kiện công suất. [So sánh linh kiện thử](4x4-linh-
 
 ## 1.1. Mục tiêu & Trạng thái Phase
 - **Mục tiêu:** Xây dựng nền tảng lý thuyết cho ma trận PV 4×4 (SP, TCT, BL, HC); tính toán toàn bộ thông số điện áp/dòng điện/công suất (tại $V_{oc\_max} = 8.55\text{ V}$/tấm và giả định $I_{sc} = 2.7\text{ A}$/tấm); tính toán chi tiết cảm biến **INA228 shunt R015 ($0.015\,\Omega$)**; đánh giá tương thích **bộ sạc PWM Suoer 30A (hệ 12V)**; kiểm tra sâu **nhiệt độ MOSFET theo $R_{DS(on)}(T_j)$**, **động học kích Gate với `VOM1271T`** và **rủi ro ghép tụ Miller**; tổng hợp tài liệu học thuật có thật.
-- **Trạng thái hiện tại** — Đang rà lại Phase 1 theo cập nhật 13/12. Chưa chuyển sang Phase 2.
+- **Trạng thái lịch sử** — Các giả định ban đầu dưới đây đã được cập nhật ở đầu nhật ký.
 
 ---
 

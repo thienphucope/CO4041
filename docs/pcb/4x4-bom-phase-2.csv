@@ -1,0 +1,35 @@
+ID,Vi_tri,Hang,Ma_dat,Mo_ta,Vo,Nhom,SL_mau,SL_bo,SL_tinh_gia,Tien,Don_gia,Nguon,Ghi_chu
+Q,QlcA/B,TI,CSD18533KCS,60 V logic-level,TO-220-3,BASE,2,18,18,USD,1.675,https://www.digikey.com/en/products/detail/texas-instruments/CSD18533KCS/3674877,Hai con chung source mỗi khóa
+U,U_Slc,Vishay,VOM1271T,Driver quang điện,SOP-4,BASE,1,9,10,USD,1.533,https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/VOM1271T/3588700,Dư 1 con và sửa footprint
+QB,QBlc,Diodes Inc,DMN2056U-7,Đệm LED,SOT-23,BASE,1,9,10,USD,0.238,https://www.digikey.com/en/products/detail/diodes-incorporated/DMN2056U-7/8275317,Dư 1 con
+RIF,R_Slc,Yageo,RC1206FR-07270RL,270 Ω 1% 0.25 W,1206,BASE,1,9,10,USD,0.054,https://www.digikey.com/en/products/detail/yageo/RC1206FR-07270RL/731681,Nối tiếp LED VOM
+RIN,RINlc,Yageo,RC0805FR-07470RL,470 Ω 1%,0805,BASE,1,9,10,USD,0.034,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07470RL/727976,Từ GPIO tới gate đệm
+RPD,RPDlc + RPU1..4,Yageo,RC0805FR-072K2L,2.2 kΩ 1%,0805,BASE,5,13,13,USD,0.034,https://www.digikey.com/en/products/detail/yageo/RC0805FR-072K2L/727676,9 kéo xuống gate đệm và 4 kéo lên I²C
+RG,RGlcA/B,Yageo,RC0805FR-07100RL,100 Ω 1%,0805,BASE,2,18,18,USD,0.10,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100RL/730490,Tính theo giá lẻ bảo thủ
+D,Drc,ST,STPS10L60D,Bypass 60 V,TO-220AC,BASE,1,16,16,USD,1.682,https://www.digikey.com/en/products/detail/stmicroelectronics/STPS10L60D/1039596,Thử 1 diode trước khi lắp cụm
+J,J_Prc + J_OUT,Phoenix Contact,1711725,MKDS 3/ 2-5.08,THT 2P,BASE,2,17,17,USD,1.487,https://www.digikey.com/en/products/detail/phoenix-contact/1711725/260395,16 cọc tấm và 1 cọc ra
+MCU,A1,Shop 997003090,26580877075 / 247991906170,ESP32-S3 N16R8 USB-C,2x22,BASE,1,1,1,VND,,https://shopee.vn/product/997003090/26580877075,Xác nhận đúng biến thể và báo giá
+HDR,J1 + J3,Sullins,PPTC221LFBN-RC,Socket cái 22 chân,THT 2.54,BASE,2,2,2,USD,1.36,https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC221LFBN-RC/810160,Chỉ lắp một vị trí J3
+INA,U_MEAS,TI,INA228AIDGSR,Đo phía PV+,DGS-10,BASE,1,1,1,USD,6.4026,https://www.lcsc.com/product-detail/Current-Sensing-Amplifiers_Texas-Instruments-INA228AIDGSR_C2887910.html,LCSC C2887910 kiểm tồn khi đặt
+SH,R_SHUNT,Bourns,CRE2512-FZ-R005E-3,5 mΩ 3 W 1% 50 ppm/K,2512 Kelvin,BASE,1,1,1,USD,0.73,https://www.digikey.com/en/products/detail/bourns-inc/CRE2512-FZ-R005E-3/4900061,Pad riêng cho R005
+ISO,U_ISO,TI,ISO1640BDR,I²C hai chiều,SOIC-8 D,BASE,1,1,1,VND,95000,https://jlc.com.vn/linh-kien/i2c-isolators/,Giá danh mục kiểm lại tồn
+PS,PS_ISO,Mornsun,B0505S-1WR3,5 V sang 5 V cách ly,SIP-4,BASE,1,1,1,VND,35340,https://www.linhkienx.com/san-pham/on-ap-xung-dc-dc-han-pcb,LK13441 xác minh hãng
+LDO,U_LDO,Microchip,MCP1702-3302E/TO,3.3 V PV,TO-92,BASE,1,1,1,USD,0.65,https://www.digikey.com/en/products/detail/microchip-technology/MCP1702-3302E-TO/1098463,Kiểm chân GND VIN VOUT
+RL,R_LOAD,Stackpole,RMCF2512FT180R,180 Ω 1% 1 W,2512,BASE,1,1,1,USD,0.25,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF2512FT180R/6265235,Tải tối thiểu V_RAW
+CB,C_INA + C_ISO1/2,Samsung,CL21B104KACNNNC,100 nF X7R 25 V,0805,BASE,3,3,3,USD,0.10,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B104KACNNNC/3889185,Một tụ sát từng cặp nguồn
+CI,C_PS_IN,Samsung,CL31B475KBHNNNE,4.7 µF X7R 50 V,1206,BASE,1,1,1,USD,0.37,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31B475KBHNNNE/3890875,Kiểm điện dung dưới áp DC
+CO,C_PS_OUT,Samsung,CL31B106KAHNFNE,10 µF X7R 25 V,1206,BASE,1,1,1,USD,0.25,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31B106KAHNFNE/3888758,Tồn kho khác nhau giữa các trang
+CL,C_LDO_IN/OUT,Samsung,CL31B225KAHNNNE,2.2 µF X7R 25 V,1206,BASE,2,2,2,USD,0.21,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31B225KAHNNNE/3889158,Kiểm còn ít nhất 1 µF hữu hiệu
+RF,R_F1/2,Yageo,RC0805JR-070RL,0 Ω,0805,BASE,2,2,2,USD,,https://www.digikey.com/en/products/detail/yageo/RC0805JR-070RL/728216,Cầu nối Kelvin để so với lọc RC
+CF,C_F1,Samsung,CL21B104KACNNNC,100 nF vi sai,0805,DNP,0,1,0,USD,,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B104KACNNNC/3889185,Chỉ thử cùng cặp 10 Ω
+RF10,R_F1/2,Yageo,RC0805FR-0710RL,10 Ω 1%,0805,ALT,0,2,0,USD,,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710RL/727534,Thay hai cầu 0 Ω nếu cần lọc
+RG0,RGlcA/B,Yageo,RC0805JR-070RL,0 Ω,0805,ALT,0,18,0,USD,,https://www.digikey.com/en/products/detail/yageo/RC0805JR-070RL/728216,So với 100 Ω trên mẫu
+CG1,CGSlcA/B,Samsung,CL21B102KBCNNNC,1 nF X7R 50 V,0805,DNP,0,18,0,USD,0.10,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B102KBCNNNC/3890511,Mặc định bỏ trống
+CG47,CGSlcA/B,Samsung,CL21B472KBANNNC,4.7 nF X7R 50 V,0805,ALT,0,18,0,USD,0.11,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B472KBANNNC/3886813,Cùng pad với CG1
+LED,LEDlc,Lite-On,LTST-C170KRKT,LED đỏ báo lệnh,0805,DNP,0,9,0,USD,,https://www.digikey.com/en/products/detail/liteon/LTST-C170KRKT/386779,Tùy lắp theo cặp với RLED
+RLED,RLEDlc,Yageo,RC0805FR-072K2L,2.2 kΩ 1%,0805,DNP,0,9,0,USD,0.10,https://www.digikey.com/en/products/detail/yageo/RC0805FR-072K2L/727676,Không mắc nối tiếp VOM
+HS,HSrc,Assmann,V5229W,Tản diode riêng,32x14x25,HOLD,1,16,0,USD,0.736,https://www.digikey.com/en/products/detail/assmann-wsw-components/V5229W/3511475,Kiểm chỗ lắp tab và vít
+FH,F1_H,Littelfuse,178.6764.0001,Đế MINI FL1 58 V DC,THT,HOLD,0,1,0,USD,,https://www.digikey.com/en/products/detail/littelfuse-commercial-vehicle-products/178-6764-0001/300179,Chờ bản vẽ và kiểm nhiệt
+F15,F1,Littelfuse,0997015.WXN,15 A 58 V DC,MINI 997,HOLD,0,1,0,USD,1.04,https://www.digikey.com/en/products/detail/littelfuse-inc/0997015-WXN/701060,Không đạt mốc dự phòng 13.75 A ở 60 °C
+F20,F1,Littelfuse,0997020.WXN,20 A 58 V DC,MINI 997,ALT,0,1,0,USD,1.04,https://www.digikey.com/en/products/detail/littelfuse-inc/0997020-WXN/701061,Chưa duyệt dòng sự cố và năng lượng
+TVS,D_TVS,Vishay,1.5KE47A-E3/54,TVS một chiều,Axial,HOLD,0,1,0,USD,1.48,https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1-5KE47A-E3-54/2407441,Chỉ sàng lọc trên bàn không duyệt bảo vệ Suoer

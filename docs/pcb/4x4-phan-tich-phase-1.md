@@ -174,4 +174,4 @@ disp([tc; z.V; 1.05*z.V])
 | Bảo vệ và nhiệt | Có dòng sự cố, đặc tuyến và khả năng cắt của bộ bảo vệ, áp đỉnh đã đo, nhiệt thực cả khi kẹt mã. |
 | So sánh công suất | Có chuẩn đồng thời, kết quả ở nhiều duty và số đo dòng riêng ở bình. Không duyệt sạc cả dàn chỉ từ mô phỏng. |
 
-Giữ các mục này mở trong [task 12](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md). Nhóm xem xét kết quả trước khi chuyển Phase 2. Chưa thay schematic, layout hay chốt đơn hàng.
+Nhóm đã yêu cầu làm [Phase 2](4x4-phase-2.md) và giữ các mục này mở trong [task 12, P1-A đến P1-G](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). Chưa thay schematic, layout hay chốt đơn hàng.
