@@ -4,11 +4,20 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 [Mục lục tài liệu, Q&A và ảnh thiết bị](../info/info.md) · [Cài MATLAB](../info/cai-dat-matlab.md) · [Dữ liệu đo tấm PV](../../panel-characteristics/README.md)
 
+## Phiên tiếp theo — Dựng 3D PCB rồi bàn lại linh kiện
+
+Mở [bo P6 trong project chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) bằng KiCad 10. Dùng [bản A3](../pcb/phase6/layout-review.pdf) và [BOM tương tác](../pcb/phase6/ibom-review.html) để đối chiếu vị trí.
+
+1. **Dựng hình 3D trước.** Bo có 115 tham chiếu STEP. Kiểm tra model nào tải được, bổ sung các cụm còn thiếu, ưu tiên ESP32-S3 và socket J3, MOSFET, diode và tản. Xuất góc nhìn toàn bo và góc nghiêng để thấy khoảng hở tản, cọc đấu dây, đầu USB và anten. Đánh dấu rõ model gần đúng và linh kiện HOLD hoặc DNP.
+2. **Cùng nhóm bàn lại linh kiện trên hình 3D.** Đối chiếu [BOM KiCad](../pcb/phase5/bom.csv) với [phương án Phase 2](../pcb/4x4-phase-2.md). Ưu tiên F1, TVS, tản V5229W, diode, MOSFET và driver, hai lựa chọn J3, nguồn cách ly và INA228. Với từng đề xuất, ghi lý do giữ hoặc đổi, giá, khả năng mua và ảnh hưởng đến footprint, layout hay phép thử. Thống nhất với nhóm trước khi đổi thiết kế.
+
+Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](../pcb/4x4-project-log.md). Bản P6 chỉ dùng để rà soát. Các mục [P1-A đến P1-G](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) vẫn mở.
+
 ## Handoff PCB 4 × 4 — 14/12/2026
 
-**[Phase 4 đã hoàn thành](done/13-pcb-4x4-phase-4.md).** Đã cập nhật [cấu hình dự án](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và [22 quy tắc KiCad](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) cho 2 oz. KiCad nhận đúng 108 net và phát hiện đủ 124 ca lỗi cố ý trên mỗi bo thử 2 oz và 1 oz. [Tính toán, giới hạn và cách chạy lại](../pcb/4x4-phase-4.md).
+**[Phase 5 đã hoàn thành](done/14-pcb-4x4-phase-5.md).** [Sơ đồ 10 trang](../pcb/phase5/schematic.pdf), [BOM](../pcb/phase5/bom.csv) và [bản in footprint 1:1](../pcb/phase5/footprints-1to1.pdf). ERC không có lỗi hay cảnh báo. KiCad khớp 108 net, 423 đầu nối, 508 pad điện. MATLAB đạt 512/512 mã từ netlist KiCad.
 
-**Bàn giao cho [Phase 5](undone/05-thiet-ke-pcb.md).** Schematic và layout cũ vẫn ở máy nhóm. Bộ quy tắc và kiểm thử chạy độc lập với các tệp này. Sau khi cập nhật schematic, cần so netlist KiCad với bảng đích và chạy lại DRC khi đã đi dây.
+**[Phase 6 đã hoàn tất layout](done/15-pcb-4x4-phase-6.md).** [Bản A3 1:1](../pcb/phase6/layout-review.pdf) · [BOM tương tác](../pcb/phase6/ibom-review.html) · [Quy trình thử](../pcb/phase6/kiem-thu.md). Bo 368 × 228 mm, 2 oz, DRC sạch, 0 kết nối bỏ ngỏ và 0 sai khác schematic–PCB. Chờ xác nhận cơ khí, bảo vệ và xưởng.
 
 [Bảy mục Phase 1 còn mở](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) gồm xác minh tấm, sạc, bình và thử phần cứng. Chưa duyệt đặt bo hoặc ghép dàn với XUPAI 20 Ah.
 
@@ -35,13 +44,13 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 | [Ứng suất](../pcb/4x4-stress.md) và [ca thử](../pcb/4x4-ca-thu.md) | Mốc trước dự phòng 5,5 A/khóa, 11 A/bus, 5,42 A/diode, 17,10 V trên khóa mở khi hở mạch. Mô hình linh kiện thử cho 16,12 V khi PWM dẫn. Các cực trị khác ca, chưa có xung hoặc SOA thực. |
 | [Gain 4 × 4](../../pvreconfig-sim/results/candidate_4x4_gain.csv) | Đường nóng một tấm, 13 V, trung bình đều 9 ca, chọn tốt nhất trong 512 mã so với TCT được 3,53–3,83%, che chéo 12,79–13,17%. Chưa trừ quét. Ước nhanh 6–8% trong task 11 dùng tập ca khác. Chưa đo gain trên dàn. |
 | [Linh kiện thử](../pcb/4x4-linh-kien-thu.md) | Chưa mua. Dự kiến một kênh 2 × CSD18533KCS đấu ngược chiều chung source + VOM1271T, thử STPS10L60D cho bypass. Còn kiểm chứng nhiệt, xung, SOA và khả năng mua đúng mã. |
-| KiCad cục bộ `PV_Reconfig_4x4/` và [task 05](undone/05-thiet-ke-pcb.md) | Schematic 27/11 còn DevKit 30 chân, INA226, nguồn 12 V cách ly và NT1 nối GND_ISO với PV_MINUS. Khi sửa phải tách net, loại đường nối mass ESP32 qua NT1. PCB chính gần trống. Layout thử ở `pcb/de-xuat-board-chung`, worktree `4041-pcb-de-xuat`, chưa merge. |
+| [KiCad chính](../pcb/4x4-phase-6.md) và [task 05](undone/05-thiet-ke-pcb.md) | Đã thay bản 27/11. Nhánh thử `pcb/de-xuat-board-chung` chưa gộp. Layout P6 ở project chính. |
 
 **Kết quả Phase 1.** Đã quét lại 353.280 điểm, đối chiếu ba CSV cũ và kiểm tra thêm [bảng nhiệt](../../pvreconfig-sim/results/candidate_4x4_heat.csv). Cả ba bộ kiểm thử MATLAB đạt. [Task 12](undone/12-pcb-4x4-ke-hoach-6-phase.md#tái-lập-mô-phỏng) ghi cách chạy lại. Dùng [tổng kết Phase 1](../pcb/4x4-phan-tich-phase-1.md) cho mô phỏng và [Phase 2](../pcb/4x4-phase-2.md) cho linh kiện mẫu.
 
 ## Lịch sử cập nhật
 
-**Cập nhật:** 14/12/2026 ([bàn giao Phase 4](done/13-pcb-4x4-phase-4.md), DRC và dự phòng đồng 1 oz) · 13/12/2026 ([Phase 2](done/11-pcb-4x4-phase-2.md) và [Phase 3 PCB 4 × 4](done/12-pcb-4x4-phase-3.md), còn kiểm chứng phần cứng Phase 1 ở task 12) · 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/cai-dat-matlab.md`](../info/cai-dat-matlab.md)
+**Cập nhật:** 14/12/2026 ([Phase 6](done/15-pcb-4x4-phase-6.md), layout và hồ sơ rà soát, [Phase 5](done/14-pcb-4x4-phase-5.md), schematic và đồng bộ PCB, [bàn giao Phase 4](done/13-pcb-4x4-phase-4.md), DRC và dự phòng đồng 1 oz) · 13/12/2026 ([Phase 2](done/11-pcb-4x4-phase-2.md) và [Phase 3 PCB 4 × 4](done/12-pcb-4x4-phase-3.md), còn kiểm chứng phần cứng Phase 1 ở task 12) · 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/cai-dat-matlab.md`](../info/cai-dat-matlab.md)
 
 **Quy ước:**
 - Mỗi task là một file Markdown. `done/` chứa việc đã xong, `undone/` chứa việc còn lại.
@@ -64,6 +73,8 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 | 11 | [PCB 4 × 4 Phase 2, kiến trúc và BOM](done/11-pcb-4x4-phase-2.md) | 13/12 · 34 dòng BOM, bảng kiểm footprint và phương án thử |
 | 12 | [PCB 4 × 4 Phase 3, pinout và netlist](done/12-pcb-4x4-phase-3.md) | 13/12 · 44 chân, 108 net, 512/512 mã đạt trên MATLAB |
 | 13 | [PCB 4 × 4 Phase 4, quy tắc thiết kế](done/13-pcb-4x4-phase-4.md) | 14/12 · 10 nhóm net, 22 quy tắc, đã kiểm 2 oz và 1 oz |
+| 14 | [PCB 4 × 4 Phase 5, schematic và đồng bộ](done/14-pcb-4x4-phase-5.md) | 14/12 · KiCad khớp 108 net, MATLAB 512/512 |
+| 15 | [PCB 4 × 4 Phase 6, layout và hồ sơ rà soát](done/15-pcb-4x4-phase-6.md) | 14/12 · DRC sạch sau đổ đồng, chưa thử phần cứng |
 
 ## Chưa làm — [`undone/`](undone/)
 
@@ -73,14 +84,14 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 | 02 | [Chạy đầy đủ mức 2 (ARR-05) và phân tích](undone/02-chay-muc-2-day-du.md) | Cao | — (MATLAB đã có) | Mô phỏng |
 | 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn dạng sóng PWM, tải USB và buổi đo tấm 1 | Đo lường |
 | 04 | [Chốt mẫu BL/HC; quyết định có làm DES trong GĐ1](undone/04-chot-bl-hc-va-des.md) | Trung bình | Hỏi giảng viên | Cả nhóm |
-| 05 | [Thiết kế PCB (M4); schematic 4 × 4 đã rà, còn lỗi cần sửa](undone/05-thiet-ke-pcb.md) | Cao | Phase 5–6, đối chiếu KiCad với BOM, netlist và quy tắc đã kiểm | PCB |
+| 05 | [Thiết kế PCB (M4), layout và kiểm thử 4 × 4](undone/05-thiet-ke-pcb.md) | Cao | Xác nhận cơ khí, xưởng, bảo vệ và nghiệm thu mẫu | PCB |
 | 06 | [Firmware ESP32 (M5)](undone/06-firmware-esp32.md) | Trung bình | PCB | Firmware |
 | 07 | [Thực nghiệm và đối chiếu mô phỏng (M6)](undone/07-thuc-nghiem.md) | Trung bình | PCB + firmware | Cả nhóm |
 | 08 | [Phần mô phỏng còn thiếu / mở rộng](undone/08-mo-phong-mo-rong.md) | Thấp – TB | Thông số, linh kiện | Mô phỏng |
 | 09 | [Dọn dẹp tài liệu và repo](undone/09-don-dep-tai-lieu-repo.md) | Trung bình | — | Biên tập |
 | 10 | [Đưa kết quả vào báo cáo](undone/10-bao-cao-ket-qua.md) | Trung bình | Kết quả MATLAB | Biên tập + mô phỏng |
 | 11 | [Phân hoá cấu hình 3 × 3 và 4 × 4 theo từng tập ca che](undone/11-phan-hoa-cau-hinh.md) | Cao | Số đo bóng và che từng cell, độ nhạy theo mức che, báo lại thầy | Mô phỏng |
-| 12 | [PCB 4 × 4 theo MATLAB, ESP32-S3 và INA228, kế hoạch 6 phase](undone/12-pcb-4x4-ke-hoach-6-phase.md) | Cao | Đã bàn giao Phase 2–4, còn đo thực Phase 1 và chờ xác nhận trước Phase 5 | PCB |
+| 12 | [PCB 4 × 4 theo MATLAB, ESP32-S3 và INA228, kế hoạch 6 phase](undone/12-pcb-4x4-ke-hoach-6-phase.md) | Cao | Đã bàn giao thiết kế Phase 2–6, còn P1-A đến P1-G và duyệt mẫu | PCB |
 
 ## Đường găng
 
@@ -88,7 +99,7 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 MATLAB ✓ ──> Simulink ✓ (done/10) ──> undone/02 mức 2 ──────┐
                                                              ├──> undone/10 báo cáo
 undone/03 thông số ──> chạy lại mọi mức ─────────────────────┘
-done/11–13 PCB → undone/12 + 05 PCB ──> undone/06 firmware ──> undone/07 thực nghiệm ──> undone/10
+done/11–15 PCB → undone/12 + 05 PCB ──> undone/06 firmware ──> undone/07 thực nghiệm ──> undone/10
 ```
 
 Dùng [ứng suất 9 khóa 4 × 4](../pcb/4x4-stress.md) và [BOM Phase 2](../pcb/4x4-phase-2.md) khi thử mẫu. [done/05](done/05-ung-suat-cong-tac.md) lưu kết quả cho 4 khóa của dàn 3 × 3.

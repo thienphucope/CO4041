@@ -1,14 +1,22 @@
-# PCB 4 × 4 — kế hoạch 6 phase và bàn giao Phase 2–4
+# PCB 4 × 4 — kế hoạch 6 phase và bàn giao Phase 2–6
 
 **Ưu tiên:** cao · **Phụ trách:** PCB · Nguồn: [`docs/pcb/4x4-plan.md`](../../pcb/4x4-plan.md) và [`docs/pcb/4x4-project-log.md`](../../pcb/4x4-project-log.md) (chuyển từ `kicad/` của repo `CO4041-pcb`, nhánh `pcb`, 13/12/2026). Việc rà schematic nằm ở [05](05-thiet-ke-pcb.md).
 
 **Project KiCad chính:** `PV_Reconfig_4x4/` trên máy nhóm (`PV_Reconfig_4x4.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, thư viện `libs/PV_Custom.pretty`). Mọi phase trong plan làm trên project này; log ghi lại những gì đã đưa vào đó.
 
+## Bàn giao Phase 6
+
+**14/12/2026.** [Layout và bộ tệp rà soát](../done/15-pcb-4x4-phase-6.md) đã qua DRC và đối chiếu schematic. Còn xác nhận xưởng 2 oz, tản, socket, anten, bảo vệ và [kiểm thử phần cứng](../../pcb/phase6/kiem-thu.md). Chưa duyệt đặt bo.
+
+## Bàn giao Phase 5
+
+**14/12/2026.** [Kết quả](../done/14-pcb-4x4-phase-5.md) và [cách kiểm lại](../../pcb/4x4-phase-5.md). Đã thay schematic, sửa thư viện, đồng bộ PCB và so đủ 512 mã. Giữ F1, D_TVS1 ở HOLD. Cần kiểm mẫu bằng [bản in 1:1](../../pcb/phase5/footprints-1to1.pdf).
+
 ## Bàn giao Phase 4
 
 **14/12/2026.** [Kết quả](../done/13-pcb-4x4-phase-4.md) và [tài liệu kỹ thuật](../../pcb/4x4-phase-4.md). Project chính đã có [10 nhóm net](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và [22 quy tắc](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) cho 2 oz. Đã thử 1 oz riêng. KiCad 10.0.6 nhận đúng 108 net và phát hiện 124/124 ca sai cho mỗi phương án.
 
-**Bước tiếp theo sau xác nhận là [Phase 5](05-thiet-ke-pcb.md).** Thay schematic cũ theo [BOM](../../pcb/4x4-bom-phase-2.csv), [bảng kiểm](../../pcb/4x4-project-log.md#bảng-kiểm-footprint-phase-2) và [netlist đích](../../pcb/phase3/netlist.csv). Rà tên PS_ISO, footprint MCP1702, INA228, VOM và R005 trước khi nhân kênh. Bo chính chưa có layout để nghiệm thu DRC.
+[Phase 5](05-thiet-ke-pcb.md) đã dùng BOM, bảng kiểm và netlist đích. Đã sửa điều kiện PS_ISO1 và kiểm lại cả hai cấu hình đồng.
 
 ## Bàn giao Phase 3
 
@@ -22,7 +30,7 @@ Ngày 13/12/2026, nhóm yêu cầu làm Phase 2 và ghi lại phần còn thiế
 
 ## Việc Phase 1 chuyển tiếp
 
-Đánh dấu từng mục khi có số đo, điều kiện thử và kết luận kèm đường dẫn. Các mục này vẫn mở sau Phase 2–4.
+Đánh dấu từng mục khi có số đo, điều kiện thử và kết luận kèm đường dẫn. Các mục này vẫn mở sau Phase 2–6.
 
 | Xong | Việc còn thiếu | Bằng chứng cần lưu và quyết định liên quan |
 |---|---|---|
@@ -46,7 +54,7 @@ Khi đủ điều kiện chạy cả dàn, chuyển [task 07](07-thuc-nghiem.md)
 4. [x] **ISS-1.16–1.18** — [Sàng lọc TVS, cầu chì, giới hạn sạc, Voc lạnh, nhiệt, đo PWM và chi phí](../../pcb/4x4-phan-tich-phase-1.md). Chưa duyệt TVS hay cầu chì cụ thể. Dòng sạc cho phép của SUPER-30 cần xác nhận với hãng hoặc tem đúng mẫu.
 5. [ ] Kiểm chứng phần cứng gồm [nguồn, mức logic và phục hồi khi mất nguồn](../../pcb/4x4-nguon-do.md#kiểm-chứng-trên-bàn), [đo khi PWM hoạt động](03-xac-nhan-thong-so.md#bước-2--xác-minh-khi-pwm-hoạt-động), hiệu chuẩn R005 và [thử một kênh hai chiều](../../pcb/4x4-ca-thu.md). Đề xuất S22 mã 297 → 313 và 108 → 124 ở 12,5 V, S21 mã 25 → 57 ở 14,3 V. Đây là điểm xác lập mô phỏng. Khi có dàn, thử sáng đều và che chéo so với TCT theo [task 07](07-thuc-nghiem.md).
 
-**Giới hạn phiên tiếp theo.** Theo [kế hoạch](../../pcb/4x4-plan.md), cập nhật log và xin xác nhận cuối mỗi phase. Ưu tiên linh kiện dễ hàn tay, mua được ở Việt Nam, PCB 2 lớp đồng 2 oz có phương án 1 oz, domino cho 32 dây. Giữ lựa chọn INA228 hàn trực tiếp. Chưa sửa schematic, layout hoặc lấy BOM lịch sử làm BOM đặt hàng.
+**Giới hạn phiên tiếp theo.** Theo [kế hoạch](../../pcb/4x4-plan.md), cập nhật log và xin xác nhận cuối mỗi phase. Ưu tiên linh kiện dễ hàn tay, mua được ở Việt Nam, PCB 2 lớp đồng 2 oz có phương án 1 oz, domino cho 32 dây. Giữ lựa chọn INA228 hàn trực tiếp. Đã sửa schematic. Chưa duyệt layout hoặc đặt hàng.
 
 ## Tái lập mô phỏng
 
@@ -73,7 +81,7 @@ Khi thay đầu vào, chạy `run_stress_4x4(); run_candidate_4x4();` trước k
 ## Tài liệu
 
 - **`4x4-plan.md`** quy định đầu vào, cách đo, quy ước MATLAB và đầu ra của sáu phase. Cập nhật log và chờ xác nhận sau từng phase.
-- **`4x4-project-log.md`** lưu tính toán Phase 1, đối chiếu footprint Phase 2, pinout Phase 3 và quy tắc PCB Phase 4. Dùng cập nhật đầu log khi có khác biệt với bản cũ.
+- **`4x4-project-log.md`** lưu tính toán Phase 1, đối chiếu footprint Phase 2, pinout Phase 3 và quy tắc PCB Phase 4 cùng kết quả đồng bộ Phase 5 và layout Phase 6. Dùng cập nhật đầu log khi có khác biệt với bản cũ.
 
 ## Trạng thái so với thực tế
 
@@ -81,10 +89,10 @@ Khi thay đầu vào, chạy `run_stress_4x4(); run_candidate_4x4();` trước k
 |---|---|---|
 | 1 Lý thuyết, tính toán | Đã tổng kết, còn nghiệm thu | [Kết quả và tiêu chí thử](../../pcb/4x4-phan-tich-phase-1.md). Chưa xác nhận thông số bình, sạc, xung, nhiệt, hiệu chuẩn và phép đo dưới PWM |
 | 2 Kiến trúc, BOM, bảng kiểm footprint | Đã ghi | [BOM thiết kế](../../pcb/4x4-bom-phase-2.csv) thay bảng lịch sử cho bước tiếp theo. Còn xác nhận mẫu, bảo vệ và cơ khí trước khi đặt. |
-| 3 Pinout ESP32, netlist | Đã ghi | [Pinout 44 chân và netlist thiết kế](../../pcb/4x4-phase-3.md) đạt kiểm thử phần mềm. [Schematic 30 chân](05-thiet-ke-pcb.md) còn phải thay ở Phase 5. |
-| 4 Design rules | Đã ghi | [Đã áp dụng 2 oz và kiểm 1 oz](../done/13-pcb-4x4-phase-4.md). Còn kiểm đường đồng và stackup thật ở Phase 6. |
-| 5 Schematic | Chưa ghi | Đã vẽ (25–27/11), rà 07/12, còn lỗi ([05](05-thiet-ke-pcb.md)) |
-| 6 Layout | Chưa ghi | `PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb` gần như trống (2 KB). Bản layout thử nằm ở nhánh đề xuất `pcb/de-xuat-board-chung` (worktree `4041-pcb-de-xuat`), chưa chốt, chưa merge về project chính |
+| 3 Pinout ESP32, netlist | Đã ghi | [Pinout 44 chân và netlist thiết kế](../../pcb/4x4-phase-3.md) đạt kiểm thử phần mềm. [Đã đối chiếu với schematic mới](05-thiet-ke-pcb.md). |
+| 4 Design rules | Đã ghi | [Đã áp dụng 2 oz và kiểm 1 oz](../done/13-pcb-4x4-phase-4.md). Chờ xưởng xác nhận stackup thực. |
+| 5 Schematic | Đã ghi | [Sơ đồ phân cấp](../../pcb/4x4-phase-5.md), ERC sạch, đối chiếu 508 pad điện, MATLAB đạt 512/512 |
+| 6 Layout | Đã ghi | [Bo 368 × 228 mm](../../pcb/4x4-phase-6.md), 0 vi phạm và 0 kết nối bỏ ngỏ sau fill. Chưa duyệt sản xuất. |
 
 ## So sánh lịch sử giữa log ban đầu và schematic 27/11
 
@@ -119,7 +127,7 @@ Hai bên giống nhau ở cấu trúc (9 công tắc, 16 diode bypass, VOM1271 c
 - [x] **Phase 3** — Đã lập pinout J1/J3 2 × 22, ánh xạ 9 khóa, I²C và netlist. Đã đối chiếu 512 mã với MATLAB.
 - [ ] **Đối chiếu phần cứng** — Xác nhận biến thể J3 22,86 hoặc 25,40 mm, chân nguồn, đường 5 V và trạng thái boot/reset. Kiểm từng khóa và bốn cấu hình mẫu trên bo.
 - [x] **Phase 4** — Đã tạo net class và .kicad_dru, tính sụt áp, tổn hao và via, kiểm hai phương án trên bo tạm.
-- [ ] **Phase 6, áp dụng quy tắc** — Khai báo stackup đúng xưởng. Đặt vùng ngoại lệ, kiểm chồng gate F.Cu và hồi source B.Cu, Kelvin, các đoạn gom dòng, cổ đồng sau fill và via.
-- [ ] **Phase 5** — Loại nhánh 12 V cấp ESP32, tách net GND_ISO, bỏ đường nối mass ESP32 với PV− qua NT1, cách ly nguồn và I²C khối đo, thay header cũ, sửa thư viện, đồng bộ schematic–PCB, chạy ERC và đối chiếu netlist với MATLAB.
-- [ ] **Phase 6** — Rà layout thử, đặc biệt gate S31–S33, vùng anten S3 và cặp Kelvin. Kiểm lại 44 cảnh báo chữ in và 99 cảnh báo đối chiếu schematic–PCB trước khi xuất Gerber.
+- [ ] **Xưởng và cơ khí** — Xác nhận stackup thành phẩm, vùng cổ đồng, mạ lỗ, anten, đầu cáp và bộ gá tản trước khi duyệt mẫu.
+- [x] **Phase 5** — Loại nhánh 12 V cấp ESP32, tách net GND_ISO, bỏ đường nối mass ESP32 với PV− qua NT1, cách ly nguồn và I²C khối đo, thay header cũ, sửa thư viện, đồng bộ schematic–PCB, chạy ERC và đối chiếu netlist với MATLAB.
+- [x] **Phase 6** — Đã rà bản thử, bố trí lại bo, đi 373 kết nối, kiểm gate, đường hồi, Kelvin, via và DRC. Đã xuất [bộ tệp rà soát](../../pcb/4x4-phase-6.md) và lập quy trình kiểm thử.
 - [ ] Xong thì gộp kết quả vào [05](05-thiet-ke-pcb.md), chuyển task này sang `done/`.

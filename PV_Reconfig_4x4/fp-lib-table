@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "PV_Custom")(type "KiCad")(uri "${KIPRJMOD}/libs/PV_Custom.pretty")(options "")(descr "PV 4x4 switches, sensing, isolated power, J3 and protection candidates"))
+)

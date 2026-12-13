@@ -90,5 +90,5 @@
   (constraint clearance (min 1mm)))
 
 (rule "Mornsun adjacent pads"
-  (condition "A.memberOfFootprint('PS_ISO') && B.memberOfFootprint('PS_ISO') && A.Type == 'Pad' && B.Type == 'Pad'")
+  (condition "A.memberOfFootprint('PS_ISO1') && B.memberOfFootprint('PS_ISO1') && A.Type == 'Pad' && B.Type == 'Pad'")
   (constraint clearance (min 0.8mm)))

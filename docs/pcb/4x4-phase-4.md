@@ -1,6 +1,6 @@
 # Phase 4 — Quy tắc PCB 4 × 4 và kiểm thử KiCad
 
-**13–14/12/2026 · KiCad 10.0.6.** Project chính dùng quy tắc **hai lớp, đồng 2 oz**. Đã cập nhật [net class trong project](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [custom rules](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Có thể xuất riêng phương án 1 oz. Hai tệp này quy định hình học đi dây. Board hiện chỉ có đường bao, chưa nhập linh kiện, đặt vùng ngoại lệ hay khai báo chiều dày đồng thực trong stackup. Cần xác nhận với xưởng trước khi phát hành.
+**13–14/12/2026 · KiCad 10.0.6.** Project chính dùng quy tắc **hai lớp, đồng 2 oz**. Đã cập nhật [net class trong project](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [custom rules](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Có thể xuất riêng phương án 1 oz. Hai tệp này quy định hình học đi dây. [Phase 6](4x4-phase-6.md) đã đi dây và đặt 70 µm mỗi lớp trong stackup. Cần xác nhận với xưởng trước khi phát hành.
 
 ## Dòng, sụt áp và nhiệt
 
@@ -42,7 +42,7 @@ Các mẫu tên nhận cả nhãn toàn cục và nhãn có đường dẫn shee
 
 ## Quy tắc đi dây và vùng ngoại lệ
 
-Theo [cơ chế custom rules của KiCad 10](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#custom_design_rules), net class gợi ý kích thước khi vẽ, tệp DRU áp giới hạn. Cách mép tối thiểu 0,50 mm, riêng PWR_* 1 mm. Khe đồng toàn bo ≥ 0,20 mm. Đồng USB cách miền khác 1 mm theo quy tắc dự án. Chỉ giữa hai pad của PS_ISO cho phép 0,80 mm vì bước 2,54 và pad Ø1,70 còn 0,84 mm. Nếu đổi reference phải cập nhật quy tắc tương ứng. Giữ vùng phân cách sạch cả hai lớp, kiểm đường rò bề mặt, vít và tản riêng. Các khoảng này chưa chứng nhận cách điện an toàn hoặc chịu môi trường ẩm.
+Theo [cơ chế custom rules của KiCad 10](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#custom_design_rules), net class gợi ý kích thước khi vẽ, tệp DRU áp giới hạn. Cách mép tối thiểu 0,50 mm, riêng PWR_* 1 mm. Khe đồng toàn bo ≥ 0,20 mm. Đồng USB cách miền khác 1 mm theo quy tắc dự án. Chỉ giữa hai pad của PS_ISO1 cho phép 0,80 mm vì bước 2,54 và pad Ø1,70 còn 0,84 mm. Nếu đổi reference phải cập nhật quy tắc tương ứng. Giữ vùng phân cách sạch cả hai lớp, kiểm đường rò bề mặt, vít và tản riêng. Các khoảng này chưa chứng nhận cách điện an toàn hoặc chịu môi trường ẩm.
 
 - **Gate.** DRV và G chỉ đi F.Cu, không via. Mỗi Rg sát gate tương ứng. Hai source công suất nối bằng đồng rộng trên B.Cu. Đường hồi từ source chung về VOM đi B.Cu ngay dưới đường kích. Tách chín vòng, giữ chỗ cho một via chuyển lên pad SMD VOM. Không dùng đường hồi tín hiệu làm cầu dẫn dòng chính.
 - **Kelvin.** Lấy hai đường riêng từ đầu shunt đến R_F1/R_F2 rồi vào INA228. Đi song hành trên F.Cu, không via, tránh dòng gate và đường chuyển mạch, không đổ đồng nối tắt điện trở lọc. SENSE_P/N rộng 0,20–0,30. Phần trước R_F thuộc net bus nên dùng vùng PV_TAP_K riêng. VBUS lấy ở phía dàn.
@@ -93,4 +93,4 @@ python -B docs/pcb/phase4/test_rules.py --cli 'D:/Programs/KiCad/10.0/bin/kicad-
 
 - [pv_rules.py](phase4/pv_rules.py) kiểm phân lớp và đối chiếu hai tệp đang dùng. Để xuất riêng cặp tệp 1 oz, chạy `python -B docs/pcb/phase4/pv_rules.py --export-1oz PV_1oz` với tên thư mục mới. Chỉ ghép cặp tệp này vào bản sao cùng phiên bản của project. Cần đặt stackup thực, đi lại đường, fill và chạy DRC. Script không tự chuyển bo chính.
 - [losses.py](phase4/losses.py) đối chiếu CSV. Chỉ dùng `--write` sau khi thay đầu vào. [test_rules.py](phase4/test_rules.py) tạo hai bo tạm, thử đoạn đúng và sai trên cả 108 net, tên phân cấp, ngoại lệ và tách miền. Các đoạn rời cố ý nên báo unconnected trên bo tạm nằm ngoài phép thử hình học.
-- **Kết quả KiCad 10.0.6.** Mỗi phương án bắt đủ 124 ca sai dự kiến, sinh 125 báo lỗi vì một cặp pad xuyên lỗ được kiểm trên cả hai lớp. Không có lỗi hình học ngoài dự kiến. DRC bo chính báo 0 lỗi và 0 kết nối thiếu trên đường bao trống. Chạy lại sau khi đồng bộ schematic và layout.
+- **Kết quả KiCad 10.0.6.** Mỗi phương án bắt đủ 124 ca sai dự kiến, sinh 125 báo lỗi vì một cặp pad xuyên lỗ được kiểm trên cả hai lớp. Không có lỗi hình học ngoài dự kiến. Sau Phase 5, 26 NC trên J1/J3 thuộc USB_CTRL, 108 net chức năng giữ nguyên nhóm. Bản tạm Phase 5 còn 373 kết nối chưa đi dây. Bản P6 còn 0.

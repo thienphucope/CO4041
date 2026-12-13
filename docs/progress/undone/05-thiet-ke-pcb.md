@@ -2,6 +2,15 @@
 
 **Ưu tiên:** cao (gia công là rủi ro tiến độ chính) · **Phụ trách:** PCB (Lê Thanh Phú) · Kế hoạch: tuần 3–5, làm song song với mô phỏng
 
+## Phiên tiếp theo
+
+- [ ] Dựng hình 3D từ [PCB P6](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb), lưu ảnh và danh sách model còn thiếu hoặc gần đúng.
+- [ ] Dùng hình 3D để cùng nhóm rà lại linh kiện theo [bàn giao ở đầu trang tiến độ](../README.md). Ghi các lựa chọn đã thống nhất và những mục còn chờ đo.
+
+## Bàn giao 14/12/2026
+
+[Phase 5](../../pcb/4x4-phase-5.md) đã thay schematic và đồng bộ bo. [Kết quả](../done/14-pcb-4x4-phase-5.md) thay cho nhận xét về bản 27/11. [Phase 6](../../pcb/4x4-phase-6.md) đã đi dây, đổ đồng và kiểm DRC trên bo 368 × 228 mm. [Bộ tệp rà soát](../done/15-pcb-4x4-phase-6.md) kèm [quy trình thử](../../pcb/phase6/kiem-thu.md). Chưa duyệt đặt bo.
+
 ## Phạm vi đã chốt ngày 13/12/2026
 
 Dùng dàn **4 × 4** với 9 khóa theo [quy ước MATLAB](../../pcb/4x4-plan.md#quy-ước-matlab), ESP32-S3 N16R8 44 chân cấp 5 V qua USB của Suoer ST-S1230 và IC INA228 hàn trực tiếp với shunt ngoài R005 5 mΩ 3 W. Theo dõi các bước sửa tại [task 12](12-pcb-4x4-ke-hoach-6-phase.md). Các số liệu và sơ đồ 3 × 3 dưới đây lưu lại để so sánh.
@@ -10,11 +19,11 @@ Dùng dàn **4 × 4** với 9 khóa theo [quy ước MATLAB](../../pcb/4x4-plan.
 
 **Phase 2** — Dùng [kiến trúc](../../pcb/4x4-phase-2.md), [BOM](../../pcb/4x4-bom-phase-2.csv) và [bảng kiểm footprint](../../pcb/4x4-project-log.md#bảng-kiểm-footprint-phase-2) khi sửa KiCad ở Phase 5. Các bảng rà schematic cũ bên dưới chỉ phản ánh phiên bản cũ.
 
-**Phase 3** — [Pinout và netlist mục tiêu](../../pcb/4x4-phase-3.md) đã đạt thử phần mềm 512/512. Ở Phase 5, đối chiếu netlist KiCad với [108 net](../../pcb/phase3/netlist.csv), kể cả chân 1–4 VOM, ba chân MOSFET, cặp Kelvin, nguồn USB và PV, I²C, cực diode và biến thể J3. Kết quả ERC của schematic 07/12 chỉ áp dụng cho bản cũ.
+**Phase 3** — [Pinout và netlist mục tiêu](../../pcb/4x4-phase-3.md) đã đạt thử phần mềm 512/512. Ở Phase 5, đã đối chiếu netlist KiCad với [108 net](../../pcb/phase3/netlist.csv), kể cả chân 1–4 VOM, ba chân MOSFET, cặp Kelvin, nguồn USB và PV, I²C, cực diode và biến thể J3. Kết quả ERC của schematic 07/12 chỉ áp dụng cho bản cũ.
 
-**Phase 4** — [Quy tắc KiCad đã áp dụng](../../pcb/4x4-phase-4.md). Khi sửa schematic, giữ tên net đích, kiểm reference PS_ISO hoặc đổi điều kiện tương ứng trong DRU. Thay TO-92_Inline bằng phương án chân rộng cho MCP1702 nếu tạo hình chân được. Rà vành đồng ≥ 0,26 mm, khe chân INA228 và vùng Kelvin.
+**Phase 4** — [Quy tắc KiCad đã áp dụng](../../pcb/4x4-phase-4.md). Đã đổi điều kiện DRU thành PS_ISO1 và dùng TO-92_Inline_Wide. Cần xác nhận tạo hình chân MCP1702. Rà vành đồng ≥ 0,26 mm, khe chân INA228 và vùng Kelvin.
 
-**Rà cuối Phase 1** — [Bảo vệ, nhiệt và chi phí](../../pcb/4x4-phan-tich-phase-1.md). Không giữ 1.5KE36A. Chưa chốt F1. Chừa không gian cho thử nhiệt đồng thời tám diode, kiểm cách điện các tab và cân nhắc kích thước tản trước layout.
+**Rà cuối Phase 1** — [Bảo vệ, nhiệt và chi phí](../../pcb/4x4-phan-tich-phase-1.md). Không giữ 1.5KE36A. Chưa chốt F1. Chừa không gian cho thử nhiệt đồng thời tám diode, kiểm cách điện các tab và kiểm vị trí V5229W trên mẫu, xác nhận xưởng, anten S3 và bảo vệ F1/TVS.
 
 ## Đầu vào cũ của dàn 3 × 3
 
@@ -82,7 +91,14 @@ Mở bằng KiCad 10.0.6 (MCP `kicad`). "4x4 PV Array Reconfiguration Matrix", A
 
 **Đánh giá sơ bộ ngày 07/12, cần rà lại theo plan mới.** SB540 (40 V/5 A, toả khoảng 1–1,2 W/con khi dẫn); IRLB3034 (40 V, khoảng 1,4–2 mΩ, dư nhiều nhưng không hại); VOM1271 + 180 Ω (LED khoảng 10 mA, ngõ ra khoảng 8,4 V đủ mở MOSFET; có sẵn mạch tắt nhanh nên không gắn điện trở G–S); shunt 5 mΩ (11 A cho 54 mV < 81,9 mV, toả 0,6 W, phân giải 0,5 mA; lọc 10 Ω + 100 nF đúng khuyến nghị); VRB1205YMD-6WR3 (vào 9–18 V, ra 5 V 1,2 A, cách ly 1500 V); F2, 1N5819, các tụ; GPIO không đụng chân strapping (0, 2, 5, 12, 15).
 
-### Việc cần làm với schematic
+### Kết quả sửa schematic ngày 14/12
+
+- [x] Thay diode, MOSFET, tầng đệm, socket S3 và khối đo. Bỏ nhánh 12 V, NT1 và 1.5KE36A. Giữ F1 và TVS chờ duyệt.
+- [x] Đưa symbol và footprint vào thư viện dự án, sửa VOM, annotation, đối chiếu từng chân và kiểm ERC.
+- [ ] Kiểm lắp thật, tản nhiệt, cách điện, tải USB, thử một kênh và đo PWM theo [P1-A đến P1-G](12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp).
+
+<details>
+<summary>Danh sách trước Phase 5, lưu để đối chiếu</summary>
 
 - [x] Chốt thiết kế 4 × 4 và quy ước MATLAB.
 - [ ] Thay SB540 bằng STPS10L60D trên mẫu. Kiểm hướng K/A, tản và cách điện từng tab theo [bảng kiểm](../../pcb/4x4-project-log.md#bảng-kiểm-footprint-phase-2).
@@ -94,4 +110,7 @@ Mở bằng KiCad 10.0.6 (MCP `kicad`). "4x4 PV Array Reconfiguration Matrix", A
 - [ ] Bỏ nhánh 12 V → PS1 cấp ESP32. Giữ F1 phía PV. Chừa chỗ cắm USB và kiểm tra sụt áp khi Wi-Fi phát. Tách net GND_ISO cũ, bỏ đường nối mass ESP32 với PV− qua NT1, kiểm tra nguồn, I²C và ALERT theo [phương án cách ly khối đo](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo).
 - [ ] Sửa footprint VOM1271 do sai khác với [bản vẽ hãng](../../pcb/4x4-plan.md#các-điểm-cần-sửa-ở-bản-thử).
 - [ ] Thay IRLB3034 và tầng kích cũ bằng [kênh thử Phase 2](../../pcb/4x4-phase-2.md#một-kênh-và-linh-kiện-công-suất). Đo theo P1-D trước khi chốt thời gian chờ.
+
+</details>
+
 - [ ] (Tuỳ chọn) Đo áp các nút N1_x, N2_x bằng ADC ngoài (ADS1115) để biết tấm nào bị che mà không cần quét thử cấu hình.

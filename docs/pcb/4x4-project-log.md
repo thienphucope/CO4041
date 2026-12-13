@@ -4,6 +4,58 @@
 
 ---
 
+## Phase 6 — Layout và kiểm tra ngày 14/12/2026
+
+**Mục tiêu và trạng thái.** Hoàn thành [PCB chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) theo yêu cầu chuyển Phase 6. Chọn đường bao 368 × 228 mm để bố trí 32 dây, 16 diode có tản rời và chín kênh theo MATLAB. Đã đi hết 373 kết nối. KiCad 10.0.6 báo ERC sạch, DRC sau đổ lại đồng có 0 vi phạm, 0 kết nối bỏ ngỏ và 0 sai khác schematic–PCB. MATLAB đạt 512/512. [Bộ tệp rà soát và cách kiểm lại](4x4-phase-6.md) đi kèm [phiếu thử](phase6/kiem-thu.md). Chưa có mẫu, chưa duyệt sản xuất. Chờ nhóm xác nhận.
+
+**Giả định và tính toán.** Hai lớp 70 µm, FR4 1,44 mm, hai lớp mask 10 µm, tổng 1,60 mm. Xét riêng dải 224 × 10 mm trên B.Cu, R nóng = 0,021 × 224 / (10 × 0,07) = 6,72 mΩ. Với 13,75 A, sụt 92,4 mV và tỏa 1,27 W nếu toàn dòng đi hết đoạn. Các cụm N2/N3 dùng 12 via, PV_ARRAY_PLUS dùng 20 via so với dự trù ceil(13,75 / 1,5) + 1 = 11 via cho toàn dòng. Cần xác nhận mạ lỗ, phân bố dòng và nhiệt. Phương án 1 oz cần đi lại.
+
+### Bảng kiểm footprint bổ sung Phase 6
+
+| Vị trí và nguồn | Đối chiếu với thư viện và bản vẽ | Còn xác minh |
+|---|---|---|
+| HS11–HS44 · [Assmann ASS 0871 HS rev05](https://www.assmann-wsw.com/uploads/datasheets/ASS_0871_HS.pdf) | [V5229W_HOLD](../../PV_Reconfig_4x4/libs/PV_Custom.pretty/V5229W_HOLD.kicad_mod), 32 × 14 mm, cao 25 mm. Hai neo 1/2 không phân cực, không gán net, bước 17,78 ±0,05 mm, lỗ hoàn thiện Ø1,80 ±0,05 mm theo hãng. Chọn pad Ø3 mm, vành 0,60 mm. F.Fab kín và lụa ba cạnh, kiểm hình bao bằng script do lắp chung diode. Bước 35 mm còn 3 mm. | Chốt dung sai xưởng, cách điện tab K, đệm, vít, lắp đủ 16 cụm và thử nhiệt P1-G. |
+| D11–D44 · [STPS10L60D, tr. 5–6](https://www.st.com/resource/en/datasheet/stps10l60.pdf#page=5) | Lỗ vít tản Ø3,2 mm cao 18,3 mm. Từ đáy thân diode đến trục vít tính L6 − L5 = 12,30–13,10 mm, cần nâng thân khoảng 5,20–6,00 mm khi tản ngồi sát PCB. Tạm đặt hàng neo cách hàng chân diode 5,1 mm gồm 3,1 mm dự kiến đến mặt tiếp xúc và 2 mm đến neo. | Kiểm vị trí tab, chiều dài chân hữu dụng và độ dày cách điện bằng mẫu. Nếu lệch phải sửa vị trí và xuất lại. |
+| H1–H8 | Footprint chuẩn KiCad MountingHole_3.2mm_M3, một lỗ NPTH Ø3,2 mm mỗi vị trí, không nối điện. | Kiểm đầu vít, trụ và khoảng hở với hộp. |
+
+| Sự cố | Nguyên nhân và xử lý | Ảnh hưởng |
+|---|---|---|
+| ISS-6.1 · Hết chỗ tản và dây | Bản 175 × 87 mm và vị trí tạm Phase 5 chưa đủ cho 16 tản. Giữ tám domino mỗi cạnh, giãn hàng khóa 48 mm, thêm lỗ neo và trụ. | Chốt kích thước hộp, giá, panel và lối dây trước khi làm mẫu. |
+| ISS-6.2 · Vòng gate | Bản thử dùng B.Cu cho một số gate. Đi S11 trước, lặp chín kênh trên F.Cu, tạo SRC riêng bên dưới. Dời via cạnh VOM để tăng khe cùng net với pad SMD từ 0,125 lên tối thiểu 0,325 mm toàn bo. | DRV phủ đủ 18,325 mm. Còn khoảng 1,55 mm sát lỗ gate ngoài hình chiếu SRC, kiểm Miller P1-D. |
+| ISS-6.3 · Biên anten | DevKit nằm trong bo để chừa chỗ cho đầu nối và cáp. Cấm đường, via và đồng đổ dưới anten hai lớp. | Xác nhận khoảng trống theo [Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#positioning-a-module-on-a-base-board) và thử RF trong vỏ. |
+| ISS-6.4 · Đối chiếu tự động | KiCad sắp lại thứ tự class và PCB có thêm 24 phần cơ khí. So class theo tên, giữ kiểm giá trị và ưu tiên. Kiểm riêng 210 footprint điện và danh sách neo, trụ. | Hai bo thử quy tắc bắt đủ 124 ca sai mỗi loại đồng. Kiểm riêng cả 84 vùng đồng vì có tên vùng lặp. |
+| ISS-6.5 · Kích thước job | Nét Edge.Cuts rộng 0,15 mm làm job ghi 368,15 × 228,15 mm. Đã kiểm tim Gerber khép kín 368 × 228 mm. | Ghi kích thước tim trong README kèm ZIP. Xưởng cần xác nhận trước khi duyệt. |
+
+**Tệp thay đổi.** PCB, footprint neo, [kiểm quy tắc](phase4/pv_rules.py), [kiểm schematic](phase5/check.py), [kiểm layout](phase6/verify.py), [DRC](phase6/drc.json), [PDF](phase6/layout-review.pdf), [iBOM](phase6/ibom-review.html), [ZIP](phase6/PV_4x4_P6-REVIEW-ONLY.zip), tài liệu Phase 4–6, kế hoạch và [tiến độ](../progress/README.md). Giữ mở [P1-A đến P1-G](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp), F1 và D_TVS1.
+
+## Phase 5 — Schematic và đồng bộ ngày 14/12/2026
+
+**Mục tiêu và kết quả.** Thay [schematic](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_sch) và đồng bộ [PCB](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) theo yêu cầu chuyển Phase 5. Đã kiểm [sơ đồ phân cấp](phase5/schematic.pdf), [BOM](phase5/bom.csv), 108 net, 423 đầu nối và 512/512 mã với MATLAB R2026b. 423 + 27 NC + 36 TP + 22 pad J3 bổ sung = 508 pad điện. KiCad 10.0.6 báo ERC sạch, không sai khác schematic–PCB, không vi phạm hình học và còn 373 kết nối chưa đi dây. [Chi tiết và cách kiểm lại](4x4-phase-5.md).
+
+| Sự cố | Nguyên nhân và xử lý | Kiểm lại |
+|---|---|---|
+| ISS-5.1 · Tên trùng | Chuyển chữ A/B lên trước số làm QB của MOSFET bên phải trùng đệm. Dùng QMA/QMB cho cặp công suất, QB cho đệm. | XML có đủ 210 reference duy nhất, so từng đường dẫn UUID với PCB. |
+| ISS-5.2 · Cảnh báo GND2 | U_ISO1 có GND1 về GND_USB và GND2 về PV_MINUS. ERC suy luận theo tên mass. Ghi chân 5 là 0V2, giữ kiểu power input và chú thích GND2 ngay bên dưới. | Đối chiếu U_ISO1.4 và .5 với hai net độc lập, giữ nguyên mức kiểm ERC. |
+| ISS-5.3 · Đảo số chân kéo xuống | Hai đầu điện trở RPD trong bản đầu bị ngược so với bảng dù ERC đạt. Sửa cả chín sheet. | [Script](phase5/check.py) kiểm RPD.1 ở BUF, RPD.2 về GND_USB qua XML và PCB. |
+| ISS-5.4 · Khe 0,84 mm ở socket | NC của J1/J3 rơi vào Default, bị coi là khác miền USB. Xếp riêng 26 net NC của J1/J3 vào USB_CTRL. Sửa ngoại lệ Mornsun theo reference PS_ISO1. | Khe giữa USB và PV vẫn là 1 mm. Thử lại [quy tắc](phase4/test_rules.py) cho cả hai độ dày. |
+| ISS-5.5 · Đế MINI | [Tờ FL1 hiện hành](https://www.littelfuse.com/assetdocs/mini-fl1-datasheet?assetguid=86e3ab08-0473-4acb-98d6-4cf3dbe2f0fa) ghi tương thích bước 7,62 mm. [Hình khoan 178.6764.0001 trang 87](https://docs.rs-online.com/df0f/0900766b8128f8a2.pdf) vẽ tâm 8 mm. | Dùng hình khoan cho bản thử. Bản vẽ cũ ghi 125 V, không suy ra định mức DC. Kiểm phiên bản, lắp thực và P1-F trước khi duyệt. |
+
+### Kích thước đã áp dụng
+
+Đơn vị mm. Bổ sung cho [bảng Phase 2](#bảng-kiểm-footprint-phase-2) về mã vỏ, thứ tự chân và chiều cao. [Thư viện dự án](../../PV_Reconfig_4x4/libs/PV_Custom.pretty/) có F.Fab, F.CrtYd và dấu hướng. Kiểm lại mask, dung sai lỗ sau mạ, chiều cao lắp và tản khi có mẫu. [Bản in 1:1](phase5/footprints-1to1.pdf) dùng cho đối chiếu cơ khí.
+
+| Vị trí | Hình học Phase 5 và căn cứ |
+|---|---|
+| U_S | [Vishay trang 5](https://www.vishay.com/docs/83469/vom1271.pdf#page=5). Bước 2,54, tâm hàng 6,25, pad 1,15 × 0,90. Chân 1 ở góc trên trái. |
+| QMA/B, D | [TI KCS0003B](https://www.ti.com/lit/ds/symlink/csd18533kcs.pdf#page=13). Bước 2,54, lỗ 1,20, pad 1,80 cho vành (1,8 − 1,2)/2 = 0,30. [ST TO-220AC](https://www.st.com/resource/en/datasheet/stps10l60.pdf#page=5) bước 5,08, lỗ 1,30, pad 2,10. Tab Q nối D, tab diode nối K. Đường bao chưa gồm tản. |
+| QB | [Diodes trang 7](https://www.diodes.com/datasheet/download/DMN2056U.pdf#page=7). Xoay hình pad, tâm hàng cách 2,00, bước 1–2 là 1,90, pad 0,90 × 0,80. |
+| U_MEAS1, U_ISO1 | [TI DGS0010A](https://www.ti.com/lit/ds/symlink/ina228.pdf#page=46) bước 0,50, tâm 4,40, pad 1,45 × 0,30. [TI D0008A](https://www.ti.com/lit/ml/msoi002k/msoi002k.pdf#page=2) bước 1,27, tâm 5,40, pad 1,55 × 0,60. |
+| PS_ISO1, U_LDO1 | [Mornsun trang 6](https://www.mornsun.cn/public/uploads/pdf/B_S-1WR3.pdf?t=20260611#page=6) lỗ 1,00, pad 1,70, tâm hàng cách mép trước 0,90. [MCP1702 trang 1](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP1702-Data-Sheet-DS20002008.pdf) theo GND/VIN/VOUT nhìn mặt chữ, dùng TO-92_Inline_Wide bước 2,54, lỗ 0,80, pad 1,50. Kiểm tạo hình chân. |
+| R_SHUNT1, J1/J3 | [Bourns CRE R005](https://www.bourns.com/docs/product-datasheets/cre.pdf#page=2) hai pad 2,10 × 4,00, khe 4,10. [Socket](esp32-s3-n16r8.md) bước 2,54, lỗ 1,00, pad 1,70. Hai lựa chọn J3 cùng số pad. |
+| F1, D_TVS1 | FL1 giữ hai lỗ 1,50, pad 3,00 cách 8,00, chốt Ø2,70 lệch 0,80 so với trục chân. [Vishay DO-201AD](https://www.vishay.com/docs/88301/15ke.pdf#page=5) bước 15,24, lỗ 1,60, pad 3,20, thân 9,50 × 5,30. Cả hai đang HOLD. |
+
+**Bàn giao.** Đã thêm [thư viện symbol](../../PV_Reconfig_4x4/libs/PV_Custom.kicad_sym), sym-lib-table, footprint, S11–S33, điểm đo, vùng INA_FINE, cập nhật project, DRU, mã Phase 4–5, kế hoạch và tiến độ. Giữ các footprint lịch sử không dùng. Chưa lắp thử, chưa nghiệm thu P1-A đến P1-G. Chờ xác nhận trước Phase 6.
+
 ## Phase 4 — Quy tắc thiết kế PCB ngày 13–14/12/2026
 
 **Mục tiêu và kết quả.** Phân [108 net Phase 3](phase3/netlist.csv) vào 10 nhóm, cập nhật [project chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [22 quy tắc](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Chọn 2 oz làm phương án chính. Với ρ = 0,021 Ω·mm²/m, bus 100 mm rộng 10 mm dày 70 µm có R = 3 mΩ, sụt 41,25 mV và tỏa 0,567 W ở 13,75 A. Đồng 35 µm tăng rộng lên 20 mm để giữ tiết diện. [Phép tính, via và ngoại lệ](4x4-phase-4.md) dùng giả định để kiểm hình học. Chưa nghiệm thu nhiệt thực.

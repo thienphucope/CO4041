@@ -22,7 +22,8 @@ GROUPS = {
     "PV_I2C": (.25, .2, .2, ("SCL_PV", "SDA_PV")),
     "USB_POWER": (.8, .5, .25, ("5V_USB", "3V3_USB", "GND_USB")),
     "USB_I2C": (.25, .2, .2, ("SCL_USB", "SDA_USB")),
-    "USB_CTRL": (.25, .2, .2, ("CMD_S*", "IF_*", "LED_A_*", "SINK_*", "BUF_*")),
+    "USB_CTRL": (.25, .2, .2, ("CMD_S*", "IF_*", "LED_A_*", "SINK_*", "BUF_*",
+                              "unconnected-(J1-*", "unconnected-(J3-*")),
 }
 
 
@@ -113,7 +114,7 @@ def profile(oz):
          "(A.NetClass == 'USB_*' && B.NetClass != 'USB_*') || (B.NetClass == 'USB_*' && A.NetClass != 'USB_*')",
          "clearance (min 1mm)")
     rule("Mornsun adjacent pads",
-         "A.memberOfFootprint('PS_ISO') && B.memberOfFootprint('PS_ISO') && A.Type == 'Pad' && B.Type == 'Pad'",
+         "A.memberOfFootprint('PS_ISO1') && B.memberOfFootprint('PS_ISO1') && A.Type == 'Pad' && B.Type == 'Pad'",
          "clearance (min 0.8mm)")
     return project, "\n".join(lines)+"\n"
 
@@ -130,7 +131,11 @@ def main():
     args = parser.parse_args()
     print(dict(Counter(mapping().values())))
     project, dru = profile(2)
-    if json.loads(PRO.read_text(encoding="utf-8")) != project or DRU.read_text(encoding="utf-8") != dru:
+    active = json.loads(PRO.read_text(encoding="utf-8"))
+    # PCB Editor reorders the classes by name on save. Priority is an explicit field.
+    for candidate in (active, project):
+        candidate["net_settings"]["classes"].sort(key=lambda row: row["name"])
+    if active != project or DRU.read_text(encoding="utf-8") != dru:
         raise SystemExit("Active .kicad_pro or .kicad_dru differs from the 2 oz profile")
     if args.export_1oz:
         args.export_1oz.mkdir()

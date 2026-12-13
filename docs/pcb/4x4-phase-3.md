@@ -1,6 +1,6 @@
 # Phase 3 — Pinout ESP32-S3 và netlist dàn 4 × 4
 
-**13/12/2026 · Bản thiết kế đã đối chiếu bằng phần mềm.** Dùng cùng [kiến trúc và BOM Phase 2](4x4-phase-2.md). [Bảng chân](phase3/pinout.csv), [ánh xạ khóa](phase3/switches.csv), [netlist mục tiêu](phase3/netlist.csv) và [512 mã](phase3/states.csv) là đầu vào cho thiết kế PCB và kiểm thử firmware. Schematic hiện tại vẫn dùng DevKit 30 chân và INA226. Kiểm lại sau khi sửa KiCad ở Phase 5.
+**13/12/2026 · Bản thiết kế đã đối chiếu bằng phần mềm.** Dùng cùng [kiến trúc và BOM Phase 2](4x4-phase-2.md). [Bảng chân](phase3/pinout.csv), [ánh xạ khóa](phase3/switches.csv), [netlist mục tiêu](phase3/netlist.csv) và [512 mã](phase3/states.csv) là đầu vào cho thiết kế PCB và kiểm thử firmware. [Phase 5](4x4-phase-5.md) đã đối chiếu netlist từ KiCad với các bảng này.
 
 ## Sơ đồ khối
 
@@ -94,7 +94,7 @@ Firmware lưu s bằng số nguyên ít nhất 9 bit, chỉ nhận 0–511. Tra 
 
 ## Netlist và kiểm thử
 
-- [netlist.csv](phase3/netlist.csv) có mỗi net một dòng, cột pins liệt kê các đầu nối cùng net. Dấu chấm phân cách tên linh kiện với chân. 26 chân socket NC và U_MEAS.3 không xuất hiện. Diode bypass dùng K/A chờ chốt hướng chân vỏ ST. F1 là một vị trí logic, D_TVS là vị trí đang xét. Không suy ra mã bảo vệ đã duyệt.
+- [netlist.csv](phase3/netlist.csv) có mỗi net một dòng, cột pins liệt kê các đầu nối cùng net. Dấu chấm phân cách tên linh kiện với chân. 26 chân socket NC và U_MEAS.3 không xuất hiện. Diode bypass dùng K/A tương ứng chân 1/2 vỏ ST đã kiểm ở Phase 5. F1 là một vị trí logic, D_TVS là vị trí đang xét. Không suy ra mã bảo vệ đã duyệt.
 - Bảng gồm cả pad DNP. Các tùy chọn thay thế dùng chung vị trí. A1 cắm qua J1/J3, tản và đế không tạo thêm nhánh điện. Xem [tình trạng từng mã](4x4-bom-phase-2.csv). Khi nhân bản J3 ở Phase 5, quy đổi các vị trí cơ khí về một socket logic để so sánh.
 - [generate.py](phase3/generate.py) kiểm số lượng với BOM, tạo dữ liệu từ khai báo chân và kênh. Mặc định chỉ đối chiếu bốn CSV. Chỉ dùng `--write` để cập nhật chúng sau khi sửa thiết kế. Từ thư mục gốc chạy hai lệnh sau.
 

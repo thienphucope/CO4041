@@ -507,42 +507,6 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.6,
-        "name": "PWR_BUS",
-        "pcb_color": "rgb(220, 38, 38)",
-        "priority": 1,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 10,
-        "tuning_profile": "",
-        "via_diameter": 1.1,
-        "via_drill": 0.5
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.5,
-        "name": "PWR_BRANCH",
-        "pcb_color": "rgb(0, 128, 255)",
-        "priority": 2,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 4,
-        "tuning_profile": "",
-        "via_diameter": 1.1,
-        "via_drill": 0.5
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.5,
-        "name": "PWR_SWITCH",
-        "pcb_color": "rgb(255, 165, 0)",
-        "priority": 3,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 4,
-        "tuning_profile": "",
-        "via_diameter": 1.1,
-        "via_drill": 0.5
-      },
-      {
-        "bus_width": 12,
         "clearance": 0.25,
         "name": "GATE",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
@@ -591,12 +555,48 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.25,
-        "name": "USB_POWER",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 8,
+        "clearance": 0.5,
+        "name": "PWR_BRANCH",
+        "pcb_color": "rgb(0, 128, 255)",
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.8,
+        "track_width": 4.0,
+        "tuning_profile": "",
+        "via_diameter": 1.1,
+        "via_drill": 0.5
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.6,
+        "name": "PWR_BUS",
+        "pcb_color": "rgb(220, 38, 38)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 10.0,
+        "tuning_profile": "",
+        "via_diameter": 1.1,
+        "via_drill": 0.5
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.5,
+        "name": "PWR_SWITCH",
+        "pcb_color": "rgb(255, 165, 0)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 4.0,
+        "tuning_profile": "",
+        "via_diameter": 1.1,
+        "via_drill": 0.5
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "name": "USB_CTRL",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 10,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.25,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.4
@@ -615,12 +615,12 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "name": "USB_CTRL",
+        "clearance": 0.25,
+        "name": "USB_POWER",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
+        "priority": 8,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.25,
+        "track_width": 0.8,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.4
@@ -839,6 +839,22 @@
       {
         "netclass": "USB_CTRL",
         "pattern": "*/BUF_*"
+      },
+      {
+        "netclass": "USB_CTRL",
+        "pattern": "unconnected-(J1-*"
+      },
+      {
+        "netclass": "USB_CTRL",
+        "pattern": "*/unconnected-(J1-*"
+      },
+      {
+        "netclass": "USB_CTRL",
+        "pattern": "unconnected-(J3-*"
+      },
+      {
+        "netclass": "USB_CTRL",
+        "pattern": "*/unconnected-(J3-*"
       }
     ]
   },

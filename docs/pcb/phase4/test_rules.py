@@ -80,7 +80,7 @@ def fixture(oz):
     for x, w in ((170, 5/oz), (200, 5/oz-.01)):
         track("PV_ARRAY_PLUS", x, 350, w)
         area(f"PV_FEED_{x}", x, 350, margin=5)
-    for ref, x in (("PS_ISO",410), ("PS_OTHER",440)):
+    for ref, x in (("PS_ISO1",410), ("PS_OTHER",440)):
         body.append(f'(footprint "Test:SIP" (layer "F.Cu") (at {x} 325)'
                     f' (property "Reference" "{ref}" (at 0 -2) (layer "F.SilkS"))'
                     ' (pad "2" thru_hole circle (at 0 0) (size 1.7 1.7) (drill 1)'
