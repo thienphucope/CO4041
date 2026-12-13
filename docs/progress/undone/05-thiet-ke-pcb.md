@@ -104,7 +104,7 @@ Mở bằng KiCad 10.0.6 (MCP `kicad`). "4x4 PV Array Reconfiguration Matrix", A
 - [ ] Thay SB540 bằng STPS10L60D trên mẫu. Kiểm hướng K/A, tản và cách điện từng tab theo [bảng kiểm](../../pcb/4x4-project-log.md#bảng-kiểm-footprint-phase-2).
 - [ ] Thay hai header 15 chân bằng hai hàng 22 chân theo [mẫu ESP32-S3 N16R8 nhóm chọn trên Shopee](../../pcb/esp32-s3-n16r8.md). Kiểm tra phương án J3 lắp ở 22,86 hoặc 25,40 mm. Đối chiếu nhãn với [bảng GPIO Phase 3](../../pcb/phase3/pinout.csv) trước khi cấp điện.
 - [ ] Loại 1.5KE36A. Chưa gán mã TVS hay cầu chì khi chưa đủ bằng chứng P1-A/F. Giữ vị trí logic như [Phase 2](../../pcb/4x4-phase-2.md#đo-và-bảo-vệ).
-- [ ] Thay module INA226 bằng IC INA228 hàn trực tiếp, shunt R005 3 W và đường đo Kelvin. Tham khảo nhánh `pcb/de-xuat-board-chung`.
+- [ ] Thay module INA226 bằng IC INA228 hàn trực tiếp, shunt R005 3 W và đường đo Kelvin.
 - [ ] **Thư viện:** `libs/` chỉ có `PV_Custom.pretty`, không có file symbol `PV_Lib` (symbol chỉ nằm nhúng trong schematic) và không có `sym-lib-table`. Footprint `TerminalBlock:TerminalBlock_bornier-2_P5.08mm` không còn trong KiCad 10, đổi loại khác. Đây là nguồn chính của 106 cảnh báo ERC.
 - [ ] **Đánh số:** `kicad-cli` báo lỗi annotation, có thể do tên `Q11A`/`Q11B` (KiCad hiểu là unit A/B). Đánh số lại trước khi làm PCB. Lưu bảng đối chiếu tên logic → reference và so từng chân với [netlist Phase 3](../../pcb/phase3/netlist.csv).
 - [ ] Bỏ nhánh 12 V → PS1 cấp ESP32. Giữ F1 phía PV. Chừa chỗ cắm USB và kiểm tra sụt áp khi Wi-Fi phát. Tách net GND_ISO cũ, bỏ đường nối mass ESP32 với PV− qua NT1, kiểm tra nguồn, I²C và ALERT theo [phương án cách ly khối đo](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo).

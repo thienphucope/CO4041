@@ -44,7 +44,7 @@ Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](.
 | [Ứng suất](../pcb/4x4-stress.md) và [ca thử](../pcb/4x4-ca-thu.md) | Mốc trước dự phòng 5,5 A/khóa, 11 A/bus, 5,42 A/diode, 17,10 V trên khóa mở khi hở mạch. Mô hình linh kiện thử cho 16,12 V khi PWM dẫn. Các cực trị khác ca, chưa có xung hoặc SOA thực. |
 | [Gain 4 × 4](../../pvreconfig-sim/results/candidate_4x4_gain.csv) | Đường nóng một tấm, 13 V, trung bình đều 9 ca, chọn tốt nhất trong 512 mã so với TCT được 3,53–3,83%, che chéo 12,79–13,17%. Chưa trừ quét. Ước nhanh 6–8% trong task 11 dùng tập ca khác. Chưa đo gain trên dàn. |
 | [Linh kiện thử](../pcb/4x4-linh-kien-thu.md) | Chưa mua. Dự kiến một kênh 2 × CSD18533KCS đấu ngược chiều chung source + VOM1271T, thử STPS10L60D cho bypass. Còn kiểm chứng nhiệt, xung, SOA và khả năng mua đúng mã. |
-| [KiCad chính](../pcb/4x4-phase-6.md) và [task 05](undone/05-thiet-ke-pcb.md) | Đã thay bản 27/11. Nhánh thử `pcb/de-xuat-board-chung` chưa gộp. Layout P6 ở project chính. |
+| [KiCad chính](../pcb/4x4-phase-6.md) và [task 05](undone/05-thiet-ke-pcb.md) | Đã thay bản 27/11. Layout P6 ở project chính. |
 
 **Kết quả Phase 1.** Đã quét lại 353.280 điểm, đối chiếu ba CSV cũ và kiểm tra thêm [bảng nhiệt](../../pvreconfig-sim/results/candidate_4x4_heat.csv). Cả ba bộ kiểm thử MATLAB đạt. [Task 12](undone/12-pcb-4x4-ke-hoach-6-phase.md#tái-lập-mô-phỏng) ghi cách chạy lại. Dùng [tổng kết Phase 1](../pcb/4x4-phan-tich-phase-1.md) cho mô phỏng và [Phase 2](../pcb/4x4-phase-2.md) cho linh kiện mẫu.
 
