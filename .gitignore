@@ -34,3 +34,11 @@ pvreconfig-sim/models/
 
 # Bảng công suất mức 2 lưu đệm (arr05_table dựng lại được)
 pvreconfig-sim/results/cache/
+
+# KiCad: file khoá khi đang mở, cài đặt hiển thị cục bộ, bản sao lưu của KiCad MCP
+~*.lck
+*.kicad_prl
+.mcp-backups/
+
+# Python cache
+__pycache__/
