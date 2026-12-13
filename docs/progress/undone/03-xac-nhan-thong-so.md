@@ -240,12 +240,12 @@ Cả hai cho Pmax 7,5–7,6 W ở khoảng 5,2 V, 1,45 A. **Lúc nắng mạnh h
 
 - [x] Kiểu bộ sạc: **PWM**; ngưỡng sạc B01 axit-chì 14,3 V, B02 Li-ion 12,7 V, B03 LiFePO4 14,6 V (29/10/2026).
 - [x] Thông số ST-S1230 theo trang bán hàng (lịch sử ngày 29/10/2026, đã bổ sung catalogue ở đầu task): 12/24 V tự nhận, **30 A**, **áp PV tối đa 50 V** (dàn 3 × 3 V_oc ≈ 21,6 V theo nhãn; theo số đo thật khoảng 25,7 V với 3 × 3 và 34 V với 4 × 4 lúc mát, vẫn dưới 50 V), tự tiêu thụ ≤ 10 mA, USB 5 V/2 A. Axit-chì B01: sạc 14,3 V, float 13,7 V, ngắt tải 10,7 V, đóng lại 12,6 V. Nguồn: [hub360](https://hub360.cc/product/super-st-s1230-pwm-solar-charge-controller/), [acquyhaiphong](https://acquyhaiphong.vn/san-pham/bo-dieu-khien-sac-nang-luong-mat-troi-12v-24v-30a-suoer-st-s1230). Đối chiếu nhãn mặt sau khi có thể.
-- [ ] Mô phỏng: thay V_pin cố định 13 V bằng dải 12,5–14,3 V (Pbat ở nhiều mức áp) cho mức 1, 2, 4.
+- [ ] Mô phỏng: thay V_pin cố định 13 V bằng dải 12,5–14,3 V (Pbat ở nhiều mức áp) cho mức 1, 2, 4. (14/12/2026: `pv_metrics` nhận vector áp, `cfg.Vbat_range` = 12,5 / 13 / 13,7 / 14,3 V đã dùng trong `sl_check_grid`, `sl_demo_4x4`, `pv_grid_states`; script mức 1, 2, 4 của 3 × 3 chưa đổi.)
 - [ ] Lấy datasheet tấm TEKI 6 V/15 W, hoặc đo từng tấm ngoài nắng: V_oc, I_sc, và đường I–V (bằng tải điện tử hoặc biến trở). **Quan trọng nhất là Vmp và dáng đường cong lúc nóng** (07/12: sửa lại, trước ghi là V_oc; xem mục "Số đo tấm thật"). Ghi kèm nhiệt độ mặt sau tấm và bức xạ lúc đo để quy về 25 °C.
 - [ ] Đo nhiệt độ tấm khi nắng (nhiệt kế hồng ngoại hoặc NTC dán mặt sau) để chốt NOCT thay cho giả thiết 45 °C trong `pv_thermal.m`.
 - [x] Nhóm xác nhận ngày 04/12 tấm không có diode bypass sẵn. Kế hoạch 9 diode trước đây áp dụng cho 3 × 3. Dàn 4 × 4 dùng 16 diode ngoài. Đã [thử đặc tuyến STPS10L60D trong MATLAB](../../pcb/4x4-ca-thu.md), còn kiểm nhiệt và chọn mã thực.
 - [ ] Xem nhãn pin XUPAI 6-DZF-20: dòng sạc tối đa, đối chiếu với dòng dàn 4 × 4 qua PWM. Mốc tính 11 A/bus trước dự phòng chưa phải dòng sạc cho phép.
-- [ ] Sửa `pvreconfig-sim/pv_module_params.m` (hàm `default_datasheet()`), rồi chạy lại mọi mức: `run_all`.
+- [ ] Sửa `pvreconfig-sim/common/pv_module_params.m` (hàm `default_datasheet()`), rồi chạy lại mọi mức: `run_all`. (14/12/2026: đã đưa số đo 09/12 vào làm bộ mặc định `'do'`, bộ nhãn giữ ở `'nhan'`; còn thiếu số đo nắng yếu cho tấm bị che, chưa chạy lại.)
 - [ ] Cập nhật bảng số trong [`docs/info/guides/simulink-handoff-pv3x3.md`](../../info/guides/simulink-handoff-pv3x3.md), README và các file `done/`.
 - [ ] Đo hoặc ước lượng điện dung tấm (Cpv) cho mô phỏng quá độ ở mức 3.
 - [ ] Chốt công suất tải (tải tĩnh).

@@ -6,7 +6,7 @@ Lập 07/12/2026. Cách làm từng bước xem [`huong-dan-do.md`](huong-dan-do
 
 Số đo dùng cho ba việc:
 
-1. **Khớp mô hình 1 diode cho tấm thật** (Iph, I0, n, Rs, Rsh và hệ số nhiệt) trên cả dải nắng và nhiệt độ, thay cho thông số nhãn trong `pvreconfig-sim/pv_module_params.m`.
+1. **Khớp mô hình 1 diode cho tấm thật** (Iph, I0, n, Rs, Rsh và hệ số nhiệt) trên cả dải nắng và nhiệt độ, thay cho thông số nhãn trong `pvreconfig-sim/common/pv_module_params.m`.
 2. **Chạy lại so sánh 3x3 và 4x4** với hai cận: mô hình theo nhãn và mô hình khớp số đo. Đổi cấu hình có lợi hay không phụ thuộc trực tiếp vào Vmp và độ mềm của đường cong khi tấm nóng.
 3. **Kiểm định mức linh kiện PCB:** Voc của dàn khi tấm lạnh nhất (TVS, MOSFET) và dòng lớn nhất.
 

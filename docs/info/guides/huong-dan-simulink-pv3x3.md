@@ -1,6 +1,7 @@
 # Hướng dẫn mô phỏng dàn PV 3 × 3 trên MATLAB/Simulink
 
 > **Mục tiêu:** dựng mô hình Simulink của dàn 9 tấm 6 V/15 W với 4 công tắc nối chéo S1–S4 (đúng như PCB trong báo cáo, Hình 4.1), quét đường I–V/P–V cho từng trạng thái công tắc dưới các ca che bóng, rồi so công suất giữa SP / TCT / BL / HC.
+> **Cập nhật 14/12/2026 (code đã đổi, file này giữ như bản bàn giao 3 × 3):** hàm dùng chung nằm ở `pvreconfig-sim/common/` (`pv_module_params`, `pv_shading_cases`, `pv_states`, `pv_metrics`, `pv_thermal`); bộ số tấm mặc định là số đo tấm 1 (bộ nhãn trong file này: `pv_module_params([], 'nhan')`); diode bypass mặc định STPS10L60D (diode trong file này: `bypass = 'cu'`); khóa 3 × 3 tên S11 S12 S21 S22 (cùng thứ tự S1..S4), khóa đóng 20 mΩ, áp quét theo Voc. Đã có model 4 × 4 (`pv4x4`, `pv4x4_tr`) và demo `sl_demo_4x4`. Xem [`pvreconfig-sim/README.md`](../../../pvreconfig-sim/README.md) và [task 01](../../progress/undone/01-hoan-thien-simulink.md).
 > **Liên quan:** [phạm vi & bảng cấu hình](../qa2.md) · [lý thuyết reconfiguration](core-pv-reconfig.md) · báo cáo `report/proposal/chapters/05-cau-hinh-pv-3x3.tex`, `06-ke-hoach-mo-phong.tex`.
 
 ---

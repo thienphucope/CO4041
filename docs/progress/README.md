@@ -13,6 +13,10 @@ Mở [bo P6 trong project chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pc
 
 Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](../pcb/4x4-project-log.md). Bản P6 chỉ dùng để rà soát. Các mục [P1-A đến P1-G](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) vẫn mở.
 
+## Mô phỏng và demo — 14/12/2026
+
+**[Simulink đã có dàn 4 × 4](undone/01-hoan-thien-simulink.md#cập-nhật-14122026-simulink-4--4-và-demo)** (`pv4x4`, `pv4x4_tr`, 9 khóa S11..S33 như PCB), khớp mô hình tham chiếu trên 9 ca che × 25 °C và NOCT (4 × 4 lệch 0,00 %, 3 × 3 ≤ 0,45 %). **Demo** khoảng 25 s: `setup_path(); sl_demo_4x4('cheo')`, xem [hướng dẫn](../../pvreconfig-sim/README.md#demo-4--4-khoảng-1-phút). Bộ số tấm mặc định đổi sang số đo 09/12, diode bypass STPS10L60D, khóa 20 mΩ; hàm dùng chung chuyển vào `pvreconfig-sim/common/`. Chưa chạy lại `run_all`: mô hình tấm bị che còn chờ [số đo nắng yếu](undone/03-xac-nhan-thong-so.md). **License MATLAB trial hết hạn 16/12/2026**, gia hạn trước buổi demo. [Dàn ý báo cáo cuối kỳ](undone/10-bao-cao-ket-qua.md) đã cập nhật theo 4 × 4.
+
 ## Handoff PCB 4 × 4 — 14/12/2026
 
 **[Phase 5 đã hoàn thành](done/14-pcb-4x4-phase-5.md).** [Sơ đồ 10 trang](../pcb/phase5/schematic.pdf), [BOM](../pcb/phase5/bom.csv) và [bản in footprint 1:1](../pcb/phase5/footprints-1to1.pdf). ERC không có lỗi hay cảnh báo. KiCad khớp 108 net, 423 đầu nối, 508 pad điện. MATLAB đạt 512/512 mã từ netlist KiCad.
@@ -50,7 +54,7 @@ Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](.
 
 ## Lịch sử cập nhật
 
-**Cập nhật:** 14/12/2026 ([Phase 6](done/15-pcb-4x4-phase-6.md), layout và hồ sơ rà soát, [Phase 5](done/14-pcb-4x4-phase-5.md), schematic và đồng bộ PCB, [bàn giao Phase 4](done/13-pcb-4x4-phase-4.md), DRC và dự phòng đồng 1 oz) · 13/12/2026 ([Phase 2](done/11-pcb-4x4-phase-2.md) và [Phase 3 PCB 4 × 4](done/12-pcb-4x4-phase-3.md), còn kiểm chứng phần cứng Phase 1 ở task 12) · 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/guides/cai-dat-matlab.md`](../info/guides/cai-dat-matlab.md)
+**Cập nhật:** 14/12/2026 ([Simulink 4 × 4 và demo](undone/01-hoan-thien-simulink.md#cập-nhật-14122026-simulink-4--4-và-demo), bộ số tấm mặc định theo số đo 09/12, diode bypass STPS10L60D, dọn `pvreconfig-sim/`; [Phase 6](done/15-pcb-4x4-phase-6.md), layout và hồ sơ rà soát, [Phase 5](done/14-pcb-4x4-phase-5.md), schematic và đồng bộ PCB, [bàn giao Phase 4](done/13-pcb-4x4-phase-4.md), DRC và dự phòng đồng 1 oz) · 13/12/2026 ([Phase 2](done/11-pcb-4x4-phase-2.md) và [Phase 3 PCB 4 × 4](done/12-pcb-4x4-phase-3.md), còn kiểm chứng phần cứng Phase 1 ở task 12) · 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/guides/cai-dat-matlab.md`](../info/guides/cai-dat-matlab.md)
 
 **Quy ước:**
 - Mỗi task là một file Markdown. `done/` chứa việc đã xong, `undone/` chứa việc còn lại.
@@ -80,7 +84,7 @@ Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](.
 
 | # | Task | Ưu tiên | Chờ | Phụ trách |
 |---|---|---|---|---|
-| 01 | [Hoàn thiện Simulink: ca DES lệch, chạy lại tham chiếu, ảnh model](undone/01-hoan-thien-simulink.md) | Trung bình | — | Mô phỏng |
+| 01 | [Hoàn thiện Simulink: ca DES lệch, chạy lại tham chiếu, ảnh model; model 4 × 4 và demo xong 14/12](undone/01-hoan-thien-simulink.md) | Trung bình | Gia hạn license MATLAB (hết hạn 16/12) | Mô phỏng |
 | 02 | [Chạy đầy đủ mức 2 (ARR-05) và phân tích](undone/02-chay-muc-2-day-du.md) | Cao | — (MATLAB đã có) | Mô phỏng |
 | 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn dạng sóng PWM, tải USB và buổi đo tấm 1 | Đo lường |
 | 04 | [Chốt mẫu BL/HC; quyết định có làm DES trong GĐ1](undone/04-chot-bl-hc-va-des.md) | Trung bình | Hỏi giảng viên | Cả nhóm |

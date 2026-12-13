@@ -1,4 +1,4 @@
-# pvreconfig-sim — mô phỏng dàn PV 3 × 3 chuyển cấu hình
+# pvreconfig-sim — mô phỏng dàn PV 3 × 3 và 4 × 4 chuyển cấu hình
 
 Thư mục làm việc của toàn bộ phần mô phỏng. Trong MATLAB, `cd` vào đây rồi:
 
@@ -7,6 +7,13 @@ run_all        % mọi mức; phần Simulink tự bỏ qua nếu thiếu toolbo
 ```
 
 Cần: MATLAB + Simulink + Simscape + Simscape Electrical. Tùy chọn: Parallel Computing Toolbox (`parsim`), Stateflow. Danh sách đầy đủ và cách kiểm tra: [`docs/info/guides/cai-dat-matlab.md`](../docs/info/guides/cai-dat-matlab.md). Đặc tả thông số và số liệu tham chiếu: [`docs/info/guides/simulink-handoff-pv3x3.md`](../docs/info/guides/simulink-handoff-pv3x3.md).
+
+> **Cập nhật 14/12/2026 (chưa chạy lại `run_all`, các bảng số bên dưới vẫn là bản cũ theo nhãn):**
+> - **Bộ số tấm mặc định là số đo** tấm 1 lượt 09/12 (Voc 8,1 V, Isc 2,05 A, Vmp 5,2 V, Imp 1,45 A ở 54 °C). Bộ nhãn cũ: `pv_module_params([], 'nhan')`. Mô hình 4 số này đúng khi tấm nắng đủ; **tấm bị che thì yếu quá mức** (Rsh khớp ra khoảng 10 Ω, số đo che 10/12 cho thấy tấm không rò) cho tới khi có số đo nắng yếu, xem [`docs/progress/undone/03`](../docs/progress/undone/03-xac-nhan-thong-so.md).
+> - Diode bypass: STPS10L60D (mô hình mũ khớp đường VF max 25 °C), chọn độc lập với bộ số tấm qua `ds.bypass`; diode cũ (Schottky điển hình, mọi kết quả trước 14/12) là `'cu'`, các script tái lập số cũ (`test_stress_4x4`, `stress_inputs_4x4`, `run_sensitivity`, `run_voc_meas`) ghim `'cu'`. Tên file kết quả và cache mới có hậu tố `p.tag` (`_do`, `_nhan`), bộ cũ không hậu tố. Khóa ngang đóng 20 mΩ trong Simulink (kiểm với tham chiếu thì 0,1 mΩ). Chỉ tiêu tính thêm P tại 12,5 / 13 / 13,7 / 14,3 V (`cfg.Vbat_range`).
+> - **Simulink có model 4 × 4** (`pv4x4`, `pv4x4_tr`): 9 khóa S11..S33, mã 9 bit như PCB, nhiệt độ riêng từng tấm. `sl_check_grid(4)` khớp mô hình tham chiếu. Demo: mục [Demo](#demo-4--4-khoảng-1-phút).
+> - Dọn thư mục: hàm dùng chung chuyển vào `common/`, `setup_path` thêm cả `grid/`, đệm Simulink (`.slxc`, `slprj/`) ghi vào `models/cache`.
+> - **Chạy lại `run_all` sẽ ghi đè các file kết quả theo nhãn** (`arr_summary*.csv`, `switch_stress*.csv`, `des_*`, `arr05_*`, `sensitivity_voc.csv`...) bằng số tính với bộ số đo; chỉ `run_exhaustive_4x4` và cache mức 2 có hậu tố `p.tag`. Bản theo nhãn đã sao lưu ở `D:\Documents\261\backup_sim\truoc_simulink4x4_20261214`. Muốn chạy cận nhãn với cùng diode mới: `pv_module_params([], 'nhan')`.
 
 > **Trạng thái (30/10/2026):** `matlab -batch "run_all"` chạy đủ trên MATLAB R2026b (khoảng 12 phút); mọi CSV trùng lần chạy 13/10.
 > - Mức 1 tĩnh, ứng suất công tắc, DES tĩnh: kiểm chứng bằng mô hình tham chiếu, số liệu ở `results/`.
@@ -18,11 +25,22 @@ Cần: MATLAB + Simulink + Simscape + Simscape Electrical. Tùy chọn: Parallel
 > - Mức 2 (30/10/2026, V_pin = 13 V): 4 công tắc chỉ hơn SP cố định ≤ 1 % khi bóng di chuyển; DES +6–10 %. Chi tiết: [`docs/progress/undone/02`](../docs/progress/undone/02-chay-muc-2-day-du.md), `results/arr05_summary.csv`.
 > - Sửa cho R2026b: Solar Cell dùng mô hình 8 tham số (mô hình 5 tham số bỏ qua Rp); Diode chuyển sang biến thể `physical`; ô popup dạng enum chuỗi (`sl_set`); Simscape log bật sau khi có block (`sl_simlog_on`); điện áp Solar Cell lấy từ p.v − n.v (`sl_log_v`); tắt `parsim` mặc định (`cfg.parallel`).
 
+## Demo 4 × 4 (khoảng 1 phút)
+
+```matlab
+setup_path();
+sl_demo_4x4('cheo')                                   % ca che chéo, tấm nóng (NOCT)
+sl_demo_4x4('goc-2x2', struct('transient', true))     % thêm quá độ TCT -> mã chọn lúc 10 ms
+sl_demo_4x4(G, struct('open', true))                  % G là ma trận 4x4 W/m²; mở pv4x4.slx với cấu hình chọn
+```
+
+Bước 1 duyệt đủ 512 mã bằng mô hình tham chiếu (khoảng 15–30 s), chọn mã cho P lớn nhất ở 13 V. Bước 2 chạy Simulink `pv4x4` cho TCT và mã chọn (khoảng 10 s), vẽ bản đồ bóng, khóa đóng và đường P–V với dải áp pin 12,5–14,3 V. Không ghi gì vào `results/`. Tên ca có sẵn: `pv_grid_cases(4, 4)`. Bản quét đủ 65 536 kiểu che × 512 mã (`grid/run_exhaustive_4x4_full`, khoảng 1 ngày) là số thống kê, đưa kết quả có sẵn rồi chạy lại vài kiểu che bằng demo để đối chiếu.
+
 ## Các mức mô phỏng
 
-**PCB 4 × 4 (13/12/2026)** — Từ thư mục này chạy `addpath('grid'); test_stress_4x4(); run_stress_4x4();` trong MATLAB. Xem [phạm vi và kết quả](../docs/pcb/4x4-stress.md), [ứng suất từng khóa](results/stress_4x4.csv) và [gain theo điện trở cặp MOSFET](results/gain_4x4_ron.csv). Lệnh `run_stress` trong bảng dưới dành cho 3 × 3.
+**PCB 4 × 4 (13/12/2026)** — Từ thư mục này chạy `setup_path(); test_stress_4x4(); run_stress_4x4();` trong MATLAB (`setup_path` đã thêm `grid/`). Xem [phạm vi và kết quả](../docs/pcb/4x4-stress.md), [ứng suất từng khóa](results/stress_4x4.csv) và [gain theo điện trở cặp MOSFET](results/gain_4x4_ron.csv). Lệnh `run_stress` trong bảng dưới dành cho 3 × 3.
 
-Để kiểm tra [các ca thử với CSD18533KCS và STPS10L60D](../docs/pcb/4x4-ca-thu.md), chạy `addpath('grid'); run_candidate_4x4(); test_candidate_4x4();`. Kết quả gồm [áp trước và dòng sau khi đóng một khóa](results/candidate_4x4_switch.csv), [dòng diode](results/candidate_4x4_diode.csv) và [gain so với TCT](results/candidate_4x4_gain.csv).
+Để kiểm tra [các ca thử với CSD18533KCS và STPS10L60D](../docs/pcb/4x4-ca-thu.md), chạy `setup_path(); run_candidate_4x4(); test_candidate_4x4();`. Kết quả gồm [áp trước và dòng sau khi đóng một khóa](results/candidate_4x4_switch.csv), [dòng diode](results/candidate_4x4_diode.csv) và [gain so với TCT](results/candidate_4x4_gain.csv).
 
 [Lượt nhiệt](results/candidate_4x4_heat.csv) lưu tổng tổn hao diode, khóa và R005 theo cùng mã, cùng ca ở các cực trị. Truyền thư mục có sẵn cho `run_candidate_4x4(outdir)` để xuất riêng. `test_candidate_4x4()` đọc `results/`. Chạy `test_window_4x4()` để thử [tích phân công suất](grid/pv_window_4x4.m) với tín hiệu giả lập. Xem [phép đo PWM và kết quả Phase 1](../docs/pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm).
 
@@ -108,15 +126,16 @@ Các bảng trên ở 25 °C. Ngoài trời, `pv_thermal('noct')` cho nhiệt đ
 
 | Thư mục / file | Nội dung |
 |---|---|
-| `run_all.m`, `setup_path.m` | Chạy tất cả; thêm path |
-| `pv_module_params.m` | Tham số tấm. **Sửa thông số ở `default_datasheet()`** rồi chạy lại |
-| `pv_thermal.m` | Kịch bản nhiệt độ tấm: `'stc'` (25 °C) hoặc `'noct'` (ngoài trời 30 °C, NOCT 45 °C) |
-| `pv_shading_cases.m`, `pv_states.m`, `pv_metrics.m` | 9 ca che, 16 trạng thái, chỉ tiêu (dùng chung) |
+| `run_all.m`, `setup_path.m` | Chạy tất cả; thêm path (mọi thư mục dưới đây) |
+| `common/pv_module_params.m` | Tham số tấm: bộ `'do'` (số đo, mặc định) hoặc `'nhan'`. **Sửa thông số ở `default_datasheet()`** rồi chạy lại. Cũng chứa tham số diode bypass |
+| `common/pv_thermal.m` | Kịch bản nhiệt độ tấm: `'stc'` (25 °C) hoặc `'noct'` (ngoài trời 30 °C, NOCT 45 °C) |
+| `common/pv_shading_cases.m`, `pv_states.m`, `pv_metrics.m` | 9 ca che 3 × 3, 16 trạng thái 4 công tắc, chỉ tiêu (Pmax, P tại một hay nhiều áp pin) |
+| `grid/` | Dàn N × N tổng quát (`pv_grid_iv`, `pv_grid_cases`, `pv_grid_states` duyệt mọi mã, `pv_grid_code2sm` mã → khóa), quét 4 × 4 (`run_exhaustive_4x4*`), ứng suất và ca thử 4 × 4, kiểm thử `test_*_4x4` |
 | `reference/` | Mô hình vật lý tham chiếu (MATLAB thuần): `pv_module_current`, `pv_array_iv` (4 công tắc, giải KCL), `pv_des_*` (DES), `pv_switch_stress`; `run_reference`, `run_compare`, `verify_sp`, `verify_des`, `run_stress`, `run_sensitivity`, `plot_cases` |
 | `algo/` | Mức 2 và DES: `shadow_profiles` (4 kịch bản bóng), `arr05_table`, `simulate_algo` (bộ mô phỏng thời gian), `run_arr05`, `des_partitions`, `des_assign`, `run_des`, `plot_arr05` |
-| `simulink/` | Dựng model bằng code + chạy: `sl_build_model` (dựng `pv1`, `pv3x3`, `pv3x3_tr`, `pv3x3_des`), `sl_calibrate_ports`, `sl_module_tests`, `sl_run_compare`, `sl_compare`, `sl_transient_tests`, `sl_des_check`, `sl_sweep_batch`, `sl_run_all` |
+| `simulink/` | Dựng model bằng code + chạy: `sl_build_model` (dựng `pv1`, `pv3x3`, `pv4x4`, `pv3x3_tr`, `pv4x4_tr`, `pv3x3_des`; dàn N × N qua `sl_build_grid`, tên khóa `sl_grid_names`), `sl_calibrate_ports`, `sl_module_tests`, `sl_run_compare`, `sl_compare`, `sl_transient_tests`, `sl_des_check`, `sl_check_grid` (3 × 3, 4 × 4 so với tham chiếu), `sl_demo_4x4`, `sl_sweep_batch`, `sl_run_all` |
 | `uoc-nhanh/` | Ước nhanh bằng Python theo đường I–V đo của tấm thật (09/12/2026): khớp thử 1 diode, lợi đổi cấu hình 3x3 và 4x4. Không phải sim chính thức, xem README trong thư mục |
-| `models/` | Các `.slx` được tạo ra (+ `portmap.mat`) |
+| `models/` | Các `.slx` được tạo ra (+ `portmap.mat`), đệm Simulink ở `models/cache/`; không đưa lên git, `sl_build_model` dựng lại |
 | `results/` | CSV, MAT, `fig/` |
 
 ## Mức 2 — giả thiết của bộ mô phỏng thời gian

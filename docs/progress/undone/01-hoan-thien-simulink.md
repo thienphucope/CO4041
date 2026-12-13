@@ -11,6 +11,19 @@
 - [ ] Chụp ảnh model (toàn dàn, subsystem `PV`, hộp tham số Solar Cell) cho báo cáo.
 - [ ] (Tùy chọn) Độ nhạy theo điện trở công tắc thật: chạy lại mức 1 và DES với `cfg.R_closed = 0.02` (MOSFET back-to-back) để biết tổn hao do dòng ngang trên thanh N1, N2 / S1–S4.
 
+## Cập nhật 14/12/2026: Simulink 4 × 4 và demo
+
+- [x] **Model 4 × 4:** `pv4x4` (tĩnh) và `pv4x4_tr` (quá độ), 9 khóa S11..S33, mã 9 bit S11 (bit 8) .. S33 (bit 0) như PCB. Dàn 3 × 3 và 4 × 4 dựng chung bằng `sl_build_grid`; tên khóa 3 × 3 đổi từ S1..S4 thành S11 S12 S21 S22 (cùng thứ tự, CSV giữ cột S1..S4).
+- [x] **Nhiệt độ riêng từng tấm** (biến T là ma trận N × N), để chạy được ca NOCT (tấm che nguội hơn) như mô hình tham chiếu.
+- [x] **Áp quét theo Voc** của bộ số tấm ở 25 °C (`cfg.vmax(N)`), thay 24 V / 8 V cố định (Voc đo cao hơn nhãn, dàn 3 × 3 khoảng 26 V).
+- [x] **Khóa đóng 20 mΩ** (`cfg.Rsw`, biến `Rsw` của model), khi so với tham chiếu dùng 0,1 mΩ (`cfg.Rsw_check`). Model DES giữ 1 mΩ.
+- [x] **Diode bypass STPS10L60D** ở cả tham chiếu và Simulink: mô hình mũ Is = 5,34e-4 A, n = 2,17, khớp đường VF max 25 °C trong 0,5–6 A (lệch ≤ 11 mV), không đổi theo nhiệt độ tấm. Diode cũ giữ ở tùy chọn `bypass = 'cu'`; test 4x4 và script tái lập số Phase 1 ghim `'cu'`, 4 bộ test 4x4 vẫn đạt.
+- [x] **Dải áp pin:** `cfg.Vbat_range` = 12,5 / 13 / 13,7 / 14,3 V; `sl_check_grid` và `sl_demo_4x4` tính P ở cả dải.
+- [x] **Kiểm:** PV-01..03 với bộ số đo lệch 0,00 %; `sl_check_grid(3)` và `sl_check_grid(4)` so Simulink với `pv_grid_iv` (SP, TCT, BL, HC và mã tốt nhất theo tham chiếu, 25 °C và NOCT). Kết quả ở `results/sl_check_3x3.csv`, `sl_check_4x4.csv`.
+- [x] **Demo:** `sl_demo_4x4` (khoảng 1 phút): duyệt 512 mã bằng tham chiếu, chạy Simulink cho TCT và mã chọn, vẽ bóng, khóa đóng, P–V với dải áp pin; tuỳ chọn quá độ và mở model. Hướng dẫn ở `pvreconfig-sim/README.md`, mục Demo.
+- [ ] Chưa chạy lại `sl_run_compare`, `sl_transient_tests`, `sl_des_check` và cả `run_all` với bộ số đo và diode mới; số trong `results/` vẫn là bản theo nhãn. Chờ số đo nắng yếu (task 03) rồi chạy một lượt, sao lưu `results/` trước.
+- [ ] Gia hạn license MATLAB (trial hết hạn 16/12/2026) trước buổi demo.
+
 ## Tiêu chí xong
 
 `sl_des_check` báo "ĐẠT", hoặc ghi rõ nguyên nhân lệch và vì sao chấp nhận được.

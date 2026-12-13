@@ -72,7 +72,7 @@ Theo [ST, bảng 2 và 3](https://www.st.com/resource/en/datasheet/stp55nf06l.pd
 
 ## Tái lập và kiểm tra
 
-Chạy trong thư mục `pvreconfig-sim` bằng MATLAB có `pagemldivide` (đã thử trên R2026b).
+Chạy trong thư mục `pvreconfig-sim` bằng MATLAB có `pagemldivide` (đã thử trên R2026b). Số trong file này tính với bộ nhãn Voc 8,55 V và diode bypass cũ; từ 14/12/2026 `stress_inputs_4x4` ghim rõ hai lựa chọn đó (`'nhan'`, `bypass = 'cu'`) vì mặc định của `pv_module_params` đã đổi sang số đo và STPS10L60D.
 
 ```matlab
 addpath('grid')

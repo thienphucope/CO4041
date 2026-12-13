@@ -14,5 +14,5 @@
 | 7 | Điện tự tiêu thụ của mạch điều khiển và mạch kích, tính vào điện năng ròng | Chưa có số | Lợi ích ròng ở mức 2 đang hơi lạc quan |
 | 8 | Thuật toán trong Simulink bằng Stateflow (thay cho bộ mô phỏng script) | Bộ mô phỏng script đủ để so sánh, nhanh hơn | Chỉ cần nếu báo cáo yêu cầu sơ đồ Stateflow |
 | 9 | Dựng bảng công suất mức 2 từ Simulink (`o.source = 'simulink'`) | Đã có code, chưa chạy | Hiện bảng lấy từ mô hình tham chiếu |
-| 10 | Điện trở công tắc thật (MOSFET back-to-back ~20 mΩ) trong mô hình tĩnh | Mô hình tĩnh đang dùng R_closed = 1 mΩ | Bỏ qua sụt áp do dòng ngang trên N1, N2 / S1–S4; ước lượng xấu nhất 1–2 % |
+| 10 | Điện trở công tắc thật (MOSFET back-to-back ~20 mΩ) trong mô hình tĩnh | 14/12/2026: Simulink `pv3x3`, `pv4x4` dùng `cfg.Rsw` = 20 mΩ (demo); khi so tham chiếu dùng 0,1 mΩ; tham chiếu tĩnh vẫn coi khóa lý tưởng, `pv_stress_4x4` có Ron | Bỏ qua sụt áp do dòng ngang trên N1, N2 / S1–S4; ước lượng xấu nhất 1–2 % |
 | 11 | Điện cảm vòng + thời gian chuyển mạch trong model quá độ | Chưa chọn linh kiện, chưa có layout | Đỉnh 123–368 A ở mức 3 chỉ là cận trên (ΔV / Rsw) |

@@ -58,7 +58,7 @@ Khi đủ điều kiện chạy cả dàn, chuyển [task 07](07-thuc-nghiem.md)
 
 ## Tái lập mô phỏng
 
-Từ thư mục [pvreconfig-sim](../../../pvreconfig-sim/) chạy trong MATLAB. Ba bộ test đã đạt ngày 13/12. Nếu chỉ xem lại kết quả thì đọc CSV sẵn có, không cần quét lại.
+Từ thư mục [pvreconfig-sim](../../../pvreconfig-sim/) chạy trong MATLAB. Ba bộ test đã đạt ngày 13/12, chạy lại đạt 14/12 (cùng `test_pinout_4x4`). Nếu chỉ xem lại kết quả thì đọc CSV sẵn có, không cần quét lại. Từ 14/12 `setup_path()` đã thêm `grid/`; bộ số tấm mặc định đổi sang số đo và diode mặc định sang STPS10L60D, nhưng `stress_inputs_4x4` và `test_stress_4x4` ghim bộ nhãn Voc 8,55 V với diode cũ (`bypass = 'cu'`), nên các số Phase 1 dưới đây tái lập y như cũ.
 
 ```matlab
 addpath('grid');
