@@ -8,12 +8,15 @@ function v = sl_pv_values()
 %   => TXIS1 = 3*N, EG = Eg*(số cell gộp) để khớp I0(T) của mô hình tham chiếu.
 
 p = pv_module_params();
+if ~p.bp_Tfix
+    warning('sl_pv_values:bp', 'Simulink giữ diode bypass ở 25 °C; diode "%s" của tham chiếu đổi theo nhiệt độ tấm.', p.bypass);
+end
 
 v.Iph0  = p.Iph;        % A
 v.Is    = p.I0;         % A
 v.Ir0   = 1000;         % W/m^2
 v.TIPH1 = p.ki;         % 1/K
-v.Tmeas = 25;           % degC
+v.Tmeas = p.Tref - 273.15;   % degC, nhiệt độ của bộ số Voc, Isc, Vmp, Imp
 
 v.cell.Ns    = p.Ns;
 v.cell.N     = p.n;

@@ -1,7 +1,7 @@
 function test_stress_4x4()
 %TEST_STRESS_4X4  Compare ideal switch results with the original grid solver.
 setup_path();
-p = pv_module_params(struct('Voc',8.55,'Vmp',8.55*6/7.2));
+p = pv_module_params(struct('Voc',8.55,'Vmp',8.55*6/7.2,'bypass','cu'), 'nhan');
 cs = pv_grid_cases(4,4);
 th = pv_thermal('noct');
 V = [12.5 13 14.3];

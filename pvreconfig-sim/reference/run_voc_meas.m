@@ -25,7 +25,7 @@ r = 6.0 / 7.2;
 lv = {'_voc85', 8.5; '_voc89', 8.9};
 for i = 1:size(lv, 1)
     tag = lv{i, 1};  vs = lv{i, 2};
-    p = pv_module_params(struct('Voc', vs, 'Vmp', r * vs));
+    p = pv_module_params(struct('Voc', vs, 'Vmp', r * vs, 'bypass', 'cu'), 'nhan');
     fprintf('\n################ %s: Voc %.1f V, Vmp %.2f V (25 °C) ################\n', tag, p.Voc, p.Vmp);
     run_exhaustive(pv_thermal('stc'), 300, p, tag);
     run_exhaustive(pv_thermal('noct'), 300, p, tag);

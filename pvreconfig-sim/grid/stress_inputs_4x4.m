@@ -2,7 +2,7 @@ function [cases,p,hot] = stress_inputs_4x4(root)
 %STRESS_INPUTS_4X4  Identical shading and panel models for both PCB sweeps.
 cases = stress_cases();
 % Sensitivity scenario following run_voc_meas. Not a fit to the hot panel.
-p = pv_module_params(struct('Voc',8.55,'Vmp',8.55*6/7.2));
+p = pv_module_params(struct('Voc',8.55,'Vmp',8.55*6/7.2,'bypass','cu'), 'nhan');
 hot = measured_curve(root,p);
 end
 

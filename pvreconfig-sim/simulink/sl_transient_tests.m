@@ -47,7 +47,8 @@ for j = 1:n
     t = lg.CVS.i.series.time;
     Iarr = abs(lg.CVS.i.series.values('A'));
     isw = zeros(numel(t), 4);
-    for k = 1:4, isw(:, k) = lg.(sprintf('S%d', k)).i.series.values('A'); end
+    swn = sl_grid_names(3);
+    for k = 1:4, isw(:, k) = lg.(swn{k}).i.series.values('A'); end
     tend = t(end);
     fin = t > tend - 0.002;
     Iend = mean(Iarr(fin));
@@ -73,7 +74,7 @@ for j = 1:n
     try
         f = figure('Visible', 'off');
         subplot(2, 1, 1); plot(1e3*t, isw); grid on; ylabel('I công tắc (A)');
-        legend('S1', 'S2', 'S3', 'S4', 'Location', 'best'); title(sc{j, 1});
+        legend(sl_grid_names(3), 'Location', 'best'); title(sc{j, 1});
         subplot(2, 1, 2); plot(1e3*t, Iarr); grid on; ylabel('I dàn (A)'); xlabel('t (ms)');
         print(f, fullfile(figdir, sprintf('transient_%d.png', j)), '-dpng', '-r120');
         close(f);

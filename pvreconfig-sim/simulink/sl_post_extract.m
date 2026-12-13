@@ -2,7 +2,7 @@ function s = sl_post_extract(out, sw, panels)
 %SL_POST_EXTRACT  PostSimFcn: rút dữ liệu cần từ Simscape log rồi bỏ log (đỡ tốn bộ nhớ khi parsim).
 %   s.ext.V, s.ext.I : điện áp, dòng của nguồn quét CVS (chưa chuẩn hóa dấu)
 %   s.ext.swi{k}, s.ext.swv{k} : dòng, áp của công tắc tên sw{k}
-%   s.ext.vp{r,c}    : điện áp Solar Cell tấm PVrc (nếu panels = true)
+%   s.ext.vp{r,c}    : điện áp Solar Cell tấm PVrc, dàn panels x panels (panels = 0: không lấy)
 e = struct('V', [], 'I', [], 'swi', {{}}, 'swv', {{}}, 'vp', {{}}, 'err', '');
 try
     lg = out.simlog;
@@ -13,9 +13,9 @@ try
         e.swv{k} = sl_log_v(lg.(sw{k}));
     end
     if panels
-        e.vp = cell(3);
-        for r = 1:3
-            for c = 1:3
+        e.vp = cell(panels);
+        for r = 1:panels
+            for c = 1:panels
                 e.vp{r, c} = sl_log_v(lg.(sprintf('PV%d%d', r, c)).SC);
             end
         end

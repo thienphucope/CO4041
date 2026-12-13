@@ -9,14 +9,15 @@ function tab = arr05_table(sc, family, o)
 root = setup_path();
 cdir = fullfile(root, 'results', 'cache');
 if ~exist(cdir, 'dir'), mkdir(cdir); end
-key = sprintf('arr05_%s_%s_%s_dt%g_T%g_V%g.mat', family, sc.name, o.source, o.dt_tab, o.T, o.Vbat);
+p = pv_module_params();
+% Bộ số tấm và diode vào khoá (p.tag rỗng cho bộ cũ, trùng cache cũ)
+key = sprintf('arr05_%s_%s_%s_dt%g_T%g_V%g%s.mat', family, sc.name, o.source, o.dt_tab, o.T, o.Vbat, p.tag);
 cf = fullfile(cdir, key);
 if exist(cf, 'file')
     s = load(cf);  tab = s.tab;
     return;
 end
 
-p = pv_module_params();
 t = (0:o.dt_tab:sc.Tend)';
 K = numel(t);
 G = zeros(3, 3, K);

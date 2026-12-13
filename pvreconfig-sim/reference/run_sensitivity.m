@@ -20,7 +20,7 @@ rows = {};
 t0 = tic;
 for iv = 1:numel(vocs)
     try
-        p = pv_module_params(struct('Voc', vocs(iv)));
+        p = pv_module_params(struct('Voc', vocs(iv), 'bypass', 'cu'), 'nhan');
     catch err
         fprintf('Voc = %.1f V: bỏ qua (%s)\n', vocs(iv), err.message);
         continue;

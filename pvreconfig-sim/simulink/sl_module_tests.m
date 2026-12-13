@@ -1,10 +1,11 @@
-function T = sl_module_tests()
+function T = sl_module_tests(outdir)
 %SL_MODULE_TESTS  PV-01..04 trên models/pv1.slx, so với mô hình tham chiếu (reference/).
 %   PV-01: 1000 W/m^2, 25 °C          PV-02: 400 / 700 W/m^2, 25 °C
 %   PV-03: 1000 W/m^2, 45 / 60 °C     PV-04: tấm 300 W/m^2 bị ép dòng 2,5 A (diode bypass kẹp)
-%   Trả về bảng kết quả và ghi results/pv_module_simulink.csv.
+%   Trả về bảng kết quả và ghi <outdir>/pv_module_simulink.csv (mặc định results/).
 
 cfg = sl_config();
+if nargin < 1, outdir = cfg.resdir; end
 addpath(cfg.modeldir, fullfile(cfg.here, 'reference'));
 mdl = cfg.mdl_module;
 load_system(fullfile(cfg.modeldir, [mdl '.slx']));
@@ -53,8 +54,8 @@ end
 
 T = cell2table(rows, 'VariableNames', {'test', 'G', 'T', 'Isc', 'Voc', 'Vmp', 'Imp', 'Pmax', ...
     'Isc_ref', 'Voc_ref', 'Vmp_ref', 'Imp_ref', 'Pmax_ref', 'dPmax_pct'});
-if ~exist(cfg.resdir, 'dir'), mkdir(cfg.resdir); end
-writetable(T, fullfile(cfg.resdir, 'pv_module_simulink.csv'));
+if ~exist(outdir, 'dir'), mkdir(outdir); end
+writetable(T, fullfile(outdir, 'pv_module_simulink.csv'));
 if all(abs(T.dPmax_pct) <= 0.5)
     fprintf('PV-01..03: ĐẠT (Pmax lệch <= 0,5 %%)\n');
 else

@@ -1,5 +1,6 @@
 function R = sl_run_compare(caseNames)
 %SL_RUN_COMPARE  ARR-01..04 trên models/pv3x3.slx: quét 16 trạng thái x các ca che bóng.
+%   Khóa đóng gần lý tưởng (cfg.Rsw_check) để so với mô hình tham chiếu.
 %   R = sl_run_compare()                  mọi ca trong pv_shading_cases
 %   R = sl_run_compare({'deu','mot-tam'}) chỉ một số ca (chạy thử nhanh)
 %   Ghi:
@@ -12,18 +13,19 @@ if nargin > 0, cases = cases(ismember({cases.name}, caseNames)); end
 [states, labels] = pv_states();
 nC = numel(cases);  nS = 16;
 
-vars = struct('G', {}, 'S', {}, 'T', {}, 'Vmax', {});
+vars = struct('G', {}, 'S', {}, 'T', {}, 'Rsw', {}, 'Vmax', {});
 closed = zeros(nC*nS, 4);
 for k = 1:nC
     for s = 1:nS
-        vars(end+1) = struct('G', cases(k).G, 'S', states(s, :), 'T', cfg.T, 'Vmax', cfg.Vmax_array); %#ok<AGROW>
+        vars(end+1) = struct('G', cases(k).G, 'S', states(s, :), 'T', cfg.T*ones(3), ...
+            'Rsw', cfg.Rsw_check, 'Vmax', cfg.Vmax_array); %#ok<AGROW>
         closed((k-1)*nS + s, :) = states(s, :);
     end
 end
 Vg = (0:cfg.dV:cfg.Vmax_array)';
 t0 = tic;
-B = sl_sweep_batch('array', vars, Vg, struct('switches', {{'S1', 'S2', 'S3', 'S4'}}, ...
-    'panels', true, 'closed', closed));
+B = sl_sweep_batch('array', vars, Vg, struct('switches', {sl_grid_names(3)}, ...
+    'panels', 3, 'closed', closed));
 fprintf('Đã chạy %d lần mô phỏng trong %.1f s\n\n', numel(vars), toc(t0));
 
 Pmax = nan(nC, nS);  Vmpp = Pmax;  npk = Pmax;  Pbat = Pmax;

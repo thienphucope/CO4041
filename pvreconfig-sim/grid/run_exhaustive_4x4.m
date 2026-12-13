@@ -36,6 +36,7 @@ elseif kmax == 4,  name = 'exhaustive_4x4';
 else,              name = sprintf('exhaustive_4x4_k%d', kmax);
 end
 name = [name th.suffix];
+name = [name p.tag];                      % bộ số tấm, diode ('' = bộ cũ, trùng kết quả cũ)
 if Gsh ~= 300, name = sprintf('%s_G%g', name, Gsh); end
 outdir = fullfile(fileparts(mfilename('fullpath')), '..', 'results');
 cdir = fullfile(outdir, 'cache', name);

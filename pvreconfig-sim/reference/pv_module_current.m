@@ -29,8 +29,10 @@ x = (v + I*Rs) ./ a;
 g = I0.*dex./a + 1/Rsh;
 dI_cell = -g ./ (1 + Rs*g);
 
-% Diode bypass: anode ở cực -, cathode ở cực +; dẫn khi v < 0.
-vt_bp = p.n_bp * p.kB * (T + 273.15) / p.q;
+% Diode bypass: anode ở cực -, cathode ở cực +; dẫn khi v < 0. p.bp_Tfix: đường VF cố định
+% ở 25 °C (STPS10L60D), không thì vt theo nhiệt độ tấm (diode 'cu', kết quả trước 14/12/2026).
+Tbp = T;  if isfield(p, 'bp_Tfix') && p.bp_Tfix, Tbp = 25; end
+vt_bp = p.n_bp * p.kB * (Tbp + 273.15) / p.q;
 [eb, deb] = safe_exp(-v ./ vt_bp);
 Ib  = p.Is_bp * (eb - 1);
 dIb = -p.Is_bp * deb ./ vt_bp;
@@ -42,7 +44,7 @@ end
 % ------------------------------------------------------------------------
 function [Iph, I0, a] = operating_params(G, T, p)
 TK  = T + 273.15;
-Iph = p.Iph * (G/1000) .* (1 + p.ki*(T - 25));
+Iph = p.Iph * (G/1000) .* (1 + p.ki*(T - (p.Tref - 273.15)));
 a   = p.n * p.Ns * p.kB * TK / p.q;
 I0  = p.I0 * (TK/p.Tref).^3 .* exp(p.q*p.Eg/(p.n*p.kB) * (1/p.Tref - 1./TK));
 end
