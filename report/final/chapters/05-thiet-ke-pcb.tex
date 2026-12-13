@@ -1,25 +1,39 @@
-\section{Thiết kế PCB mạch chuyển cấu hình}
+\section{Thiết kế PCB mạch chuyển cấu hình \texorpdfstring{\(4\times4\)}{4x4}}
 \label{sec:pcb}
 
-% Nguồn: docs/progress/undone/05-thiet-ke-pcb.md, docs/progress/done/05-ung-suat-cong-tac.md,
-% PV_Reconfig_4x4/ (KiCad), report/proposal/chapters/05-cau-hinh-pv-3x3.tex.
+% Nguồn: docs/pcb/4x4-plan.md, 4x4-phan-tich-phase-1.md, 4x4-phase-2.md .. 4x4-phase-6.md,
+% 4x4-stress.md, 4x4-ca-thu.md, 4x4-kich-gate.md, 4x4-nguon-do.md, esp32-s3-n16r8.md,
+% 4x4-project-log.md; docs/pcb/phase3..phase6 (pinout, netlist, BOM, schematic.pdf, layout-review.pdf);
+% docs/progress/done/11..15, undone/05, undone/12; PV_Reconfig_4x4/ (KiCad 10).
 
-\subsection{Yêu cầu và ứng suất công tắc}
+\subsection{Quy trình thiết kế sáu phase}
 
-\dien{dòng và áp lớn nhất qua công tắc (số đã tính), điện áp Voc của dàn lúc mát, mức linh kiện, TVS}
+\dien{Phase 1 tính toán và mô phỏng; Phase 2 kiến trúc và BOM; Phase 3 pinout và netlist; Phase 4 quy tắc thiết kế; Phase 5 schematic; Phase 6 layout. Mỗi phase kết thúc bằng một mục nhật ký và chờ nhóm xác nhận. Bản P6 chỉ dùng để rà soát}
 
-\subsection{Phương án ma trận chuyển mạch}
+\subsection{Yêu cầu điện và ứng suất}
 
-\dien{số công tắc và vị trí, các trạng thái hợp lệ, so sánh phương án 3x3 và 4x4, vì sao chọn phương án này; sơ đồ khối}
+\dien{Voc 4 tấm nối tiếp khi lạnh khoảng 34,2 V, Isc 4 cột khoảng 10,4 A; mốc trước dự phòng 5,5 A/khóa, 11 A/bus, 5,42 A/diode, 17,10 V trên khóa mở khi hở mạch; nhiệt diode (cực đại 9,62 W khi 8 diode cùng dẫn); loại TVS 1.5KE36A; F1 không bảo đảm cắt dòng ngắn mạch riêng của PV}
+
+\subsection{Kiến trúc và chọn linh kiện}
+
+\dien{sơ đồ khối; khóa hai chiều 2 \(\times\) CSD18533KCS chung source, kích bằng VOM1271T (LED đóng qua DMN2056U từ 5 V); 16 diode bypass STPS10L60D với tản; đo INA228 tham chiếu PV\(-\), shunt R005 5 m\(\Omega\) 3 W đo Kelvin; nguồn cách ly B0505S-1WR3 + MCP1702 3,3 V, I\(^2\)C qua ISO1640; ESP32-S3 N16R8 44 chân cấp từ USB 5 V của Suoer; F1, TVS; phương án thay thế đã xét}
+
+\subsection{Pinout, netlist và kiểm mã trạng thái}
+
+\dien{44 chân ESP32-S3 (GPIO4--7, 10--14 cho khóa; GPIO8/9 cho I\(^2\)C; tránh GPIO35--37); 108 net; bảng 9 khóa và mặt nạ GPIO; MATLAB kiểm 512/512 mã từ netlist KiCad}
 
 \subsection{Schematic}
 
-\dien{các khối: công tắc, mạch kích, cảm biến V/I, vi điều khiển, nguồn; hình schematic}
+\dien{10 trang: ma trận khóa, kích gate, bypass, đo, nguồn cách ly, vi điều khiển, bảo vệ, đầu nối; ERC không lỗi, không cảnh báo; KiCad khớp 108 net, 423 đầu nối, 508 pad điện; hình trích các khối chính}
 
-\subsection{Layout và linh kiện}
+\subsection{Quy tắc thiết kế và layout}
 
-\dien{xếp lớp, bề rộng đường dòng lớn, vị trí linh kiện, diode bypass; BOM và chi phí}
+\dien{đồng 2 oz (kiểm phương án 1 oz); 10 nhóm net, 22 quy tắc (bề rộng, khe hở theo áp, đường dòng lớn); bo 368 \(\times\) 228 mm; bố trí khối công suất, diode và tản, vùng cách ly, đầu USB và anten; DRC sạch sau đổ đồng, 0 kết nối bỏ ngỏ, 0 sai khác schematic--PCB; hình layout và 3D}
 
-\subsection{Kiểm tra}
+\subsection{BOM và chi phí}
 
-\dien{kết quả ERC, DRC; lỗi còn tồn tại và cách xử lý}
+\dien{BOM KiCad; phần có giá khoảng 3,13 triệu đồng; dự trù Phase 1 là 3,80--5,15 triệu đồng chưa gồm đặt bo; linh kiện HOLD, DNP và khả năng mua}
+
+\subsection{Việc còn mở trước khi đặt bo}
+
+\dien{bảy mục P1-A đến P1-G (xác minh tấm, sạc, bình, thử phần cứng một kênh); dựng 3D và rà linh kiện cùng nhóm; xác nhận cơ khí, bảo vệ và xưởng; chưa duyệt ghép dàn với ắc quy}

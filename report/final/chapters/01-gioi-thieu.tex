@@ -2,20 +2,24 @@
 \label{sec:gioi-thieu}
 
 % Nguồn để viết: report/proposal/chapters/01-gioi-thieu.tex (bản proposal),
-% docs/progress/README.md (phạm vi chốt 05/10/2026), docs/info/qa2.md.
+% docs/progress/README.md (phạm vi), docs/info/qa2.md, docs/pcb/4x4-plan.md (chốt 4x4 ngày 13/12/2026).
 
 \subsection{Bài toán}
 
-\dien{che bóng một phần làm dàn PV mất công suất do không tương hợp; cùng một tập tấm có thể nối theo nhiều cách; cấu hình lại dàn là đổi cách nối khi vận hành}
+\dien{che bóng một phần làm dàn PV mất công suất do không tương hợp; cùng một tập tấm có thể nối theo nhiều cách; cấu hình lại dàn là đổi cách nối khi vận hành bằng khóa điện tử. Hệ nhỏ dùng bộ sạc PWM giá rẻ nên dàn bị ghim theo áp pin, khác hệ có MPPT}
 
 \subsection{Phạm vi giai đoạn 1}
 \label{sec:pham-vi}
 
-\dien{chốt phạm vi: PCB mạch chuyển cấu hình dàn PV và mô phỏng MATLAB; bộ sạc Suoer ST-S1230 lo sạc và bảo vệ pin 12 V nên không làm BMS, không cân bằng cell; tải tĩnh. Nêu rõ thay đổi so với proposal nếu có (ví dụ có thêm 4x4)}
+\dien{GĐ1 gồm PCB tái cấu hình dàn PV \(4\times4\) và mô phỏng MATLAB/Simulink. Dàn 16 tấm TEKI 6 V/15 W, 4 cột nối tiếp 4 tấm, 9 khóa ngang hai chiều, 16 diode bypass ngoài. Bộ sạc Suoer ST-S1230 (PWM) và ắc quy XUPAI 12 V 20 Ah lo sạc và bảo vệ pin, nên không làm BMS, không cân bằng cell; tải tĩnh. Dàn \(3\times3\) giữ làm đối chiếu}
+
+\subsection{Thay đổi so với proposal}
+
+\dien{18/09: đề xuất BMS; 05/10: chuyển sang tái cấu hình PV \(3\times3\) với 4 công tắc; 13/12: chốt \(4\times4\). Lý do: số đo tấm thật cho thấy khi tấm nóng, \(3\times3\) ở PWM 13 V gần như không lợi (mỗi tấm khoảng 4,3 V, đã dưới Vmp khoảng 5,2 V), còn \(4\times4\) (khoảng 3,25 V/tấm) có phân hoá giữa các cấu hình}
 
 \subsection{Mục tiêu và đóng góp}
 
-\dien{liệt kê 4--6 mục tiêu đã đạt, mỗi mục một câu, khớp với các chương sau}
+\dien{5 mục, mỗi mục một câu, khớp các chương sau: (1) đo đặc tính tấm thật và khớp mô hình (\Cref{sec:dac-tinh}); (2) mô phỏng quét đủ kiểu che cho \(3\times3\) và \(4\times4\), chỉ ra điều kiện đổi cấu hình có lợi (\Cref{sec:mo-phong}); (3) model Simulink \(4\times4\) kiểm chéo với mô hình tham chiếu, dùng để demo; (4) thiết kế PCB \(4\times4\) qua 6 phase tới layout DRC sạch (\Cref{sec:pcb}); (5) kế hoạch firmware và quy trình thử phần cứng (\Cref{sec:firmware,sec:thuc-nghiem})}
 
 \subsection{Bố cục báo cáo}
 

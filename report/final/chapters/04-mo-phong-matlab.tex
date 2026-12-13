@@ -1,27 +1,45 @@
-\section{Mô phỏng trên MATLAB}
+\section{Mô phỏng trên MATLAB và Simulink}
 \label{sec:mo-phong}
 
-% Nguồn: pvreconfig-sim/ (README, grid/, reference/, results/),
-% docs/progress/undone/11-phan-hoa-cau-hinh.md, docs/info/qa3.md,
-% report/proposal/chapters/06-ke-hoach-mo-phong.tex.
+% Nguồn: pvreconfig-sim/ (README, common/, reference/, grid/, algo/, simulink/, results/),
+% docs/progress/undone/11-phan-hoa-cau-hinh.md, 01-hoan-thien-simulink.md, 02-chay-muc-2-day-du.md,
+% docs/info/qa3.md, docs/pcb/4x4-phan-tich-phase-1.md, report/proposal/chapters/06-ke-hoach-mo-phong.tex.
 % Mọi số lấy từ file kết quả trong pvreconfig-sim/results/, ghi tên file ở chú thích bảng.
+% Lưu ý 14/12/2026: số trong results/ đa phần tính với bộ số nhãn và diode cũ; chạy lại với bộ số đo
+% sau khi có số đo nắng yếu (task 03), rồi mới điền các bảng kết quả.
 
-\subsection{Mô hình tấm và dàn}
+\subsection{Công cụ và cách kiểm chéo}
 
-\dien{mô hình một diode cho tấm, ghép tấm thành dàn theo trạng thái công tắc, diode bypass, điện trở công tắc, bộ sạc PWM ghim áp pin; hai cận tham số (theo nhãn và theo số đo)}
+\dien{mô hình tham chiếu MATLAB thuần (giải KCL tại các nút bằng Newton, dàn \(N\times N\) tổng quát); model Simulink/Simscape dựng hoàn toàn bằng code (pv1, pv3x3, pv4x4, quá độ, DES); kiểm chéo: từng tấm lệch Pmax 0,00 \%, dàn \(3\times3\) và \(4\times4\) (SP, TCT, BL, HC và cấu hình tốt nhất, 25 \(^\circ\)C và NOCT) lệch 0,00 \%; bộ kiểm thử 4x4 (ứng suất, cửa sổ PWM, ca thử, 512/512 mã theo netlist PCB)}
+
+\subsection{Mô hình tấm, dàn và tham số}
+
+\dien{hai cận tham số tấm (nhãn và số đo, \Cref{sec:dac-tinh}); nhiệt độ: 25 \(^\circ\)C và NOCT (trời 30 \(^\circ\)C, tấm nắng 61 \(^\circ\)C, tấm che 39 \(^\circ\)C); diode bypass STPS10L60D (khớp đường VF datasheet, lệch \(\leq\) 11 mV trong 0,5--6 A); khóa đóng 20 m\(\Omega\) (2 \(\times\) CSD18533KCS); bộ sạc PWM ghim áp pin 12,5 / 13 / 13,7 / 14,3 V. Bảng tham số đầy đủ ở \Cref{sec:pl-tham-so}}
 
 \subsection{Các ca che bóng và tiêu chí so sánh}
 
-\dien{quét hết 512 kiểu che 3x3 và \(2^{16}\) kiểu che 4x4; mức che (hiện giả định 300 W/m\(^2\)) và nhiệt độ tấm; tiêu chí: công suất, mức lợi so với giữ TCT cố định}
+\dien{9 ca đặt tên (đều, một tấm, hai tấm, hàng, cột, chéo, góc 2x2, bóng dài, ngẫu nhiên); quét đủ 512 kiểu che \(3\times3\) và 65\,536 kiểu che \(4\times4\) (gộp đối xứng còn 16\,558 đại diện, mỗi kiểu 512 trạng thái); mức che 300 W/m\(^2\) và độ nhạy theo mức che; tiêu chí: P tại áp pin (chính) và Pmax, mức lợi so với giữ TCT cố định, số trạng thái tối thiểu cần quét}
 
 \subsection{Kết quả dàn \texorpdfstring{\(3\times3\)}{3x3}}
 
-\dien{bảng mức lợi theo nhiệt độ và áp pin; nêu kết luận kèm điều kiện đúng}
+\dien{bảng 16 trạng thái \(\times\) 9 ca (mức 1) ở 25 \(^\circ\)C và NOCT; quét 512 kiểu che; kết luận: khi tấm nóng, ở PWM 13 V đổi cấu hình gần như không lợi (ước theo đường đo +0,3--0,8 \%); DES (đổi nhóm từng tấm) cho thêm nhiều hơn nhưng cần 54 công tắc}
 
 \subsection{Kết quả dàn \texorpdfstring{\(4\times4\)}{4x4}}
 
-\dien{bảng mức lợi theo số tấm che; cơ chế (áp mỗi tấm so với Vmp); số công tắc cần}
+\dien{quét đủ, NOCT, bộ số nhãn: PWM 13 V lợi trung bình +8 \% so với TCT, 27 \% kiểu che lợi trên 5 \%, cần 86 trạng thái; MPPT chỉ +0,95 \%; theo đường đo tấm thật ước +6--8 \%; ca thử linh kiện: một tấm nóng +3,5--3,8 \%, che chéo +12,8--13,2 \% (chưa trừ thời gian quét). Cơ chế: áp mỗi tấm so với Vmp. Bảng theo số tấm che; cần chạy lại với bộ số đo}
 
-\subsection{Thảo luận}
+\subsection{Bóng di chuyển và thuật toán chọn cấu hình}
 
-\dien{vì sao 3x3 và 4x4 khác nhau; phụ thuộc vào Vmp, nhiệt độ, MPPT hay PWM; hạn chế của mô phỏng (che theo tỉ lệ diện tích là lạc quan, mọi tấm giống nhau, chưa có điện trở dây)}
+\dien{mức 2 (ARR-05), \(3\times3\): 4 công tắc chỉ hơn SP cố định \(\leq\) 1 \% khi bóng di chuyển, DES +6--10 \%; so oracle, mất năng lượng do quét; \(4\times4\) chưa chạy mức 2, nêu là việc tiếp}
+
+\subsection{Quá độ khi đóng cắt}
+
+\dien{mức 3: tụ tấm, dây 50 m\(\Omega\)/1 \(\mu\)H, pin; xung dòng khi đổi cấu hình, đóng cùng lúc hay lần lượt; \(3\times3\) đã chạy, \(4\times4\) có model pv4x4\_tr (hình TCT sang cấu hình chọn lúc 10 ms)}
+
+\subsection{Demo mô phỏng \texorpdfstring{\(4\times4\)}{4x4}}
+
+\dien{quy trình demo khoảng 1 phút: mô hình tham chiếu duyệt 512 mã, chọn mã cho P lớn nhất ở 13 V, Simulink chạy TCT và mã chọn; hình bản đồ bóng, khóa đóng và đường P--V với dải áp pin (ví dụ che chéo, NOCT: SP hơn TCT khoảng 14 \% ở 13 V với bộ số đo); bản quét đủ mất khoảng 1 ngày nên dùng kết quả có sẵn và chạy lại vài kiểu che để đối chiếu}
+
+\subsection{Thảo luận và hạn chế}
+
+\dien{vì sao \(3\times3\) và \(4\times4\) khác nhau; phụ thuộc Vmp, nhiệt độ, PWM hay MPPT; hạn chế: mô hình tấm bị che chưa khớp số đo nắng yếu, che theo tỉ lệ diện tích là lạc quan, mọi tấm giống nhau, chưa có điện trở dây trong mô hình tĩnh, mức che giả định}

@@ -4,7 +4,20 @@
 % Bảng đầy đủ từng lượt đo (panel-characteristics/tam-1/<ngày>/diem.csv).
 \dien{bảng điểm đo lượt 20261209-1 và các lượt khác, kèm điều kiện đo}
 
-\section{Tham số mô phỏng}
+\section{Tham số mô phỏng và cách chạy lại}
 \label{sec:pl-tham-so}
 
-\dien{bảng tham số mô hình (nhãn và khớp số đo), điện trở công tắc, bypass; lệnh chạy và tên file kết quả}
+% pvreconfig-sim/common/pv_module_params.m, simulink/sl_config.m, README.md.
+\dien{bảng tham số tấm (bộ nhãn và bộ số đo), diode bypass, điện trở khóa, dây, Cpv, nhiệt độ; lệnh chạy (run\_all, sl\_check\_grid, sl\_demo\_4x4, run\_exhaustive\_4x4\_full) và tên file kết quả}
+
+\section{Pinout và bảng mã trạng thái}
+\label{sec:pl-pinout}
+
+% docs/pcb/phase3/pinout.csv, switches.csv, states.csv.
+\dien{bảng 44 chân ESP32-S3, 9 khóa, mặt nạ GPIO của các mã SP, TCT, BL, HC}
+
+\section{BOM}
+\label{sec:pl-bom}
+
+% docs/pcb/phase5/bom.csv.
+\dien{bảng BOM rút gọn kèm giá và trạng thái mua}

@@ -1,31 +1,31 @@
 \section{Đặc tính tấm PV và bộ sạc đo được}
 \label{sec:dac-tinh}
 
-% Nguồn: panel-characteristics/ (kế hoạch, hướng dẫn, số theo ngày),
-% docs/progress/undone/03-xac-nhan-thong-so.md, pvreconfig-sim/uoc-nhanh/.
-% Số liệu lấy từ panel-characteristics/tam-*/<ngày>/diem.csv và tom-tat.md.
+% Nguồn: panel-characteristics/ (README, tam-1/<ngày>/tom-tat.md, huong-dan-do.md, ke-hoach-do.md),
+% docs/progress/undone/03-xac-nhan-thong-so.md (bảng so nhãn, khớp mô hình, số che 10/12, đo Suoer).
+% Chỉ có số của tấm 1 (04/12, 07/12, 09/12, 10/12, 13/12); ghi rõ điều đó trong bài.
 
 \subsection{Tấm pin và bộ sạc}
 
-\dien{bảng thông số theo nhãn (6 V/15 W: Voc 7,2 V, Isc 2,7 A, Vmp 6 V, Imp 2,5 A) và theo số đo, 12 cell nối tiếp, không có diode bypass; ST-S1230: PWM, 12/24 V, 30 A, áp PV tối đa 50 V}
+\dien{bảng thông số theo nhãn (6 V/15 W: Voc 7,2 V, Isc 2,7 A, Vmp 6 V, Imp 2,5 A) và theo số đo; 12 cell nối tiếp, không có diode bypass; ảnh nhãn và mặt trước. ST-S1230: PWM, 12/24 V, 30 A, áp PV tối đa 50 V, ngưỡng B01 axit-chì 14,3 V; đo thông mạch: PV+, BAT+, LOAD+ thông nhau, GND\_USB thông BAT\(-\), PV\(-\) tách (chung dương), nên GND của ESP32 không nối PV\(-\)}
 
 \subsection{Phương pháp đo}
 
-\dien{tải điện trở bậc thang, mỗi điểm đo bộ 4 số (Voc, Isc, V, I) trong khoảng 30 s; V kẹp ở cực tấm; ghi nhiệt độ mặt sau; cách tạo nắng yếu bằng lệch góc; cách che; sai số của đồng hồ và điện trở}
+\dien{tải điện trở bậc thang ghép từ bộ 4,7/5/6,8/10/15 \(\Omega\), mỗi điểm đo bộ 4 số (Voc, Isc, V, I) trong khoảng 30 s; V kẹp ở cực tấm; ghi nhiệt độ mặt sau; nắng yếu tạo bằng lệch góc, mức che ghi bằng r = Isc bóng / Isc nắng; sai số đồng hồ và điện trở; phiếu đo và trang nhập số}
 
 \subsection{Đường I--V lúc nóng, vuông góc}
 \label{sec:iv-nong}
 
-\dien{bảng và hình lượt 20261209-1 (10 điểm, mặt sau 50--58 \(^\circ\)C): Pmax khoảng 7,5 W, FF khoảng 0,46, Vmp khoảng 5,2 V, Imp khoảng 1,45 A; dòng ở 6,6 V và ở 3,67 V so với Isc}
+\dien{bảng và hình lượt 20261209-1 (10 điểm 1,79--15 \(\Omega\), mặt sau 50--58 \(^\circ\)C): Pmax khoảng 7,5 W, FF khoảng 0,46, Vmp khoảng 5,2 V, Imp khoảng 1,45 A, đỉnh phẳng 4,7--5,4 V; dòng ở 6,6 V (0,93 A) và ở 3,67 V (0,85 Isc)}
 
 \subsection{Ảnh hưởng của nắng, nhiệt độ và che}
 
-\dien{quét Voc--Isc theo góc (D1), lượt lệch 65\(^\circ\) (L9), lượt mát (L1), số che bằng vật đục (tấm không rò, Rsh $\geq$ khoảng 500 \(\Omega\)), bóng đặc và bóng cây (D2). Ghi rõ lượt nào chưa đo}
+\dien{Voc mát 8,55 V, nóng 7,9--8,2 V; quét Voc--Isc theo góc 13/12 (mây nhiều, r chỉ xuống 0,89, chỉ dùng một phần); che bằng vật đục 10/12: Isc gần 0, Voc khoảng 5 V, tức tấm không rò (Rsh \(\geq\) khoảng 500 \(\Omega\)). Chưa có: quét góc trời quang, bóng đặc có I--V, che từng cell, lượt mát L1}
 
 \subsection{Khớp mô hình một diode}
 
-\dien{kết quả khớp, sai số, các nghiệm bị loại và vì sao; hạn chế: một tấm, một nhiệt độ, nắng suy từ Isc nhãn}
+\dien{khớp thử hai nghiệm A (Rsh 11,7 \(\Omega\)) và B (n 7,5), cả hai bị số đo che 10/12 loại; bộ tham số đang dùng trong mô phỏng: khớp 4 số Voc 8,1 V, Isc 2,05 A, Vmp 5,2 V, Imp 1,45 A ở 54 \(^\circ\)C, sai số 46 mA RMS trên 10 điểm, Voc 25 \(^\circ\)C dự báo 8,66 V (đo 8,55 V); hạn chế: Rsh khớp ra khoảng 10 \(\Omega\) nên tấm bị che yếu quá mức; một tấm, một nhiệt độ, nắng chỉ suy từ Isc}
 
 \subsection{So với nhãn và ý nghĩa cho cấu hình dàn}
 
-\dien{Voc cao hơn nhãn khoảng 1 V, Vmp gần nhãn, đường cong mềm; hệ quả lên điểm làm việc 3x3 (khoảng 4,3 V/tấm) và 4x4 (khoảng 3,25 V/tấm) ở 13 V}
+\dien{Voc cao hơn nhãn khoảng 1 V, Vmp gần nhãn, đường cong mềm (FF 0,46 so với 0,77), Pmax khoảng 75 \% nhãn quy về cùng điều kiện; hệ quả lên điểm làm việc \(3\times3\) (khoảng 4,3 V/tấm) và \(4\times4\) (khoảng 3,25 V/tấm) ở 13 V}

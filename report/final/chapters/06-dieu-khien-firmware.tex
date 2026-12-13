@@ -1,17 +1,22 @@
 \section{Điều khiển và firmware}
 \label{sec:firmware}
 
-% Nguồn: docs/progress/undone/06-firmware-esp32.md,
-% report/proposal/chapters/08-kien-truc-he-thong.tex.
+% Nguồn: docs/progress/undone/06-firmware-esp32.md, docs/pcb/4x4-phase-3.md (pinout, mặt nạ GPIO),
+% docs/pcb/4x4-phan-tich-phase-1.md (đo công suất dưới PWM), pvreconfig-sim/grid/pv_window_4x4.m,
+% report/proposal/chapters/08-kien-truc-he-thong.tex. Firmware chưa viết: chương này là thiết kế và kế hoạch.
 
 \subsection{Kiến trúc điều khiển}
 
-\dien{ESP32, các kênh đo điện áp và dòng, điều khiển công tắc; sơ đồ khối}
+\dien{ESP32-S3 đọc INA228 qua I\(^2\)C cách ly, xuất 9 tín hiệu khóa; luồng: đo, chọn mã, đổi khóa, chờ ổn định, đo lại; sơ đồ khối}
+
+\subsection{Đo công suất dưới bộ sạc PWM}
+
+\dien{dòng dàn bị bộ sạc đóng cắt nên phải tích phân công suất trong cửa sổ khớp chu kỳ PWM (đã thử bằng tín hiệu giả lập); cấu hình INA228 ADCRANGE = 0, SHUNT\_CAL = 0x1000, 62,5 \(\mu\)A/LSB, 200 \(\mu\)W/LSB; còn hiệu chuẩn với dòng chuẩn}
 
 \subsection{Thuật toán chọn cấu hình}
 
-\dien{mức cơ bản: duyệt các cấu hình hợp lệ và chọn cấu hình cho công suất lớn nhất; nếu có thuật toán nâng cao thì nêu, kèm giả mã}
+\dien{mức cơ bản: quét một tập mã rút gọn (mô phỏng chỉ ra số trạng thái cần) và chọn mã cho P lớn nhất tại áp pin; chu kỳ quét và năng lượng mất do quét; giả mã}
 
 \subsection{Các chế độ an toàn}
 
-\dien{thứ tự đóng cắt tránh ngắn mạch, giới hạn dòng và áp, xử lý khi cảm biến lỗi}
+\dien{thứ tự đóng cắt (cắt trước đóng sau), giới hạn dòng, áp và nhiệt, trạng thái mặc định khi khởi động hoặc mất kết nối (TCT hay SP), xử lý khi cảm biến lỗi}

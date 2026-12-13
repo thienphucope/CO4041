@@ -1,22 +1,22 @@
 \section{Cơ sở lý thuyết}
 \label{sec:ly-thuyet}
 
-% Nguồn: report/proposal/chapters/04-co-so-ly-thuyet.tex và 07-pv-array-config.tex.
-% Chỉ giữ phần dùng thật ở các chương sau; phần còn lại bỏ hoặc đưa vào phụ lục.
+% Nguồn: report/proposal/chapters/04-co-so-ly-thuyet.tex và 07-pv-array-config.tex,
+% docs/info/guides/core-pv-model.md, core-partial-shading.md, core-pv-reconfig.md, glossary.md.
 
 \subsection{Mô hình một diode của tấm PV}
 
-\dien{phương trình và sơ đồ tương đương (Iph, I0, n, Rs, Rsh); đặc tính I--V, P--V; Voc, Isc, Vmp, Imp, Pmax, hệ số điền đầy FF; ảnh hưởng của nắng (dòng) và nhiệt độ (áp)}
+\dien{phương trình và sơ đồ tương đương (Iph, I0, n, Rs, Rsh); đặc tính I--V, P--V; Voc, Isc, Vmp, Imp, Pmax, hệ số điền đầy FF; ảnh hưởng của nắng (dòng) và nhiệt độ (áp); cách trích 4 tham số từ 4 điểm Voc, Isc, Vmp, Imp}
 
 \subsection{Che bóng một phần và tổn hao do không tương hợp}
 
-\dien{tấm bị che trong chuỗi nối tiếp, vai trò diode bypass (tấm thật không có sẵn, nhóm tự lắp Schottky), nhiều đỉnh trên đường P--V}
+\dien{tấm bị che trong chuỗi nối tiếp, vai trò diode bypass (tấm thật không có sẵn, nhóm lắp ngoài STPS10L60D), nhiều đỉnh trên đường P--V; che một phần cell trong tấm 12 cell nối tiếp không có bypass trong tấm}
 
 \subsection{Điểm làm việc khi nối với bộ sạc PWM}
 \label{sec:pwm}
 
-\dien{PWM ghim áp dàn bằng áp pin (12,5--14,3 V), nên áp mỗi tấm bằng áp pin chia số tấm nối tiếp; so với Vmp để thấy chỗ mất công suất. Khác với MPPT}
+\dien{PWM ghim áp dàn bằng áp pin (12,5--14,3 V), nên áp mỗi tấm bằng áp pin chia số tấm nối tiếp: \(3\times3\) khoảng 4,3 V/tấm, \(4\times4\) khoảng 3,25 V/tấm ở 13 V; so với Vmp để thấy chỗ mất công suất. Khác MPPT: chỉ tiêu chính là P tại áp pin, không phải Pmax}
 
 \subsection{Các kiểu nối dàn và cấu hình lại}
 
-\dien{SP, TCT, BL, HC; cấu hình tĩnh và cấu hình lại; chỉ số đánh giá (công suất, EI); các hướng reconfiguration trong tài liệu, nêu phần nào nhóm dùng}
+\dien{SP, TCT, BL, HC; dàn \(N\times N\) có \((N-1)^2\) khóa ngang nối các nút giữa hai cột kề nhau; \(4\times4\): 9 khóa S11..S33, mã 9 bit (S11 là bit 8), SP = 0, TCT = 511, BL = 341, HC = 170; cấu hình tĩnh và cấu hình lại; chỉ số đánh giá (công suất, EI); DES (Ref 3) như hướng mở rộng đã mô phỏng cho \(3\times3\)}
