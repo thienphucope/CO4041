@@ -1,8 +1,39 @@
 # Tiến độ dự án — HK261-DAGD1-133
 
-GĐ1 (môn CO4041): **PCB mạch chuyển cấu hình dàn PV 3 × 3 + mô phỏng thuật toán trên MATLAB** (chốt 05/10/2026, xem [`docs/info/qa2.md`](../info/qa2.md)).
+GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng MATLAB**. Nhóm chốt 4 × 4 ngày 13/12/2026 theo [kế hoạch PCB](../pcb/4x4-plan.md). Dàn 3 × 3 trong [phạm vi ban đầu](../info/qa2.md) dùng để đối chiếu.
 
-**Cập nhật:** 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/cai-dat-matlab.md`](../info/cai-dat-matlab.md)
+[Mục lục tài liệu, Q&A và ảnh thiết bị](../info/info.md) · [Cài MATLAB](../info/cai-dat-matlab.md) · [Dữ liệu đo tấm PV](../../panel-characteristics/README.md)
+
+## Handoff PCB 4 × 4 — 13/12/2026
+
+**[Phase 1 đã xong phần tính toán và mô phỏng](../pcb/4x4-phan-tich-phase-1.md).** Đọc [task 12, mục 5](undone/12-pcb-4x4-ke-hoach-6-phase.md#tiếp-tục-phase-1) để kiểm phần cứng. Ưu tiên xác minh thông số sạc và thử nguồn, một khóa trên bàn. Chưa duyệt ghép toàn dàn với XUPAI 20 Ah. Chờ nhóm xác nhận trước Phase 2. Chưa chốt BOM hay sửa KiCad.
+
+### Những gì đã chốt
+
+- **Dàn và mục tiêu.** 16 tấm TEKI 6 V 15 W, 4 cột nối tiếp 4 tấm mỗi cột, 9 khóa ngang hai chiều và 16 diode bypass. Khi nóng Vmp, Imp thấp hơn kỳ vọng nên mức lợi 3 × 3 ở PWM 13 V rất nhỏ. Dùng TCT cố định trên cùng dàn làm mốc, so công suất phía PV trong dải 12,5–14,3 V và tính năng lượng mất khi quét.
+- **Theo [MATLAB](../pcb/4x4-plan.md#quy-ước-matlab).** P11 ở trên trái phía PV+, P41 phía PV−. Mã 9 bit từ bit 8 đến 0 là `S11 S12 S13 S21 S22 S23 S31 S32 S33`, 1 đóng. SP = 0, TCT = 511, BL = 341, HC = 170. Kiểm đủ 512 mã bằng phần mềm. Tập quét ngoài trời còn phụ thuộc thời gian chuyển và đo thực.
+- **ESP32-S3 N16R8 44 chân Type-C** cấp trực tiếp bằng USB 5 V của Suoer ST-S1230 PWM, ắc quy XUPAI 12 V 20 Ah. [Mẫu Shopee, bảng 44 chân và cơ khí](../pcb/esp32-s3-n16r8.md) đã lưu. Header 2 × 22, bước 2,54 mm, khoảng cách hàng chuẩn 22,86 mm, dự trù 25,40 mm cho bản rộng. Không yêu cầu nhóm đo thước kẹp. Tránh GPIO35–37. Chưa chốt pinout mới.
+- **[Số đo Suoer](undone/03-xac-nhan-thong-so.md#kiểm-tra-mass-usb-của-suoer) đã nhận đủ bốn cặp.** PV+ ↔ BAT+ và GND_USB ↔ BAT− đều hiển thị 0 Ω thang 200 Ω. PV− không thông với BAT− hay GND_USB. PV+, BAT+, LOAD+ thông nhau. Chưa có kết quả riêng BAT− ↔ LOAD−. Phù hợp với chung dương, chưa đo dạng sóng PWM. **Giữ GND_USB của ESP32 tách khỏi PV− trên PCB** để tránh đường dẫn vòng qua khóa PWM. Không yêu cầu đo lại bước 1.
+- **[INA228 hàn trực tiếp](../pcb/4x4-plan.md#shunt-và-hiệu-chuẩn-ina228)** tham chiếu PV−, shunt ngoài R005 5 mΩ 3 W trên PV+, đo Kelvin. Cách ly nguồn và I²C, kéo lên riêng hai phía, cách ly ALERT nếu dùng. VOM1271T chỉ cách ly gate. Hiệu chuẩn dự kiến `ADCRANGE = 0`, `SHUNT_CAL = 0x1000`, CURRENT 62,5 µA/LSB, POWER 200 µW/LSB. Còn kiểm với dòng chuẩn.
+
+### Kết quả đã có và giới hạn
+
+| Mở khi cần | Kết quả dùng tiếp |
+|---|---|
+| [Bảo vệ, nhiệt, đo PWM và chi phí](../pcb/4x4-phan-tich-phase-1.md) | Loại TVS 1.5KE36A. F1 không bảo đảm cắt dòng ngắn mạch riêng của PV. Cực đại 8 diode cùng tỏa 9,62 W trong mô hình. Dự trù lần đặt đầu 3,80–5,15 triệu đồng, chưa gồm thuế và vận chuyển. |
+| [Nguồn và I²C cách ly](../pcb/4x4-nguon-do.md) | Ưu tiên thử Mornsun B0505S-1WR3 có tải 180 Ω và ổn áp MCP1702 3,3 V. ISO1640BDR ở 100 kHz, tổng tĩnh sau ổn áp 11,11 mA. UCC12050 và ISO1641 là phương án khác. |
+| [Kích gate, ISS-1.15](../pcb/4x4-kich-gate.md) | Thử DMN2056U đóng LED VOM1271T từ 5 V qua 270 Ω. Dự trù USB 0,94 A khi TCT và Wi-Fi. Cần đo reset, nhiệt LDO, Miller, SOA và thời gian chuyển. |
+| [Tấm 1 nóng 09/12](../../panel-characteristics/tam-1/2026-12-09/tom-tat.md) và [lượt tạm 13/12](../../panel-characteristics/tam-1/2026-12-13/tom-tat.md) | Đỉnh công suất khá phẳng, điểm đo cao nhất 4,68 V × 1,63 A. Đã loại hai nghiệm A/B. Lượt sau có Voc 8,55 V và Isc 2,60 A, suy ra riêng rẽ 34,2 V cho 4S và 10,4 A cho 4P. Tạm tính 2,7 A/tấm, còn dự phòng lạnh và sai khác tấm. |
+| [Ứng suất](../pcb/4x4-stress.md) và [ca thử](../pcb/4x4-ca-thu.md) | Mốc trước dự phòng 5,5 A/khóa, 11 A/bus, 5,42 A/diode, 17,10 V trên khóa mở khi hở mạch. Mô hình linh kiện thử cho 16,12 V khi PWM dẫn. Các cực trị khác ca, chưa có xung hoặc SOA thực. |
+| [Gain 4 × 4](../../pvreconfig-sim/results/candidate_4x4_gain.csv) | Đường nóng một tấm, 13 V, trung bình đều 9 ca, chọn tốt nhất trong 512 mã so với TCT được 3,53–3,83%, che chéo 12,79–13,17%. Chưa trừ quét. Ước nhanh 6–8% trong task 11 dùng tập ca khác. Chưa đo gain trên dàn. |
+| [Linh kiện thử](../pcb/4x4-linh-kien-thu.md) | Chưa mua. Dự kiến một kênh 2 × CSD18533KCS đấu ngược chiều chung source + VOM1271T, thử STPS10L60D cho bypass. Còn kiểm chứng nhiệt, xung, SOA và khả năng mua đúng mã. |
+| KiCad cục bộ `PV_Reconfig_4x4/` và [task 05](undone/05-thiet-ke-pcb.md) | Schematic 27/11 còn DevKit 30 chân, INA226, nguồn 12 V cách ly và NT1 nối GND_ISO với PV_MINUS. Khi sửa phải tách net, loại đường nối mass ESP32 qua NT1. PCB chính gần trống. Layout thử ở `pcb/de-xuat-board-chung`, worktree `4041-pcb-de-xuat`, chưa merge. |
+
+**Trạng thái bàn giao.** Đã quét lại 353.280 điểm, đối chiếu ba CSV cũ và kiểm tra thêm [bảng nhiệt](../../pvreconfig-sim/results/candidate_4x4_heat.csv). Cả ba bộ kiểm thử MATLAB đạt. [Task 12](undone/12-pcb-4x4-ke-hoach-6-phase.md#tái-lập-mô-phỏng) ghi cách chạy lại. Dùng [tổng kết Phase 1](../pcb/4x4-phan-tich-phase-1.md) và đầu nhật ký khi tài liệu cũ ghi khác. Phase 2 chưa bắt đầu.
+
+## Lịch sử cập nhật
+
+**Cập nhật:** 13/12/2026 ([tổng kết tính toán Phase 1 của PCB 4 × 4](../pcb/4x4-phan-tich-phase-1.md), còn kiểm chứng phần cứng ở task 12) · 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/cai-dat-matlab.md`](../info/cai-dat-matlab.md)
 
 **Quy ước:**
 - Mỗi task là một file Markdown. `done/` chứa việc đã xong, `undone/` chứa việc còn lại.
@@ -29,15 +60,16 @@ GĐ1 (môn CO4041): **PCB mạch chuyển cấu hình dàn PV 3 × 3 + mô phỏ
 |---|---|---|---|---|
 | 01 | [Hoàn thiện Simulink: ca DES lệch, chạy lại tham chiếu, ảnh model](undone/01-hoan-thien-simulink.md) | Trung bình | — | Mô phỏng |
 | 02 | [Chạy đầy đủ mức 2 (ARR-05) và phân tích](undone/02-chay-muc-2-day-du.md) | Cao | — (MATLAB đã có) | Mô phỏng |
-| 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Buổi đo tiếp tấm 1 (3 mục, sửa 12/12) | Đo lường |
+| 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn dạng sóng PWM, tải USB và buổi đo tấm 1 | Đo lường |
 | 04 | [Chốt mẫu BL/HC; quyết định có làm DES trong GĐ1](undone/04-chot-bl-hc-va-des.md) | Trung bình | Hỏi giảng viên | Cả nhóm |
-| 05 | [Thiết kế PCB (M4); schematic 4 × 4 đã rà, còn lỗi cần sửa](undone/05-thiet-ke-pcb.md) | Cao | Chốt 3 × 3 / 4 × 4 / board chung | PCB |
+| 05 | [Thiết kế PCB (M4); schematic 4 × 4 đã rà, còn lỗi cần sửa](undone/05-thiet-ke-pcb.md) | Cao | Rà footprint, cách ly khối đo và pinout ESP32-S3 | PCB |
 | 06 | [Firmware ESP32 (M5)](undone/06-firmware-esp32.md) | Trung bình | PCB | Firmware |
 | 07 | [Thực nghiệm và đối chiếu mô phỏng (M6)](undone/07-thuc-nghiem.md) | Trung bình | PCB + firmware | Cả nhóm |
 | 08 | [Phần mô phỏng còn thiếu / mở rộng](undone/08-mo-phong-mo-rong.md) | Thấp – TB | Thông số, linh kiện | Mô phỏng |
 | 09 | [Dọn dẹp tài liệu và repo](undone/09-don-dep-tai-lieu-repo.md) | Trung bình | — | Biên tập |
 | 10 | [Đưa kết quả vào báo cáo](undone/10-bao-cao-ket-qua.md) | Trung bình | Kết quả MATLAB | Biên tập + mô phỏng |
-| 11 | [Cấu hình có phân hoá không: thử 4 × 4, quét hết 512 kiểu che 3 × 3 (góp ý 31/10); theo đường đo 09/12: 3 × 3 nóng không lợi, 4 × 4 khoảng 8 %](undone/11-phan-hoa-cau-hinh.md) | Cao | Số đo bóng và che từng cell, độ nhạy theo mức che, báo lại thầy | Mô phỏng |
+| 11 | [Phân hoá cấu hình 3 × 3 và 4 × 4 theo từng tập ca che](undone/11-phan-hoa-cau-hinh.md) | Cao | Số đo bóng và che từng cell, độ nhạy theo mức che, báo lại thầy | Mô phỏng |
+| 12 | [PCB 4 × 4 theo MATLAB, ESP32-S3 và INA228, kế hoạch 6 phase](undone/12-pcb-4x4-ke-hoach-6-phase.md) | Cao | Chờ thông số, đo thực và xác nhận nhóm sau phần tính Phase 1 | PCB |
 
 ## Đường găng
 
@@ -45,7 +77,7 @@ GĐ1 (môn CO4041): **PCB mạch chuyển cấu hình dàn PV 3 × 3 + mô phỏ
 MATLAB ✓ ──> Simulink ✓ (done/10) ──> undone/02 mức 2 ──────┐
                                                              ├──> undone/10 báo cáo
 undone/03 thông số ──> chạy lại mọi mức ─────────────────────┘
-undone/05 PCB ──> undone/06 firmware ──> undone/07 thực nghiệm ──> undone/10
+undone/12 + 05 PCB ──> undone/06 firmware ──> undone/07 thực nghiệm ──> undone/10
 ```
 
-PCB không phải chờ mô phỏng. Phương án 4 công tắc không phụ thuộc vào kết quả xếp hạng cấu hình, và ứng suất công tắc đã có số ([done/05](done/05-ung-suat-cong-tac.md)).
+Dùng [ứng suất 9 khóa 4 × 4](../pcb/4x4-stress.md) để tiếp tục tính linh kiện trong Phase 1 song song với đo thực. [done/05](done/05-ung-suat-cong-tac.md) lưu kết quả cho 4 khóa của dàn 3 × 3.

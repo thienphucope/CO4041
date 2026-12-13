@@ -2,12 +2,16 @@
 
 **Ưu tiên:** cao (quyết định cách đọc kết quả mô phỏng) · **Phụ trách:** cả nhóm, chủ yếu đo lường (Hoàng Ngô Thiên Phúc)
 
+**Bàn giao 13/12/2026** — [Dàn hiện hành 4 × 4](../README.md#handoff-pcb-4--4--13122026) có 16 diode bypass ngoài. [Đo thông mạch](#kiểm-tra-mass-usb-của-suoer) đã xong, còn kiểm tra PWM và USB khi hoạt động. Các phép tính 3 × 3 dưới đây lưu để đối chiếu.
+
+**Trước khi sạc đủ dàn** — [Đối chiếu catalogue và điều kiện nghiệm thu](../../pcb/4x4-phan-tich-phase-1.md#điều-kiện-ghép-suoer-và-bình). Suoer ghi bình 100–150 Ah, nhóm có 20 Ah. Xác nhận dòng nạp, điện áp và giới hạn PV đúng phiên bản. Không dùng mức 5–6 A từ ghi chú cũ làm thông số XUPAI.
+
 ## Vì sao cần
 
 - **Đã xác nhận 29/10/2026: ST-S1230 là PWM** (ảnh mặt trước, [`docs/info/charger.jpg`](../../info/charger.jpg)). Dàn bị kéo về điện áp pin, nên chỉ tiêu chính là **P(V_pin)**, Pmax chỉ để tham khảo.
 - **Pin:** ắc quy axit-chì 12 V 20 Ah XUPAI SUPER-30 (6-DZF-20) ([`docs/info/pin.jpg`](../../info/pin.jpg)); dùng axit-chì vì không cần cân bằng cell. Đặt bộ sạc ở **B01 (14,3 V)**. Trong lúc sạc, áp pin đi từ khoảng 12,5 V lên 14,3 V.
 - Mô phỏng đang cố định V_pin = 13 V. Ca `mot-tam` có SP tốt nhất ở 13 V, nhưng từ 14 V trở lên TCT đã hơn (mô hình tham chiếu), nên cấu hình tốt nhất có thể đổi khi áp pin tăng trong lúc sạc. Cần tính P trên cả dải 12,5–14,3 V; kết luận này còn rất nhạy với V_oc/V_mp thật.
-- Mọi kết quả mô phỏng hiện dùng **thông số tấm giả thiết** (V_oc = 1,2·V_mp, I_sc = 1,1·I_mp).
+- Các kết quả mô phỏng 3 × 3 ban đầu dùng **thông số tấm giả thiết** (V_oc = 1,2·V_mp, I_sc = 1,1·I_mp).
 
 ## PWM mất công suất do áp, không phải do dòng
 
@@ -15,6 +19,33 @@
 - Nắng đều (`deu`, `results/arr_summary.csv`): 13 V × 8,05 A = **104,7 W**, so với Pmax 18 V × 7,5 A = **135 W** → PWM lấy được 78 %. Bộ sạc MPPT sẽ tăng khoảng 29 %, nhiều hơn mọi phương án đổi cấu hình; nhưng bộ sạc đã chốt nên ngoài phạm vi.
 - Dòng dàn tối đa ≈ 3 × I_sc = 8,25 A, mới dùng ~27 % định mức 30 A của bộ sạc (dư, không sao).
 - Lúc sạc chính PWM không giới hạn dòng: pin 20 Ah nhận tới ~8 A ≈ 0,4C. Axit-chì thường khuyên ≤ 0,25–0,3C (5–6 A); trang bán pin không ghi, cần xem nhãn trên bình.
+
+## Kiểm tra mass USB của Suoer
+
+Đã chọn cổng USB 5 V của ST-S1230 cấp trực tiếp cho ESP32-S3. Kết quả dưới đây quyết định [cách ly khối đo INA228](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo) và xử lý `ISS-1.2` trong [log PCB](../../pcb/4x4-project-log.md).
+
+### Bước 1 — Đo thông mạch khi mất nguồn
+
+- [x] Nhóm đã báo kết quả bốn cặp trên ST-S1230. Hai số 0 Ω là số hiển thị ở thang 200 Ω. Chưa có số đo điện trở dây, kết quả đảo que, cổng USB cụ thể hay mô tả cách ngắt nguồn. Số hiển thị 0 Ω phụ thuộc độ phân giải của đồng hồ. Kết quả không thông chưa chứng minh hai điểm cách ly điện.
+
+| Cặp đo | Kết quả nhóm báo |
+|---|---|
+| PV− (2) ↔ BAT− (4) | Không thông |
+| PV+ (1) ↔ BAT+ (3) | Thông, 0 Ω ở thang 200 Ω |
+| GND_USB ↔ BAT− (4) | Thông, 0 Ω ở thang 200 Ω |
+| GND_USB ↔ PV− (2) | Không thông |
+
+**Đo bổ sung** — PV+, BAT+ và LOAD+ thông nhau. Nhóm ghi “Pv+ BAT- LOAD- ko thông mạch”. Giữ nguyên ghi chú này vì chưa có kết quả riêng cho cặp BAT− ↔ LOAD−. Không dùng LOAD− làm mốc mass trong thiết kế.
+
+**Kết luận cho PCB** — Số đo phù hợp với bộ sạc chung dương. Xếp ESP32 cấp USB vào miền BAT−. Giữ PV− tách khỏi GND_USB trên PCB và cách ly nguồn cùng I²C của INA228 theo [kế hoạch](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo). Chưa xác nhận thời điểm đóng ngắt hay biên độ áp giữa PV− và BAT− khi sạc.
+
+Nếu đo lại, ngắt PV, ắc quy, tải và USB, kiểm tra hết điện áp dư bằng thang V DC trước khi đo Ω. Dùng chân GND USB, tránh lấy vỏ cổng làm chuẩn. Ghi điện trở hai que khi chập và đo từng cặp theo cả hai chiều. Xem [ảnh bộ sạc](../../info/charger.jpg) và [hướng dẫn Fluke](https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-test-for-continuity).
+
+### Bước 2 — Xác minh khi PWM hoạt động
+
+- [ ] Dùng [đầu đo vi sai cách ly phù hợp](https://www.tek.com/en/documents/technical-brief/floating-oscilloscope-measurements-and-operator-protection) để ghi V(PV−) − V(BAT−) và V(GND_USB) − V(BAT−) khi PWM dẫn và ngắt. Ghi cực tính, giá trị nhỏ nhất và lớn nhất. Tránh nối các mass qua dây đo, USB máy tính hoặc kẹp mass oscilloscope. Không dùng chế độ đo thông mạch trên mạch đang có điện.
+- [ ] Theo [bảng thử nguồn](../../pcb/4x4-nguon-do.md#kiểm-chứng-trên-bàn), ghi dòng USB đỉnh và xác lập, áp tại cổng, đầu vào DC-DC và từng đường 3,3 V khi khởi động, Wi-Fi phát và chín kênh sáng. Ghi nhiệt LDO, lỗi reset, trạng thái USB khi sạc, ngừng sạc và mất nắng. Khi có đệm LED 5 V, dự trù 0,94 A. Với Mornsun kiểm thêm V_RAW trước ổn áp.
+- [ ] Ghi dạng sóng khi có nguồn tại đây và cập nhật task 05, 12. Kết quả bước 1 đã được chuyển sang hai task này.
 
 ## Mở bộ sạc Suoer để đo gì (30/10/2026)
 
@@ -24,9 +55,9 @@ Ghi chép buổi họp 23/09 ([`qa2.md`](../../info/qa2.md), dòng 20): "về sa
 |---|---|
 | V, I phía PV (để chọn cấu hình) | Được: shunt trên dây + (trên bo hoặc shunt rời trên dây) |
 | Áp pin, dòng sạc vào pin | Được: thêm 1 shunt trên dây pin |
-| PV− và BAT− có thông nhau không | Được: đo thông mạch bằng đồng hồ, không cần mở |
+| Quan hệ GND_USB, BAT− và PV− | Xem mục kiểm tra mass USB ở trên. |
 | Bộ sạc đang ở giai đoạn nào (sạc mạnh, giữ áp, ngắt) | Không, phải lấy từ bên trong |
-| Thời điểm bộ sạc đóng ngắt PWM | Không, phải gắn đầu đo vào cực G MOSFET bên trong |
+| Khoảng PWM dẫn và ngắt | Có thể nhận biết gián tiếp qua chênh áp PV− so với BAT− và dòng PV nếu có chuyển mức rõ. Chưa đo trực tiếp tín hiệu gate |
 | Số liệu MCU của bộ sạc đã đo | Không, phải tìm chân UART hoặc điểm đo trên mạch |
 
 Thông tin có ích nhất cho đề tài là thời điểm đóng ngắt PWM: đó là thứ làm nhiễu số đo khi quét cấu hình. Biết thời điểm này thì ESP32 chỉ đo khi bộ sạc đang dẫn. GĐ1 (chọn cấu hình) chỉ cần V, I phía PV, đo ở dây là đủ.
@@ -208,12 +239,12 @@ Cả hai cho Pmax 7,5–7,6 W ở khoảng 5,2 V, 1,45 A. **Lúc nắng mạnh h
 - [ ] Hỏi thầy phạm vi đo khi mở bộ sạc: chỉ phía PV, thêm phía pin, hay cả trạng thái bên trong (giai đoạn sạc, lúc đóng ngắt PWM). Đã đưa vào câu 3 slide câu hỏi.
 
 - [x] Kiểu bộ sạc: **PWM**; ngưỡng sạc B01 axit-chì 14,3 V, B02 Li-ion 12,7 V, B03 LiFePO4 14,6 V (29/10/2026).
-- [x] Thông số ST-S1230 theo trang bán hàng (chưa có datasheet hãng, 29/10/2026): 12/24 V tự nhận, **30 A**, **áp PV tối đa 50 V** (dàn 3 × 3 V_oc ≈ 21,6 V theo nhãn; theo số đo thật khoảng 25,7 V với 3 × 3 và 34 V với 4 × 4 lúc mát, vẫn dưới 50 V), tự tiêu thụ ≤ 10 mA, USB 5 V/2 A. Axit-chì B01: sạc 14,3 V, float 13,7 V, ngắt tải 10,7 V, đóng lại 12,6 V. Nguồn: [hub360](https://hub360.cc/product/super-st-s1230-pwm-solar-charge-controller/), [acquyhaiphong](https://acquyhaiphong.vn/san-pham/bo-dieu-khien-sac-nang-luong-mat-troi-12v-24v-30a-suoer-st-s1230). Đối chiếu nhãn mặt sau khi có thể.
+- [x] Thông số ST-S1230 theo trang bán hàng (lịch sử ngày 29/10/2026, đã bổ sung catalogue ở đầu task): 12/24 V tự nhận, **30 A**, **áp PV tối đa 50 V** (dàn 3 × 3 V_oc ≈ 21,6 V theo nhãn; theo số đo thật khoảng 25,7 V với 3 × 3 và 34 V với 4 × 4 lúc mát, vẫn dưới 50 V), tự tiêu thụ ≤ 10 mA, USB 5 V/2 A. Axit-chì B01: sạc 14,3 V, float 13,7 V, ngắt tải 10,7 V, đóng lại 12,6 V. Nguồn: [hub360](https://hub360.cc/product/super-st-s1230-pwm-solar-charge-controller/), [acquyhaiphong](https://acquyhaiphong.vn/san-pham/bo-dieu-khien-sac-nang-luong-mat-troi-12v-24v-30a-suoer-st-s1230). Đối chiếu nhãn mặt sau khi có thể.
 - [ ] Mô phỏng: thay V_pin cố định 13 V bằng dải 12,5–14,3 V (Pbat ở nhiều mức áp) cho mức 1, 2, 4.
 - [ ] Lấy datasheet tấm TEKI 6 V/15 W, hoặc đo từng tấm ngoài nắng: V_oc, I_sc, và đường I–V (bằng tải điện tử hoặc biến trở). **Quan trọng nhất là Vmp và dáng đường cong lúc nóng** (07/12: sửa lại, trước ghi là V_oc; xem mục "Số đo tấm thật"). Ghi kèm nhiệt độ mặt sau tấm và bức xạ lúc đo để quy về 25 °C.
 - [ ] Đo nhiệt độ tấm khi nắng (nhiệt kế hồng ngoại hoặc NTC dán mặt sau) để chốt NOCT thay cho giả thiết 45 °C trong `pv_thermal.m`.
-- [x] Kiểm tra mỗi tấm đã có diode bypass sẵn chưa: **04/12/2026 nhóm báo tấm không có diode bypass.** Mô hình mô phỏng đang giả định mỗi tấm có bypass (0,52–0,55 V), nên cần chọn: thêm 9 diode Schottky (vd SS54, SB540; ≥ 5 A, ≥ 20 V), hoặc chạy lại mô phỏng không bypass. **Đã chốt 04/12: tự lắp 9 diode Schottky** (mua thêm dự phòng), giữ giả định có bypass trong mô phỏng; sau khi có diode thì chỉnh `Is_bp`, `n_bp` theo datasheet (Schottky khoảng 0,4–0,45 V ở 2,5 A, mô hình đang 0,55 V). Xem [05](05-thiet-ke-pcb.md).
-- [ ] Xem nhãn pin XUPAI 6-DZF-20: dòng sạc tối đa, so với ~8 A dàn có thể đẩy vào qua PWM.
+- [x] Nhóm xác nhận ngày 04/12 tấm không có diode bypass sẵn. Kế hoạch 9 diode trước đây áp dụng cho 3 × 3. Dàn 4 × 4 dùng 16 diode ngoài. Đã [thử đặc tuyến STPS10L60D trong MATLAB](../../pcb/4x4-ca-thu.md), còn kiểm nhiệt và chọn mã thực.
+- [ ] Xem nhãn pin XUPAI 6-DZF-20: dòng sạc tối đa, đối chiếu với dòng dàn 4 × 4 qua PWM. Mốc tính 11 A/bus trước dự phòng chưa phải dòng sạc cho phép.
 - [ ] Sửa `pvreconfig-sim/pv_module_params.m` (hàm `default_datasheet()`), rồi chạy lại mọi mức: `run_all`.
 - [ ] Cập nhật bảng số trong [`docs/info/simulink-handoff-pv3x3.md`](../../info/simulink-handoff-pv3x3.md), README và các file `done/`.
 - [ ] Đo hoặc ước lượng điện dung tấm (Cpv) cho mô phỏng quá độ ở mức 3.

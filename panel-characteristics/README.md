@@ -103,6 +103,7 @@ Hàng: Mã lượt, Giờ, V pin (V), V PV (V), I sạc (A), T mặt sau (°C), 
 |---|---|---|---|
 | 04/12/2026 | Voc lúc mát và lúc nóng; đường I–V lượt nóng 12:42 (8 điểm, 15 → 3,2 Ω); Isc trong bóng râm | [`chua-ro-tam/2026-12-04/`](chua-ro-tam/2026-12-04/tom-tat.md) | Định dạng cũ. V kẹp ở đầu tải; Voc, Isc chỉ đo đầu lượt |
 | 07/12/2026 | 3 lượt ngắn, 7 điểm 2,78–3,8 Ω, mỗi điểm có Voc, Isc riêng | [`chua-ro-tam/2026-12-07/`](chua-ro-tam/2026-12-07/tom-tat.md) | Thiếu giờ, nhiệt độ, số tấm |
+| 13/12/2026 | Quét Voc–Isc theo góc 0°, 45°, 60° (tấm 1), 2 lượt | [`tam-1/2026-12-13/`](tam-1/2026-12-13/tom-tat.md) | Nhập tạm từ tin nhắn; mây nhiều, gió mạnh; thiếu giờ, nhiệt độ tấm; dải nắng hẹp, không dùng khớp n |
 
 ## Kết quả đến nay
 

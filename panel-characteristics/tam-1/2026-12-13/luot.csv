@@ -1,0 +1,18 @@
+﻿Mã lượt,20261213-1,20261213-2
+Ngày,2026-12-13,2026-12-13
+Giờ bắt đầu,,
+Giờ kết thúc,,
+Loại,D1,D1
+Tấm,1,1
+Người đo,,
+Hướng,"lệch 0°, 45°, 60°","lệch 0°, 45°, 60°"
+Góc nghiêng (°),,
+Trời,mây nhiều,mây nhiều
+T không khí (°C),,
+T mặt sau đầu (°C),,
+T mặt sau cuối (°C),,
+Chỗ kẹp V,,
+Dài dây (m),,
+Số đồng hồ,,
+Trạng thái,một phần,một phần
+Ghi chú,"TH1. Quét Voc–Isc theo góc, chỉ Voc và Isc. Nhóm ghi 'trạng thái bth 25 độ': chưa rõ là nhiệt độ gì (mặt sau, không khí hay tấm) nên chưa điền vào các hàng T. Có thêm một điểm ghi '90°', nhóm báo bỏ. Không dùng để khớp n (dải Isc chỉ 11 %, Voc không đơn điệu theo Isc). Nhập tạm từ tin nhắn ngày 13/12, không có phiếu giấy. Nhóm báo trời mây nhiều, gió mạnh (tán xạ cao, nắng và nhiệt độ trôi). Chưa có giờ, người đo, T không khí. Tấm 1 là mặc định, chưa hỏi lại. 0° hiểu là vuông góc (lệch 0°), đây là cách hiểu của người nhập, chưa xác nhận lại. Thứ tự điểm theo tin nhắn, chưa xác nhận là thứ tự đo thật.","TH2. Quét Voc–Isc theo góc, chỉ Voc và Isc. Nhóm ghi '43 độ c': chưa rõ là nhiệt độ gì nên chưa điền vào các hàng T. Không dùng để khớp n (Isc đổi dưới 4 % trong khi Voc tụt 0,32 V, nghi nhiệt độ trôi). Nhập tạm từ tin nhắn ngày 13/12, không có phiếu giấy. Nhóm báo trời mây nhiều, gió mạnh (tán xạ cao, nắng và nhiệt độ trôi). Chưa có giờ, người đo, T không khí. Tấm 1 là mặc định, chưa hỏi lại. 0° hiểu là vuông góc (lệch 0°), đây là cách hiểu của người nhập, chưa xác nhận lại. Thứ tự điểm theo tin nhắn, chưa xác nhận là thứ tự đo thật."

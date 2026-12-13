@@ -20,6 +20,12 @@ Cần: MATLAB + Simulink + Simscape + Simscape Electrical. Tùy chọn: Parallel
 
 ## Các mức mô phỏng
 
+**PCB 4 × 4 (13/12/2026)** — Từ thư mục này chạy `addpath('grid'); test_stress_4x4(); run_stress_4x4();` trong MATLAB. Xem [phạm vi và kết quả](../docs/pcb/4x4-stress.md), [ứng suất từng khóa](results/stress_4x4.csv) và [gain theo điện trở cặp MOSFET](results/gain_4x4_ron.csv). Lệnh `run_stress` trong bảng dưới dành cho 3 × 3.
+
+Để kiểm tra [các ca thử với CSD18533KCS và STPS10L60D](../docs/pcb/4x4-ca-thu.md), chạy `addpath('grid'); run_candidate_4x4(); test_candidate_4x4();`. Kết quả gồm [áp trước và dòng sau khi đóng một khóa](results/candidate_4x4_switch.csv), [dòng diode](results/candidate_4x4_diode.csv) và [gain so với TCT](results/candidate_4x4_gain.csv).
+
+[Lượt nhiệt](results/candidate_4x4_heat.csv) lưu tổng tổn hao diode, khóa và R005 theo cùng mã, cùng ca ở các cực trị. Truyền thư mục có sẵn cho `run_candidate_4x4(outdir)` để xuất riêng. `test_candidate_4x4()` đọc `results/`. Chạy `test_window_4x4()` để thử [tích phân công suất](grid/pv_window_4x4.m) với tín hiệu giả lập. Xem [phép đo PWM và kết quả Phase 1](../docs/pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm).
+
 | Mức | Câu hỏi trả lời | Lệnh | Kết quả |
 |---|---|---|---|
 | **1. Tĩnh** | Mỗi dạng che bóng: trạng thái 4 công tắc nào cho công suất lớn nhất, hơn SP bao nhiêu (Pmax và P tại 13 V) | `run_reference` (tham chiếu), `sl_run_compare` (Simulink) | `arr_summary.csv`, `arr_summary_simulink.csv` |

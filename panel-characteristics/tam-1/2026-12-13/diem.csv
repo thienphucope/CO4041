@@ -1,0 +1,16 @@
+﻿Mã lượt,20261213-1,20261213-1,20261213-1,20261213-1,20261213-2,20261213-2,20261213-2
+STT,1,2,3,4,1,2,3
+Giờ,,,,,,,
+Tấm,1,1,1,1,1,1,1
+Mã tải,lệch 60°,lệch 45°,90° (bỏ),lệch 0°,lệch 60°,lệch 45°,lệch 0°
+R (Ω),,,,,,,
+Cách ghép,,,,,,,
+Voc (V),8.5,8.43,8.33,8.55,8.01,8.08,8.33
+Isc (A),2.32,2.46,2.17,2.6,2.26,2.22,2.3
+V (V),,,,,,,
+I (A),,,,,,,
+Isc sau (A),,,,,,,
+T mặt sau (°C),,,,,,,
+V tại tải (V),,,,,,,
+Trạng thái,dùng,dùng,bỏ,dùng,nghi ngờ,nghi ngờ,nghi ngờ
+Ghi chú,Voc cao hơn điểm 45° dù Isc thấp hơn: nghi nhiệt hoặc mây trôi giữa các lần đo.,,"Nhóm báo bỏ (13/12). Isc 2,17 A gần bằng điểm 0° (2,6 A) nên không thể là lệch 90° theo quy ước; nhãn góc có thể là loại khác.","Hiểu là vuông góc. Voc 8,55 V bằng Voc max đã ghi trước đây.","Voc tụt 0,32 V so với điểm 0° trong khi Isc đổi dưới 2 %: nghi nhiệt độ trôi.","Voc tụt 0,25 V so với điểm 0° trong khi Isc đổi dưới 4 %: nghi nhiệt độ trôi.",Hiểu là vuông góc.

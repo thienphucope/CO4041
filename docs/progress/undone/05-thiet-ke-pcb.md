@@ -2,10 +2,19 @@
 
 **Ưu tiên:** cao (gia công là rủi ro tiến độ chính) · **Phụ trách:** PCB (Lê Thanh Phú) · Kế hoạch: tuần 3–5, làm song song với mô phỏng
 
-## Đầu vào đã có
+## Phạm vi đã chốt ngày 13/12/2026
+
+Dùng dàn **4 × 4** với 9 khóa theo [quy ước MATLAB](../../pcb/4x4-plan.md#quy-ước-matlab), ESP32-S3 N16R8 44 chân cấp 5 V qua USB của Suoer ST-S1230 và IC INA228 hàn trực tiếp với shunt ngoài R005 5 mΩ 3 W. Theo dõi các bước sửa tại [task 12](12-pcb-4x4-ke-hoach-6-phase.md). Các số liệu và sơ đồ 3 × 3 dưới đây lưu lại để so sánh.
+
+**Kết quả thông mạch Suoer** — [Nhóm đo](03-xac-nhan-thong-so.md#kiểm-tra-mass-usb-của-suoer) GND_USB thông với BAT−, không thông với PV−. PV+, BAT+ và LOAD+ thông nhau. Với nguồn USB Suoer, giữ mass ESP32 riêng với PV−. INA228 tham chiếu PV−, dùng nguồn và giao tiếp cách ly. Còn kiểm tra chênh áp khi PWM hoạt động.
+
+**Rà cuối Phase 1** — [Bảo vệ, nhiệt và chi phí](../../pcb/4x4-phan-tich-phase-1.md). Không giữ 1.5KE36A. Chưa chốt F1. Chừa không gian cho thử nhiệt đồng thời tám diode, kiểm cách điện các tab và cân nhắc kích thước tản trước layout.
+
+## Đầu vào cũ của dàn 3 × 3
 
 - **Topology:** 4 công tắc nối chéo S1–S4; phần nối tiếp đấu cứng nên không thể tạo 9S hay 9P ([done/03](../done/03-chot-pham-vi-va-cau-hinh.md)).
-- **Ứng suất mỗi công tắc:** dòng max 3,55 A, áp max 7,77 V. Gợi ý MOSFET có V_DS ≥ 20 V, dòng ≥ 5 A ([done/05](../done/05-ung-suat-cong-tac.md)).
+- **Ứng suất mỗi công tắc:** dòng max 3,55 A, áp max 7,77 V (tính với Voc 7,2 V; tấm thật Voc khoảng 8,5–8,8 V lúc mát nên áp có thể tới khoảng 9–10 V, vẫn dư). Gợi ý MOSFET có V_DS ≥ 20 V, dòng ≥ 5 A ([done/05](../done/05-ung-suat-cong-tac.md)).
+- **Project KiCad chính:** `PV_Reconfig_4x4/` trên máy nhóm (schematic 4 × 4 và board; xem [12](12-pcb-4x4-ke-hoach-6-phase.md)).
 - **Báo giá gia công:** thienlampcb.com ([`docs/pcb/order-pcb-at.md`](../../pcb/order-pcb-at.md)).
 
 ## Đi dây và linh kiện dự kiến (30/10/2026)
@@ -33,21 +42,50 @@
 | Shunt + IC đo (ví dụ INA226, I²C) | Đo V, I đầu ra để tính P cho thuật toán quét |
 | ESP32 | Điều khiển 4 công tắc (4 GPIO), đọc IC đo |
 | Ổn áp 3,3 V + tụ 10 µF, 100 nF | Nuôi ESP32 từ 5 V (cổng USB 5 V/2 A của ST-S1230) |
-| TVS đầu vào PV (khoảng 24 V, V_oc dàn 21,6 V) | Chống xung áp |
+| TVS đầu vào PV: V_WM ≥ 30 V (07/12: Voc dàn 3 × 3 thật khoảng 25,7 V lúc mát, loại 24 V sẽ dẫn; 1.5KE36A dùng được) | Chống xung áp |
 | Cầu chì đầu ra | Bảo vệ chạm chập |
 | Cực bắt vít: J1, J2 3 cực nút ≥ 5 A; J3 vào, J4 ra 2 cực ≥ 10 A; J5 5 V | Theo dòng tối đa |
 | LED trạng thái + điện trở | Gỡ lỗi |
 
 Khoảng 40–50 linh kiện; bo ước lượng 10 × 8 cm, hộp khoảng 16 × 11 cm. Chỗ khó: thời gian bật/tắt của driver photovoltaic (cỡ ms), đường mạch đầu ra 8,25 A (rộng khoảng 3–4 mm với đồng 1 oz), và mass của ESP32 so với PV−.
 
-## Việc cần làm
+## Danh sách cũ cho 3 × 3
 
-- [ ] Đo xem PV− và BAT− của ST-S1230 có thông nhau không. Nhiều bộ PWM đóng cắt ở dây âm; khi đó ESP32 lấy nguồn USB (mass theo pin) sẽ lệch mass với mạch đo phía PV, phải đo cách ly hoặc nuôi ESP32 từ phía dàn.
+- Kiểm tra mass của bộ sạc được chuyển sang [task 03](03-xac-nhan-thong-so.md#kiểm-tra-mass-usb-của-suoer) cho dàn 4 × 4.
 
 - [ ] **Công tắc:** 2 MOSFET đấu ngược chung cực S mỗi công tắc (áp trên công tắc mở đổi chiều theo bóng che, một MOSFET sẽ dẫn qua diode ký sinh), hoặc relay. Chọn mã linh kiện; tính tổn hao dẫn I²·2R_DS(on).
 - [ ] **Mạch kích:** cực S chung nằm ở điện thế nút (nút 1 ≈ 12 V, nút 2 ≈ 6 V, thay đổi theo điểm làm việc), nên mạch kích cổng phải thả nổi theo cực S, cách ly với mass của vi điều khiển. Một mạch kích cho cả cặp MOSFET (G chung – S chung). Dùng photovoltaic driver, charge-pump cách ly, hoặc nguồn cách ly nhỏ + gate driver. **Không dùng bootstrap:** công tắc giữ trạng thái đóng liên tục, không băm xung nên tụ bootstrap không được nạp lại. Tham khảo phân tích áp chịu đựng theo vị trí công tắc trong Ref R4 (Ng & Ertugrul 2025).
 - [ ] **Đo lường:** bắt buộc áp và dòng đầu ra dàn, vì thuật toán quét phải đo công suất từng trạng thái (giả thiết 20 ms mỗi trạng thái trong `algo/run_arr05.m`). Mở rộng: áp tại các nút trung gian, dòng từng nhánh, để nhận biết bóng che.
-- [ ] **Bảo vệ:** diode bypass (nếu tấm chưa có), cầu chì đầu ra, đầu nối chịu khoảng 8 A, công tắc ngắt dàn khỏi bộ sạc.
+- [ ] **Bảo vệ:** diode bypass (04/12/2026: tấm TEKI không có sẵn, **chốt tự lắp 9 diode Schottky 5 A** mắc ngược song song từng tấm, anode cực −, cathode cực +), cầu chì đầu ra, đầu nối chịu khoảng 8 A, công tắc ngắt dàn khỏi bộ sạc.
 - [ ] **Xung dòng khi đóng:** đỉnh 123–368 A ở mức 3 ([done/10](../done/10-chay-simulink.md)) chỉ là cận trên của mô hình: công tắc lý tưởng đóng tức thì nên đỉnh = ΔV / R_on, chưa có điện cảm vòng và thời gian bật MOSFET. Xung do điện dung tấm xả qua công tắc (không phải dòng tấm cấp, dòng xác lập vẫn ≤ I_sc), năng lượng nhỏ (≤ 1,8 mJ mỗi lần, `transient_simulink.csv`). Photovoltaic driver vốn bật chậm nên nhiều khả năng **không cần mạch đóng chậm riêng**. Khi chọn MOSFET và driver: so I_DM và SOA xung trong datasheet với xung ước lượng lại theo thời gian bật thật. Với 4 công tắc, mọi tổ hợp trung gian đều là trạng thái hợp lệ, nên thứ tự đóng không ảnh hưởng an toàn.
 - [ ] Vẽ schematic và layout, rà soát chéo, xuất BOM và file gia công, rồi đặt gia công.
 - [ ] Sau khi chọn MOSFET: cập nhật `cfg.tr.Rsw` trong `pvreconfig-sim/simulink/sl_config.m` và thời gian chuyển mạch trong `algo/run_arr05.m`.
+
+## Schematic 4 × 4 trong `PV_Reconfig_4x4/` (rà soát 07/12/2026)
+
+Kế hoạch 6 phase và log Phase 1 của bản 4 × 4, kèm bảng lệch giữa log và schematic: [12](12-pcb-4x4-ke-hoach-6-phase.md).
+
+Mở bằng KiCad 10.0.6 (MCP `kicad`). "4x4 PV Array Reconfiguration Matrix", A2, rev 1.0, 25/11/2026, 89 linh kiện, 4 khối:
+
+1. 16 cọc đấu tấm `J_P11`–`J_P44` + 16 diode bypass SB540.
+2. 9 công tắc hai chiều S11–S33 nối giữa các cột tại các nút hàng N1–N3: mỗi công tắc 2 × IRLB3034 đấu ngược chung S, kích bằng VOM1271 qua 180 Ω. Đúng cấu trúc 9 công tắc, 512 trạng thái đã quét trong mô phỏng 4 × 4 (khác thiết kế 4 công tắc ở trên).
+3. Đo dòng phía + bằng shunt 5 mΩ 3 W + module INA226 (gỡ R100 trên module), cầu chì 15 A, TVS 1.5KE36A, cọc ra bộ sạc.
+4. Nguồn cách ly lấy từ pin 12 V (F2 1 A → 1N5819 → VRB1205YMD-6WR3 ra 5 V), ESP32 DevKit 30 chân; GND_BAT tách khỏi GND_ISO/PV− vì ghi chú trong schematic nói Suoer nối chung cực dương. Khác phương án cũ (nuôi ESP32 từ cổng USB của bộ sạc).
+
+**Đã kiểm:** netlist xuất bằng `kicad-cli` cho thấy mọi chân đã nối, chỉ để trống có chủ đích (GPIO thừa của ESP32, ALE của INA226, CTRL/TRIM của DC-DC). Ảnh xuất qua MCP không vẽ dây nên không dùng để kiểm kết nối. ERC: 0 lỗi, 106 cảnh báo (phần xem được đều về thư viện).
+
+**Đánh giá sơ bộ ngày 07/12, cần rà lại theo plan mới.** SB540 (40 V/5 A, toả khoảng 1–1,2 W/con khi dẫn); IRLB3034 (40 V, khoảng 1,4–2 mΩ, dư nhiều nhưng không hại); VOM1271 + 180 Ω (LED khoảng 10 mA, ngõ ra khoảng 8,4 V đủ mở MOSFET; có sẵn mạch tắt nhanh nên không gắn điện trở G–S); shunt 5 mΩ (11 A cho 54 mV < 81,9 mV, toả 0,6 W, phân giải 0,5 mA; lọc 10 Ω + 100 nF đúng khuyến nghị); VRB1205YMD-6WR3 (vào 9–18 V, ra 5 V 1,2 A, cách ly 1500 V); F2, 1N5819, các tụ; GPIO không đụng chân strapping (0, 2, 5, 12, 15).
+
+### Việc cần làm với schematic
+
+- [x] Chốt thiết kế 4 × 4 và quy ước MATLAB.
+- [ ] Rà lại SB540 và dòng thiết kế trước khi chọn footprint. [Mô phỏng 4 × 4](../../pcb/4x4-stress.md) cho D22 đạt 5,42 A và S11 đạt 4,05 A trong một số ca. Đánh giá lại nhiệt cho cách lắp thực tế.
+- [ ] Thay hai header 15 chân bằng hai hàng 22 chân theo [mẫu ESP32-S3 N16R8 nhóm chọn trên Shopee](../../pcb/esp32-s3-n16r8.md). Kiểm tra phương án J3 lắp ở 22,86 hoặc 25,40 mm. Lập lại bảng GPIO và đối chiếu nhãn trước khi cấp điện.
+- [ ] **TVS 1.5KE36A** (V_WM 30,8 V, V_BR 34,2–37,8 V): dàn 4 × 4 lúc mát có Voc khoảng 4 × 8,55 ≈ 34,2 V, sáng lạnh còn cao hơn, nên TVS dẫn liên tục mỗi khi bộ sạc ngắt rồi nóng và hỏng (thường hỏng chập, cầu chì 15 A không đứt). Nếu 4 × 4: đổi loại V_WM khoảng 40 V (1.5KE47A, SMBJ40A); áp ghim khi xung lớn khoảng 65 V, cao hơn 50 V đầu vào bộ sạc (đánh đổi). Nếu 3 × 3 (khoảng 25,7 V): giữ 1.5KE36A.
+- [ ] Thay module INA226 bằng IC INA228 hàn trực tiếp, shunt R005 3 W và đường đo Kelvin. Tham khảo nhánh `pcb/de-xuat-board-chung`.
+- [ ] **Thư viện:** `libs/` chỉ có `PV_Custom.pretty`, không có file symbol `PV_Lib` (symbol chỉ nằm nhúng trong schematic) và không có `sym-lib-table`. Footprint `TerminalBlock:TerminalBlock_bornier-2_P5.08mm` không còn trong KiCad 10, đổi loại khác. Đây là nguồn chính của 106 cảnh báo ERC.
+- [ ] **Đánh số:** `kicad-cli` báo lỗi annotation, có thể do tên `Q11A`/`Q11B` (KiCad hiểu là unit A/B). Đánh số lại trước khi làm PCB.
+- [ ] Bỏ nhánh 12 V → PS1 cấp ESP32. Giữ F1 phía PV. Chừa chỗ cắm USB và kiểm tra sụt áp khi Wi-Fi phát. Tách net GND_ISO cũ, bỏ đường nối mass ESP32 với PV− qua NT1, kiểm tra nguồn, I²C và ALERT theo [phương án cách ly khối đo](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo).
+- [ ] Sửa footprint VOM1271 do sai khác với [bản vẽ hãng](../../pcb/4x4-plan.md#các-điểm-cần-sửa-ở-bản-thử).
+- [ ] **Bật chậm:** VOM1271 chỉ cấp khoảng 15 µA, gate 2 × IRLB3034 khoảng 200 nC, nên mỗi lần bật mất cỡ vài chục ms. Có lợi (không có xung dòng lớn), nhưng firmware phải đợi trước khi đo ([06](06-firmware-esp32.md)). Muốn nhanh hơn thì chọn MOSFET 40 V có Qg nhỏ hơn (R_on 5–10 mΩ vẫn dư).
+- [ ] (Tuỳ chọn) Đo áp các nút N1_x, N2_x bằng ADC ngoài (ADS1115) để biết tấm nào bị che mà không cần quét thử cấu hình.
