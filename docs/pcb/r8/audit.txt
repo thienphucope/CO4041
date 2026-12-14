@@ -1,0 +1,7 @@
+﻿R8: 200 x 150 mm, 2 x 70 um, 214 footprints, 494 electrical pads. R7 comparison passed.
+All 512 GPIO masks agree with the switch and socket assignments.
+646 segments, 218 vias, 80 filled zones
+Min. via gap to same-net SMD bounding box: 0.325 mm
+9 gate loops: front layer only, sampled source overlap passed.
+12 branch banks x 6 vias and 16 positive bus vias, both fills checked.
+18 sampled copper corridors passed.

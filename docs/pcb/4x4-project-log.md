@@ -4,6 +4,10 @@
 
 ---
 
+## KiCad R8 ngày 14/12/2026
+
+[Project R8 thu gọn](r8/README.md) nằm riêng trong `PV_Reconfig_4x4_compact`. Bố trí thử 180 × 120 mm vướng hàng khóa và diode. Bản 200 × 150 mm đã đi dây, đổ đồng và kiểm, giảm 57,8% diện tích so với R7. Giữ nguyên linh kiện và quy tắc R7. Còn kiểm mẫu và P1-A–G trước khi duyệt sản xuất.
+
 ## KiCad R7 ngày 14/12/2026
 
 Đã sửa project chính sau khi cập nhật [sáu phase](4x4-plan.md#lộ-trình-sáu-phase) và [cơ sở thiết kế](4x4-co-so-thiet-ke.md). [Hồ sơ R7](r7/README.md) ghi thay đổi linh kiện, kích thước 312 × 228 mm, cách đấu module rời trong hộp, ERC, DRC và đối chiếu 512 mã. [Nhiệt MOSFET](4x4-phan-tich-phase-1.md#nhiệt-mosfet-khi-pcb-đặt-trong-hộp) là ước tính. Giữ 16 diode trên bo, để ngỏ phương án đặt sau từng tấm. Các mục dưới đây lưu diễn biến trước khi triển khai R7.

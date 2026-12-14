@@ -1,14 +1,15 @@
 # PCB 4 × 4 — triển khai thiết kế mới trên KiCad
 
-## Phiên sau thu gọn layout R7
+## KiCad R8
 
-**Ưu tiên thử 180 × 120 mm** (216 cm², giảm 69,6% so với R7). Đây là mục tiêu đặt thử, chưa xác nhận đi dây được. Lưu bản sao [R7 hiện tại](#kicad-r7) 312 × 228 mm để đối chiếu. Bố trí lại từ đầu trên bản sao, giữ nguyên schematic, BOM, hai lớp đồng 2 oz và quy tắc điện của R7. Giữ 16 diode bypass trên bo trong lần thử đầu.
+- [ ] [Dựng cảnh 3D sản phẩm hoàn chỉnh](../../pcb/r8/handoff-3d.md) để xem bố trí trong hộp, cụm ESP32, bộ đo, dây và các khoảng hở. Đã xuất thử GLB nền và trích tọa độ 214 footprint.
 
-R7 kế thừa khoảng cách lớn từ P6 dù đã bỏ tản. Tám cọc mỗi cạnh có hình bao rộng khoảng 11,2 mm mỗi cọc nhưng cách tâm 21–35 mm. Chín cụm khóa có bước 56 × 48 mm. Tất cả linh kiện đang ở mặt trước. [Ước tính Tier 1 ban đầu](../../pcb/4x4-doi-chieu-linh-kien.md) 125 × 95 mm dùng diode nhỏ hơn và giả định tận dụng cả mặt sau, chưa có layout kiểm chứng.
+**14/12/2026** · [Project thu gọn](../../../PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pro) · [So sánh hai bố trí và kết quả kiểm](../../pcb/r8/README.md) · [Bản in A4](../../../output/pdf/layout-R8.pdf)
 
-- [ ] Đặt lại 16 cọc theo mép, thu khoảng cách giữa các cụm khóa và gom khối đo, điều khiển. Thử đặt thụ động dưới DevKit hoặc mặt sau nếu còn chỗ hàn, không vướng hộp, vùng anten hay đường hồi source. Kiểm lỗ gá, thao tác vít, 32 dây PV, hai dây dòng tới module INA228 và lối cắm USB.
-- [ ] Đi dây và đổ đồng theo [Phase 4](../../pcb/4x4-phase-4.md). Rà cổ đồng, cụm via, vòng gate, ranh giới cách ly và khoảng thoát nhiệt trong hộp. Kiểm DRC, kết nối hở, đối chiếu schematic–PCB và kiểm cơ khí bằng 3D cùng bản in 1:1.
-- [ ] Nếu 180 × 120 mm quá chật, ghi vị trí gây vướng và thử 200 × 150 mm. Nếu còn dư chỗ, thử 150 × 120 mm. So diện tích, đường dòng và khả năng lắp ráp với R7. Chỉ cân nhắc [đưa diode ra sau tấm PV](../../pcb/4x4-phase-6.md#phương-án-sau-p6) hoặc đổi linh kiện sau khi đánh giá phương án giữ nguyên sơ đồ.
+- [x] Thử 180 × 120 mm. Với bước hàng 26,5 mm, QB23 và RIN23 vướng QMB33, QB31 vướng D32. Dùng phương án dự phòng 200 × 150 mm. Giữ nguyên [R7](#kicad-r7) để đối chiếu.
+- [x] Bố trí lại cọc PV, diode, chín cụm khóa, tám lỗ gá, khối đo và DevKit. Diện tích còn 300 cm², giảm 57,8%. Không thay sơ đồ, BOM hoặc quy tắc điện.
+- [x] Đi dây, đổ đồng, kiểm ERC, DRC, đối chiếu sơ đồ, 512 mã GPIO, vùng hồi source, cụm via, lấy mẫu đường đồng và xem mô hình 3D.
+- [ ] Kiểm linh kiện thật trên bản in, khoảng cách tab diode và MOSFET, cáp USB, vít và dây trong hộp. Hoàn thành P1-A–G. F1 và D_TVS1 vẫn HOLD. Chưa duyệt sản xuất hoặc ghép dàn.
 
 ## KiCad R7
 

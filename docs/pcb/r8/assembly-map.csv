@@ -1,0 +1,215 @@
+ref,status,value,footprint,side,x_mm,y_mm,kicad_deg,model_reference
+CGSA11,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,25.85,32.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSA12,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,60.85,32.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSA13,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,95.85,32.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSA21,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,25.85,68.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSA22,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,60.85,68.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSA23,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,95.85,68.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSA31,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,25.85,104.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSA32,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,60.85,104.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSA33,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,95.85,104.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB11,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,39.85,32.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB12,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,74.85,32.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB13,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,109.85,32.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB21,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,39.85,68.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB22,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,74.85,68.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB23,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,109.85,68.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB31,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,39.85,104.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB32,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,74.85,104.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+CGSB33,DNP,1n,Capacitor_SMD:C_0805_2012Metric,F.Cu,109.85,104.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+C_ISO1,FIT,100n,Capacitor_SMD:C_0805_2012Metric,F.Cu,138.5,57.0,180.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+C_ISO2,FIT,100n,Capacitor_SMD:C_0805_2012Metric,F.Cu,138.5,49.0,180.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step
+C_LDO_IN1,FIT,2u2,Capacitor_SMD:C_1206_3216Metric,F.Cu,165.015,42.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step
+C_LDO_OUT1,FIT,2u2,Capacitor_SMD:C_1206_3216Metric,F.Cu,159.524999,42.0,0.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step
+C_PS_IN1,FIT,4u7,Capacitor_SMD:C_1206_3216Metric,F.Cu,175.5,56.145,-90.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step
+C_PS_OUT1,FIT,10u,Capacitor_SMD:C_1206_3216Metric,F.Cu,175.5,50.665,-90.0,${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step
+D11,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,24.04,18.5,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D12,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,59.04,18.5,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D13,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,94.04,18.5,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D14,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,129.039999,18.5,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D21,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,11.04,18.5,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D22,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,46.04,18.5,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D23,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,81.04,18.5,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D24,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,116.04,18.5,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D31,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,5.96,131.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D32,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,40.96,131.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D33,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,75.96,131.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D34,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,110.96,131.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D41,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,18.96,131.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D42,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,53.96,131.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D43,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,88.96,131.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D44,REVIEW,STPS10L60D,PV_Custom:TO220AC_STPS10L60D,F.Cu,123.96,131.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-2_Vertical.step
+D_TVS1,HOLD,TVS HOLD,PV_Custom:DO201AD_TVS_HOLD,F.Cu,180.0,22.0,90.0,
+F1,HOLD,FUSE HOLD,PV_Custom:FL1_HOLD,F.Cu,161.0,12.0,0.0,
+H1,MOUNT,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,F.Cu,32.5,4.5,0.0,
+H2,MOUNT,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,F.Cu,4.5,36.0,0.0,
+H3,MOUNT,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,F.Cu,32.5,145.5,0.0,
+H4,MOUNT,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,F.Cu,189.0,4.5,0.0,
+H5,MOUNT,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,F.Cu,185.0,110.0,0.0,
+H6,MOUNT,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,F.Cu,195.0,145.0,0.0,
+H7,MOUNT,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,F.Cu,4.5,111.0,0.0,
+H8,MOUNT,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,F.Cu,102.5,4.5,0.0,
+J1,FIT,J1 socket 22P,Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical,F.Cu,152.0,87.0,0.0,${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x22_P2.54mm_Vertical.step
+J3,FIT,J3 socket 22P,PV_Custom:J3_DualPitch,F.Cu,174.86,87.0,0.0,${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x22_P2.54mm_Vertical.step
+J_INA1,REVIEW,INA228 CURRENT,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,149.54,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_INA2,REVIEW,INA228 LOGIC,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,F.Cu,141.19,31.0,90.0,${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step
+J_OUT1,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,193.0,22.0,90.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P11,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,24.04,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P12,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,59.04,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P13,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,94.04,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P14,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,129.039999,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P21,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,11.04,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P22,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,46.04,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P23,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,81.04,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P24,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,116.04,7.0,180.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P31,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,5.96,143.0,0.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P32,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,40.96,143.0,0.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P33,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,75.96,143.0,0.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P34,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,110.96,143.0,0.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P41,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,18.96,143.0,0.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P42,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,53.96,143.0,0.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P43,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,88.96,143.0,0.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+J_P44,FIT,MKDS 5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,F.Cu,123.96,143.0,0.0,${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal.step
+LED11,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,28.2,48.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+LED12,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,63.2,48.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+LED13,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,98.2,48.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+LED21,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,28.2,84.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+LED22,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,63.2,84.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+LED23,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,98.2,84.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+LED31,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,28.2,120.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+LED32,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,63.2,120.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+LED33,DNP,RED,LED_SMD:LED_0805_2012Metric,F.Cu,98.2,120.5,180.0,${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step
+PS_ISO1,FIT,B0505S-1WR3,PV_Custom:B0505S_1WR3,F.Cu,171.0,56.81,90.0,
+QB11,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,35.5,48.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QB12,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,70.5,48.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QB13,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,105.5,48.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QB21,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,35.5,84.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QB22,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,70.5,84.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QB23,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,105.5,84.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QB31,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,35.5,120.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QB32,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,70.5,120.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QB33,REVIEW,DMN2056U,PV_Custom:SOT23_DMN2056U,F.Cu,105.5,120.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step
+QMA11,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,22.5,27.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMA12,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,57.5,27.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMA13,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,92.5,27.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMA21,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,22.5,63.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMA22,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,57.5,63.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMA23,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,92.5,63.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMA31,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,22.5,99.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMA32,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,57.5,99.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMA33,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,92.5,99.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB11,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,36.5,27.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB12,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,71.5,27.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB13,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,106.5,27.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB21,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,36.5,63.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB22,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,71.5,63.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB23,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,106.5,63.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB31,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,36.5,99.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB32,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,71.5,99.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+QMB33,FIT,STP55NF06L,PV_Custom:TO220_STP55NF06L,F.Cu,106.5,99.5,0.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step
+RGA11,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,22.5,33.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGA12,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,57.5,33.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGA13,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,92.5,33.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGA21,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,22.5,69.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGA22,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,57.5,69.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGA23,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,92.5,69.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGA31,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,22.5,105.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGA32,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,57.5,105.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGA33,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,92.5,105.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB11,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,36.5,33.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB12,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,71.5,33.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB13,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,106.5,33.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB21,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,36.5,69.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB22,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,71.5,69.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB23,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,106.5,69.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB31,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,36.5,105.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB32,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,71.5,105.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RGB33,FIT,100R,Resistor_SMD:R_0805_2012Metric,F.Cu,106.5,105.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN11,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,32.25,48.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN12,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,67.25,48.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN13,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,102.25,48.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN21,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,32.25,84.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN22,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,67.25,84.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN23,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,102.25,84.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN31,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,32.25,120.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN32,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,67.25,120.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RIN33,FIT,470R,Resistor_SMD:R_0805_2012Metric,F.Cu,102.25,120.95,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED11,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,23.5,48.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED12,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,58.5,48.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED13,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,93.5,48.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED21,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,23.5,84.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED22,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,58.5,84.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED23,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,93.5,84.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED31,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,23.5,120.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED32,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,58.5,120.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RLED33,DNP,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,93.5,120.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD11,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,40.1,48.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD12,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,75.1,48.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD13,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,110.1,48.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD21,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,40.1,84.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD22,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,75.1,84.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD23,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,110.1,84.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD31,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,40.1,120.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD32,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,75.1,120.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPD33,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,110.1,120.5,90.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPU1,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,140.5,60.5,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPU2,FIT,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,149.5,60.5,180.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPU3,REVIEW,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,140.5,42.0,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+RPU4,REVIEW,2k2,Resistor_SMD:R_0805_2012Metric,F.Cu,149.5,42.0,180.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step
+R_LOAD1,FIT,180R 1W,Resistor_SMD:R_2512_6332Metric,F.Cu,182.0,41.0,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step
+R_S11,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,23.5,44.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+R_S12,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,58.5,44.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+R_S13,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,93.5,44.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+R_S21,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,23.5,80.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+R_S22,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,58.5,80.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+R_S23,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,93.5,80.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+R_S31,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,23.5,116.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+R_S32,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,58.5,116.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+R_S33,FIT,270R,Resistor_SMD:R_1206_3216Metric,F.Cu,93.5,116.25,0.0,${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step
+TP1,TEST_PAD,5V_USB,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,138.0,141.5,0.0,
+TP10,TEST_PAD,G_11A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,20.1,30.95,0.0,
+TP11,TEST_PAD,G_11B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,34.1,30.95,0.0,
+TP12,TEST_PAD,SRC_11,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,33.9,38.0,0.0,
+TP13,TEST_PAD,G_12A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,55.1,30.95,0.0,
+TP14,TEST_PAD,G_12B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,69.1,30.95,0.0,
+TP15,TEST_PAD,SRC_12,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,68.9,38.0,0.0,
+TP16,TEST_PAD,G_13A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,90.1,30.95,0.0,
+TP17,TEST_PAD,G_13B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,104.1,30.95,0.0,
+TP18,TEST_PAD,SRC_13,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,103.9,38.0,0.0,
+TP19,TEST_PAD,G_21A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,20.1,66.95,0.0,
+TP2,TEST_PAD,3V3_USB,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,148.0,89.54,0.0,
+TP20,TEST_PAD,G_21B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,34.1,66.95,0.0,
+TP21,TEST_PAD,SRC_21,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,33.9,74.0,0.0,
+TP22,TEST_PAD,G_22A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,55.1,66.95,0.0,
+TP23,TEST_PAD,G_22B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,69.1,66.95,0.0,
+TP24,TEST_PAD,SRC_22,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,68.9,74.0,0.0,
+TP25,TEST_PAD,G_23A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,90.1,66.95,0.0,
+TP26,TEST_PAD,G_23B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,104.1,66.95,0.0,
+TP27,TEST_PAD,SRC_23,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,103.9,74.0,0.0,
+TP28,TEST_PAD,G_31A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,20.1,102.95,0.0,
+TP29,TEST_PAD,G_31B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,34.1,102.95,0.0,
+TP3,TEST_PAD,GND_USB,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,143.0,140.34,0.0,
+TP30,TEST_PAD,SRC_31,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,33.9,110.0,0.0,
+TP31,TEST_PAD,G_32A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,55.1,102.95,0.0,
+TP32,TEST_PAD,G_32B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,69.1,102.95,0.0,
+TP33,TEST_PAD,SRC_32,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,68.9,110.0,0.0,
+TP34,TEST_PAD,G_33A,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,90.1,102.95,0.0,
+TP35,TEST_PAD,G_33B,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,104.1,102.95,0.0,
+TP36,TEST_PAD,SRC_33,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,103.9,110.0,0.0,
+TP4,TEST_PAD,V_RAW,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,175.0,42.0,0.0,
+TP5,TEST_PAD,3V3_PV,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,156.0,34.0,0.0,
+TP6,TEST_PAD,PV_MINUS,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,133.0,39.0,0.0,
+TP7,TEST_PAD,PV_ARRAY_PLUS,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,143.0,18.0,0.0,
+TP8,TEST_PAD,PV_SHUNT_OUT,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,151.0,18.0,0.0,
+TP9,TEST_PAD,PV_OUT_PLUS,TestPoint:TestPoint_Pad_D1.0mm,F.Cu,180.0,27.0,0.0,
+U_ISO1,FIT,ISO1640B,PV_Custom:D0008A_ISO1640,F.Cu,145.0,53.0,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step
+U_LDO1,FIT,MCP1702-3V3,Package_TO_SOT_THT:TO-92_Inline_Wide,F.Cu,166.079999,37.0,180.0,${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-92_Inline_Wide.step
+U_S11,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,29.5,41.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step
+U_S12,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,64.5,41.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step
+U_S13,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,99.5,41.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step
+U_S21,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,29.5,77.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step
+U_S22,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,64.5,77.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step
+U_S23,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,99.5,77.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step
+U_S31,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,29.5,113.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step
+U_S32,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,64.5,113.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step
+U_S33,FIT,VOM1271T,PV_Custom:SOP-4_VOM1271,F.Cu,99.5,113.125,90.0,${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOP-4_3.8x4.1mm_P2.54mm.step

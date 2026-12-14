@@ -1,0 +1,13 @@
+(footprint "TerminalBlock_KF7.62_2P"
+  (version 20240108)
+  (generator "pcbnew")
+  (layer "F.Cu")
+  (descr "2-Pin Heavy Duty Screw Terminal Block 7.62mm Pitch 20A-30A (KF7.62-2P)")
+  (attr through_hole)
+  (fp_text reference "REF**" (at 3.81 -6.5) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "KF7.62-2P" (at 3.81 6.5) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_rect (start -3.81 -5.0) (end 11.43 5.0) (stroke (width 0.15) (type solid)) (fill none) (layer "F.SilkS"))
+  (fp_rect (start -4.31 -5.5) (end 11.93 5.5) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+  (pad "1" thru_hole rect (at 0 0) (size 3.2 3.2) (drill 1.6) (layers "*.Cu" "*.Mask"))
+  (pad "2" thru_hole circle (at 7.62 0) (size 3.2 3.2) (drill 1.6) (layers "*.Cu" "*.Mask"))
+)

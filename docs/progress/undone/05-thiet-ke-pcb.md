@@ -4,7 +4,8 @@
 
 ## Phiên tiếp theo
 
-- [ ] [Thử layout 180 × 120 mm theo task 12](12-pcb-4x4-ke-hoach-6-phase.md#phiên-sau-thu-gọn-layout-r7) trên bản sao R7, giữ nguyên sơ đồ và linh kiện.
+- [x] 14/12/2026 · [Thử 180 × 120 mm và hoàn thành R8 ở 200 × 150 mm](../../pcb/r8/README.md). Giữ nguyên sơ đồ và linh kiện R7.
+- [ ] Đối chiếu mẫu với bản in 1:1, kiểm tab TO-220, vít, dây, anten, USB và nhiệt trong hộp.
 
 Đã cập nhật [thiết kế sáu phase](../../pcb/4x4-plan.md#lộ-trình-sáu-phase) và [lý do chọn từng khối](../../pcb/4x4-co-so-thiet-ke.md). [KiCad R7](../../pcb/r7/README.md) đã sửa và kiểm, còn xác minh linh kiện và mẫu trong hộp.
 

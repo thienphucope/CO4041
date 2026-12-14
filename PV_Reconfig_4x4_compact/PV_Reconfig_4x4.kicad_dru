@@ -1,0 +1,86 @@
+(version 1)
+# PV 4x4 - 2 oz. R7 external current monitor.
+# High-current widths assume a single outer layer. See 4x4-phase-4.md.
+
+(rule "Width PWR_BUS"
+  (condition "A.NetClass == 'PWR_BUS'")
+  (constraint track_width (min 6mm) (opt 10mm)))
+
+(rule "Width PWR_BRANCH"
+  (condition "A.NetClass == 'PWR_BRANCH'")
+  (constraint track_width (min 2.5mm) (opt 4mm)))
+
+(rule "Width PWR_SWITCH"
+  (condition "A.NetClass == 'PWR_SWITCH'")
+  (constraint track_width (min 2.5mm) (opt 4mm)))
+
+(rule "Width GATE"
+  (condition "A.NetClass == 'GATE'")
+  (constraint track_width (min 0.25mm) (opt 0.3mm)))
+
+(rule "Width PV_AUX"
+  (condition "A.NetClass == 'PV_AUX'")
+  (constraint track_width (min 0.25mm) (opt 0.4mm)))
+
+(rule "Width PV_I2C"
+  (condition "A.NetClass == 'PV_I2C'")
+  (constraint track_width (min 0.2mm) (opt 0.25mm)))
+
+(rule "Width USB_POWER"
+  (condition "A.NetClass == 'USB_POWER'")
+  (constraint track_width (min 0.5mm) (opt 0.8mm)))
+
+(rule "Width USB_I2C"
+  (condition "A.NetClass == 'USB_I2C'")
+  (constraint track_width (min 0.2mm) (opt 0.25mm)))
+
+(rule "Width USB_CTRL"
+  (condition "A.NetClass == 'USB_CTRL'")
+  (constraint track_width (min 0.2mm) (opt 0.25mm)))
+
+(rule "Power via"
+  (condition "A.Type == 'Via' && A.NetClass == 'PWR_*'")
+  (constraint via_diameter (min 1.1mm))
+  (constraint hole_size (min 0.5mm)))
+
+(rule "Plated ring"
+  (condition "A.isPlated()")
+  (constraint annular_width (min 0.26mm)))
+
+(rule "Power edge"
+  (condition "A.NetClass == 'PWR_*'")
+  (constraint edge_clearance (min 1mm)))
+
+(rule "Gate front only"
+  (layer "B.Cu")
+  (condition "A.NetClass == 'GATE'")
+  (constraint disallow track))
+
+(rule "No gate via"
+  (condition "A.NetClass == 'GATE'")
+  (constraint disallow via))
+
+(rule "Source return on back"
+  (layer "F.Cu")
+  (condition "A.NetClass == 'PWR_SWITCH' && !A.enclosedByArea('SRC_ESCAPE*')")
+  (constraint disallow track))
+
+(rule "Single panel or bypass"
+  (condition "A.NetClass == 'PWR_BUS' && A.enclosedByArea('PV_FEED*')")
+  (constraint track_width (min 2.5mm) (opt 4mm)))
+
+(rule "PV low-current tap"
+  (condition "A.NetClass == 'PWR_BUS' && A.enclosedByArea('PV_TAP*')")
+  (constraint track_width (min 0.2mm) (opt 0.25mm) (max 0.5mm)))
+
+(rule "Source driver spur"
+  (condition "A.NetClass == 'PWR_SWITCH' && (A.enclosedByArea('SRC_TAP*') || A.enclosedByArea('SRC_ESCAPE*'))")
+  (constraint track_width (min 0.25mm) (opt 0.3mm) (max 0.5mm)))
+
+(rule "USB domain separation"
+  (condition "(A.NetClass == 'USB_*' && B.NetClass != 'USB_*') || (B.NetClass == 'USB_*' && A.NetClass != 'USB_*')")
+  (constraint clearance (min 1mm)))
+
+(rule "Mornsun adjacent pads"
+  (condition "A.memberOfFootprint('PS_ISO1') && B.memberOfFootprint('PS_ISO1') && A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint clearance (min 0.8mm)))

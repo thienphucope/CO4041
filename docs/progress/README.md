@@ -4,9 +4,11 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 [Mục lục tài liệu, Q&A và ảnh thiết bị](../info/info.md) · [Cài MATLAB](../info/guides/cai-dat-matlab.md) · [Dữ liệu đo tấm PV](../../panel-characteristics/README.md)
 
-## PCB 4 × 4 — KiCad R7 ngày 14/12/2026
+## PCB 4 × 4 — KiCad R8 ngày 14/12/2026
 
-**Phiên sau** [bố trí lại PCB từ đầu với mục tiêu 180 × 120 mm](undone/12-pcb-4x4-ke-hoach-6-phase.md#phiên-sau-thu-gọn-layout-r7). Giữ nguyên schematic R7 và 16 diode trên bo khi thử.
+**Phiên tiếp theo** [dựng 3D sản phẩm R8 sau lắp ráp](../pcb/r8/handoff-3d.md) với DevKit, bộ DC-DC, INA228 rời, dây, vít và hộp mở nắp. Đã có [bảng tọa độ](../pcb/r8/assembly-map.csv) và lệnh xuất GLB từ KiCad.
+
+**[R8 thu gọn còn 200 × 150 mm](../pcb/r8/README.md), giảm 57,8% diện tích so với R7.** [Project riêng](../../PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pro) giữ nguyên sơ đồ, BOM và quy tắc R7. Bản 180 × 120 mm vướng linh kiện. R8 đã qua ERC, DRC, đối chiếu sơ đồ và 512 mã GPIO. Tiếp theo kiểm mẫu theo [bản in A4 1:1](../../output/pdf/layout-R8.pdf), nhiệt và bảo vệ. Chưa duyệt gia công.
 
 [Thiết kế sáu phase](../pcb/4x4-plan.md#lộ-trình-sáu-phase) · [Cơ sở thiết kế cho báo cáo](../pcb/4x4-co-so-thiet-ke.md) · [Đối chiếu linh kiện](../pcb/4x4-doi-chieu-linh-kien.md) · [Nhật ký](../pcb/4x4-project-log.md)
 
@@ -103,7 +105,7 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 | 09 | [Dọn dẹp tài liệu và repo](undone/09-don-dep-tai-lieu-repo.md) | Trung bình | — | Biên tập |
 | 10 | [Đưa kết quả vào báo cáo](undone/10-bao-cao-ket-qua.md) | Trung bình | Kết quả MATLAB | Biên tập + mô phỏng |
 | 11 | [Phân hoá cấu hình 3 × 3 và 4 × 4 theo từng tập ca che](undone/11-phan-hoa-cau-hinh.md) | Cao | Số đo bóng và che từng cell, độ nhạy theo mức che, báo lại thầy | Mô phỏng |
-| 12 | [Thu gọn layout R7](undone/12-pcb-4x4-ke-hoach-6-phase.md#phiên-sau-thu-gọn-layout-r7) | Cao | Thử 180 × 120 mm, kiểm đường đồng, cơ khí và nhiệt | PCB |
+| 12 | [R8 thu gọn và kiểm mẫu](undone/12-pcb-4x4-ke-hoach-6-phase.md#kicad-r8) | Cao | Layout 200 × 150 mm đã kiểm, còn cơ khí, nhiệt và P1-A–G | PCB |
 
 ## Đường găng
 

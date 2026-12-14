@@ -1,0 +1,13 @@
+(footprint "NetTie_2_SMD_1mm"
+  (version 20240108)
+  (generator "pcbnew")
+  (layer "F.Cu")
+  (descr "Single-point star ground NetTie bridge (GND_ISO to PV_MINUS)")
+  (attr smd)
+  (net_tie_pad_groups "1,2")
+  (fp_text reference "REF**" (at 0 -2.0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text value "NetTie" (at 0 2.0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_poly (pts (xy -1.0 -0.5) (xy 1.0 -0.5) (xy 1.0 0.5) (xy -1.0 0.5)) (stroke (width 0) (type solid)) (fill solid) (layer "F.Cu"))
+  (pad "1" smd rect (at -1.0 0) (size 1.0 1.0) (layers "F.Cu"))
+  (pad "2" smd rect (at 1.0 0) (size 1.0 1.0) (layers "F.Cu"))
+)
