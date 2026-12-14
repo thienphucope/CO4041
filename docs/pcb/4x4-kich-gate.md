@@ -1,4 +1,15 @@
-# Thử kích một khóa hai chiều của dàn 4 × 4
+# Kích một khóa hai chiều dùng hai STP55NF06L
+
+**14/12/2026** · [Sơ đồ kênh S22](4x4-phase-5.md) dùng VOM1271T để kích hai gate cùng tham chiếu source. Điều cần so là dòng LED do GPIO cấp trực tiếp và dòng LED từ 5 V qua DMN2056U. Đệm giảm tải GPIO. Dòng ngõ ra quang điện còn phụ thuộc LED và điện áp gate nên chưa thể suy ra thời gian chờ từ việc có đệm.
+
+Theo [bảng so MOSFET](4x4-linh-kien-thu.md), điện tích điển hình tới 4,5 V là 2 × 27 = 54 nC cho cặp ST. Nếu giả định dòng nạp không đổi bằng 15 µA hoặc 6 µA thì Q/I lần lượt là 3,6 ms hoặc 9 ms. Đây chỉ là ví dụ về ảnh hưởng của điện tích. Hai dòng đều lấy ở điều kiện ngắn mạch của [VOM1271T](https://www.vishay.com/docs/83469/vom1271.pdf). Dòng thực thay đổi theo VGS. Không lấy hai số này làm thời gian chờ hay giới hạn trên.
+
+Để chọn phương án, so trên cùng cặp ST, cùng tải và cùng điều kiện nhiệt. Ghi IF, VGS từng con so với source chung, VDS và dòng theo thời gian khi đóng, mở, reset và mất nguồn. Đối chiếu vùng làm việc an toàn và [nhiệt cặp ST](4x4-phan-tich-phase-1.md). Kiểm tải cả chín kênh trước khi chốt kích trực tiếp. Ghi kết quả tại [P1-D](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp).
+
+---
+
+<details>
+<summary>So sánh driver và kênh thử dùng cặp TI ngày 13/12</summary>
 
 **13/12/2026 · Phase 1 · Đề xuất chưa chốt.** Giữ VOM1271T cho mẫu đầu. Thêm một MOSFET nhỏ DMN2056U bên USB để bật LED của VOM bằng 5 V. Phía dàn vẫn dùng một VOM cho hai CSD18533KCS chung source. Chưa có dạng sóng để chọn thời gian chờ hay kết luận an toàn khi chuyển mạch.
 
@@ -52,7 +63,7 @@ Dự trù qua ổn áp giảm 125 mA. Nếu đầu vào LDO là 5 V, ước tổ
 
 | Mã | Ở IF = 10 mA, 25 °C | Quyết định thử |
 |---|---|---|
-| [Vishay VOM1271T](https://www.vishay.com/docs/83469/vom1271.pdf#page=2) | VOC ≥ 7,8 V, ISC ≥ 6 µA, điển hình 15 µA | Thử trước vì đã có trong sơ đồ, có mạch xả. Cần [sửa pad](4x4-plan.md#các-điểm-cần-sửa-ở-bản-thử) trước khi làm bo. |
+| [Vishay VOM1271T](https://www.vishay.com/docs/83469/vom1271.pdf#page=2) | VOC ≥ 7,8 V, ISC ≥ 6 µA, điển hình 15 µA | Thử trước vì đã có trong sơ đồ, có mạch xả. Cần [sửa pad](4x4-plan.md#các-điểm-đã-rà-ở-bản-thử-trước-phase-5) trước khi làm bo. |
 | [Toshiba TLP3906](https://toshiba.semicon-storage.com/info/TLP3906_datasheet_en_20191222.pdf?did=15186&prodName=TLP3906#page=2) | VOC ≥ 7 V, ISC ≥ 12 µA, điển hình 30 µA | Thử đối chiếu nếu VOM nạp chậm. Kiểm lại chân, vỏ, nhiệt và điện trở đầu vào. Hãng khuyến nghị IF điển hình 12 mA, tối đa 15 mA. |
 
 Với TLP3906, VF = 1,5–1,8 V ở 10 mA. Để giữ IF ≥ 10 mA ở 4,5 V với sụt áp đệm 50 mV cần R thực ≤ 265 Ω. Để không vượt 15 mA tại 5,5 V và VF 1,5 V cần R thực ≥ 266,7 Ω. Hai điều kiện không giao nhau trong mô hình này. Nếu đổi, thu hẹp dải nguồn theo số đo hoặc dùng mạch ổn dòng. Chưa đủ căn cứ đổi chỉ từ ISC.
@@ -76,3 +87,5 @@ Với TLP3906, VF = 1,5–1,8 V ở 10 mA. Để giữ IF ≥ 10 mA ở 4,5 V v�
 | Mã thử, chiều, Tc | VIN, IF, Rg, Cgs | VGS dẫn / đỉnh lúc tắt | VDS đỉnh, ID, thời gian chuyển | E bật / tắt, SOA, lỗi |
 |---|---|---|---|---|
 | Để ghi khi có mẫu | | | | |
+
+</details>

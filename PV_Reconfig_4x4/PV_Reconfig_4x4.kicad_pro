@@ -105,7 +105,7 @@
         "malformed_courtyard": "error",
         "microvia_drill_out_of_range": "error",
         "mirrored_text_on_front_layer": "warning",
-        "missing_courtyard": "ignore",
+        "missing_courtyard": "warning",
         "missing_footprint": "warning",
         "missing_tuning_profile": "warning",
         "net_conflict": "warning",
@@ -520,18 +520,6 @@
       {
         "bus_width": 12,
         "clearance": 0.2,
-        "name": "KELVIN",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "tuning_profile": "",
-        "via_diameter": 1.0,
-        "via_drill": 0.4
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.2,
         "name": "PV_AUX",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 6,
@@ -711,22 +699,6 @@
       {
         "netclass": "GATE",
         "pattern": "*/G_*"
-      },
-      {
-        "netclass": "KELVIN",
-        "pattern": "SENSE_P"
-      },
-      {
-        "netclass": "KELVIN",
-        "pattern": "*/SENSE_P"
-      },
-      {
-        "netclass": "KELVIN",
-        "pattern": "SENSE_N"
-      },
-      {
-        "netclass": "KELVIN",
-        "pattern": "*/SENSE_N"
       },
       {
         "netclass": "PV_AUX",

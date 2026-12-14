@@ -1,4 +1,41 @@
-# Phase 4 — Quy tắc PCB 4 × 4 và kiểm thử KiCad
+# Phase 4 — Quy tắc điện, nhiệt và bố trí đồng 4 × 4
+
+## Phương án sau P6
+
+[Giải thích thiết kế](4x4-co-so-thiet-ke.md) · [KiCad R7 và kết quả kiểm](r7/README.md) · 14/12/2026
+
+Dùng hai lớp ngoài 2 oz, giả định đồng thành phẩm 70 µm, điện trở suất nóng 0,021 Ω·mm²/m. Phương án 1 oz có chiều dày bằng một nửa. Với cùng chiều dài và yêu cầu sụt áp, bề rộng phải gấp đôi. Đây là cơ sở chọn 2 oz khi muốn giảm diện tích bo.
+
+### Tiết diện dự kiến
+
+Với L, w, t theo mm, R (mΩ) = 0,021 L / (w × t). Các hàng dưới là các đoạn mẫu độc lập. Công suất chưa gồm tiếp điểm, shunt, chân linh kiện hay vùng thắt. Mỗi đoạn dùng chung nhiều nhánh được tính theo dòng bus nếu chưa chứng minh được giới hạn thấp hơn.
+
+| Đoạn | I sàng lọc | L | w mục tiêu 2 oz / 1 oz | R ở 2 oz | IR | I²R |
+|---|---:|---:|---:|---:|---:|---:|
+| Bus, đường qua cọc dòng module và F1 | 13,75 A | 100 mm | 10 / 20 mm | 3,00 mΩ | 41,25 mV | 567 mW |
+| Nhánh khóa và đoạn source chung | 6,875 A | 30 mm | 4 / 8 mm | 2,25 mΩ | 15,47 mV | 106 mW |
+| Nhánh bypass | 6,775 A | 30 mm | 4 / 8 mm | 2,25 mΩ | 15,24 mV | 103 mW |
+
+Ví dụ có hai đoạn bus như trên, tổng R đồng là 6 mΩ. Nếu module dùng R002, tổng đồng và shunt là 8 mΩ, sụt 110 mV và tỏa 1,51 W ở 13,75 A. Với R005, tổng 11 mΩ, sụt 151,25 mV và tỏa 2,08 W. Phần tăng khi chọn shunt lớn là chi phí để có tín hiệu dòng lớn hơn. Hai trường hợp chưa tính điện trở đấu nối của module.
+
+### Phân vùng và quy tắc theo chức năng
+
+| Vùng | Quy tắc thiết kế | Vì sao |
+|---|---|---|
+| Công suất | Giữ mốc tối thiểu 6 mm cho bus và 2,5 mm cho nhánh đơn ở 2 oz, ưu tiên bề rộng mục tiêu bên trên. Cách mép 1 mm cho đường công suất. | Bề rộng tối thiểu chỉ để sàng lọc. Kiểm riêng chỗ cổ ở chân xuyên lỗ, via và đầu nối. |
+| Chuyển lớp | Ưu tiên dòng lớn đi liên tục cùng lớp. Theo giả định P6 là 1,5 A/via với một via dự phòng, mức 13,75 A cho ít nhất 11 via theo phép chia đều. | Phân bố dòng thực và mạ thành lỗ phụ thuộc hình học, xưởng và nhiệt, nên không thay phép đo bằng số lượng via. |
+| Gate và source | Gate 0,30 mm mục tiêu, tối thiểu 0,25 mm trên F.Cu. Không via trên gate. B.Cu có đường hồi riêng từng cặp dưới đường kích. | Giảm vòng dòng gate. Đoạn source mang dòng khóa phải đủ rộng kể cả nơi tách đường hồi VOM. |
+| Diode | Không lỗ neo tản. Dành vùng đồng theo vỏ diode, làm rõ net của tab hoặc pad nhiệt. | Diện tích tỏa nhiệt phụ thuộc cách nối nhiệt ra PCB. Không nối chung các tab khác điện thế bằng đồng. |
+| Module | Đường dòng qua đầu công suất. Kelvin nội bộ theo sơ đồ module. Nếu có cặp sense ngoài, tách khỏi đường dòng và gate. | Hai đường sense mảnh không mang dòng dàn. Đầu nối, shunt và đồng trên module đều có thể giới hạn dòng. |
+| USB và đo | Với phương án trực tiếp, dòng trả của dàn không đi qua mass tín hiệu. Với phương án cách ly, duy trì ranh giới hai miền trên cả hai lớp. | Quy tắc PS_ISO1, V_RAW, SENSE ngoài và pull-up hai phía của P6 chỉ có ý nghĩa khi phần cứng đó còn tồn tại. |
+| Giao tiếp và RF | I²C và điều khiển 0,25 mm mục tiêu. Chừa khoảng không anten, cáp và vùng cấm đồng theo DevKit thật. | Tránh vùng nhiễu chuyển mạch và che anten bằng bus hoặc kim loại. |
+
+[Quy tắc KiCad R7](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) giữ cách ly và bỏ lớp Kelvin, vùng INA_FINE dành cho IC rời. [DRC sau đổ đồng](r7/check.rpt) đạt. [Bảng tổn hao cũ](phase4/losses.csv) thuộc P6. Chưa đo nhiệt trong hộp.
+
+---
+
+<details>
+<summary>Hồ sơ lịch sử Phase 4 của P6 trước khi đổi linh kiện</summary>
 
 **13–14/12/2026 · KiCad 10.0.6.** Project chính dùng quy tắc **hai lớp, đồng 2 oz**. Đã cập nhật [net class trong project](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [custom rules](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Có thể xuất riêng phương án 1 oz. Hai tệp này quy định hình học đi dây. [Phase 6](4x4-phase-6.md) đã đi dây và đặt 70 µm mỗi lớp trong stackup. Cần xác nhận với xưởng trước khi phát hành.
 
@@ -94,3 +131,5 @@ python -B docs/pcb/phase4/test_rules.py --cli 'D:/Programs/KiCad/10.0/bin/kicad-
 - [pv_rules.py](phase4/pv_rules.py) kiểm phân lớp và đối chiếu hai tệp đang dùng. Để xuất riêng cặp tệp 1 oz, chạy `python -B docs/pcb/phase4/pv_rules.py --export-1oz PV_1oz` với tên thư mục mới. Chỉ ghép cặp tệp này vào bản sao cùng phiên bản của project. Cần đặt stackup thực, đi lại đường, fill và chạy DRC. Script không tự chuyển bo chính.
 - [losses.py](phase4/losses.py) đối chiếu CSV. Chỉ dùng `--write` sau khi thay đầu vào. [test_rules.py](phase4/test_rules.py) tạo hai bo tạm, thử đoạn đúng và sai trên cả 108 net, tên phân cấp, ngoại lệ và tách miền. Các đoạn rời cố ý nên báo unconnected trên bo tạm nằm ngoài phép thử hình học.
 - **Kết quả KiCad 10.0.6.** Mỗi phương án bắt đủ 124 ca sai dự kiến, sinh 125 báo lỗi vì một cặp pad xuyên lỗ được kiểm trên cả hai lớp. Không có lỗi hình học ngoài dự kiến. Sau Phase 5, 26 NC trên J1/J3 thuộc USB_CTRL, 108 net chức năng giữ nguyên nhóm. Bản tạm Phase 5 còn 373 kết nối chưa đi dây. Bản P6 còn 0.
+
+</details>

@@ -1,4 +1,61 @@
-# Phase 2 — Kiến trúc và BOM cho PCB PV 4 × 4
+# Phase 2 — Kiến trúc và danh mục linh kiện 4 × 4
+
+## Phương án sau P6
+
+[Giải thích thiết kế](4x4-co-so-thiet-ke.md) · [KiCad R7 và kết quả kiểm](r7/README.md) · 14/12/2026
+
+**Dòng công suất** đi từ dàn qua đường đo dòng của module INA228 và F1 tới Suoer. **Nguồn điều khiển** lấy từ USB độc lập, ưu tiên pin dự phòng chạy riêng. Nhờ đó phần đo có thể dùng I²C trực tiếp khi đã xác nhận không có đường USB hoặc thiết bị đo nối về BAT−.
+
+```text
+16 tấm + 16 diode bypass        Đo điện áp giữa đầu dàn và PV−
+PV_ARRAY_PLUS ── [shunt của module INA228] ── F1 ── J_OUT+ ── Suoer
+                                                      │
+                                              TVS dự kiến, HOLD
+PV_MINUS ─────────────────────────────────────────── J_OUT− ── Suoer
+
+USB 5 V độc lập ── ESP32-S3 ── I²C ── module INA228
+                      └─ 9 GPIO ── đầu vào 9 VOM1271T
+                                      └─ 9 cặp STP55NF06L
+```
+
+Sơ đồ mô tả chức năng. Điểm lấy VBUS thực tùy đường nối trên module. Không lắp thêm shunt nối tiếp nếu module đã có shunt đo dòng. Mỗi đầu ra VOM chỉ tham chiếu source của đúng cặp ST.
+
+### BOM thiết kế theo chức năng
+
+| Nhóm | Số lượng trên một bo | Lựa chọn hiện tại | Lý do và điều kiện |
+|---|---:|---|---|
+| Khóa ngang | 18 | STP55NF06L, TO-220 | Hai con chung source mỗi khóa. Giữ hạng 60 V và ưu tiên hàn tay. [Tổn hao nóng](4x4-phan-tich-phase-1.md#phương-án-sau-p6) là giới hạn cần kiểm. |
+| Driver nổi | 9 | VOM1271T | Một driver cho hai gate cùng tham chiếu. Không cần chín nguồn DC-DC riêng. |
+| Rg, Cgs | 18 trở, tối đa 18 vị trí tụ | 100 Ω mỗi gate làm mốc, Cgs mặc định bỏ trống trên mẫu đầu | Giá trị cuối phụ thuộc xung Miller, điện tích gate và thời gian chuyển. |
+| Đầu vào VOM | 9 nhánh | R7 giữ DMN2056U | Chờ thử để quyết định có đơn giản hóa được hay không. |
+| LED báo lệnh | Tối đa 9 LED + 9 trở | Tùy chọn | Mỗi LED có trở riêng, không ghép nối tiếp LED VOM. |
+| Bypass | 16 | R7 giữ STPS10L60D để thử, **0 tản rời** | Chọn theo dòng của mạng và khả năng tỏa nhiệt trên bo. Không dự trù neo V5229W. |
+| Đo công suất | 1 module | INA228, chưa chốt biến thể | Ưu tiên module thử và thay được. Kiểm shunt, đầu dòng, chân logic, pull-up và phía lấy VBUS. |
+| Điều khiển | 1 DevKit + 2 socket 22 chân | ESP32-S3 N16R8, USB độc lập | J3 chỉ lắp một hàng đúng khoảng cách của mẫu. |
+| Đầu nối | 16 cọc vào, 1 cọc ra, J_INA1 và J_INA2 | 18 cọc hai cực 5,08 mm và 1 header 4 chân 2,54 mm | J_INA1 chịu dòng dàn. J_INA2 dành cho nguồn đo và I²C cách ly. |
+| Bảo vệ | 1 F1 và đế, 1 TVS dự kiến | **HOLD** | Cần đặc tuyến cắt, giới hạn sạc và dạng xung thực. Bảo vệ bình và ngắt DC bên ngoài tính riêng. |
+
+### Hai phương án đầu vào, mỗi bo chỉ dùng một
+
+| | GPIO trực tiếp | Có đệm |
+|---|---|---|
+| Đường dòng qua LED VOM | GPIO 3,3 V qua R_S đến LED | 5 V độc lập qua R_S và LED, DMN2056U đóng dòng |
+| Trị số đối chứng | 9 × 180 Ω theo kế hoạch gốc | 9 × 270 Ω, 9 × DMN2056U, 9 × 470 Ω ở đầu vào, 9 × 2,2 kΩ kéo xuống gate đệm theo P6 |
+| Đánh đổi | Ít linh kiện, phụ thuộc VOH và tổng dòng 9 GPIO | Giảm tải GPIO, thêm nhánh 5 V và linh kiện |
+| Căn cứ chọn | Dòng LED khi Wi-Fi phát, hành vi reset, tốc độ điều khiển cặp ST | Cùng phép thử và kiểm thêm sụt áp 5 V, mức gate đệm |
+
+Các giá trị đều là mốc so sánh. Với VF giả định 1,6 V và VOH 3,0 V, cách trực tiếp qua 180 Ω chỉ cho khoảng 7,8 mA. Không chuyển nguyên điện trở từ nhánh 5 V sang GPIO 3,3 V. Xem [phân tích tải](4x4-kich-gate.md).
+
+### Phần giảm được và phần chưa tính giá
+
+Không tính 16 tản, lỗ neo, IC INA228 rời hoặc bộ linh kiện đã tích hợp trong module vào BOM mới. Phương án chung tham chiếu PV− loại khối ISO1640, B0505S, MCP1702, tải 180 Ω và tụ riêng của khối đó **chỉ khi** đã xác minh [điều kiện nguồn độc lập](4x4-plan.md#nguồn-usb-và-mass-đo). Nếu cần cách ly, đưa khối này vào phương án riêng với nguồn phù hợp module. Pin dự phòng là phụ kiện ngoài bo.
+
+[BOM R7](r7/bom-R7.csv) gồm linh kiện trên bo, kể cả cách ly nguồn và I²C. Module INA228 và dây lắp riêng trong hộp. Bảng trên là BOM thiết kế. [CSV Phase 2](4x4-bom-phase-2.csv) và [BOM KiCad](phase5/bom.csv) là hồ sơ P6. Tổng cũ 3,13 triệu đồng không đại diện cho cấu hình mới. Chưa có so sánh giá cùng số lượng cho ST, diode, module và PCB.
+
+---
+
+<details>
+<summary>Hồ sơ lịch sử Phase 2 của P6 trước khi đổi linh kiện</summary>
 
 **13/12/2026 · Bản thiết kế để thử mẫu.** Nhóm cho phép chuyển sang Phase 2 và giữ riêng [bảy mục nghiệm thu Phase 1](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). Dùng [BOM CSV](4x4-bom-phase-2.csv) cùng [bảng kiểm footprint](4x4-project-log.md#bảng-kiểm-footprint-phase-2). Schematic cũ vẫn còn trong project. Chưa duyệt đặt cả bo hay ghép dàn vào bình.
 
@@ -68,3 +125,5 @@ Mỗi dòng có mã đặt hoặc mã phân loại, nguồn tra và số lượn
 - Trong nước ưu tiên [Linh Kiện X](https://www.linhkienx.com/san-pham/on-ap-xung-dc-dc-han-pcb), [JLC Việt Nam](https://jlc.com.vn/linh-kien/i2c-isolators/) và [mẫu S3 của nhóm](esp32-s3-n16r8.md). [JLC có VOM1271T](https://jlc.com.vn/linh-kien/solid-state-relays-mos-output/vom1271t-vishay-intertech/) để so tổng phí. Linh kiện còn lại tra theo MPN ở DigiKey, [INA228 qua LCSC C2887910](https://www.lcsc.com/product-detail/Current-Sensing-Amplifiers_Texas-Instruments-INA228AIDGSR_C2887910.html). Đây là kênh đặt nhập, chưa xác nhận tồn tại Việt Nam. Kiểm lại giá, tồn, phí tách đơn và khả năng giao đúng mã, nhất là INA228, ISO1640 và tụ 10 µF.
 
 [Phase 3](4x4-phase-3.md) đã lập ánh xạ GPIO, rà chân nguồn và boot, kiểm từng bit và đối chiếu 512 mã bằng phần mềm. Các mục P1-A đến P1-G tiếp tục theo dõi độc lập.
+
+</details>

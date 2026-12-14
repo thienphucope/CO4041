@@ -2,7 +2,11 @@
 
 **Ưu tiên:** trung bình (sau khi có PCB) · **Phụ trách:** firmware (Hoàng Ngô Thiên Phúc) · Kế hoạch: tuần 6–8
 
-## Quy ước áp dụng từ 13/12/2026
+## Cập nhật cho bản sau P6 ngày 14/12/2026
+
+ESP32 dùng [USB 5 V độc lập](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo). Kiểm khởi động lại sau khi nguồn ngoài ngắt và xác nhận module INA228 đã có dữ liệu mới trước khi quét. Cập nhật địa chỉ I²C và hiệu chuẩn theo module và shunt thực.
+
+## Quy ước của P6 ngày 13/12/2026
 
 Dàn 4 × 4 dùng ESP32-S3 N16R8 44 chân lấy nguồn từ USB 5 V của Suoer ST-S1230 và INA228 hàn trực tiếp với shunt R005 5 mΩ 3 W. Theo [kế hoạch PCB](../../pcb/4x4-plan.md#quy-ước-matlab), lưu mã 0–511 trong biến ít nhất 9 bit. S11 ở bit 8, S33 ở bit 0. Dùng [pinout Phase 3](../../pcb/4x4-phase-3.md) và kiểm nhãn [mẫu Shopee](../../pcb/esp32-s3-n16r8.md) trước khi chạy. GPIO35–37 dành cho bộ nhớ Octal.
 
@@ -14,10 +18,10 @@ Dàn 4 × 4 dùng ESP32-S3 N16R8 44 chân lấy nguồn từ USB 5 V của Suoer
 
 - [ ] Thử trường hợp ESP32 khởi động trước nguồn INA228 hoặc nguồn đo mất riêng. Kiểm tra lại giao tiếp, hiệu chuẩn và độ mới của mẫu trước khi xếp hạng cấu hình.
 
-- [ ] Khởi tạo INA228 theo [bảng hiệu chuẩn R005](../../pcb/4x4-plan.md#shunt-và-hiệu-chuẩn-ina228) sau mỗi lần cấp nguồn hoặc reset IC. Đặt `ADCRANGE = 0`, `SHUNT_CAL = 0x1000`, dùng 62,5 µA/LSB cho CURRENT và 200 µW/LSB cho POWER. Kiểm tra với dòng chuẩn, ví dụ 1 A tương ứng 16 000 bước CURRENT.
-- [ ] Kiểm tra khởi động khi USB Suoer mất rồi có điện trở lại. Xác nhận trạng thái của 9 khóa, giao tiếp I²C và số đo trước khi quét.
+- [ ] Sau mỗi lần cấp nguồn hoặc reset, khởi tạo INA228 theo shunt, địa chỉ và dải đo thực của module. Tính ADCRANGE, CURRENT_LSB, POWER_LSB, SHUNT_CAL, kiểm điểm không, nhiều dòng chuẩn và bão hòa. [Hệ số R005 của P6](../../pcb/4x4-plan.md#shunt-và-hiệu-chuẩn-ina228) chỉ dùng đối chiếu.
+- [ ] Kiểm tra khởi động khi USB độc lập mất rồi có điện trở lại (USB Suoer nếu thử riêng bản P6). Xác nhận trạng thái của 9 khóa, giao tiếp I²C và số đo trước khi quét.
 - [ ] [Đo chu kỳ PWM và đối chiếu với V và I đồng thời](../../pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm). Không xếp hạng từ tích hai giá trị trung bình. Kiểm lệch pha, mẫu cũ và độ trôi so với TCT.
-- [ ] Điều khiển 9 công tắc theo đúng trình tự đã chốt. Có khóa phần mềm, nhưng an toàn chính vẫn dựa vào phần cứng.
+- [ ] Theo [Phase 3 mới](../../pcb/4x4-phase-3.md#phương-án-sau-p6), xác minh cực tính lệnh và mặc định SP khi boot/reset cho tầng kích đã chọn. Cập nhật thời gian chờ từ phép đo cặp ST. Không quét khi mất dữ liệu đo.
 - [ ] Hiện thực thuật toán chọn cấu hình. Ứng viên lấy từ kết quả mức 2 ([undone/02](02-chay-muc-2-day-du.md)): so sánh quét tập trạng thái chọn trước, quét khi công suất đổi và leo đồi. Thời gian chuyển và đo thật phải khớp giả thiết của mô phỏng, hoặc đưa ngược vào mô phỏng.
 - [ ] Ghi dữ liệu (thời gian, trạng thái, V, I, P) và gửi lên nền tảng IoT.
 - [x] [Đối chiếu ánh xạ thiết kế với MATLAB](../done/12-pcb-4x4-phase-3.md) đủ 512 mã.

@@ -56,4 +56,5 @@
 (pad "21" thru_hole circle (at 2.54 50.8) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))
 (pad "22" thru_hole circle (at 2.54 53.34) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))
 
+(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x22_P2.54mm_Vertical.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

@@ -1,4 +1,27 @@
-# Phiếu kiểm thử mẫu P6
+# Phiếu kiểm thử mẫu 4 × 4 dùng STP55NF06L và module INA228
+
+**Chưa thử trên phần cứng.** Phiếu này dùng cùng [thiết kế Phase 6](../4x4-phase-6.md) và [sổ theo dõi P1-A đến P1-G](../../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). Ghi số hiệu TP theo bo thực tế. Các số hiệu P6 nằm trong hồ sơ cũ ở cuối trang.
+
+**Nhận dạng mẫu** · Ngày ___ · Mã bo và firmware ___ · Diode ___ · Kích VOM ___ · Module, shunt và điểm VBUS ___ · Nguồn USB ___ · Sơ đồ đấu và dụng cụ ___ · Nhiệt độ môi trường ___ · Giới hạn đã duyệt ___
+
+Chỉ thử từng khối với nguồn giới hạn dòng trên đồ gá đã duyệt. Chưa ghép dàn hoặc bình thật. Giữ F1 hở nếu chưa chọn được cầu chì. Không nối tắt. Dừng khi vượt giới hạn, có đường mass ngoài dự kiến, mất điều khiển, reset hoặc xuất hiện dòng bất thường. SP vẫn có điện áp dàn.
+
+| Mục | Phép kiểm trên mẫu đúng phiên bản | Số đo, tệp gốc, sai số và kết luận |
+|---|---|---|
+| P1-A | Đối chiếu tem, giới hạn sạc, thông số bình và số đo từng tấm. Phân biệt Voc đo được với Voc lạnh dự tính. | ___ |
+| P1-B | Rà đường về BAT− ở từng cách nối USB, cáp nạp và máy đo. Ghi điện áp nguồn khi tải thấp và khi Wi-Fi cùng chín kênh hoạt động. | ___ |
+| P1-C | Kiểm chân module, nguồn, địa chỉ, pull-up, mức SDA/SCL, mất nguồn và phục hồi. | ___ |
+| P1-D | Kiểm SP khi reset. So dòng LED, VGS hai gate so với source chung, VDS, dòng khóa và thời gian ổn định theo cả hai chiều. | ___ |
+| P1-E | Kiểm điểm không, dải shunt, trôi nhiệt. So công suất đọc với trung bình tích điện áp và dòng đồng bộ ở nhiều duty PWM. | ___ |
+| P1-F | Đối chiếu xung ở khóa và đầu ra với giới hạn linh kiện. Ghi căn cứ chọn F1, TVS và bảo vệ bình. | ___ |
+| P1-G | Ghi dòng và thời gian giữ mã, nhiệt diode, cặp ST, cọc, shunt và đồng. Tách nhiệt độ vỏ đo được khỏi Tj suy ra. | ___ |
+
+Khi đủ điều kiện thử cả dàn, dùng [quy trình so với TCT](../../progress/undone/07-thuc-nghiem.md). Lưu cả thời gian và năng lượng quét.
+
+---
+
+<details>
+<summary>Phiếu P6 cũ dùng USB Suoer, shunt R005 và các TP của bo 368 × 228 mm</summary>
 
 **Chưa thử trên phần cứng.** Theo dõi kết quả tại [P1-A đến P1-G](../../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). Bản P6 đang chờ duyệt. Chỉ thử từng khối trên mẫu và đồ gá đã được duyệt với nguồn giới hạn dòng. F1, TVS, phần bảo vệ bình và tản chưa chốt. Không nối tắt F1, không dùng bình hoặc dàn thật để thử lần đầu.
 
@@ -52,3 +75,5 @@ Thử một kênh ở năng lượng thấp trước. Dùng [bài thử gate](..
 - [ ] Chỉ thực hiện sau khi xác nhận tấm, giới hạn sạc và bình, bảo vệ DC, xung ngắt, nhiệt và các điều kiện P1-A đến P1-G trên mẫu phù hợp. Ghi nhiệt cục bộ ở tản, D22, nhóm tám diode, MOSFET, R005, via, cọc và F1 khi TCT, quét và giữ mã. Đánh giá Tj và ảnh hưởng khi đặt trong hộp.
 - [ ] Theo [task 07](../../progress/undone/07-thuc-nghiem.md), lặp ở sáng đều và che chéo. Ghi ma trận che, nhiệt tấm, điện áp bình, duty, thời điểm và mã. Đo TCT → mã chọn → TCT cùng điều kiện. Nội suy hai lần TCT theo thời gian tại lần đo giữa. Loại lượt nếu điều kiện đổi vượt ngân sách sai số.
 - [ ] Báo ΔP = P_chọn − P_TCT (W) và gain = 100 × ΔP / P_TCT (%) khi mẫu số đủ lớn. Tính riêng chênh lệch năng lượng trong cùng khoảng quan sát gồm cả thời gian quét và chờ, ΔE = ∫(P_thực − P_TCT tham chiếu) dt (J). Tránh trừ thời gian quét hai lần. Giữ TCT khi lợi ích không vượt độ bất định và độ trôi. Lưu dạng sóng, dữ liệu gốc, điều kiện, sai số và quyết định cho từng lượt.
+
+</details>

@@ -4,14 +4,27 @@
 
 ## Phiên tiếp theo
 
-- [ ] Dựng hình 3D từ [PCB P6](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb), lưu ảnh và danh sách model còn thiếu hoặc gần đúng.
-- [ ] Dùng hình 3D để cùng nhóm rà lại linh kiện theo [bàn giao ở đầu trang tiến độ](../README.md). Ghi các lựa chọn đã thống nhất và những mục còn chờ đo.
+- [ ] [Thử layout 180 × 120 mm theo task 12](12-pcb-4x4-ke-hoach-6-phase.md#phiên-sau-thu-gọn-layout-r7) trên bản sao R7, giữ nguyên sơ đồ và linh kiện.
 
-## Bàn giao 14/12/2026
+Đã cập nhật [thiết kế sáu phase](../../pcb/4x4-plan.md#lộ-trình-sáu-phase) và [lý do chọn từng khối](../../pcb/4x4-co-so-thiet-ke.md). [KiCad R7](../../pcb/r7/README.md) đã sửa và kiểm, còn xác minh linh kiện và mẫu trong hộp.
+
+- [x] 14/12/2026 · [Đối chiếu linh kiện từ kế hoạch gốc đến P6](../../pcb/4x4-doi-chieu-linh-kien.md), ghi lý do thay đổi, ảnh hưởng đến PCB, giá tham khảo và câu hỏi còn mở.
+- [x] 14/12/2026 · [Ghi nhận mục 1, 3 và 5](../../pcb/4x4-doi-chieu-linh-kien.md#lựa-chọn-cho-bản-tiếp-theo) cho bản tiếp theo. Không dùng tản rời, dùng 18 STP55NF06L và module INA228.
+- [ ] Mục 2 · Chọn diode theo tổn hao và khả năng thoát nhiệt qua bo. Kiểm lại ca D22 và nhiều diode cùng dẫn trên cấu hình mới.
+- [ ] Mục 4 · So sánh kích trực tiếp và qua DMN2056U với cặp ST. Cập nhật điện trở cặp trong mô phỏng, kiểm nhiệt và thời gian chuyển.
+- [ ] Mục 5 · Chọn module INA228 cụ thể, xác minh shunt, dải dòng, đầu nối, footprint, điện trở kéo lên và hệ số đo.
+- [x] Mục 6 · Ngày 14/12 chọn USB 5 V độc lập cho ESP32 theo kế hoạch gốc, ưu tiên pin dự phòng chạy riêng.
+- [ ] [Kiểm đường mass](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo) khi chạy, nạp firmware và đo trước khi bỏ cách ly nguồn và I²C. Kiểm khả năng cấp tải và tự tắt của pin dự phòng. Rà bảo vệ và dự toán lại.
+- [x] [Dựng 3D R7](../../pcb/r7/R7.png) với hai hàng socket và vỏ linh kiện tham khảo. Còn kiểm kích thước cả cụm, dây, bộ DC-DC, anten và USB trong hộp.
+- [ ] Dùng hình 3D để cùng nhóm rà lại linh kiện theo [BOM thiết kế](../../pcb/4x4-phase-2.md). Ghi các lựa chọn đã thống nhất và những mục còn chờ đo.
+
+## Hồ sơ P6 và các phiên bản trước khi đổi linh kiện
 
 [Phase 5](../../pcb/4x4-phase-5.md) đã thay schematic và đồng bộ bo. [Kết quả](../done/14-pcb-4x4-phase-5.md) thay cho nhận xét về bản 27/11. [Phase 6](../../pcb/4x4-phase-6.md) đã đi dây, đổ đồng và kiểm DRC trên bo 368 × 228 mm. [Bộ tệp rà soát](../done/15-pcb-4x4-phase-6.md) kèm [quy trình thử](../../pcb/phase6/kiem-thu.md). Chưa duyệt đặt bo.
 
 ## Phạm vi đã chốt ngày 13/12/2026
+
+Các mục dưới đây là hồ sơ P6 và các bản cũ, dùng để đối chiếu lịch sử.
 
 Dùng dàn **4 × 4** với 9 khóa theo [quy ước MATLAB](../../pcb/4x4-plan.md#quy-ước-matlab), ESP32-S3 N16R8 44 chân cấp 5 V qua USB của Suoer ST-S1230 và IC INA228 hàn trực tiếp với shunt ngoài R005 5 mΩ 3 W. Theo dõi các bước sửa tại [task 12](12-pcb-4x4-ke-hoach-6-phase.md). Các số liệu và sơ đồ 3 × 3 dưới đây lưu lại để so sánh.
 
@@ -108,7 +121,7 @@ Mở bằng KiCad 10.0.6 (MCP `kicad`). "4x4 PV Array Reconfiguration Matrix", A
 - [ ] **Thư viện:** `libs/` chỉ có `PV_Custom.pretty`, không có file symbol `PV_Lib` (symbol chỉ nằm nhúng trong schematic) và không có `sym-lib-table`. Footprint `TerminalBlock:TerminalBlock_bornier-2_P5.08mm` không còn trong KiCad 10, đổi loại khác. Đây là nguồn chính của 106 cảnh báo ERC.
 - [ ] **Đánh số:** `kicad-cli` báo lỗi annotation, có thể do tên `Q11A`/`Q11B` (KiCad hiểu là unit A/B). Đánh số lại trước khi làm PCB. Lưu bảng đối chiếu tên logic → reference và so từng chân với [netlist Phase 3](../../pcb/phase3/netlist.csv).
 - [ ] Bỏ nhánh 12 V → PS1 cấp ESP32. Giữ F1 phía PV. Chừa chỗ cắm USB và kiểm tra sụt áp khi Wi-Fi phát. Tách net GND_ISO cũ, bỏ đường nối mass ESP32 với PV− qua NT1, kiểm tra nguồn, I²C và ALERT theo [phương án cách ly khối đo](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo).
-- [ ] Sửa footprint VOM1271 do sai khác với [bản vẽ hãng](../../pcb/4x4-plan.md#các-điểm-cần-sửa-ở-bản-thử).
+- [ ] Sửa footprint VOM1271 do sai khác với [bản vẽ hãng](../../pcb/4x4-plan.md#các-điểm-đã-rà-ở-bản-thử-trước-phase-5).
 - [ ] Thay IRLB3034 và tầng kích cũ bằng [kênh thử Phase 2](../../pcb/4x4-phase-2.md#một-kênh-và-linh-kiện-công-suất). Đo theo P1-D trước khi chốt thời gian chờ.
 
 </details>

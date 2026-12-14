@@ -1,4 +1,68 @@
-# Kết quả Phase 1 của PCB 4 × 4
+# Phase 1 — Cơ sở tính toán điện, nhiệt và đo công suất
+
+## Phương án sau P6
+
+[Giải thích thiết kế](4x4-co-so-thiet-ke.md) · [KiCad R7 và kết quả kiểm](r7/README.md) · 14/12/2026
+
+Chọn 4 cột song song, mỗi cột 4 tấm nối tiếp. Với một tấm bị bypass ở bus 13 V và sụt áp diode giả định 0,52 V, mỗi tấm sáng trong chuỗi 4S cần tạo khoảng 4,51 V. Trong chuỗi 3S, con số này là 6,76 V. [Đường đo nóng](../../panel-characteristics/tam-1/2026-12-09/tom-tat.md) cho thấy dòng giảm mạnh ở vùng điện áp cao. Đây là lý do giữ 4S khi dùng PWM. Đánh giá mức lợi bằng cách so với TCT cố định trên chính dàn này.
+
+### Các trường hợp thiết kế
+
+| Đại lượng | Căn cứ | Mức dùng để tính |
+|---|---|---|
+| Áp hở mạch | [Một tấm 8,55 V](../../panel-characteristics/tam-1/2026-12-13/tom-tat.md), chưa rõ nhiệt độ | 4S suy ra 34,2 V. Kịch bản lạnh −10 °C cộng 5% cho 38,85 V để so độ nhạy. |
+| Dòng dàn | 4 × 2,60 A theo số đo riêng. Mô hình tham chiếu tới 10,996 A | Làm tròn 11 A, xét thêm 13,75 A cho bus, cọc và module. |
+| Khóa ngang | Dòng nhánh phụ thuộc mã và bóng che | Xét 5,50 A và 6,875 A cho cặp ST. Tính xung VDS riêng với điện áp đầu sạc. |
+| Diode bypass | Dòng có thể gom từ nhiều nhánh | Xét 5,42 A và 6,775 A từ dữ liệu cũ. Mã diode mới chưa xác định. |
+
+Các giá trị tăng 25% là phép thử độ nhạy riêng từng nhánh. Chúng không mô tả một trạng thái chung hoặc dòng sự cố. Dải điện áp bus dùng để so cấu hình là 12,5 / 13 / 14,3 V.
+
+### Khóa STP55NF06L không tản rời
+
+Mỗi khóa có hai MOSFET nối tiếp. Từ [datasheet ST](https://www.st.com/resource/en/datasheet/stp55nf06l.pdf) và [mô hình nhiệt của dự án](4x4-stress.md), lấy R25 = 20 mΩ **mỗi con** ở VGS = 5 V, RθJA = 62,5 °C/W. Dùng α = 0,006/°C làm giả định tuyến tính, Ta là nhiệt độ không khí ngay quanh MOSFET trong hộp. Bảng đầu xét riêng ca nóng 55 °C. Khi dòng giữ liên tục, giải đồng thời R(Tj) = R25 × [1 + α(Tj − 25)] và Tj = Ta + I²R(Tj)RθJA cho từng con.
+
+| I mỗi khóa | P cặp khi Tj = 25 °C | P cặp khi tính tự nung | R cặp khi nóng | Tj ước tính mỗi con |
+|---|---:|---:|---:|---:|
+| 5,50 A | 1,210 W | 1,847 W | 61,1 mΩ | 112,7 °C |
+| 6,875 A | 1,891 W | 3,456 W | 73,1 mΩ | 163,0 °C |
+
+**Ca dự phòng nóng là điểm hạn chế.** Ở 6,875 A, phép tính chỉ còn khoảng 12 °C so với Tj tối đa 175 °C của ST. Mô hình chưa cộng chuyển mạch hoặc nhiệt từ MOSFET kế bên, cũng chưa tính phân bố lại dòng khi R tăng. Các giá trị nóng chỉ ứng với hai dòng trong bảng. Không gán 73,1 mΩ cho mọi khóa ở mọi mã. Kết quả không chứng minh cặp ST chịu được dòng dự phòng liên tục trong hộp.
+
+### Nhiệt MOSFET khi PCB đặt trong hộp
+
+PCB đặt trong hộp tránh nắng trực tiếp, tách khỏi tấm PV. Tj là nhiệt độ mối nối bên trong **một** MOSFET. Nhiệt độ mặt tấm PV, không khí ngoài trời, không khí trong hộp và vỏ MOSFET là các đại lượng khác nhau.
+
+| Không khí sát MOSFET trong hộp | Tj ở 2,50 A | Tj ở 5,50 A |
+|---|---:|---:|
+| 30 °C | 38,4 °C | 80,4 °C |
+| 35 °C | 43,7 °C | 86,8 °C |
+| 40 °C | 48,9 °C | 93,3 °C |
+| 55 °C | 64,7 °C | 112,7 °C |
+
+Dùng 35–40 °C làm kịch bản tham khảo ban đầu và 55 °C để xét hộp nóng. Chưa có nhiệt độ đo trong hộp. Dòng 2,50 A dùng để minh họa. Mức 5,50 A làm tròn từ [cực trị mô phỏng của một khóa](4x4-stress.md) và được giả định giữ liên tục đến cân bằng nhiệt. Không nhân kết quả đó cho cả chín khóa. Khi đo mẫu, ghi nhiệt độ ngoài hộp, trong hộp sát khóa và trên vỏ linh kiện, cùng dòng, mã, thời gian giữ, thông gió và trạng thái nắp. So với dự tính sau khi xét nhiệt của các diode và linh kiện lân cận.
+
+### Bypass và nhiệt tích tụ
+
+Bỏ 16 tản rời để giảm diện tích và chi tiết cơ khí. Với mục tiêu thiết kế diode Tj ≤ 125 °C, không khí 55 °C, ngân sách tăng nhiệt là 70 °C. Nếu công suất liên tục là 2,824 W thì tổng RθJA hiệu dụng phải ≤ 24,8 °C/W, còn ở giả định 4,065 W là ≤ 17,2 °C/W. Đây là điều kiện tính từ P6 để so ứng viên, không phải thông số của diode mới. RθJC riêng không đủ để kết luận. Cần xét diện tích đồng, hướng đặt, đối lưu và các nguồn nhiệt lân cận.
+
+[Ca D22, mã 233](4x4-ca-thu.md) và ca 8 diode tổng 9,62 W ở mã 194 là hai đối chứng khác nhau. 1N5822 3 A chưa đáp ứng mốc dòng đã nêu. STPS10L60D là linh kiện tham chiếu, chưa xác nhận sử dụng không tản. Chưa chọn mã thay thế.
+
+### Dải đo của module và tiêu chí đánh giá
+
+| Shunt giả định | U tại 13,75 A | P tại 13,75 A | Dải ADC chọn để so | Kết quả về điện áp |
+|---|---:|---:|---:|---|
+| R002 | 27,50 mV | 0,378 W | ±40,96 mV | Trong dải |
+| R005 | 68,75 mV | 0,945 W | ±163,84 mV | Trong dải |
+| R015 | 206,25 mV | 2,836 W | ±163,84 mV | Bão hòa |
+
+Giới hạn của [INA228](https://www.ti.com/lit/ds/symlink/ina228.pdf) và dòng liên tục cho phép của toàn module là hai điều kiện riêng. Kết luận về dải ADC chưa xác nhận nhiệt của shunt, đồng hay cọc. Ghi điểm lấy VBUS và công suất phía PV. Dùng trung bình tích V(t)I(t) của mẫu đồng bộ làm chuẩn, kiểm ở nhiều duty. So TCT → mã thử → TCT và trừ năng lượng mất khi quét.
+
+**Giới hạn kết quả.** Đây là phép tính tay và đối chiếu số liệu cũ. Đã kiểm ánh xạ 512 mã trên R7, chưa mô phỏng lại công suất theo bộ linh kiện mới. [Cơ sở thiết kế](4x4-co-so-thiet-ke.md) giải thích giả định. [Phase 2](4x4-phase-2.md) ghi linh kiện và bảo vệ còn mở.
+
+---
+
+<details>
+<summary>Hồ sơ lịch sử Phase 1 của P6 trước khi đổi linh kiện</summary>
 
 **13/12/2026 · Đã hoàn tất phần tính toán và mô phỏng. Chưa đủ dữ liệu để duyệt sạc thật hoặc đặt bo.** Đề xuất thử khối đo và một khóa trên bàn trước. Giữ riêng ba quyết định cần bằng chứng thực tế gồm giới hạn sạc bình, phối hợp bảo vệ và khả năng đo dưới PWM.
 
@@ -175,3 +239,5 @@ disp([tc; z.V; 1.05*z.V])
 | So sánh công suất | Có chuẩn đồng thời, kết quả ở nhiều duty và số đo dòng riêng ở bình. Không duyệt sạc cả dàn chỉ từ mô phỏng. |
 
 Nhóm đã yêu cầu làm [Phase 2](4x4-phase-2.md) và giữ các mục này mở trong [task 12, P1-A đến P1-G](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). Chưa thay schematic, layout hay chốt đơn hàng.
+
+</details>

@@ -2,7 +2,7 @@
 
 **Ưu tiên:** cao (quyết định cách đọc kết quả mô phỏng) · **Phụ trách:** cả nhóm, chủ yếu đo lường (Hoàng Ngô Thiên Phúc)
 
-**Bàn giao 13/12/2026** — [Dàn hiện hành 4 × 4](../README.md#handoff-pcb-4--4--13122026) có 16 diode bypass ngoài. [Đo thông mạch](#kiểm-tra-mass-usb-của-suoer) đã xong, còn kiểm tra PWM và USB khi hoạt động. Các phép tính 3 × 3 dưới đây lưu để đối chiếu.
+**Cập nhật 14/12/2026** — [Dàn 4 × 4](../../pcb/4x4-plan.md) có 16 diode bypass ngoài. [Đo thông mạch](#kiểm-tra-mass-usb-của-suoer) đã xong. Còn xác minh PWM và đường mass với USB độc lập khi chạy, nạp và đo. Các phép tính 3 × 3 dưới đây lưu để đối chiếu.
 
 **Trước khi sạc đủ dàn** — [Đối chiếu catalogue và điều kiện nghiệm thu](../../pcb/4x4-phan-tich-phase-1.md#điều-kiện-ghép-suoer-và-bình). Suoer ghi bình 100–150 Ah, nhóm có 20 Ah. Xác nhận dòng nạp, điện áp và giới hạn PV đúng phiên bản. Không dùng mức 5–6 A từ ghi chú cũ làm thông số XUPAI.
 
@@ -37,14 +37,16 @@
 
 **Đo bổ sung** — PV+, BAT+ và LOAD+ thông nhau. Nhóm ghi “Pv+ BAT- LOAD- ko thông mạch”. Giữ nguyên ghi chú này vì chưa có kết quả riêng cho cặp BAT− ↔ LOAD−. Không dùng LOAD− làm mốc mass trong thiết kế.
 
-**Kết luận cho PCB** — Số đo phù hợp với bộ sạc chung dương. Xếp ESP32 cấp USB vào miền BAT−. Giữ PV− tách khỏi GND_USB trên PCB và cách ly nguồn cùng I²C của INA228 theo [kế hoạch](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo). Chưa xác nhận thời điểm đóng ngắt hay biên độ áp giữa PV− và BAT− khi sạc.
+**Kết luận cho P6 dùng USB Suoer.** Số đo phù hợp với bộ sạc chung dương. ESP32 lấy điện từ Suoer có mass thuộc miền BAT−. P6 giữ PV− tách khỏi GND_USB và cách ly nguồn cùng I²C của INA228. Chưa xác nhận thời điểm đóng ngắt hay biên độ áp giữa PV− và BAT− khi sạc.
+
+**Bản sau P6 dùng [USB độc lập](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo).** GND_USB trong bảng đo trên là của Suoer. Phép đo này không xác định khả năng cấp tải của cổng USB và không mô tả mass của nguồn độc lập. Kiểm riêng nguồn mới và các đường nối qua máy tính, cáp nạp và thiết bị đo.
 
 Nếu đo lại, ngắt PV, ắc quy, tải và USB, kiểm tra hết điện áp dư bằng thang V DC trước khi đo Ω. Dùng chân GND USB, tránh lấy vỏ cổng làm chuẩn. Ghi điện trở hai que khi chập và đo từng cặp theo cả hai chiều. Xem [ảnh bộ sạc](../../info/images/charger.jpg) và [hướng dẫn Fluke](https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-test-for-continuity).
 
 ### Bước 2 — Xác minh khi PWM hoạt động
 
 - [ ] Dùng [đầu đo vi sai cách ly phù hợp](https://www.tek.com/en/documents/technical-brief/floating-oscilloscope-measurements-and-operator-protection) để ghi V(PV−) − V(BAT−) và V(GND_USB) − V(BAT−) khi PWM dẫn và ngắt. Ghi cực tính, giá trị nhỏ nhất và lớn nhất. Tránh nối các mass qua dây đo, USB máy tính hoặc kẹp mass oscilloscope. Không dùng chế độ đo thông mạch trên mạch đang có điện.
-- [ ] Theo [bảng thử nguồn](../../pcb/4x4-nguon-do.md#kiểm-chứng-trên-bàn), ghi dòng USB đỉnh và xác lập, áp tại cổng, đầu vào DC-DC và từng đường 3,3 V khi khởi động, Wi-Fi phát và chín kênh sáng. Ghi nhiệt LDO, lỗi reset, trạng thái USB khi sạc, ngừng sạc và mất nắng. Khi có đệm LED 5 V, dự trù 0,94 A. Với Mornsun kiểm thêm V_RAW trước ổn áp.
+- [ ] Với [USB độc lập](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo), kiểm đường mass ở từng cách kết nối, điện áp DevKit và module, dòng đỉnh, Wi-Fi cùng chín kênh, tự ngắt ở tải thấp và phục hồi sau mất nguồn. Chỉ dùng [bảng thử nguồn cách ly P6](../../pcb/4x4-nguon-do.md#kiểm-chứng-trên-bàn) nếu còn các khối tương ứng. Dự trù 0,94 A cũ cần tính lại.
 - [ ] Ghi dạng sóng khi có nguồn tại đây và cập nhật task 05, 12. Kết quả bước 1 đã được chuyển sang hai task này.
 
 ## Mở bộ sạc Suoer để đo gì (30/10/2026)

@@ -1,4 +1,51 @@
-# Phase 3 — Pinout ESP32-S3 và netlist dàn 4 × 4
+# Phase 3 — Ánh xạ chân và kết nối logic 4 × 4
+
+## Phương án sau P6
+
+[Giải thích thiết kế](4x4-co-so-thiet-ke.md) · [KiCad R7 và kết quả kiểm](r7/README.md) · 14/12/2026
+
+Các kết nối dưới đây định nghĩa chức năng của mạch mới. [Pinout DevKit](phase3/pinout.csv) và [bảng khóa](phase3/switches.csv) là mốc chân giữ từ P6. [Netlist CSV](phase3/netlist.csv) vẫn mô tả phần đo rời, nguồn cách ly và tầng đệm cũ.
+
+### Ma trận và từ điều khiển
+
+Đọc từ phía PV+ xuống PV−. Với cột c từ 1 tới 4, chuỗi nối cố định là `PV_ARRAY_PLUS → P1c → N1_c → P2c → N2_c → P3c → N3_c → P4c → PV_MINUS`. Cọc tấm có chân 1 dương, chân 2 âm. Cathode diode nối cực dương, anode nối cực âm. Chín khóa chỉ thay đổi đường ngang giữa các nút cùng tầng.
+
+| Bit | Khóa | GPIO | Chân socket | Drain trái | Drain phải |
+|---:|---|---:|---|---|---|
+| 8 | S11 | 4 | J1.4 | N1_1 | N1_2 |
+| 7 | S12 | 5 | J1.5 | N1_2 | N1_3 |
+| 6 | S13 | 6 | J1.6 | N1_3 | N1_4 |
+| 5 | S21 | 7 | J1.7 | N2_1 | N2_2 |
+| 4 | S22 | 10 | J1.16 | N2_2 | N2_3 |
+| 3 | S23 | 11 | J1.17 | N2_3 | N2_4 |
+| 2 | S31 | 12 | J1.18 | N3_1 | N3_2 |
+| 1 | S32 | 13 | J1.19 | N3_2 | N3_3 |
+| 0 | S33 | 14 | J1.20 | N3_3 | N3_4 |
+
+Bit 1 yêu cầu đóng. SP = 0, TCT = 511, BL = 341 và HC = 170. Với hai phương án kích tác động mức cao, mặt nạ GPIO tương ứng là `0x00000000`, `0x00007CF0`, `0x00005450` và `0x000028A0`. Từ điều khiển 9 bit khác mặt nạ thanh ghi GPIO. GPIO8 và 9 dành riêng cho I²C. Mục tiêu khi reset là SP kể cả khi chân đang ở trở kháng cao.
+
+### Giao diện module và nguồn
+
+| Điểm logic | Kết nối chức năng | Điều kiện |
+|---|---|---|
+| GPIO8 / J1.12, GPIO9 / J1.15 | SDA, SCL của module qua I²C | Dự kiến 100 kHz, mức 3,3 V. Địa chỉ phụ thuộc cầu cấu hình trên module. Kiểm điện trở kéo lên đã có trước khi thêm. |
+| USB độc lập | Nuôi DevKit. Chân 3V3 cấp logic nếu module cho phép | J1.21 chỉ cấp nhánh 5 V khi xác nhận đường nguồn và dòng cho phép của DevKit. |
+| GND điều khiển | Phương án trực tiếp có một điểm tham chiếu PV− | Không có đường về BAT− qua cáp nạp, sạc pin dự phòng, thiết bị đo hoặc dây phụ. Nếu chưa xác minh, giữ hai miền và cách ly. |
+| Đầu dòng vào / ra | PV_ARRAY_PLUS → shunt module → PV_SHUNT_OUT → F1 → PV_OUT_PLUS | Quy ước dòng dương từ dàn sang sạc. Chân dòng lớn tách chức năng khỏi header logic. |
+| VBUS và GND đo | Điện áp đầu dàn so với PV− | Xác định VBUS lấy trước hay sau shunt. ALERT chưa dùng, kiểm theo chân thực. |
+
+R7 dùng [hai đầu nối J_INA1 và J_INA2](r7/README.md#ina228-đặt-riêng-trong-hộp). Số chân thuộc đầu nối trên bo. Xác minh chân của module riêng trước khi đấu dây.
+
+### Quan hệ giữa một lệnh và phần cứng
+
+Ví dụ S22 dùng bit 4, giá trị 16. GPIO10 cấp dòng LED VOM qua điện trở hoặc điều khiển QB22 để đóng dòng từ 5 V. Đầu ra VOM tham chiếu SRC_22, điều khiển cặp ST nối N2_2 và N2_3. Ở cả hai phương án, bit khác giữ nguyên. Chín SRC độc lập với nhau và với GND điều khiển.
+
+Kiểm từng bit đơn phát hiện đảo chân mà phép thử SP/TCT không thể thấy. BL và HC kiểm hai mẫu xen kẽ. Kiểm đủ 512 mã đối chiếu ma trận kết nối với MATLAB. R7 đã khớp 512/512 mặt nạ GPIO khi đối chiếu netlist mới với bảng trạng thái bằng Python. Kết quả kiểm MATLAB trước đó thuộc P6.
+
+---
+
+<details>
+<summary>Hồ sơ lịch sử Phase 3 của P6 trước khi đổi linh kiện</summary>
 
 **13/12/2026 · Bản thiết kế đã đối chiếu bằng phần mềm.** Dùng cùng [kiến trúc và BOM Phase 2](4x4-phase-2.md). [Bảng chân](phase3/pinout.csv), [ánh xạ khóa](phase3/switches.csv), [netlist mục tiêu](phase3/netlist.csv) và [512 mã](phase3/states.csv) là đầu vào cho thiết kế PCB và kiểm thử firmware. [Phase 5](4x4-phase-5.md) đã đối chiếu netlist từ KiCad với các bảng này.
 
@@ -106,3 +153,5 @@ matlab -batch "addpath('pvreconfig-sim/grid'); test_pinout_4x4"
 [Test MATLAB](../../pvreconfig-sim/grid/test_pinout_4x4.m) đọc riêng biến SmAll từ [lượt quét đã lưu](../../pvreconfig-sim/results/exhaustive_4x4.mat). Với mỗi s, giải mã mặt nạ GPIO, xác định các cặp nút đóng, dựng lại ma trận 3 × 3 rồi so với SmAll(:,:,s+1) của [run_exhaustive_4x4](../../pvreconfig-sim/grid/run_exhaustive_4x4.m). Kiểm cả hướng 16 tấm, 12 nút giữa, 9 khóa độc lập, SP/TCT/BL/HC, kéo lên, nguồn và mass theo từng chân.
 
 **Kết quả 13/12/2026.** Đạt 44 chân, 108 net, 423 đầu nối logic, 9/9 mã đơn, 4/4 cấu hình mẫu và 512/512 trạng thái. Chưa chạy ERC trên schematic mới, chưa đo trên bo thật. Đã dùng bảng net ở [Phase 4](4x4-phase-4.md) để thiết lập quy tắc PCB.
+
+</details>

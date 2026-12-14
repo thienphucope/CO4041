@@ -1,6 +1,6 @@
 # Tài liệu dự án PV reconfiguration
 
-**GĐ1 hiện dùng dàn 4 × 4.** Nhóm chốt phạm vi này ngày 13/12/2026. Bắt đầu từ [bàn giao PCB và mô phỏng](../progress/README.md#handoff-pcb-4--4--13122026), [kế hoạch KiCad](../pcb/4x4-plan.md) hoặc [việc tiếp theo của Phase 1](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#tiếp-tục-phase-1).
+**GĐ1 hiện dùng dàn 4 × 4.** Xem [tiến độ PCB và mô phỏng](../progress/README.md), [thiết kế sáu phase](../pcb/4x4-plan.md#lộ-trình-sáu-phase), [lý do thiết kế cho báo cáo](../pcb/4x4-co-so-thiet-ke.md) và [KiCad R7](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#kicad-r7).
 
 ## Phần cứng và số đo
 

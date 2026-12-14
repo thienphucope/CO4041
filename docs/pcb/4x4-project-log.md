@@ -4,6 +4,18 @@
 
 ---
 
+## KiCad R7 ngày 14/12/2026
+
+Đã sửa project chính sau khi cập nhật [sáu phase](4x4-plan.md#lộ-trình-sáu-phase) và [cơ sở thiết kế](4x4-co-so-thiet-ke.md). [Hồ sơ R7](r7/README.md) ghi thay đổi linh kiện, kích thước 312 × 228 mm, cách đấu module rời trong hộp, ERC, DRC và đối chiếu 512 mã. [Nhiệt MOSFET](4x4-phan-tich-phase-1.md#nhiệt-mosfet-khi-pcb-đặt-trong-hộp) là ước tính. Giữ 16 diode trên bo, để ngỏ phương án đặt sau từng tấm. Các mục dưới đây lưu diễn biến trước khi triển khai R7.
+
+## Phản hồi về linh kiện ngày 14/12/2026
+
+Sau khi đối chiếu P6, nhóm nhận phản hồi chọn bỏ 16 tản V5229W, trở lại 18 STP55NF06L, dùng module INA228 và cấp ESP32 bằng USB 5 V độc lập như kế hoạch gốc. [Bảng phản hồi](4x4-doi-chieu-linh-kien.md#lựa-chọn-cho-bản-tiếp-theo) giữ mục 2 và 4 mở. Mẫu module, shunt và hệ số đo còn cần xác định. Kiểm nhiệt diode, thời gian chuyển của cặp ST và dải dòng module. Trước khi bỏ cách ly nguồn và I²C, [kiểm đường mass](4x4-plan.md#nguồn-usb-và-mass-đo) khi chạy, nạp firmware và đo. KiCad, BOM và mô phỏng P6 vẫn giữ nguyên để đối chiếu.
+
+## Đối chiếu linh kiện với kế hoạch gốc ngày 14/12/2026
+
+Đã so [danh sách cuối Phase 1 của kasgau/CO4041](https://github.com/kasgau/CO4041/blob/0d1355ceb92aa86611bbbb5d5cd2138db1c42f79/kicad/project_log.md#L807-L815) với 174 vị trí BOM và 60 vị trí bổ sung trên bo. [Bảng thay đổi và câu hỏi cho nhóm](4x4-doi-chieu-linh-kien.md) ghi riêng diode và tản, tầng đệm, nguồn cách ly, ba giá trị shunt, hiệu chuẩn và bảo vệ. Bản thử 292 × 252 mm giữ linh kiện P6 và xếp tản so le. Bo chính vẫn là 368 × 228 mm. Chưa duyệt thay linh kiện, đặt bo hoặc ghép dàn.
+
 ## Phase 6 — Layout và kiểm tra ngày 14/12/2026
 
 **Mục tiêu và trạng thái.** Hoàn thành [PCB chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) theo yêu cầu chuyển Phase 6. Chọn đường bao 368 × 228 mm để bố trí 32 dây, 16 diode có tản rời và chín kênh theo MATLAB. Đã đi hết 373 kết nối. KiCad 10.0.6 báo ERC sạch, DRC sau đổ lại đồng có 0 vi phạm, 0 kết nối bỏ ngỏ và 0 sai khác schematic–PCB. MATLAB đạt 512/512. [Bộ tệp rà soát và cách kiểm lại](4x4-phase-6.md) đi kèm [phiếu thử](phase6/kiem-thu.md). Chưa có mẫu, chưa duyệt sản xuất. Chờ nhóm xác nhận.
@@ -129,7 +141,7 @@
 | `ISS-1.2` — Nguy cơ nối tắt đường PWM | [Nhóm đo](../progress/undone/03-xac-nhan-thong-so.md#kiểm-tra-mass-usb-của-suoer) GND_USB ↔ BAT− và PV+ ↔ BAT+ đều 0 Ω ở thang 200 Ω. PV− không thông với BAT− hoặc GND_USB. | [Tách mass ESP32 khỏi PV−](4x4-plan.md#nguồn-usb-và-mass-đo), bỏ đường nối qua NT1 khi đổi nguồn ở Phase 5. Cách ly nguồn và I²C của INA228. Còn đo khi PWM hoạt động. Giá trị −20,7 V trong log cũ là ước tính. |
 | `ISS-1.10` — R015 sát trần | 10,8 A × 15 mΩ = 162 mV, sát 163,84 mV | Chọn [R005, 3 W](4x4-plan.md#shunt-và-hiệu-chuẩn-ina228). Tại 10,8 A sụt 54 mV, tỏa 0,583 W. Dùng `ADCRANGE = 0`, `SHUNT_CAL = 4096`. Hệ số dòng đổi từ 20,8333 sang **62,5 µA/LSB** dù cùng giá trị thanh ghi hiệu chuẩn. Kiểm tra bằng dòng chuẩn. |
 | Header không khớp | Cả hai schematic dùng DevKit 30 chân | Nhóm nhắm [ESP32-S3 N16R8 Type-C trên Shopee](esp32-s3-n16r8.md). Đã kiểm 44 pad Espressif. Bước chân 2,54 mm, tâm hai hàng 22,86 mm trên bản chuẩn. Dự trù vị trí hàng phải 25,40 mm cho bo rộng, bỏ yêu cầu đo tay. |
-| Thư viện và layout thử | PS1 sai chân, VOM1271 khác bản vẽ pad, gate S31–S33 đi một phần ở B.Cu | Loại PS1 của nhánh 12 V, [đối chiếu VOM1271 với hãng](4x4-plan.md#các-điểm-cần-sửa-ở-bản-thử) và đi lại vòng gate. Chưa sửa file KiCad. |
+| Thư viện và layout thử | PS1 sai chân, VOM1271 khác bản vẽ pad, gate S31–S33 đi một phần ở B.Cu | Loại PS1 của nhánh 12 V, [đối chiếu VOM1271 với hãng](4x4-plan.md#các-điểm-đã-rà-ở-bản-thử-trước-phase-5) và đi lại vòng gate. Chưa sửa file KiCad. |
 
 ### Tổng kết tính toán Phase 1 ngày 13/12/2026
 
@@ -805,7 +817,7 @@ $$T_j = T_a + P_{1\text{ FET}} \cdot R_{\theta JA} \quad \Longleftrightarrow \qu
 | :--- | :--- | :--- |
 | **1. Cặp MOSFET `STP55NF06L`** | Xung Miller đẩy $V_{GS}$ lên $1.1\text{--}2.0\text{ V}$ $\Rightarrow$ MOSFET **tự hé mở ở vùng tuyến tính** (không bão hòa, $R_{DS} \approx 2\text{--}10\,\Omega$), vừa chịu áp $10\text{--}20\text{ V}$ vừa cho xung dòng $1\text{--}2\text{ A}$ phóng qua ($P_{\text{xung}} \approx 15\text{--}30\text{ W}$). | Lặp lại hàng trăm lần/giây theo nhịp PWM Suoer $\Rightarrow$ **khóa đang OFF bỗng ấm/nóng bất thường**, giảm tuổi thọ linh kiện. |
 | **2. Thuật toán quét 4 cấu hình (SP, BL, HC, TCT)** | Ở chế độ **SP, BL, HC**, các khóa đang phải ngắt bị **dẫn rò chớp nhoáng** giữa cột sáng và cột bị che bóng. | Đặc tính công suất SP/BL/HC bị **lẫn lộn về phía TCT**, số đo công suất nhảy không ổn định $\Rightarrow$ ESP32-S3 dễ **chọn nhầm cấu hình tối ưu**. |
-| **3. Vòng kích Gate–Source (`L_loop`)** | Nếu 2 Gate nối thẳng nhau không có $R_g$ và dây `GATE`/`SRC` đi vòng rộng ($L_{\text{loop}} \approx 50\text{ nH}$), mạch tạo cộng hưởng $LC$ tần số $f_{\text{ring}} = \frac{1}{2\pi\sqrt{50\text{nH} \times 1.7\text{nF}}} \approx \mathbf{17.3\text{ MHz}}$. | Xung dao động tắt dần (*ringing*) có đỉnh vọt lớn dễ gây lão hóa/đánh thủng oxit Gate ($|V_{GS}|_{\max} = \pm 16\text{ V}$) và biến vòng dây thành **ăng-ten phát nhiễu EMI 15–30 MHz**. |
+| **3. Vòng kích Gate–Source (`L_loop`)** | Nếu 2 Gate nối thẳng nhau không có $R_g$ và dây `GATE`/`SRC` đi vòng rộng ($L_{\text{loop}} \approx 50\text{ nH}$), mạch tạo cộng hưởng $LC$ tần số $f_{\text{ring}} = \frac{1}{2\pi\sqrt{50\text{nH} \times 1.7\text{nF}}} \approx \mathbf{17.3\text{ MHz}}$. | Xung dao động tắt dần (*ringing*) có đỉnh vọt lớn dễ gây lão hóa/đánh thủng oxit Gate ($\lvert V_{GS}\rvert_{\max} = \pm 16\text{ V}$) và biến vòng dây thành **ăng-ten phát nhiễu EMI 15–30 MHz**. |
 | **4. Cảm biến `INA228` (I2C) & `ESP32-S3`** | Sóng EMI cao tần từ vòng Gate và xung dòng rò trên thanh `PV-` (nối đơn điểm với `GND_ESP32`) cảm ứng sang bus I2C (`SDA`/`SCL`) và ngõ đo vi sai siêu nhạy ($312.5\text{ nV/LSB}$) của `INA228`. | **Số đo dòng/áp bị gai nhiễu (*spikes*)**, lỗi gói tin **I2C NACK / treo bus**, hoặc **`ESP32-S3` tự reset ngẫu nhiên** khi chạy tải lớn. |
 
 - **Đánh giá kỹ thuật — Có thể bỏ qua nhiễu Miller trong mạch này không?**

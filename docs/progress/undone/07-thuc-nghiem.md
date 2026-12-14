@@ -4,6 +4,8 @@
 
 ## Việc cần làm
 
+Theo [bản sau P6](../../pcb/4x4-phase-6.md#phương-án-sau-p6), ghi phiên bản PCB, phương án kích ST, diode, module, shunt, nguồn độc lập và cấu hình đo trên phiếu thử. Các ca và mã từ P6 dưới đây là mốc đối chứng. Bổ sung ca cực trị và mã tốt nhất sau khi quét lại. Chỉ so với dữ liệu mô phỏng có cùng điều kiện và linh kiện.
+
 - [ ] Hoàn tất [kiểm tra nguồn, PWM](03-xac-nhan-thong-so.md#kiểm-tra-mass-usb-của-suoer), bảo vệ, dòng sạc cho phép, [thử một kênh](../../pcb/4x4-ca-thu.md) và hiệu chuẩn INA228 trước khi thử cả dàn.
 - [ ] [Kiểm nhiệt](../../pcb/4x4-phan-tich-phase-1.md#nhiệt-đồng-thời) riêng ca D22 và ca 8 diode. [Lấy mẫu đồng thời](../../pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm), lưu CSV cùng timestamp và tách dòng bình khỏi dòng PV.
 - [ ] Lắp dàn 4 × 4 với PCB, ST-S1230, ắc quy và tải. Dùng [quy ước MATLAB](../../pcb/4x4-plan.md#quy-ước-matlab) cho hàng, cột và mã khóa.

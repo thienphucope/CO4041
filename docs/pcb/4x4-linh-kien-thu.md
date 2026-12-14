@@ -1,5 +1,9 @@
 # Rà linh kiện cho một khóa và một nhánh bypass
 
+**14/12/2026** · Mẫu dự kiến dùng hai STP55NF06L và một VOM1271T cho một khóa. Mã diode và phương án đệm còn mở. Xem [BOM hiện tại](4x4-phase-2.md) và [tính nhiệt không tản rời](4x4-phan-tich-phase-1.md).
+
+## So sánh trước khi đổi linh kiện
+
 **13/12/2026, Phase 1.** Nhóm chưa mua MOSFET, driver và diode bypass. Đề xuất thử một kênh với **hai CSD18533KCS, một VOM1271T** và đánh giá **STPS10L60D** cho nhánh bypass. Đây là danh sách để kiểm chứng trước khi chốt BOM. Đã [tra giá một kênh và so TLP3906](4x4-kich-gate.md#giữ-vom-hay-đổi-driver), còn rà nguồn hàng diode.
 
 ## So sánh ba MOSFET 60 V, TO-220

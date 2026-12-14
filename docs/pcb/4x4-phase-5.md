@@ -1,4 +1,67 @@
-# Phase 5 — Schematic và đối chiếu PCB 4 × 4
+# Phase 5 — Sơ đồ nguyên lý theo khối của dàn 4 × 4
+
+## Phương án sau P6
+
+[Giải thích thiết kế](4x4-co-so-thiet-ke.md) · [KiCad R7 và kết quả kiểm](r7/README.md) · 14/12/2026
+
+Sơ đồ dưới đây mô tả kết nối của thiết kế dùng module INA228 và cặp STP55NF06L. Tên chân chỉ chức năng, các số hiệu J1/J3 và khóa kế thừa [ánh xạ Phase 3](4x4-phase-3.md). [Sơ đồ R7](r7/schematic-R7.pdf) giữ đệm và cách ly, dùng module nối dây. [Bản vẽ trước đó](phase5/schematic.pdf) thuộc P6.
+
+### Trang chính và một kênh điển hình
+
+```text
+PV_ARRAY_PLUS ─┬─ P11 ─ N1_1 ─ P21 ─ N2_1 ─ P31 ─ N3_1 ─ P41 ─┬─ PV_MINUS
+               ├─ P12 ─ N1_2 ─ P22 ─ N2_2 ─ P32 ─ N3_2 ─ P42 ─┤
+               ├─ P13 ─ N1_3 ─ P23 ─ N2_3 ─ P33 ─ N3_3 ─ P43 ─┤
+               └─ P14 ─ N1_4 ─ P24 ─ N2_4 ─ P34 ─ N3_4 ─ P44 ─┘
+
+Liên kết S22 giữa hai cột lân cận
+N2_2 ── D QMA22 S ── SRC_22 ── S QMB22 D ── N2_3
+           G             │            G
+           │          VOM OUT−        │
+           └─ RGA22 ─ VOM OUT+ ─ RGB22┘
+```
+
+Mỗi dòng ngang ở phần trên biểu diễn một cột vật lý. Các chữ P là vị trí đấu tấm. Mỗi tấm có một diode mắc song song ngược. Ví dụ D22 có K tại N1_2 và A tại N2_2. S22 nối N2_2 với N2_3. Diode có tác dụng đi vòng qua tấm khi phân cực thuận, khóa S22 thay đổi đường chia dòng giữa hai cột.
+
+Hai MOSFET của S22 đều là [STP55NF06L](https://www.st.com/resource/en/datasheet/stp55nf06l.pdf), chân 1 gate, 2 drain, 3 source, tab nối drain. Hai tab thuộc hai nút khác nhau. Mỗi kênh có một VOM1271T, OUT+ tới hai trở gate riêng, OUT− về source chung. Cgs tùy chọn nằm giữa từng gate và source. Tám kênh khác dùng cùng cấu trúc với tên nút và lệnh riêng.
+
+### Hai cách kích cùng một đầu ra
+
+| Biến thể | Đầu vào VOM | Điểm quyết định |
+|---|---|---|
+| Trực tiếp, mức cao yêu cầu đóng | CMD_S22 → R_S22 → LED VOM → mass điều khiển | Không có QB22, RIN22 hay RPD22 của tầng đệm. Kiểm dòng chân GPIO, trạng thái trở kháng cao và tải đồng thời. |
+| Có đệm, mức cao yêu cầu đóng | 5 V độc lập → R_S22 → LED VOM → drain QB22. Source QB22 về mass điều khiển. CMD_S22 qua RIN22 tới gate có RPD22 kéo xuống. | Dùng DMN2056U nếu phương án đệm được chọn. RPD22 chỉ kéo gate của QB22. |
+
+Hai biến thể loại trừ nhau. Điện trở hạn dòng phụ thuộc nguồn và sụt áp LED. Nhánh LED báo tùy chọn tách riêng. Ngõ ra của VOM không nối mass logic trong cả hai trường hợp.
+
+### Module đo và bảo vệ
+
+```text
+PV_ARRAY_PLUS → đầu vào dòng module → shunt → đầu ra dòng module
+              → PV_SHUNT_OUT → F1 → PV_OUT_PLUS → J_OUT1.1
+PV_MINUS ───────────────────────────────────────→ J_OUT1.2
+D_TVS1 dự kiến nằm giữa PV_OUT_PLUS và PV_MINUS
+```
+
+Module đo áp so với PV−. Nếu VBUS nối cố định phía sau shunt, ghi đúng biên đo trong thuật toán. Header logic gồm nguồn phù hợp module, GND, SDA và SCL. Địa chỉ và ALERT phụ thuộc biến thể. Không mặc định module có các pad hoặc bộ lọc giống IC rời. F1 và TVS còn HOLD. Đầu ra hở khi F1 trống, không nối tắt.
+
+**Nguồn và mass.** USB 5 V độc lập nuôi DevKit. Phương án I²C trực tiếp chỉ được dùng với tham chiếu chung PV− khi đã loại trừ đường nối về BAT− qua mọi cáp. Nếu điều kiện này không đạt, nguồn và I²C của khối đo phải được cách ly. Không lấy USB Suoer cho kiến trúc chung mass.
+
+### Điểm đo theo chức năng
+
+| Vị trí | Đại lượng cần phân biệt |
+|---|---|
+| USB, 3,3 V và GND logic | Sụt áp khi chín kênh hoạt động, reset hoặc tự tắt nguồn |
+| Hai phía shunt và PV− | Dòng, điện áp thực của dàn, sụt áp qua module và cực tính |
+| J_OUT và hai phía F1 | Điện áp dàn, điện áp đầu ra và đường hở khi chưa lắp F1 |
+| Gate A, gate B, source chung từng khóa | VGS từng con, chuyển trạng thái và xung Miller. Mỗi source có điện thế riêng. |
+
+R7 có 494 pad điện. TP1–TP3 lần lượt đo 5V_USB, 3V3_USB, GND_USB. TP4–TP6 là V_RAW, 3V3_PV, PV_MINUS. TP7 và TP8 nằm hai phía đường dòng đi qua dây và module, TP9 ở PV_OUT_PLUS. TP10–TP36 đi theo từng nhóm gate A, gate B và source chung của S11 đến S33.
+
+---
+
+<details>
+<summary>Hồ sơ lịch sử Phase 5 của P6 trước khi đổi linh kiện</summary>
 
 **14/12/2026 · KiCad 10.0.6.** [Mở project](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) hoặc xem [sơ đồ 10 trang](phase5/schematic.pdf). Trang 1 nối dàn, điều khiển, đo và nguồn. Trang 2–10 là chín sheet S11 đến S33 theo hàng. [PCB](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) đã nhận linh kiện và net. Bản tạm cuối Phase 5 còn 373 kết nối. [Phase 6](4x4-phase-6.md) đã đi dây đủ. Chưa phát hành sản xuất.
 
@@ -52,3 +115,5 @@ python -B docs/pcb/phase4/test_rules.py --cli 'D:/Programs/KiCad/10.0/bin/kicad-
 ## Trạng thái trước Phase 6
 
 Giữ đường bao 180 × 130 mm để kiểm đồng bộ. Khi chuyển Phase 6, cần xác định lại kích thước theo tản và lối dây, chốt stackup, đặt lại các khối theo miền điện, di chuyển vùng INA_FINE cùng U_MEAS1, kiểm cặp Kelvin và từng vòng gate. Bố trí tạm hiện tại chưa dành đủ chỗ cho 16 tản rời. Chỉ nghiệm thu sau khi đi dây, fill, kiểm DRC và đối chiếu lại. Theo dõi [P1-A đến P1-G](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) riêng cho phần cứng.
+
+</details>

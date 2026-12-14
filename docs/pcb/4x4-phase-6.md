@@ -1,4 +1,51 @@
-# Phase 6 — Layout PV 4 × 4 và kiểm tra trước khi làm mẫu
+# Phase 6 — Bố trí PCB và đánh giá mẫu không dùng tản rời
+
+## Phương án sau P6
+
+[Giải thích thiết kế](4x4-co-so-thiet-ke.md) · [KiCad R7 và kết quả kiểm](r7/README.md) · 14/12/2026
+
+Mục tiêu là bố trí đủ 16 đầu vào, 9 khóa ST, module INA228 và nguồn điều khiển độc lập với đường dòng ngắn, kiểm tra được từng khối. Chưa chọn kích thước sản xuất. Sơ đồ phân vùng dưới đây không theo tỷ lệ.
+
+```text
+Mép trên     P21  P11   P22  P12   P23  P13   P24  P14
+             Diode bypass và vùng đồng tỏa nhiệt
+             S11       S12       S13       Module INA228 ─ F1 ─ J_OUT
+             S21       S22       S23       Vùng đo và điều khiển
+             S31       S32       S33       DevKit, USB và anten ở mép
+             Diode bypass và vùng đồng tỏa nhiệt
+Mép dưới     P31  P41   P32  P42   P33  P43   P34  P44
+```
+
+**Cọc và diode.** Thứ tự cọc dự kiến giữ các cặp đầu vào của cùng cột ở gần nhau, tám cọc trên mỗi cạnh dài. Mỗi cọc có dấu +/− và tên tấm đọc được khi đã lắp. Đặt diode gần cọc để giảm chiều dài nhánh bypass. Thiết kế mới không có HS11–HS44, 32 lỗ neo tản hoặc khối kim loại chung. Lỗ gá bo là hạng mục cơ khí riêng. Khoảng cách diode phụ thuộc đồng tỏa nhiệt, vỏ diode, độ thoáng và thao tác với 32 dây.
+
+**Phương án để cân nhắc sau ngày 14/12** — Có thể chuyển từng diode ra sau đúng tấm PV mà nó bảo vệ. Bản R7 vẫn bố trí đủ 16 diode trong hộp. Nếu chuyển, mỗi diode vẫn mắc song song ngược với tấm tương ứng, cathode về cực dương. Xác minh diode tích hợp sẵn và tránh lắp trùng hai đầu dây. Đặt gần tấm có thể giảm nhiệt trong hộp và diện tích bo, đồng thời thay đổi dòng và sụt áp trên dây khi bypass. So nhiệt độ mặt sau tấm dưới nắng với [nhiệt trong hộp](4x4-phan-tich-phase-1.md#nhiệt-mosfet-khi-pcb-đặt-trong-hộp), kiểm khả năng chống ẩm, cách điện, cố định dây và thay diode trước khi quyết định.
+
+**Ma trận khóa.** Ba hàng tương ứng ba tầng nút. Mỗi cụm hai ST và một VOM có đường kích ngắn, đường hồi riêng và chỗ đo VGS. Tránh để tab drain khác net chạm nhau, chạm vít hoặc vỏ. Chừa khoảng cách nhiệt giữa hai MOSFET và dãy diode. Bố trí lặp lại chỉ khi cả hai chiều dòng và vòng gate của một cụm đều phù hợp.
+
+**Đầu ra và module.** Ưu tiên đoạn bus lớn ngắn giữa PV+, module, F1 và cọc ra. Tránh đưa dòng dàn qua header tín hiệu. Chừa khoảng tháo module, đầu vít và điểm đo hai phía shunt. Nếu phải cách ly, giữ ranh giới ngay cả dưới module, dây ngoài và vùng đồng sau đổ.
+
+**Điều khiển.** Ưu tiên anten hướng ra mép bo, tránh bus và kim loại gần anten. Chừa lối cắm USB độc lập và thao tác nút reset. Nếu dùng chung tham chiếu PV−, ghi rõ giới hạn nguồn USB trên lụa và tài liệu sử dụng. Đường mass cảm biến tránh đoạn hồi dòng lớn. R7 giữ vị trí anten phía trong với vùng cấm đồng hai lớp. Cần kiểm thu phát khi đóng hộp.
+
+### Kích thước và chi phí
+
+[Layout R7](r7/layout-R7.pdf) rộng 312 × 228 mm, giảm 15,2% diện tích so với P6 chính. P6 có một hàng 8 tản chiếm 277 mm dọc mỗi cạnh. Phương án mới bỏ ràng buộc đó. Vẫn còn cọc, bán kính uốn dây, diện tích đồng, khoảng hở nóng và kích thước module. Không thể trừ trực tiếp tổng diện tích hình bao tản khỏi diện tích bo. P6 chính 368 × 228 mm và bản so le 292 × 252 mm đều dự trù tản. Mức giảm 12,3% chỉ là so sánh hai bo cũ. Báo giá cần cùng số lượng, số lớp, độ dày đồng, hoàn thiện và điều kiện giao hàng.
+
+### Bằng chứng để đánh giá mẫu
+
+| Nhóm | Tiêu chí | Giới hạn hiện tại |
+|---|---|---|
+| Sơ đồ và bo | Khớp chân và cực tính, không kết nối hở, xử lý vi phạm ERC/DRC sau đổ đồng, đối chiếu 512 mã | [R7 đã kiểm](r7/README.md), chưa thử mẫu |
+| Cơ khí và nhiệt | 3D đúng vỏ, không va chạm, lắp được dây và module. Nhiệt diode, cặp ST, shunt, cọc và đồng trong giới hạn có xét sai số | Ca nóng dự phòng của ST còn ít biên. Chưa kiểm trên mẫu |
+| Nguồn và điều khiển | Khởi động SP, không tự đóng khóa lúc reset, dữ liệu mới hợp lệ, không có đường mass ngoài ý muốn | Cần xác minh độc lập khi chạy, nạp và đo |
+| Công suất | So cùng biên đo PV với chuẩn đồng bộ, TCT trước và sau mã thử, báo cáo ΔP và năng lượng mất khi quét | Chưa xác nhận gain thực nghiệm |
+| Bảo vệ | Có căn cứ cho F1, TVS, giới hạn bộ sạc và bảo vệ bình | Chưa duyệt ghép dàn hoặc đặt bo |
+
+[Phiếu thử](phase6/kiem-thu.md) phân biệt bản mới với P6. Dữ liệu xuất chế tạo, vị trí TP, kết quả DRC và dự toán ở phần lưu trữ chỉ thuộc P6.
+
+---
+
+<details>
+<summary>Hồ sơ lịch sử Phase 6 của P6 trước khi đổi linh kiện</summary>
 
 **14/12/2026 · KiCad 10.0.6 · P6 để rà soát.** Đã đi dây [bo chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) và đối chiếu với [sơ đồ](phase5/schematic.pdf). Chưa duyệt sản xuất, cấp tải hay ghép dàn. F1 và D_TVS1 đang HOLD. F1 trống làm hở đầu ra, tuyệt đối không nối tắt. Mười sáu vị trí tản cũng chờ xác nhận. [Quy trình thử](phase6/kiem-thu.md) chưa có kết quả phần cứng.
 
@@ -8,6 +55,7 @@
 | [BOM tương tác](phase6/ibom-review.html) · [CSV](phase5/bom.csv) | Mở HTML cục bộ để tìm vị trí theo reference và xem đường đồng. CSV phân biệt 135 BASE, 37 DNP và 2 HOLD. HTML gộp 39 vị trí không lắp dưới cờ DNP. Xem riêng [phụ kiện](4x4-bom-phase-2.csv). |
 | [Gerber và Excellon chỉ để rà](phase6/PV_4x4_P6-REVIEW-ONLY.zip) | Bảy lớp, job, hai tệp khoan mm và báo cáo khoan. Không gửi đặt bo. |
 | [DRC](phase6/drc.json) · [Kiểm lại](phase6/verify.py) | Kiểm cả bo đã lưu và chạy lại DRC sau khi đổ đồng. [Nhật ký](4x4-project-log.md) ghi các giả định cơ khí và vấn đề còn mở. |
+| [Rà soát 14/12](phase6/ra-soat-14-12.md) | Sáu vấn đề còn mở về anten, tản, kích thước, courtyard, thư viện và tài liệu. Chưa sửa. |
 
 ## Bố trí và cơ khí
 
@@ -61,3 +109,5 @@ Bỏ `--matlab` để chỉ kiểm CSV và KiCad. Lệnh thứ hai cố tình t�
 | Tệp xuất | InteractiveHtmlBom 2.12.0 có 234 footprint trong dữ liệu, 174 vị trí trong 28 nhóm BOM. Đã kiểm dữ liệu nhúng. Gerber kết thúc M02*, drill M30, đếm 530 lỗ mạ và 9 lỗ không mạ gồm 8 M3 và 1 chốt F1. Đã kiểm CRC của ZIP. |
 
 KiCad CLI xuất F/B.Cu, F/B.Mask, F/B.Silkscreen và Edge.Cuts với `--check-zones`. Lụa mặt sau để trống. Gerber đường bao khép kín có kích thước theo tim **368 × 228 mm**. Job ghi 368,15 × 228,15 mm vì tính cả nét rộng 0,15 mm. PDF ghép từ bản vẽ vector KiCad. Mã SHA-256 PCB trong README của ZIP phải khớp bo khi rà. Sau mỗi thay đổi, chạy lại kiểm tra và xuất lại bộ tệp. Còn [P1-A đến P1-G](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) và xác nhận cơ khí, nguồn, bảo vệ, nhiệt trước khi duyệt.
+
+</details>

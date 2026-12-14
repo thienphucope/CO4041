@@ -1,4 +1,13 @@
-# Nguồn và I²C cách ly cho INA228
+# USB độc lập và đường đo INA228
+
+**14/12/2026** · [Thiết kế sau P6](4x4-plan.md#nguồn-usb-và-mass-đo) dùng USB 5 V độc lập cấp cho ESP32. Suoer sạc bình. Việc tách nguồn điều khiển giúp tránh dùng cáp USB Suoer làm đường nối giữa mass điều khiển và cực âm của bình.
+
+Có thể dùng chung tham chiếu PV− tại một điểm và nối I²C trực tiếp nếu mức logic phù hợp và đã loại trừ đường về BAT− qua nguồn, máy tính, cáp và dụng cụ đo trong mọi chế độ sử dụng. Nếu chưa xác minh được, giữ cách ly cả nguồn đo và I²C. Chín VOM vẫn phải kích theo source riêng của từng khóa. Xem [điều kiện P1-B/C](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp).
+
+---
+
+<details>
+<summary>Tính nguồn cách ly và I²C cho P6 dùng USB Suoer</summary>
 
 **Phase 1 · 13/12/2026 · Chưa chốt mua.** Ưu tiên thử [B0505S-1WR3 có tải tối thiểu và ổn áp](#phương-án-tiết-kiệm) cùng ISO1640BDR theo giá tìm được ở Việt Nam. Giữ UCC12050DVE nếu cần gọn hoặc nguồn thử không đạt. ISO1641BDR vẫn phù hợp khi mua chung đơn ở nơi có giá tốt. Thử 100 kHz, đọc cờ chuyển đổi qua I²C, chưa dùng dây ALERT.
 
@@ -127,3 +136,5 @@ Riêng đường 3,3 V trên DevKit có thể phải cấp đến 699 mA theo c�
 1. Trước khi ghép dàn, thử tải giả 0 / 5 / 10 / 20 mA trên 3V3_PV ở 4,5 / 5,0 / 5,5 V tại đầu vào **riêng DC-DC**. Với Mornsun, giữ tải 180 Ω cả khi 3V3_PV không tải và đo thêm V_RAW. Ghi dòng vào đỉnh và xác lập, thời gian lên ổn định, đỉnh quá áp, gợn đỉnh–đỉnh ở 20 MHz và nhiệt độ. Mục tiêu sau ổn định 3,0–3,6 V cả gợn, không vượt giới hạn linh kiện khi bật.
 2. Trên đúng DevKit và cáp, đo đồng thời điện áp cổng USB, VINP, 3V3_USB và 3V3_PV lúc khởi động, Wi-Fi phát và chín kênh sáng. Giả lập tải LED khi chưa ghép tầng công suất. Ghi nhiệt LDO, DC-DC và lỗi reset. Nếu VINP < 4,5 V hoặc 3V3_USB ra ngoài 3,0–3,6 V thì xử lý đường cấp trước khi tiếp tục.
 3. Kiểm các mức logic và thời gian tại chân nhận, lỗi truyền, mất từng nguồn và phục hồi. Đối chiếu công suất với nguồn chuẩn trước và sau khi bật Wi-Fi. Khi có PWM, theo [cách đo vi sai tại task 03](../progress/undone/03-xac-nhan-thong-so.md#bước-2--xác-minh-khi-pwm-hoạt-động), tránh nối hai mass qua thiết bị đo.
+
+</details>

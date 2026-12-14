@@ -1,12 +1,51 @@
-# PCB 4 × 4 — kế hoạch 6 phase và bàn giao Phase 2–6
+# PCB 4 × 4 — triển khai thiết kế mới trên KiCad
 
-**Ưu tiên:** cao · **Phụ trách:** PCB · Nguồn: [`docs/pcb/4x4-plan.md`](../../pcb/4x4-plan.md) và [`docs/pcb/4x4-project-log.md`](../../pcb/4x4-project-log.md) (chuyển từ `kicad/` của repo `CO4041-pcb`, nhánh `pcb`, 13/12/2026). Việc rà schematic nằm ở [05](05-thiet-ke-pcb.md).
+## Phiên sau thu gọn layout R7
 
-**Project KiCad chính:** `PV_Reconfig_4x4/` trên máy nhóm (`PV_Reconfig_4x4.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, thư viện `libs/PV_Custom.pretty`). Mọi phase trong plan làm trên project này; log ghi lại những gì đã đưa vào đó.
+**Ưu tiên thử 180 × 120 mm** (216 cm², giảm 69,6% so với R7). Đây là mục tiêu đặt thử, chưa xác nhận đi dây được. Lưu bản sao [R7 hiện tại](#kicad-r7) 312 × 228 mm để đối chiếu. Bố trí lại từ đầu trên bản sao, giữ nguyên schematic, BOM, hai lớp đồng 2 oz và quy tắc điện của R7. Giữ 16 diode bypass trên bo trong lần thử đầu.
+
+R7 kế thừa khoảng cách lớn từ P6 dù đã bỏ tản. Tám cọc mỗi cạnh có hình bao rộng khoảng 11,2 mm mỗi cọc nhưng cách tâm 21–35 mm. Chín cụm khóa có bước 56 × 48 mm. Tất cả linh kiện đang ở mặt trước. [Ước tính Tier 1 ban đầu](../../pcb/4x4-doi-chieu-linh-kien.md) 125 × 95 mm dùng diode nhỏ hơn và giả định tận dụng cả mặt sau, chưa có layout kiểm chứng.
+
+- [ ] Đặt lại 16 cọc theo mép, thu khoảng cách giữa các cụm khóa và gom khối đo, điều khiển. Thử đặt thụ động dưới DevKit hoặc mặt sau nếu còn chỗ hàn, không vướng hộp, vùng anten hay đường hồi source. Kiểm lỗ gá, thao tác vít, 32 dây PV, hai dây dòng tới module INA228 và lối cắm USB.
+- [ ] Đi dây và đổ đồng theo [Phase 4](../../pcb/4x4-phase-4.md). Rà cổ đồng, cụm via, vòng gate, ranh giới cách ly và khoảng thoát nhiệt trong hộp. Kiểm DRC, kết nối hở, đối chiếu schematic–PCB và kiểm cơ khí bằng 3D cùng bản in 1:1.
+- [ ] Nếu 180 × 120 mm quá chật, ghi vị trí gây vướng và thử 200 × 150 mm. Nếu còn dư chỗ, thử 150 × 120 mm. So diện tích, đường dòng và khả năng lắp ráp với R7. Chỉ cân nhắc [đưa diode ra sau tấm PV](../../pcb/4x4-phase-6.md#phương-án-sau-p6) hoặc đổi linh kiện sau khi đánh giá phương án giữ nguyên sơ đồ.
+
+## KiCad R7
+
+**14/12/2026** · [Project chính](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) · [Sơ đồ, BOM, layout, ảnh 3D và kết quả kiểm](../../pcb/r7/README.md) · [Thiết kế sáu phase](../../pcb/4x4-plan.md#lộ-trình-sáu-phase) · [Giải thích thiết kế cho báo cáo](../../pcb/4x4-co-so-thiet-ke.md)
+
+- [x] Thay 18 MOSFET bằng STP55NF06L. Giữ chín VOM1271T và tạm giữ đệm DMN2056U.
+- [x] Bỏ 16 tản và 32 lỗ neo. Giữ tám lỗ M3 và 16 diode trên bo. [Phương án đưa diode ra sau tấm PV](../../pcb/4x4-phase-6.md#phương-án-sau-p6) còn mở.
+- [x] Thay IC đo và shunt rời bằng hai đầu nối tới module INA228 đặt trong hộp. USB độc lập cho DevKit. Giữ cách ly nguồn đo và I²C trong khi chờ xác minh P1-B/C.
+- [x] Thu bo còn 312 × 228 mm. Đối chiếu 494 pad điện, 512 mã GPIO, kiểm ERC và DRC sau đổ đồng, xuất hồ sơ rà soát.
+- [ ] Đối chiếu cơ khí thiết bị và dây trong hộp, thử anten, xác minh module, kiểm [nhiệt trong hộp](../../pcb/4x4-phan-tich-phase-1.md#nhiệt-mosfet-khi-pcb-đặt-trong-hộp) và hoàn thành P1-A–G. F1 và TVS vẫn HOLD. Chưa duyệt gia công và ghép dàn.
+
+Code, dữ liệu quét công suất và bộ kiểm cũ vẫn theo P6. Mốc P6 trên Git là `1378c84`. [Task 05](05-thiet-ke-pcb.md) theo dõi thử linh kiện và cơ khí.
+
+## Việc Phase 1 chuyển tiếp
+
+Đánh dấu từng mục khi có số đo, điều kiện thử và kết luận kèm đường dẫn. Bảng dưới theo dõi phương án sau P6. Các giá trị P6 chỉ dùng để chọn ca đối chứng.
+
+| Xong | Việc còn thiếu | Bằng chứng cần lưu và quyết định liên quan |
+|---|---|---|
+| [ ] P1-A | [Tấm, sạc và bình](03-xac-nhan-thong-so.md) | Tem đúng mẫu, giới hạn PV ở hệ 12 V, dòng và áp nạp cho XUPAI, Voc lạnh, Isc và độ lệch giữa các tấm. Chưa duyệt ghép dàn. |
+| [ ] P1-B | [USB độc lập và mass](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo) | Phân biệt GND cổng Suoer với GND nguồn độc lập. Rà đường về BAT− khi chạy, nạp và đo. Kiểm PWM, tải khi Wi-Fi phát cùng chín kênh, tự ngắt khi tải thấp, sụt áp và reset. Quyết định có đủ điều kiện dùng chung PV−. |
+| [ ] P1-C | Module và I²C | Ghi mã module, ảnh hai mặt, nguồn, chân VBUS, địa chỉ, pull-up, mức logic, thời gian lên, mất nguồn và phục hồi. Kiểm nguồn cách ly và ISO1640 nếu còn dùng. |
+| [ ] P1-D | [Cặp ST và VOM](../../pcb/4x4-kich-gate.md) | So hai cách kích. Ghi IF, VGS, VDS, ID, boot/reset, Miller, SOA, nhiệt và thời gian ổn định ở cả hai chiều. Chốt tầng đệm, Rg, Cgs và thời gian chờ. |
+| [ ] P1-E | [Công suất PWM](../../pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm) | Xác nhận shunt thật và dải đo. Hiệu chuẩn tại điểm không và nhiều mức dòng, kiểm trôi nhiệt. Đối chiếu trung bình V(t)I(t) với chuẩn đồng bộ ở nhiều duty, ghi riêng dòng bình. |
+| [ ] P1-F | [Bảo vệ và xung](../../pcb/4x4-phan-tich-phase-1.md#tvs-và-xung-chuyển-mạch) | Ghi đỉnh áp tại sạc và từng khóa, năng lượng xung, dòng sự cố và chiều dòng ngược. Đối chiếu đặc tuyến cắt, dây, đế, ngắt DC, bảo vệ bình và TVS trước khi duyệt. |
+| [ ] P1-G | [Nhiệt đồng thời](../../pcb/4x4-phan-tich-phase-1.md#nhiệt-đồng-thời) | Thử không có tản rời, đo nhiệt cục bộ, Tc và ước lượng Tj cho diode và khóa ST. Dùng ca D22, 8 diode, TCT, quét, kẹt mã và cực trị mới. Đánh giá cả module, shunt, cọc và đồng trên bo mới. |
+
+Khi đủ điều kiện chạy cả dàn, chuyển [task 07](07-thuc-nghiem.md) để so sáng đều và che chéo với TCT, kể cả năng lượng quét.
+
+---
+
+<details>
+<summary>Lịch sử P6 và kết quả trước khi đổi linh kiện</summary>
 
 ## Bàn giao Phase 6
 
-**14/12/2026.** [Layout và bộ tệp rà soát](../done/15-pcb-4x4-phase-6.md) đã qua DRC và đối chiếu schematic. Còn xác nhận xưởng 2 oz, tản, socket, anten, bảo vệ và [kiểm thử phần cứng](../../pcb/phase6/kiem-thu.md). Chưa duyệt đặt bo.
+**14/12/2026.** [Layout và bộ tệp rà soát](../done/15-pcb-4x4-phase-6.md) đã qua DRC và đối chiếu schematic. Còn xác nhận xưởng 2 oz, tản, socket, anten, bảo vệ và [kiểm thử phần cứng](../../pcb/phase6/kiem-thu.md). Chưa duyệt đặt bo. [Rà soát 14/12](../../pcb/phase6/ra-soat-14-12.md) nêu sáu vấn đề còn mở, chưa sửa.
 
 ## Bàn giao Phase 5
 
@@ -28,23 +67,9 @@ Phase 4 đã dùng [netlist mục tiêu](../../pcb/4x4-phase-3.md#netlist-và-ki
 
 Ngày 13/12/2026, nhóm yêu cầu làm Phase 2 và ghi lại phần còn thiếu của Phase 1. Đã lập [kiến trúc và lựa chọn linh kiện](../../pcb/4x4-phase-2.md), [BOM mẫu và cả bo](../../pcb/4x4-bom-phase-2.csv) và [bảng kiểm footprint](../../pcb/4x4-project-log.md#bảng-kiểm-footprint-phase-2). Các lựa chọn chỉ dùng để thiết kế và thử mẫu. Xem [bàn giao Phase 2](../done/11-pcb-4x4-phase-2.md) để phân biệt linh kiện chính, tùy lắp, thay thế và chờ duyệt.
 
-## Việc Phase 1 chuyển tiếp
-
-Đánh dấu từng mục khi có số đo, điều kiện thử và kết luận kèm đường dẫn. Các mục này vẫn mở sau Phase 2–6.
-
-| Xong | Việc còn thiếu | Bằng chứng cần lưu và quyết định liên quan |
-|---|---|---|
-| [ ] P1-A | [Tấm, sạc và bình](03-xac-nhan-thong-so.md) | Tem đúng mẫu, giới hạn PV ở hệ 12 V, dòng và áp nạp cho XUPAI, Voc lạnh, Isc và độ lệch giữa các tấm. Chưa duyệt ghép dàn. |
-| [ ] P1-B | [USB, PWM và hai mass](03-xac-nhan-thong-so.md#bước-2--xác-minh-khi-pwm-hoạt-động) | Lưu dạng sóng chênh áp GND_USB ↔ PV− lúc PWM dẫn/ngắt, điện áp và dòng đỉnh USB khi Wi-Fi và 9 kênh cùng chạy, sụt áp qua DevKit, nhiệt LDO và reset. Đã đo thông mạch khi mất nguồn. |
-| [ ] P1-C | [Nguồn đo và I²C](../../pcb/4x4-nguon-do.md#kiểm-chứng-trên-bàn) | Ghi V_RAW, gợn, khởi động và phục hồi khi mất từng nguồn, tải 0–20 mA, mức thấp và thời gian lên cả hai phía. Quyết định giữ Mornsun và ISO1640. |
-| [ ] P1-D | [Một khóa hai chiều](../../pcb/4x4-kich-gate.md) | Ghi IF, VGS, VDS, ID, xung lúc boot/reset, Miller, SOA, nhiệt, thời gian đóng/ngắt và ổn định. Chốt Rg, Cgs và thời gian chờ trước khi nhân chín. |
-| [ ] P1-E | [Đo công suất PWM](../../pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm) | Hiệu chuẩn R005 ở điểm không và nhiều mức dòng, kiểm trôi nhiệt. Đối chiếu trung bình V(t)I(t) với chuẩn đồng bộ ở nhiều duty, ghi riêng dòng bình. |
-| [ ] P1-F | [Bảo vệ và xung](../../pcb/4x4-phan-tich-phase-1.md#tvs-và-xung-chuyển-mạch) | Ghi đỉnh áp tại sạc và từng khóa, năng lượng xung, dòng sự cố và chiều dòng ngược. Đối chiếu đặc tuyến cắt, dây, đế, ngắt DC, bảo vệ bình và TVS trước khi duyệt. |
-| [ ] P1-G | [Nhiệt đồng thời](../../pcb/4x4-phan-tich-phase-1.md#nhiệt-đồng-thời) | Ghi nhiệt cục bộ, Tc và ước lượng Tj ở ca D22, 8 diode, TCT, quét và kẹt mã. Xác nhận tản, cách điện tab và khả năng lắp đủ cụm. |
-
-Khi đủ điều kiện chạy cả dàn, chuyển [task 07](07-thuc-nghiem.md) để so sáng đều và che chéo với TCT, kể cả năng lượng quét.
-
 ## Tiếp tục Phase 1
+
+**Hồ sơ P6 trước thay đổi.** Các lựa chọn nguồn, cách ly, linh kiện và ca thử sau đây là dữ liệu đối chiếu. Dùng [bảng đầu việc mới](#kicad-r7) để sửa thiết kế.
 
 **Đã hoàn thành [tính toán và mô phỏng Phase 1](../../pcb/4x4-phan-tich-phase-1.md) ngày 13/12/2026.** Mục 5 và [điều kiện nghiệm thu](../../pcb/4x4-phan-tich-phase-1.md#tái-lập-và-phần-chưa-nghiệm-thu) được theo dõi ở bảng P1-A đến P1-G phía trên.
 
@@ -54,7 +79,7 @@ Khi đủ điều kiện chạy cả dàn, chuyển [task 07](07-thuc-nghiem.md)
 4. [x] **ISS-1.16–1.18** — [Sàng lọc TVS, cầu chì, giới hạn sạc, Voc lạnh, nhiệt, đo PWM và chi phí](../../pcb/4x4-phan-tich-phase-1.md). Chưa duyệt TVS hay cầu chì cụ thể. Dòng sạc cho phép của SUPER-30 cần xác nhận với hãng hoặc tem đúng mẫu.
 5. [ ] Kiểm chứng phần cứng gồm [nguồn, mức logic và phục hồi khi mất nguồn](../../pcb/4x4-nguon-do.md#kiểm-chứng-trên-bàn), [đo khi PWM hoạt động](03-xac-nhan-thong-so.md#bước-2--xác-minh-khi-pwm-hoạt-động), hiệu chuẩn R005 và [thử một kênh hai chiều](../../pcb/4x4-ca-thu.md). Đề xuất S22 mã 297 → 313 và 108 → 124 ở 12,5 V, S21 mã 25 → 57 ở 14,3 V. Đây là điểm xác lập mô phỏng. Khi có dàn, thử sáng đều và che chéo so với TCT theo [task 07](07-thuc-nghiem.md).
 
-**Giới hạn phiên tiếp theo.** Theo [kế hoạch](../../pcb/4x4-plan.md), cập nhật log và xin xác nhận cuối mỗi phase. Ưu tiên linh kiện dễ hàn tay, mua được ở Việt Nam, PCB 2 lớp đồng 2 oz có phương án 1 oz, domino cho 32 dây. Giữ lựa chọn INA228 hàn trực tiếp. Đã sửa schematic. Chưa duyệt layout hoặc đặt hàng.
+Kế hoạch ban đầu ưu tiên linh kiện dễ hàn tay, mua được ở Việt Nam, PCB 2 lớp đồng 2 oz có phương án 1 oz và domino cho 32 dây. Giữ các tiêu chí này khi lập lại BOM.
 
 ## Tái lập mô phỏng
 
@@ -85,6 +110,8 @@ Khi thay đầu vào, chạy `run_stress_4x4(); run_candidate_4x4();` trước k
 
 ## Trạng thái so với thực tế
 
+Bảng này ghi kết quả P6 trước thay đổi. Xem [trạng thái bản tiếp theo](#kicad-r7) ở đầu tệp.
+
 | Phase | Log | Thực tế |
 |---|---|---|
 | 1 Lý thuyết, tính toán | Đã tổng kết, còn nghiệm thu | [Kết quả và tiêu chí thử](../../pcb/4x4-phan-tich-phase-1.md). Chưa xác nhận thông số bình, sạc, xung, nhiệt, hiệu chuẩn và phép đo dưới PWM |
@@ -111,23 +138,27 @@ Hai bên giống nhau ở cấu trúc (9 công tắc, 16 diode bypass, VOM1271 c
 
 ## Việc cần làm
 
+Danh sách dưới lưu các mốc đã làm cho P6 và các việc cần kiểm lại trên bản mới. Theo dõi [việc sửa KiCad](#kicad-r7).
+
 - [x] Chốt dàn 4 × 4, quy ước MATLAB và cách lắp INA228.
 - [x] Nhóm nhắm [ESP32-S3-WROOM-1 N16R8 44 chân Type-C trên Shopee](https://shopee.vn/product/997003090/26580877075). Đã lưu [link gốc, ảnh tham chiếu, kích thước và thứ tự chân](../../pcb/esp32-s3-n16r8.md). Bỏ bước đo thước kẹp.
-- [x] Chốt nguồn USB Suoer cho ESP32 và [shunt R005 3 W](../../pcb/4x4-plan.md#shunt-và-hiệu-chuẩn-ina228). Đã tính giá trị hiệu chuẩn ban đầu.
-- [x] **ISS-1.2** — Đã nhận [bốn cặp đo thông mạch và ghi chú về LOAD](03-xac-nhan-thong-so.md#bước-1--đo-thông-mạch-khi-mất-nguồn). Giữ GND_USB tách khỏi PV− trên PCB.
+- [x] P6 dùng USB Suoer cho ESP32 và [shunt R005 3 W](../../pcb/4x4-plan.md#shunt-và-hiệu-chuẩn-ina228). Bản sau P6 đã chọn [USB 5 V độc lập và module INA228](../../pcb/4x4-doi-chieu-linh-kien.md#lựa-chọn-cho-bản-tiếp-theo) ngày 14/12. Còn kiểm đường mass và hiệu chuẩn theo shunt thực.
+- [x] **ISS-1.2** — Đã nhận [bốn cặp đo thông mạch và ghi chú về LOAD](03-xac-nhan-thong-so.md#bước-1--đo-thông-mạch-khi-mất-nguồn). P6 tách mass USB Suoer và PV−. Xem P1-B cho nguồn độc lập.
 - [x] [Mô phỏng ứng suất tĩnh và ảnh hưởng Ron](../../pcb/4x4-stress.md) trên 512 trạng thái, 53 ca che cho mô hình một diode và 9 ca với đường đo nóng. Đối chiếu với `pv_grid_iv`.
 - [x] **ISS-1.11, 1.16, 1.17** — [Tính dự phòng, nhiệt đồng thời, sụt áp đồng và độ nhạy xung](../../pcb/4x4-phan-tich-phase-1.md). Còn kiểm dạng sóng và nhiệt với phần cứng.
-- [ ] **Phase 1** — [Kiểm chênh áp giữa hai mass khi PWM dẫn/ngắt và USB khi tải cao](03-xac-nhan-thong-so.md#bước-2--xác-minh-khi-pwm-hoạt-động). [Hiệu chuẩn R005 và đối chiếu công suất theo cửa sổ đồng bộ](../../pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm).
-- [ ] **Đối chiếu log ↔ schematic** — Sau khi duyệt linh kiện, thay MOSFET 40 V và loại TVS 1.5KE36A, kiểm Rg và Cgs theo thử nghiệm. Không chọn TVS chỉ theo VDS của MOSFET.
+- [ ] Kiểm mass, PWM và hiệu chuẩn theo module thực ở P1-B/C/E.
+- [x] Schematic P6 đã thay MOSFET 40 V và loại 1.5KE36A. Vẫn chờ lựa chọn bảo vệ ở P1-F.
 - [x] Nhóm chưa mua linh kiện công suất. Đã [so sánh ba MOSFET và rà VOM1271T, diode bypass](../../pcb/4x4-linh-kien-thu.md) theo mức 5,5 A/khóa.
 - [x] **ISS-1.13** — [Quét lại 512 mã với R cặp 18 và 24 mΩ cùng đặc tuyến STPS10L60D](../../pcb/4x4-ca-thu.md). Đã chọn ca thử S22 hai chiều, S21 áp cao, diode và gain khi che chéo.
-- [ ] [Đo một kênh CSD18533KCS + VOM1271T + DMN2056U](../../pcb/4x4-kich-gate.md), kiểm reset, SOA, Miller và thời gian ổn định. Kiểm tra nhiệt, cơ khí và nguồn hàng STPS10L60D trước khi chốt.
+- [ ] Thử một khóa dùng cặp ST và đánh giá diode không tản rời theo P1-D/G.
 - [ ] **Số đo** — Dùng [lượt nóng 09/12](../../../panel-characteristics/tam-1/2026-12-09/tom-tat.md) và [lượt tạm 13/12](../../../panel-characteristics/tam-1/2026-12-13/tom-tat.md). 4S suy ra 34,2 V hở mạch, 4P tạm tính 10,8 A ngắn mạch. Đo thêm để kiểm các giả định về nhiệt độ và sai khác giữa các tấm.
 - [x] **Phase 2** — Đối chiếu kích thước INA228, R005, VOM1271 và các nhóm linh kiện. Ghi các chỗ phải sửa hoặc xác minh ở Phase 5.
 - [x] **Phase 3** — Đã lập pinout J1/J3 2 × 22, ánh xạ 9 khóa, I²C và netlist. Đã đối chiếu 512 mã với MATLAB.
 - [ ] **Đối chiếu phần cứng** — Xác nhận biến thể J3 22,86 hoặc 25,40 mm, chân nguồn, đường 5 V và trạng thái boot/reset. Kiểm từng khóa và bốn cấu hình mẫu trên bo.
 - [x] **Phase 4** — Đã tạo net class và .kicad_dru, tính sụt áp, tổn hao và via, kiểm hai phương án trên bo tạm.
-- [ ] **Xưởng và cơ khí** — Xác nhận stackup thành phẩm, vùng cổ đồng, mạ lỗ, anten, đầu cáp và bộ gá tản trước khi duyệt mẫu.
+- [ ] **Xưởng và cơ khí** — Xác nhận stackup, cổ đồng, mạ lỗ, anten, đầu cáp, vị trí module và khoảng thoáng quanh diode trên bo mới.
 - [x] **Phase 5** — Loại nhánh 12 V cấp ESP32, tách net GND_ISO, bỏ đường nối mass ESP32 với PV− qua NT1, cách ly nguồn và I²C khối đo, thay header cũ, sửa thư viện, đồng bộ schematic–PCB, chạy ERC và đối chiếu netlist với MATLAB.
 - [x] **Phase 6** — Đã rà bản thử, bố trí lại bo, đi 373 kết nối, kiểm gate, đường hồi, Kelvin, via và DRC. Đã xuất [bộ tệp rà soát](../../pcb/4x4-phase-6.md) và lập quy trình kiểm thử.
-- [ ] Xong thì gộp kết quả vào [05](05-thiet-ke-pcb.md), chuyển task này sang `done/`.
+- [ ] Khi các phase sửa đổi và phần nghiệm thu đã có kết quả, cập nhật [05](05-thiet-ke-pcb.md), [10](10-bao-cao-ket-qua.md) và trạng thái task này.
+
+</details>

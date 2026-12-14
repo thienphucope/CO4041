@@ -4,18 +4,24 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 [Mục lục tài liệu, Q&A và ảnh thiết bị](../info/info.md) · [Cài MATLAB](../info/guides/cai-dat-matlab.md) · [Dữ liệu đo tấm PV](../../panel-characteristics/README.md)
 
-## Phiên tiếp theo — Dựng 3D PCB rồi bàn lại linh kiện
+## PCB 4 × 4 — KiCad R7 ngày 14/12/2026
 
-Mở [bo P6 trong project chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) bằng KiCad 10. Dùng [bản A3](../pcb/phase6/layout-review.pdf) và [BOM tương tác](../pcb/phase6/ibom-review.html) để đối chiếu vị trí.
+**Phiên sau** [bố trí lại PCB từ đầu với mục tiêu 180 × 120 mm](undone/12-pcb-4x4-ke-hoach-6-phase.md#phiên-sau-thu-gọn-layout-r7). Giữ nguyên schematic R7 và 16 diode trên bo khi thử.
 
-1. **Dựng hình 3D trước.** Bo có 115 tham chiếu STEP. Kiểm tra model nào tải được, bổ sung các cụm còn thiếu, ưu tiên ESP32-S3 và socket J3, MOSFET, diode và tản. Xuất góc nhìn toàn bo và góc nghiêng để thấy khoảng hở tản, cọc đấu dây, đầu USB và anten. Đánh dấu rõ model gần đúng và linh kiện HOLD hoặc DNP.
-2. **Cùng nhóm bàn lại linh kiện trên hình 3D.** Đối chiếu [BOM KiCad](../pcb/phase5/bom.csv) với [phương án Phase 2](../pcb/4x4-phase-2.md). Ưu tiên F1, TVS, tản V5229W, diode, MOSFET và driver, hai lựa chọn J3, nguồn cách ly và INA228. Với từng đề xuất, ghi lý do giữ hoặc đổi, giá, khả năng mua và ảnh hưởng đến footprint, layout hay phép thử. Thống nhất với nhóm trước khi đổi thiết kế.
+[Thiết kế sáu phase](../pcb/4x4-plan.md#lộ-trình-sáu-phase) · [Cơ sở thiết kế cho báo cáo](../pcb/4x4-co-so-thiet-ke.md) · [Đối chiếu linh kiện](../pcb/4x4-doi-chieu-linh-kien.md) · [Nhật ký](../pcb/4x4-project-log.md)
 
-Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](../pcb/4x4-project-log.md). Bản P6 chỉ dùng để rà soát. Các mục [P1-A đến P1-G](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) vẫn mở.
+**Đã chọn** 9 cặp STP55NF06L, 9 VOM1271T, 16 diode bypass không tản rời, module INA228 và USB 5 V độc lập. Còn chọn diode, kích trực tiếp hay qua DMN2056U, mẫu module và shunt. Chỉ bỏ cách ly nguồn đo và I²C sau khi kiểm đường mass. F1 và TVS vẫn chờ duyệt.
+
+**[R7 đã đi dây và kiểm](../pcb/r7/README.md)** · 312 × 228 mm, diện tích giảm 15,2% so với P6 chính. ERC và DRC sạch, khớp 512 mã. R7 tạm giữ diode trên PCB, đệm và cách ly. INA228 dùng dây nối tới module trong hộp. Firmware và mô phỏng chưa đổi. [Các phép kiểm P1-A đến P1-G](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) còn mở. Chưa duyệt sản xuất hay ghép dàn.
 
 ## Mô phỏng và demo — 14/12/2026
 
 **[Simulink đã có dàn 4 × 4](undone/01-hoan-thien-simulink.md#cập-nhật-14122026-simulink-4--4-và-demo)** (`pv4x4`, `pv4x4_tr`, 9 khóa S11..S33 như PCB), khớp mô hình tham chiếu trên 9 ca che × 25 °C và NOCT (4 × 4 lệch 0,00 %, 3 × 3 ≤ 0,45 %). **Demo** khoảng 25 s: `setup_path(); sl_demo_4x4('cheo')`, xem [hướng dẫn](../../pvreconfig-sim/README.md#demo-4--4-khoảng-1-phút). Bộ số tấm mặc định đổi sang số đo 09/12, diode bypass STPS10L60D, khóa 20 mΩ; hàm dùng chung chuyển vào `pvreconfig-sim/common/`. Chưa chạy lại `run_all`: mô hình tấm bị che còn chờ [số đo nắng yếu](undone/03-xac-nhan-thong-so.md). **License MATLAB trial hết hạn 16/12/2026**, gia hạn trước buổi demo. [Dàn ý báo cáo cuối kỳ](undone/10-bao-cao-ket-qua.md) đã cập nhật theo 4 × 4.
+
+---
+
+<details>
+<summary>Hồ sơ PCB ngày 13–14/12 trước khi đổi linh kiện</summary>
 
 ## Handoff PCB 4 × 4 — 14/12/2026
 
@@ -29,7 +35,7 @@ Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](.
 
 **Đã hoàn thành [Phase 2, kiến trúc và BOM](done/11-pcb-4x4-phase-2.md) và [Phase 3, pinout và netlist](done/12-pcb-4x4-phase-3.md) ở mức thiết kế.** MATLAB xác nhận 512/512 mã. Xem [44 chân](../pcb/phase3/pinout.csv), [9 khóa](../pcb/phase3/switches.csv), [netlist mục tiêu](../pcb/phase3/netlist.csv) và [mặt nạ GPIO](../pcb/phase3/states.csv).
 
-### Những gì đã chốt
+### Những gì đã chốt cho P6 ngày 13/12
 
 - **Dàn và mục tiêu.** 16 tấm TEKI 6 V 15 W, 4 cột nối tiếp 4 tấm mỗi cột, 9 khóa ngang hai chiều và 16 diode bypass. Khi nóng Vmp, Imp thấp hơn kỳ vọng nên mức lợi 3 × 3 ở PWM 13 V rất nhỏ. Dùng TCT cố định trên cùng dàn làm mốc, so công suất phía PV trong dải 12,5–14,3 V và tính năng lượng mất khi quét.
 - **Theo [MATLAB](../pcb/4x4-plan.md#quy-ước-matlab).** P11 ở trên trái phía PV+, P41 phía PV−. Mã 9 bit từ bit 8 đến 0 là `S11 S12 S13 S21 S22 S23 S31 S32 S33`, 1 đóng. SP = 0, TCT = 511, BL = 341, HC = 170. Đã kiểm đủ 512 mã bằng phần mềm. Tập quét ngoài trời còn phụ thuộc thời gian chuyển và đo thực.
@@ -51,6 +57,8 @@ Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](.
 | [KiCad chính](../pcb/4x4-phase-6.md) và [task 05](undone/05-thiet-ke-pcb.md) | Đã thay bản 27/11. Layout P6 ở project chính. |
 
 **Kết quả Phase 1.** Đã quét lại 353.280 điểm, đối chiếu ba CSV cũ và kiểm tra thêm [bảng nhiệt](../../pvreconfig-sim/results/candidate_4x4_heat.csv). Cả ba bộ kiểm thử MATLAB đạt. [Task 12](undone/12-pcb-4x4-ke-hoach-6-phase.md#tái-lập-mô-phỏng) ghi cách chạy lại. Dùng [tổng kết Phase 1](../pcb/4x4-phan-tich-phase-1.md) cho mô phỏng và [Phase 2](../pcb/4x4-phase-2.md) cho linh kiện mẫu.
+
+</details>
 
 ## Lịch sử cập nhật
 
@@ -88,14 +96,14 @@ Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [nhật ký PCB](.
 | 02 | [Chạy đầy đủ mức 2 (ARR-05) và phân tích](undone/02-chay-muc-2-day-du.md) | Cao | — (MATLAB đã có) | Mô phỏng |
 | 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn dạng sóng PWM, tải USB và buổi đo tấm 1 | Đo lường |
 | 04 | [Chốt mẫu BL/HC; quyết định có làm DES trong GĐ1](undone/04-chot-bl-hc-va-des.md) | Trung bình | Hỏi giảng viên | Cả nhóm |
-| 05 | [Thiết kế PCB (M4), layout và kiểm thử 4 × 4](undone/05-thiet-ke-pcb.md) | Cao | Xác nhận cơ khí, xưởng, bảo vệ và nghiệm thu mẫu | PCB |
+| 05 | [Thiết kế PCB (M4), layout và kiểm thử 4 × 4](undone/05-thiet-ke-pcb.md) | Cao | Chọn diode, tầng kích, module, kiểm nhiệt và bảo vệ | PCB |
 | 06 | [Firmware ESP32 (M5)](undone/06-firmware-esp32.md) | Trung bình | PCB | Firmware |
 | 07 | [Thực nghiệm và đối chiếu mô phỏng (M6)](undone/07-thuc-nghiem.md) | Trung bình | PCB + firmware | Cả nhóm |
 | 08 | [Phần mô phỏng còn thiếu / mở rộng](undone/08-mo-phong-mo-rong.md) | Thấp – TB | Thông số, linh kiện | Mô phỏng |
 | 09 | [Dọn dẹp tài liệu và repo](undone/09-don-dep-tai-lieu-repo.md) | Trung bình | — | Biên tập |
 | 10 | [Đưa kết quả vào báo cáo](undone/10-bao-cao-ket-qua.md) | Trung bình | Kết quả MATLAB | Biên tập + mô phỏng |
 | 11 | [Phân hoá cấu hình 3 × 3 và 4 × 4 theo từng tập ca che](undone/11-phan-hoa-cau-hinh.md) | Cao | Số đo bóng và che từng cell, độ nhạy theo mức che, báo lại thầy | Mô phỏng |
-| 12 | [PCB 4 × 4 theo MATLAB, ESP32-S3 và INA228, kế hoạch 6 phase](undone/12-pcb-4x4-ke-hoach-6-phase.md) | Cao | Đã bàn giao thiết kế Phase 2–6, còn P1-A đến P1-G và duyệt mẫu | PCB |
+| 12 | [Thu gọn layout R7](undone/12-pcb-4x4-ke-hoach-6-phase.md#phiên-sau-thu-gọn-layout-r7) | Cao | Thử 180 × 120 mm, kiểm đường đồng, cơ khí và nhiệt | PCB |
 
 ## Đường găng
 
@@ -106,4 +114,4 @@ undone/03 thông số ──> chạy lại mọi mức ────────�
 done/11–15 PCB → undone/12 + 05 PCB ──> undone/06 firmware ──> undone/07 thực nghiệm ──> undone/10
 ```
 
-Dùng [ứng suất 9 khóa 4 × 4](../pcb/4x4-stress.md) và [BOM Phase 2](../pcb/4x4-phase-2.md) khi thử mẫu. [done/05](done/05-ung-suat-cong-tac.md) lưu kết quả cho 4 khóa của dàn 3 × 3.
+[Ứng suất 9 khóa](../pcb/4x4-stress.md) và [BOM P6](../pcb/phase5/bom.csv) phục vụ đối chiếu. Xem [tính toán sơ bộ cho cặp ST](../pcb/4x4-phan-tich-phase-1.md). [done/05](done/05-ung-suat-cong-tac.md) lưu kết quả 3 × 3.
