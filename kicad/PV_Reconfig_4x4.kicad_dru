@@ -1,0 +1,218 @@
+(version 1)
+
+# ==============================================================================
+# KiCad 10 Custom Design Rules (.kicad_dru)
+# Project : Dynamic 4x4 PV Array Reconfiguration (SP, BL, HC, TCT)
+# Board   : Tier 1 (~125 x 95 mm), 2-Layer FR-4 (1.6 mm), 2oz Copper (70 um)
+# Fab     : JLCPCB / PCBWay 2oz Safe Baseline + IPC-2221 / IPC-2221B / IPC-2152
+# Note    : Rules later in this file take higher precedence over earlier rules.
+#           Comments in KiCad .kicad_dru MUST start a line with '#'.
+# ==============================================================================
+
+
+# ------------------------------------------------------------------------------
+# SECTION 1: 2-LAYER 2oz COPPER MANUFACTURING BASELINE (JLCPCB / PCBWay)
+# JLCPCB 2oz min is 0.16 mm (6.5 mil); enforce 0.20 mm (8 mil) for high yield.
+# ------------------------------------------------------------------------------
+
+(rule "Fab_2oz_Min_Track_Width"
+  (constraint track_width (min 0.20mm))
+)
+
+(rule "Fab_2oz_Min_Clearance"
+  (constraint clearance (min 0.20mm))
+)
+
+(rule "Fab_2oz_Min_Via_Size"
+  (condition "A.Type == 'Via'")
+  (constraint via_diameter (min 0.65mm) (opt 0.75mm))
+  (constraint hole_size (min 0.30mm) (opt 0.35mm))
+)
+
+(rule "Fab_2oz_Min_Annular_Ring"
+  (constraint annular_width (min 0.15mm) (opt 0.20mm))
+)
+
+(rule "Fab_2oz_Hole_Clearances"
+  (constraint hole_clearance (min 0.30mm))
+  (constraint hole_to_hole (min 0.50mm))
+)
+
+(rule "Fab_2oz_Copper_To_Board_Edge"
+  (condition "A.Type == 'Track' || A.Type == 'Pad' || A.Type == 'Via' || A.Type == 'Zone'")
+  (constraint edge_clearance (min 0.50mm))
+)
+
+(rule "Fab_2oz_Silkscreen_Clearance"
+  (constraint silk_clearance (min 0.15mm))
+)
+
+
+# ------------------------------------------------------------------------------
+# SECTION 2: NET CLASS TRACK WIDTHS & POWER VIAS (MATCHING ALL 66 NETS PHASE 3)
+# Net Classes: Default, PWR_MAIN_11A, PWR_MID_6A, PWR_BRANCH_3A, GATE_FLOAT,
+#              SRC_FLOAT, PWR_3V3, I2C_BUS, CTRL_3V3, GND_LOGIC
+# ------------------------------------------------------------------------------
+
+# PWR_MAIN_11A (10.80 A max; 2oz IPC-2221 dT=10C min = 4.00 mm)
+# Hard floor 0.20 mm is enforced by Board Setup Constraints so thin high-Z sense
+# taps (0.30 mm to J3.6 VBUS and TP1..TP3) remain routable; this warning rule
+# flags every track < 4.00 mm so the designer audits and waives ONLY those 4 stubs.
+(rule "NC_PWR_MAIN_11A_Trunk_Width_Audit"
+  (severity warning)
+  (condition "A.Type == 'Track' && A.hasNetclass('PWR_MAIN_11A')")
+  (constraint track_width (min 4.00mm) (opt 5.00mm))
+)
+
+(rule "NC_PWR_MAIN_11A_Power_Via"
+  (condition "A.Type == 'Via' && A.hasNetclass('PWR_MAIN_11A')")
+  (constraint via_diameter (min 1.00mm) (opt 1.00mm))
+  (constraint hole_size (min 0.50mm) (opt 0.50mm))
+)
+
+# PWR_MID_6A (5.40 A max on center switches S12/S22/S32; 2oz dT=10C min = 1.54 mm)
+# Min 1.60 mm permits clean neck-down into TO-220 2.00 mm Drain pad; opt 2.50 mm.
+(rule "NC_PWR_MID_6A_Track"
+  (condition "A.Type == 'Track' && A.hasNetclass('PWR_MID_6A')")
+  (constraint track_width (min 1.60mm) (opt 2.50mm))
+)
+
+(rule "NC_PWR_MID_6A_Power_Via"
+  (condition "A.Type == 'Via' && A.hasNetclass('PWR_MID_6A')")
+  (constraint via_diameter (min 1.00mm) (opt 1.00mm))
+  (constraint hole_size (min 0.50mm) (opt 0.50mm))
+)
+
+# PWR_BRANCH_3A (2.70 A max on outer columns & switches; 2oz dT=10C min = 0.59 mm)
+(rule "NC_PWR_BRANCH_3A_Track"
+  (condition "A.Type == 'Track' && A.hasNetclass('PWR_BRANCH_3A')")
+  (constraint track_width (min 1.20mm) (opt 1.80mm))
+)
+
+(rule "NC_PWR_BRANCH_3A_Power_Via"
+  (condition "A.Type == 'Via' && A.hasNetclass('PWR_BRANCH_3A')")
+  (constraint via_diameter (min 1.00mm) (opt 1.00mm))
+  (constraint hole_size (min 0.50mm) (opt 0.50mm))
+)
+
+# GATE_FLOAT (VOM1271T pin 4 -> Qkj1.1, Qkj2.1; stacked F.Cu 0.50 mm)
+(rule "NC_GATE_FLOAT_Track"
+  (condition "A.Type == 'Track' && A.hasNetclass('GATE_FLOAT')")
+  (constraint track_width (min 0.35mm) (opt 0.50mm))
+)
+
+# SRC_FLOAT (Kelvin split: 0.50 mm return on B.Cu + 1.5-3.0 mm S1-S2 power bridge)
+(rule "NC_SRC_FLOAT_Track"
+  (condition "A.Type == 'Track' && A.hasNetclass('SRC_FLOAT')")
+  (constraint track_width (min 0.40mm) (opt 0.50mm))
+)
+
+# Logic Power, I2C, Control & Ground
+(rule "NC_PWR_3V3_Track"
+  (condition "A.Type == 'Track' && A.hasNetclass('PWR_3V3')")
+  (constraint track_width (min 0.40mm) (opt 0.50mm))
+)
+
+(rule "NC_I2C_BUS_Track"
+  (condition "A.Type == 'Track' && A.hasNetclass('I2C_BUS')")
+  (constraint track_width (min 0.25mm) (opt 0.30mm))
+)
+
+(rule "NC_I2C_BUS_Crosstalk_Spacing"
+  (condition "A.hasNetclass('I2C_BUS') && B.hasNetclass('I2C_BUS') && A.Type == 'Track' && B.Type == 'Track'")
+  (constraint clearance (min 0.40mm))
+)
+
+(rule "NC_CTRL_3V3_Track"
+  (condition "A.Type == 'Track' && A.hasNetclass('CTRL_3V3')")
+  (constraint track_width (min 0.25mm) (opt 0.30mm))
+)
+
+(rule "NC_GND_LOGIC_Track"
+  (condition "A.Type == 'Track' && A.hasNetclass('GND_LOGIC')")
+  (constraint track_width (min 0.40mm) (opt 0.60mm))
+)
+
+
+# ------------------------------------------------------------------------------
+# SECTION 3: MANDATORY STACKED GATE-DRIVE LAYER RULE (F.Cu OVER B.Cu)
+# Enforces zero Gate tracks and zero Gate vias on B.Cu (0x R_g / C_gs / R_gs).
+# Note: SRC_FLOAT stays allowed on both layers (power bridge + B.Cu return via).
+# ------------------------------------------------------------------------------
+
+(rule "GATE_FLOAT_F_Cu_Only_Disallow_B_Cu"
+  (layer B.Cu)
+  (condition "A.hasNetclass('GATE_FLOAT')")
+  (constraint disallow track via)
+)
+
+
+# ------------------------------------------------------------------------------
+# SECTION 4: PV CLEARANCE (IPC-2221B) & 3750 Vrms LOGIC-TO-PV ISOLATION
+# V_oc_max = 34.20 V, TVS V_C = 59.30 V; TO-220 pad-to-pad gap = 0.54 mm.
+# ------------------------------------------------------------------------------
+
+(rule "PV_To_PV_Min_Clearance_0p50mm"
+  (condition "(A.hasNetclass('PWR_MAIN_11A') || A.hasNetclass('PWR_MID_6A') || A.hasNetclass('PWR_BRANCH_3A') || A.hasNetclass('GATE_FLOAT') || A.hasNetclass('SRC_FLOAT')) && (B.hasNetclass('PWR_MAIN_11A') || B.hasNetclass('PWR_MID_6A') || B.hasNetclass('PWR_BRANCH_3A') || B.hasNetclass('GATE_FLOAT') || B.hasNetclass('SRC_FLOAT'))")
+  (constraint clearance (min 0.50mm))
+)
+
+(rule "Logic_To_PV_Isolation_Min_1p50mm"
+  (condition "(A.hasNetclass('GND_LOGIC') || A.hasNetclass('PWR_3V3') || A.hasNetclass('I2C_BUS') || A.hasNetclass('CTRL_3V3')) && (B.hasNetclass('PWR_MAIN_11A') || B.hasNetclass('PWR_MID_6A') || B.hasNetclass('PWR_BRANCH_3A') || B.hasNetclass('GATE_FLOAT') || B.hasNetclass('SRC_FLOAT'))")
+  (constraint clearance (min 1.50mm))
+)
+
+# Specific overrides placed AFTER Logic_To_PV_Isolation_Min_1p50mm (higher priority)
+# to prevent false-positive DRC at Star Ground NT1 and INA228 VBUS header J3.6.
+
+(rule "Exception_NT1_StarGround_Pad_Entry"
+  (condition "(A.memberOfFootprint('NT1') || B.memberOfFootprint('NT1')) && !(A.memberOfFootprint('NT1') && B.memberOfFootprint('NT1')) && A.NetName == 'PV_NEG' && B.NetName == 'GND_LOGIC'")
+  (constraint clearance (min 0.25mm))
+)
+
+(rule "Exception_NT1_StarGround_Internal"
+  (condition "A.memberOfFootprint('NT1') && B.memberOfFootprint('NT1')")
+  (constraint clearance (min 0.0mm))
+)
+
+# J3.5 (INA_ALERT) to J3.6 (PV_PROT_POS / VBUS) physical pad gap = 0.84 mm
+# (satisfies IPC-2221B B2 bare external 0.60 mm for 51-100 V).
+(rule "Exception_J3_INA228_VBUS_Header_Pin"
+  (condition "(A.memberOfFootprint('J3') || B.memberOfFootprint('J3')) && A.NetName == 'PV_PROT_POS' && (B.hasNetclass('CTRL_3V3') || B.hasNetclass('I2C_BUS') || B.hasNetclass('GND_LOGIC') || B.hasNetclass('PWR_3V3'))")
+  (constraint clearance (min 0.60mm))
+)
+
+
+# ------------------------------------------------------------------------------
+# SECTION 5: 2oz HEAVY THERMAL RELIEF (HAND-SOLDERABLE 10.80 A POWER PADS)
+# ------------------------------------------------------------------------------
+
+# Heavy 4-spoke thermal relief (4 x 1.00 mm = 4.00 mm on 2oz -> full 10.80 A
+# ampacity, P_loss = 3.13 mW, hand-solderable with a 60W iron). Applies cleanly
+# to all PWR_MAIN_11A pads including F1/FH1, D50, J50 (out), and J51 (INA228).
+(rule "Thermal_Relief_PWR_MAIN_11A_Pads"
+  (condition "A.hasNetclass('PWR_MAIN_11A') && A.Type == 'Pad'")
+  (constraint zone_connection thermal_reliefs)
+  (constraint thermal_spoke_width (min 0.80mm) (opt 1.00mm))
+  (constraint thermal_relief_gap (min 0.40mm) (opt 0.40mm))
+)
+
+(rule "Thermal_Relief_PWR_MID_AND_BRANCH_Pads"
+  (condition "(A.hasNetclass('PWR_MID_6A') || A.hasNetclass('PWR_BRANCH_3A')) && A.Type == 'Pad'")
+  (constraint zone_connection thermal_reliefs)
+  (constraint thermal_spoke_width (min 0.60mm) (opt 0.80mm))
+  (constraint thermal_relief_gap (min 0.35mm) (opt 0.35mm))
+)
+
+
+# ------------------------------------------------------------------------------
+# SECTION 6: MOUNTING HOLES H1..H4 (NPTH M3 3.2 mm) COPPER KEEPOUT
+# 3.2 mm hole + 2 x 1.50 mm clearance = 6.20 mm copper-free standoff zone
+# (prevents nylon M3 standoff / screw head from touching -20.7 V floating copper).
+# ------------------------------------------------------------------------------
+
+(rule "MountingHole_M3_NPTH_Clearance"
+  (condition "A.memberOfFootprint('H*')")
+  (constraint hole_clearance (min 1.50mm))
+  (constraint clearance (min 1.50mm))
+)

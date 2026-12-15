@@ -1,0 +1,41 @@
+* ==========================================================================
+* Datasheet-Fitted LTspice SPICE Models for 1.5KE43A Unidirectional TVS
+* Reference: Littelfuse / Vishay 1.5KE Series Datasheet (1500W, DO-201AD)
+* ==========================================================================
+* Pin Order (matches LTspice built-in 'zener' / 'diode' symbol):
+*   Pin 1 = Anode   (connect to PV-)
+*   Pin 2 = Cathode (connect to PV+)
+*
+* Electrical Verification vs. Datasheet:
+*   - Reverse Standoff VRWM = 36.8 V  -> Leakage IR ~ 10 nA (< 1 uA)
+*   - Junction Capacitance CJO = 550 pF (0V) -> ~140 pF @ 36.8 V
+*   - Package Lead Inductance (DO-201AD) L_LEAD = 8 nH
+*   - Forward Drop VF: ~1.05 V @ 10 A, ~3.39 V @ 100 A (spec <= 3.5 V)
+*
+* Two variants provided:
+*   1) TVS_1P5KE43A    : Nominal VBR = 43.0 V @ 1 mA, VC = 49.8 V @ 10.4 A, 59.3 V @ 25.3 A
+*   2) TVS_1P5KE43A_WC : Worst-case VBR_max = 45.2 V @ 1 mA, VC = 51.1 V @ 10.4 A, 59.3 V @ 25.3 A
+*
+* Usage in LTspice:
+*   1. Add directive on schematic:   .inc 1.5KE43A.lib
+*   2. Place built-in 'zener' symbol (Anode -> PV-, Cathode -> PV+)
+*   3. Ctrl + Right-Click symbol -> Prefix: X, Value: TVS_1P5KE43A
+* ==========================================================================
+
+.SUBCKT TVS_1P5KE43A 1 2
+L_LEAD 1 10 8n
+R_DAMP 1 10 50
+D_FWD  10 2 DFWD_1P5KE
+D_REV  10 2 DREV_1P5KE43A
+.MODEL DFWD_1P5KE D(IS=10n N=1.5 RS=0.025 BV=1000 TT=50n)
+.MODEL DREV_1P5KE43A D(IS=1e-18 N=1.5 RS=0.634 BV=43.0 IBV=1m NBV=1.0 CJO=550p VJ=0.75 M=0.35)
+.ENDS TVS_1P5KE43A
+
+.SUBCKT TVS_1P5KE43A_WC 1 2
+L_LEAD 1 10 8n
+R_DAMP 1 10 50
+D_FWD  10 2 DFWD_1P5KE_WC
+D_REV  10 2 DREV_1P5KE43A_WC
+.MODEL DFWD_1P5KE_WC D(IS=10n N=1.5 RS=0.025 BV=1000 TT=50n)
+.MODEL DREV_1P5KE43A_WC D(IS=1e-18 N=1.5 RS=0.547 BV=45.2 IBV=1m NBV=1.0 CJO=550p VJ=0.75 M=0.35)
+.ENDS TVS_1P5KE43A_WC
