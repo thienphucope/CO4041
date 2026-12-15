@@ -6,15 +6,15 @@
 
 ## Lựa chọn cho bản tiếp theo
 
-**Đã chọn bỏ tản rời, dùng lại STP55NF06L, dùng module INA228 và cấp nguồn ESP32 bằng USB 5 V độc lập.** Bảng dưới giữ đúng thứ tự sáu câu hỏi ngày 14/12. Bản KiCad P6 và bản thử 292 × 252 mm vẫn dùng linh kiện cũ. Các kết quả kiểm hai bo đó chỉ áp dụng cho thiết kế đã kiểm.
+**Cập nhật 15/12/2026 · [R9](r9/README.md)**. Bảng dưới cập nhật sáu câu hỏi ngày 14/12 theo [kết luận so sánh với PhucPhan](4x4-so-sanh-phucphan.md). Các mục phân tích ngày 14/12 và sớm hơn giữ lại để đối chiếu.
 
 | Mục | Phản hồi | Phần cần làm tiếp |
 |---|---|---|
 | 1. Tản nhiệt | **Không dùng tản rời** | Bỏ 16 V5229W và lỗ neo HS11–HS44 khỏi phương án mới. Vẫn cần 16 diode bypass. Kiểm nhiệt trên đúng diện tích đồng và trong hộp dự kiến. |
-| 2. Diode bypass | **Chưa chốt mã** | Giữ STPS10L60D hay chọn mã gọn hơn? So sánh tổn hao, diện tích đồng cần thiết và nhiệt độ khi nhiều diode cùng dẫn. |
+| 2. Diode bypass | **16 STPS10L60D** | TO-220AC, chân 1 K và tab về dương tấm, chân 2 A về âm. Kiểm nhiệt không tản rời và khe tab. |
 | 3. MOSFET | **Dùng lại 18 × STP55NF06L** | Dùng mã đặt hàng trong [datasheet ST](https://www.st.com/resource/en/datasheet/stp55nf06l.pdf), vỏ TO-220, chữ in P55NF06L. Kiểm footprint, đo một khóa và cập nhật mô phỏng cho cặp ST. |
-| 4. Tầng đệm | **Chưa chốt** | Giữ 9 DMN2056U hay kích VOM1271T trực tiếp? So sánh tải GPIO, dòng LED VOM, trạng thái lúc reset, VGS và thời gian chuyển của cặp ST. |
-| 5. Đo công suất | **Dùng module INA228** | Còn chọn module và shunt. Đối chiếu chân, kích thước, đầu nối dòng lớn, điện trở kéo lên và cách lấy tín hiệu đo. Chỉ giữ một shunt trong đường đo đã chọn. Cập nhật hiệu chuẩn theo module thực. |
+| 4. Tầng đệm | **R9 thử kích trực tiếp** | GPIO qua 180 Ω, đèn báo qua 1 kΩ. Kiểm đủ chín kênh trước khi quyết định có cần DMN2056U. |
+| 5. Đo công suất | **Module INA228 R005** | Đối chiếu mẫu thực, đầu dòng J51, J3 sáu chân, pull-up và điểm lấy VBUS. Hiệu chuẩn theo 5 mΩ. |
 | 6. Nguồn USB | **Trở lại nguồn USB 5 V độc lập theo kế hoạch gốc** | Ưu tiên pin dự phòng chạy riêng, không lấy điện từ USB Suoer. [Kiểm đường mass](4x4-plan.md#nguồn-usb-và-mass-đo) khi chạy, nạp firmware và đo trước khi bỏ cách ly nguồn và I²C. |
 
 ### Lý do lựa chọn để viết báo cáo
@@ -28,7 +28,7 @@
 | 5. Dùng module INA228 | Tránh phải hàn trực tiếp IC VSSOP-10 trên bo chính, thuận tiện thử riêng và thay thế khối đo khi làm mẫu. | Chân cắm, shunt, giới hạn dòng, vị trí lấy áp và điện trở kéo lên phụ thuộc module. Chưa thể dùng lại hệ số đo của P6 nếu chưa biết shunt thực. |
 | 6. USB 5 V độc lập | Tách lựa chọn nguồn nuôi ESP32 khỏi cổng USB có mass thông với BAT− trên Suoer. Đây là cơ sở để xem xét dùng I²C trực tiếp với INA228 và giảm số linh kiện cách ly khối đo. | Cần nguồn riêng. Pin dự phòng có thể tự ngắt khi tải thấp. Cáp nạp và máy đo có thể tạo lại đường nối mass. Giữ cách ly nếu chưa xác minh được toàn bộ đường nối. |
 
-**Hai câu hỏi còn mở và lý do chưa chốt**
+**Hai vấn đề đã nêu ngày 14/12, xem phương án thử R9 ở đầu trang**
 
 - **2. Diode bypass.** Khi một tấm bị che và bị phân cực ngược đủ lớn, diode mắc song song ngược dẫn một phần hoặc gần hết dòng đi vòng qua tấm. Với các khóa ngang, nhiều nhánh có thể góp dòng qua cùng một diode. [Mô phỏng P6](4x4-ca-thu.md) cho D22 đạt 5,416 A và 2,824 W ở mã 233. Một ca khác, mã 194, cho [8 diode cùng tỏa tổng cộng 9,62 W](4x4-phan-tich-phase-1.md). Vì vậy chưa thể chọn lại 1N5822 3 A chỉ dựa trên mức 2,7 A mỗi tấm. Cần so các ứng viên trên cùng điều kiện nhiệt và diện tích đồng.
 - **4. Tầng đệm DMN2056U.** Kích trực tiếp giúp bớt chín tầng đệm. Phương án P6 giảm tải GPIO và dùng 5 V để cấp dòng cho LED trong VOM1271T. Cần [thử một kênh](4x4-kich-gate.md) với cặp ST, kiểm dòng GPIO, trạng thái reset, điện áp gate và thời gian chuyển trước khi chọn. Đổi nguồn USB không tự quyết định việc giữ hay bỏ tầng đệm.
@@ -43,7 +43,7 @@ Khi trích [bảng đo gốc](../progress/undone/03-xac-nhan-thong-so.md#kiểm-
 
 1. **Diode không có tản rời.** Với mục tiêu Tj ≤ 125 °C và không khí cục bộ 55 °C của [Phase 1](4x4-phan-tich-phase-1.md), tổng nhiệt trở từ mối nối ra môi trường cần ≤ (125 − 55) / 2,824 ≈ **24,8 °C/W** nếu giữ liên tục ca D22, hoặc **17,2 °C/W** ở mức dự phòng 4,065 W. [STPS10L60D](https://www.st.com/resource/en/datasheet/stps10l60.pdf#page=2) ghi 1,6 °C/W từ mối nối tới vỏ. Con số đó chưa bao gồm đường truyền nhiệt từ vỏ ra môi trường. Tính lại theo diode được chọn và thử cả ca 8 diode trước khi kết luận.
 2. **Khóa dùng STP55NF06L.** Ở 5,5 A, với 20 mΩ mỗi con, cặp ST có tổng 40 mΩ và tổn hao dẫn ước tính 1,21 W ở 25 °C. Mốc 18/24 mΩ mỗi cặp trong các lượt quét P6 dùng cho cặp TI. Cần chạy lại với điện trở theo nhiệt độ và điện áp kích của cặp ST, kiểm cả thời gian chuyển và nhiệt.
-3. **Module INA228.** [TI quy định](https://www.ti.com/lit/ds/symlink/ina228.pdf) dải shunt ±163,84 mV với ADCRANGE = 0. Module R015 chỉ đo tới khoảng 10,92 A và sẽ vượt dải ở 13,75 A (206,25 mV). Với mốc dự phòng này, shunt tối đa theo dải đo lý tưởng là 11,92 mΩ trước dung sai. Cần kiểm công suất shunt, đường đồng và cọc trên module. Chưa chọn R002, R005 hay R015.
+3. **Module INA228.** [TI quy định](https://www.ti.com/lit/ds/symlink/ina228.pdf) dải shunt ±163,84 mV với ADCRANGE = 0. R015 chỉ đo tới khoảng 10,92 A và sẽ vượt dải ở 13,75 A (206,25 mV). R9 chọn R005 (68,75 mV và 0,945 W ở 13,75 A). Kiểm công suất shunt, đường đồng, cọc và hiệu chuẩn trên mẫu thật.
 
 4. **Nguồn USB độc lập.** Nếu đường USB và thiết bị ngoại vi không nối ESP32 về BAT−, phương án gốc dùng chung tham chiếu PV− với module INA228 và I²C trực tiếp. Khi xác minh được điều kiện này, có thể bỏ ISO1640BDR, B0505S-1WR3, MCP1702, tải 180 Ω và linh kiện phụ riêng của chúng. Kiểm nguồn 3,3 V và điện trở kéo lên sẵn có trên module. Các VOM1271T vẫn cách ly gate của từng khóa.
 
