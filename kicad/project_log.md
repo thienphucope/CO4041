@@ -1,5 +1,16 @@
 # Project Log — Hệ thống Tái cấu hình Dàn Pin Mặt Trời 4×4 (Dynamic PV Array Reconfiguration) trên KiCad 10
 
+## 15/12/2026 · Phase 6 · P10 trên nền PhucPhan
+
+**Đã bố trí và đi dây bản rà soát.** [Hồ sơ hiện hành](../docs/pcb/p10/README.md) cập nhật các quyết định bên dưới về kích thước, diode, mạch gate, shunt và GPIO. Mốc gốc là `2ac185e`. Giữ R8, R9 để đối chiếu.
+
+- **Cơ khí.** Khung 125 × 95 mm còn 78,30 mm giữa hai vùng M3 trong khi tám KF301 cần ít nhất 85,28 mm. [Hai lần thử](../docs/pcb/p10/trial-125.csv) ghi 57 và 43 cặp chồng vùng lắp. Xoay diode vẫn vướng bốn góc và các hàng khóa. Đã mở lên 150 × 150 mm theo chỉ đạo, giữ bo góc R3, bốn M3, hai lớp đồng 70 µm. Xem [bảng tọa độ](../docs/pcb/p10/assembly-map.csv).
+- **Điện.** [Sơ đồ](PV_Reconfig_4x4.kicad_sch) và [kênh lặp](Switch_Channel.kicad_sch) dùng STPS10L60D, INA228 R005, Rg 10 Ω và Cgs 1 nF, kích VOM qua 180 Ω. Hàng 1 ở PV+, S11 bit 8, S33 bit 0. SDA/SCL trên GPIO8/9, ALERT tạm trên GPIO15. USB riêng cho ESP32. NT1 nối mass logic với PV−. TP4–TP7 chuyển xuống mặt dưới để tránh DevKit che pad.
+- **Kiểm.** [BOM](../docs/pcb/p10/bom.csv) có 142 vị trí. [ERC](../docs/pcb/p10/erc.rpt) 0 lỗi, 0 cảnh báo. [DRC](../docs/pcb/p10/check.rpt) 0 lỗi, 0 hở, 0 sai khác sơ đồ. [Bộ kiểm P10](../docs/pcb/p10/verify.py) khớp 512 mã. Script trong `scripts/` là bản cũ cho Tier 1.
+- **Còn mở.** Luật đường chính 6 mm cũng áp dụng cho nhánh đo cao trở và nối NT1. Giữ sáu cảnh báo trên hai nhánh này để rà mass và VBUS. Chưa kiểm chứng mẫu thật, nhiệt, xung hay khả năng cắt DC. F1, D50 vẫn HOLD. Chưa duyệt gia công.
+
+## Nhật ký nền trước P10
+
 > **Tệp quản lý ngữ cảnh & kỹ thuật trung tâm** — Mọi quyết định thiết kế, giả định, công thức tính toán, kết quả trung gian, danh sách linh kiện và nhật ký sự cố qua 6 giai đoạn đều được lưu trữ đầy đủ tại đây để đảm bảo tính đồng nhất xuyên suốt dự án.
 
 ---

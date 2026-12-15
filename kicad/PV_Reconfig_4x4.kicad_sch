@@ -7,12 +7,12 @@
 	(title_block
 		(title "Dynamic 4x4 PV Array Reconfiguration System (SP, BL, HC, TCT)")
 		(date "2026-12-15")
-		(rev "Rev 1.0 (Tier 1, 2oz, INA228 Way 2)")
+		(rev "P10 - schematic review only")
 		(company "Do An Giai Doan 1 — KiCad 10 Self-Contained Project")
-		(comment 1 "Board: Tier 1 (~125x95 mm), 2-Layer FR-4 2oz (70 um), 66 Nets, 285/285 Pins & M3 Holes")
-		(comment 2 "PV Array: 4S4P (16x 6V/15W), V_oc_max=34.20V, I_sc_des=10.80A (measured 10.40A), 16x 1N5822")
-		(comment 3 "INA228 R015 Way 2: Off-board via J51 (KF7.62-2 20A) + J3 (1x6 Signal), ADCRANGE=0, SHUNT_CAL=4096")
-		(comment 4 "WARNING: Suoer PWM Common-Positive -> PV_NEG jumps to -20.7V vs BAT-! ISOLATED USB-C ONLY!")
+		(comment 1 "P10 - review only. 2 oz copper. 150 x 150 mm.")
+		(comment 2 "4S4P PV, 16 STPS10L60D, verify 13.75 A bus sizing.")
+		(comment 3 "INA228 R005 via J51 and J3. Verify the module before use.")
+		(comment 4 "Suoer ST-S1230 PWM charger. Independent ESP32 USB supply only.")
 	)
 	(lib_symbols
 		(symbol "PV_Reconfig_4x4:1.5KE43A"
@@ -103,7 +103,10 @@
 			(symbol "1.5KE43A_0_1"
 				(polyline
 					(pts
-						(xy -1.778 0.635) (xy -1.27 1.27) (xy 1.27 1.27) (xy 1.778 1.905)
+						(xy -1.778 0.635)
+						(xy -1.27 1.27)
+						(xy 1.27 1.27)
+						(xy 1.778 1.905)
 					)
 					(stroke
 						(width 0.254)
@@ -115,7 +118,10 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 -1.27) (xy 1.27 -1.27) (xy 0 1.27) (xy -1.27 -1.27)
+						(xy -1.27 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 1.27)
+						(xy -1.27 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -127,7 +133,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0 1.27)
+						(xy 0 2.54)
+						(xy 0 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -139,7 +146,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 -2.54) (xy 0 -1.27)
+						(xy 0 -2.54)
+						(xy 0 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -190,7 +198,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PV_Reconfig_4x4:1N5822"
+		(symbol "PV_Reconfig_4x4:STPS10L60D"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -210,7 +218,7 @@
 					)
 				)
 			)
-			(property "Value" "1N5822"
+			(property "Value" "STPS10L60D"
 				(at 3.81 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -220,7 +228,7 @@
 					)
 				)
 			)
-			(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+			(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 				(at 0 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -231,7 +239,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -242,7 +250,7 @@
 					)
 				)
 			)
-			(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+			(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 				(at 0 -11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -253,7 +261,7 @@
 					)
 				)
 			)
-			(property "MPN" "1N5822"
+			(property "MPN" "STPS10L60D"
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -264,7 +272,7 @@
 					)
 				)
 			)
-			(property "VN_SKU" "Thegioiic IC11255"
+			(property "VN_SKU" ""
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -275,10 +283,15 @@
 					)
 				)
 			)
-			(symbol "1N5822_0_1"
+			(symbol "STPS10L60D_0_1"
 				(polyline
 					(pts
-						(xy -1.27 0.762) (xy -1.778 0.762) (xy -1.778 1.27) (xy 1.778 1.27) (xy 1.778 1.778) (xy 1.27 1.778)
+						(xy -1.27 0.762)
+						(xy -1.778 0.762)
+						(xy -1.778 1.27)
+						(xy 1.778 1.27)
+						(xy 1.778 1.778)
+						(xy 1.27 1.778)
 					)
 					(stroke
 						(width 0.254)
@@ -290,7 +303,10 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 -1.27) (xy 1.27 -1.27) (xy 0 1.27) (xy -1.27 -1.27)
+						(xy -1.27 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 1.27)
+						(xy -1.27 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -302,7 +318,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0 1.27)
+						(xy 0 2.54)
+						(xy 0 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -314,7 +331,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 -2.54) (xy 0 -1.27)
+						(xy 0 -2.54)
+						(xy 0 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -325,7 +343,7 @@
 					)
 				)
 			)
-			(symbol "1N5822_1_1"
+			(symbol "STPS10L60D_1_1"
 				(pin passive line
 					(at 0 5.08 270)
 					(length 2.54)
@@ -436,7 +454,8 @@
 			(symbol "3V3_0_1"
 				(polyline
 					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
+						(xy -0.762 1.27)
+						(xy 0 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -448,7 +467,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
+						(xy 0 2.54)
+						(xy 0.762 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -460,7 +480,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 2.54)
+						(xy 0 0)
+						(xy 0 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -546,7 +567,7 @@
 					)
 				)
 			)
-			(property "Description" "SMD 1206 100nF 50V X7R Ceramic Capacitor (IC7222)"
+			(property "Description" "SMD 1206 ceramic capacitor, use instance value"
 				(at 0 -11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -557,7 +578,7 @@
 					)
 				)
 			)
-			(property "VN_SKU" "Thegioiic IC7222"
+			(property "VN_SKU" ""
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -571,7 +592,8 @@
 			(symbol "C_1206_0_1"
 				(polyline
 					(pts
-						(xy -2.032 0.762) (xy 2.032 0.762)
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
 					)
 					(stroke
 						(width 0.381)
@@ -583,7 +605,8 @@
 				)
 				(polyline
 					(pts
-						(xy -2.032 -0.762) (xy 2.032 -0.762)
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
 					)
 					(stroke
 						(width 0.381)
@@ -685,7 +708,7 @@
 					)
 				)
 			)
-			(property "Description" "6-pin 2.54mm Signal Header to External Module INA228 R015 (Method 2)"
+			(property "Description" "6-pin 2.54mm Signal Header to External Module INA228 R005 (Method 2)"
 				(at 0 -11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1936,7 +1959,8 @@
 				)
 				(polyline
 					(pts
-						(xy -2.54 0) (xy 2.54 0)
+						(xy -2.54 0)
+						(xy 2.54 0)
 					)
 					(stroke
 						(width 0.254)
@@ -2058,7 +2082,12 @@
 			(symbol "GND_LOGIC_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -2568,7 +2597,8 @@
 			(symbol "NetTie_2_0_1"
 				(polyline
 					(pts
-						(xy -2.54 0) (xy 2.54 0)
+						(xy -2.54 0)
+						(xy 2.54 0)
 					)
 					(stroke
 						(width 0.254)
@@ -2712,7 +2742,8 @@
 			(symbol "PV_NEG_0_1"
 				(polyline
 					(pts
-						(xy -1.524 -1.27) (xy 1.524 -1.27)
+						(xy -1.524 -1.27)
+						(xy 1.524 -1.27)
 					)
 					(stroke
 						(width 0.381)
@@ -2724,7 +2755,8 @@
 				)
 				(polyline
 					(pts
-						(xy -1.016 -1.905) (xy 1.016 -1.905)
+						(xy -1.016 -1.905)
+						(xy 1.016 -1.905)
 					)
 					(stroke
 						(width 0.254)
@@ -2736,7 +2768,8 @@
 				)
 				(polyline
 					(pts
-						(xy -0.508 -2.54) (xy 0.508 -2.54)
+						(xy -0.508 -2.54)
+						(xy 0.508 -2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -2748,7 +2781,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 -1.27)
+						(xy 0 0)
+						(xy 0 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -2839,7 +2873,7 @@
 					)
 				)
 			)
-			(property "Description" "PV Array Main Positive Bus before 15A Fuse (34.20V max, 10.80A)"
+			(property "Description" "PV Array Main Positive Bus before 15A Fuse (PV+ before F1)"
 				(at 0 -11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2853,7 +2887,9 @@
 			(symbol "PV_POS_RAW_0_1"
 				(polyline
 					(pts
-						(xy -1.27 1.27) (xy 0 2.54) (xy 1.27 1.27)
+						(xy -1.27 1.27)
+						(xy 0 2.54)
+						(xy 1.27 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -2865,7 +2901,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 2.54)
+						(xy 0 0)
+						(xy 0 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -2970,7 +3007,12 @@
 			(symbol "PWR_FLAG_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 1.27) (xy -0.762 1.905) (xy 0 2.54) (xy 0.762 1.905) (xy 0 1.27)
+						(xy 0 0)
+						(xy 0 1.27)
+						(xy -0.762 1.905)
+						(xy 0 2.54)
+						(xy 0.762 1.905)
+						(xy 0 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -3104,7 +3146,11 @@
 	)
 	(polyline
 		(pts
-			(xy 233.68 264.16) (xy 419.1 264.16) (xy 419.1 378.46) (xy 233.68 378.46) (xy 233.68 264.16)
+			(xy 233.68 264.16)
+			(xy 419.1 264.16)
+			(xy 419.1 378.46)
+			(xy 233.68 378.46)
+			(xy 233.68 264.16)
 		)
 		(stroke
 			(width 0.254)
@@ -3118,7 +3164,11 @@
 	)
 	(polyline
 		(pts
-			(xy 426.72 220.98) (xy 579.12 220.98) (xy 579.12 360.68) (xy 426.72 360.68) (xy 426.72 220.98)
+			(xy 426.72 220.98)
+			(xy 579.12 220.98)
+			(xy 579.12 360.68)
+			(xy 426.72 360.68)
+			(xy 426.72 220.98)
 		)
 		(stroke
 			(width 0.381)
@@ -3132,7 +3182,11 @@
 	)
 	(polyline
 		(pts
-			(xy 233.68 22.86) (xy 419.1 22.86) (xy 419.1 256.54) (xy 233.68 256.54) (xy 233.68 22.86)
+			(xy 233.68 22.86)
+			(xy 419.1 22.86)
+			(xy 419.1 256.54)
+			(xy 233.68 256.54)
+			(xy 233.68 22.86)
 		)
 		(stroke
 			(width 0.381)
@@ -3146,7 +3200,11 @@
 	)
 	(polyline
 		(pts
-			(xy 426.72 22.86) (xy 579.12 22.86) (xy 579.12 213.36) (xy 426.72 213.36) (xy 426.72 22.86)
+			(xy 426.72 22.86)
+			(xy 579.12 22.86)
+			(xy 579.12 213.36)
+			(xy 426.72 213.36)
+			(xy 426.72 22.86)
 		)
 		(stroke
 			(width 0.381)
@@ -3160,7 +3218,11 @@
 	)
 	(polyline
 		(pts
-			(xy 20.32 22.86) (xy 226.06 22.86) (xy 226.06 378.46) (xy 20.32 378.46) (xy 20.32 22.86)
+			(xy 20.32 22.86)
+			(xy 226.06 22.86)
+			(xy 226.06 378.46)
+			(xy 20.32 378.46)
+			(xy 20.32 22.86)
 		)
 		(stroke
 			(width 0.381)
@@ -3197,7 +3259,7 @@
 		)
 		(uuid "23fce295-c299-510c-a77b-fcbc046884c0")
 	)
-	(text "BLOCK 3: PROTECTION (F1/D50), INA228 R015 WAY 2 (J51 + J3), OUTPUT (J50) & STAR GND (NT1)"
+	(text "BLOCK 3: PROTECTION (F1/D50), INA228 R005 WAY 2 (J51 + J3), OUTPUT (J50) & STAR GND (NT1)"
 		(exclude_from_sim no)
 		(at 431.8 27.94 0)
 		(effects
@@ -3223,7 +3285,7 @@
 		)
 		(uuid "3b2bab10-a9e5-5125-abab-4e10b58e7198")
 	)
-	(text "BLOCK 1: 4x4 PV ARRAY INPUT MATRIX (4S4P FIXED STRINGS)\n16x KF301-2-V (5.08 mm, 10A) + 16x 1N5822 Schottky Bypass (40V 3A Vertical) | V_oc=34.20V, I_sc=10.80A"
+	(text "BLOCK 1: 4x4 PV | Row 1 at PV+, row 4 at PV- | KF301 pin 1 (-), pin 2 (+)\n16x STPS10L60D TO-220AC. Pin 1 and tab = K (+), pin 2 = A (-)."
 		(exclude_from_sim no)
 		(at 25.4 27.94 0)
 		(effects
@@ -3249,7 +3311,7 @@
 		)
 		(uuid "45c04ca0-764e-5978-8f26-912b48dbe5f7")
 	)
-	(text "TRUTH TABLE (9 SWITCHES -> 4 CONFIGURATIONS, Break-Before-Make All-OFF 10 ms):\n  SP  (0 ON): 0x000  |  BL (4 ON): S32, S21, S23, S12\n  HC  (3 ON): S32, S11, S13  (HC-5 variant: S31, S33, S22, S11, S13)  |  TCT (9 ON): 0x1FF\nFIRMWARE LOCKED CONSTANTS (ESP32-S3 DEV KIT V2.0 + INA228 R015):\n  #define PIN_I2C_SDA 10   #define PIN_I2C_SCL 11   #define PIN_INA_ALERT 9 (INPUT_PULLUP)\n  Wire.begin(10, 11);  I2C_ADDR=0x40;  ADCRANGE=0 (+/-163.84mV -> +/-10.92A);  SHUNT_CAL=4096 (0x1000)\n  AVG=64 or 128 (~135-270 ms) to average Suoer PWM ripple; settle 50-100 ms after switch change.\nCALIPER CHECK BEFORE PHASE 6 GERBER (ONLY 2 ITEMS — U2 REMOVED BY WAY 2!):\n  [1] U1 (J1/J2): Measure ESP32-S3 V2.0 row spacing (22.86 mm official vs 25.40 mm clone)\n  [2] FH1 (F1)  : Measure 6x30 mm PCB fuseholder IC20074 pin pitch (~24-30 mm) & tab size"
+	(text "MATLAB 4x4 | SP 0, BL 341, HC 170, TCT 511. 1 = ON. Verify timing on hardware.\nS11 S12 S13 S21 S22 S23 S31 S32 S33 = bits 8..0\nGPIO 4, 5, 6, 7, 10, 11, 12, 13, 14 | SDA 8, SCL 9, ALERT 15\nINA228 R005 | ADCRANGE 0, SHUNT_CAL 0x1000, 62.5 uA/count, 200 uW/count.\nNT1: verify USB, scope and PC ground paths to BAT- before use.\nF1 and D50 provisional. Validate fuse DC rating, PWM transients and thermal limits."
 		(exclude_from_sim no)
 		(at 238.76 302.26 0)
 		(effects
@@ -3261,7 +3323,7 @@
 		)
 		(uuid "4cc857b2-64be-50eb-a40c-1f50b281050b")
 	)
-	(text "TIER 3 (18.0-25.65V)"
+	(text "ROW 1 - N11 to N14"
 		(exclude_from_sim no)
 		(at 238.76 66.04 0)
 		(effects
@@ -3287,7 +3349,7 @@
 		)
 		(uuid "98cb5ec4-bfde-51a0-a757-3ea8279e7a3c")
 	)
-	(text "TIER 2 (12.0-17.10V)"
+	(text "ROW 2 - N21 to N24"
 		(exclude_from_sim no)
 		(at 238.76 132.08 0)
 		(effects
@@ -3313,7 +3375,7 @@
 		)
 		(uuid "ce51522c-5015-5833-b45b-beeff53f15cb")
 	)
-	(text "WAY 2 OFF-BOARD INA228 R015 WIRING:\n- Power (10.80A): J51.1 -> U2.VIN+, U2.VIN- -> J51.2 (14-16 AWG, 2-4 cm)\n- Signal (J3 1x6, 0 NC): Dupont <= 5 cm to U2, KEEP AWAY from J51 wires!\n- WARNING: Suoer PWM Common-Positive -> PV_NEG = -20.7V vs BAT- (ISOLATED USB!)"
+	(text "OFF-BOARD INA228 R005 | J51.1 -> VIN+, VIN- -> J51.2\nJ3.1..6: 3V3, GND, SCL, SDA, ALERT, VBUS (after fuse, before shunt).\nCheck module pinout and pull-ups. Use independent USB power only."
 		(exclude_from_sim no)
 		(at 431.8 193.04 0)
 		(effects
@@ -3326,7 +3388,7 @@
 		)
 		(uuid "dc9508b1-8378-59f4-bce6-e16e099d96b5")
 	)
-	(text "TIER 1 (6.0-8.55V)"
+	(text "ROW 3 - N31 to N34"
 		(exclude_from_sim no)
 		(at 238.76 198.12 0)
 		(effects
@@ -3352,7 +3414,7 @@
 		)
 		(uuid "e6e798f2-e398-5143-8021-e70cea649051")
 	)
-	(text "4x M3 NPTH (Drill 3.20 mm, 6.20 mm Cu Keepout)\nUse NYLON M3 standoffs (PCB floats at -20.7V vs BAT-!)"
+	(text "4x M3 NPTH (provisional). Check enclosure and tab clearances."
 		(exclude_from_sim no)
 		(at 345.44 281.94 0)
 		(effects
@@ -3364,7 +3426,7 @@
 		)
 		(uuid "f0615be9-2832-5fb3-8270-11df9df03c51")
 	)
-	(text "BLOCK 2: 3x3 BIDIRECTIONAL CROSS-TIE SWITCH MATRIX (9x Switch_Channel.kicad_sch)\n9x VOM1271T (3750 Vrms) + 18x STP55NF06L (Back-to-Back) | Center Col (S12/22/32): 5.40A | Outer: 2.70A"
+	(text "BLOCK 2: 9 FLOATING SWITCHES | VOM1271T + paired STP55NF06L\nCheck copper for 6.875 A per closed switch. Test Rg 10R and Cgs 1nF per gate."
 		(exclude_from_sim no)
 		(at 238.76 27.94 0)
 		(effects
@@ -3854,7 +3916,7 @@
 		(uuid "b441eb37-f7f3-5a2c-af26-3eb6f1051aa2")
 	)
 	(no_connect
-		(at 462.28 314.96)
+		(at 462.28 292.1)
 		(uuid "bb75ad0f-f871-59d0-a0b9-9a3e0337297d")
 	)
 	(no_connect
@@ -3870,11 +3932,11 @@
 		(uuid "e0237c0b-5f0b-552c-a322-7662a1777a95")
 	)
 	(no_connect
-		(at 462.28 312.42)
+		(at 462.28 289.56)
 		(uuid "e16f11ce-1442-570c-9580-fb5ca93376be")
 	)
 	(no_connect
-		(at 462.28 317.5)
+		(at 462.28 294.64)
 		(uuid "ea6053bd-c9f8-5367-a50b-349df38cf867")
 	)
 	(no_connect
@@ -3891,7 +3953,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 147.32) (xy 251.46 147.32)
+			(xy 238.76 147.32)
+			(xy 251.46 147.32)
 		)
 		(stroke
 			(width 0)
@@ -3901,7 +3964,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 355.6) (xy 137.16 363.22)
+			(xy 137.16 355.6)
+			(xy 137.16 363.22)
 		)
 		(stroke
 			(width 0)
@@ -3911,7 +3975,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 246.38) (xy 144.78 246.38)
+			(xy 139.7 246.38)
+			(xy 144.78 246.38)
 		)
 		(stroke
 			(width 0)
@@ -3921,7 +3986,8 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 93.98) (xy 309.88 93.98)
+			(xy 284.48 93.98)
+			(xy 309.88 93.98)
 		)
 		(stroke
 			(width 0)
@@ -3931,7 +3997,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 66.04) (xy 137.16 58.42)
+			(xy 137.16 66.04)
+			(xy 137.16 58.42)
 		)
 		(stroke
 			(width 0)
@@ -3941,7 +4008,8 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 109.22) (xy 96.52 109.22)
+			(xy 91.44 109.22)
+			(xy 96.52 109.22)
 		)
 		(stroke
 			(width 0)
@@ -3951,7 +4019,8 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 312.42) (xy 96.52 355.6)
+			(xy 96.52 312.42)
+			(xy 96.52 355.6)
 		)
 		(stroke
 			(width 0)
@@ -3961,7 +4030,8 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 355.6) (xy 121.92 363.22)
+			(xy 121.92 355.6)
+			(xy 121.92 363.22)
 		)
 		(stroke
 			(width 0)
@@ -3971,7 +4041,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 180.34) (xy 48.26 241.3)
+			(xy 48.26 180.34)
+			(xy 48.26 241.3)
 		)
 		(stroke
 			(width 0)
@@ -3981,7 +4052,8 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 66.04) (xy 452.12 66.04)
+			(xy 436.88 66.04)
+			(xy 452.12 66.04)
 		)
 		(stroke
 			(width 0)
@@ -3991,7 +4063,8 @@
 	)
 	(wire
 		(pts
-			(xy 538.48 187.96) (xy 495.3 187.96)
+			(xy 538.48 187.96)
+			(xy 495.3 187.96)
 		)
 		(stroke
 			(width 0)
@@ -4001,7 +4074,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 66.04) (xy 193.04 66.04)
+			(xy 48.26 66.04)
+			(xy 193.04 66.04)
 		)
 		(stroke
 			(width 0)
@@ -4011,7 +4085,8 @@
 	)
 	(wire
 		(pts
-			(xy 401.32 93.98) (xy 414.02 93.98)
+			(xy 401.32 93.98)
+			(xy 414.02 93.98)
 		)
 		(stroke
 			(width 0)
@@ -4021,7 +4096,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 284.48) (xy 477.52 284.48)
+			(xy 462.28 284.48)
+			(xy 477.52 284.48)
 		)
 		(stroke
 			(width 0)
@@ -4031,7 +4107,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 226.06) (xy 251.46 226.06)
+			(xy 238.76 226.06)
+			(xy 251.46 226.06)
 		)
 		(stroke
 			(width 0)
@@ -4041,7 +4118,8 @@
 	)
 	(wire
 		(pts
-			(xy 401.32 160.02) (xy 414.02 160.02)
+			(xy 401.32 160.02)
+			(xy 414.02 160.02)
 		)
 		(stroke
 			(width 0)
@@ -4051,7 +4129,8 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 96.52) (xy 548.64 96.52)
+			(xy 436.88 96.52)
+			(xy 548.64 96.52)
 		)
 		(stroke
 			(width 0)
@@ -4061,7 +4140,8 @@
 	)
 	(wire
 		(pts
-			(xy 477.52 114.3) (xy 497.84 114.3)
+			(xy 477.52 114.3)
+			(xy 497.84 114.3)
 		)
 		(stroke
 			(width 0)
@@ -4071,7 +4151,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 96.52) (xy 462.28 114.3)
+			(xy 462.28 96.52)
+			(xy 462.28 114.3)
 		)
 		(stroke
 			(width 0)
@@ -4081,7 +4162,8 @@
 	)
 	(wire
 		(pts
-			(xy 530.86 167.64) (xy 530.86 180.34)
+			(xy 530.86 167.64)
+			(xy 530.86 180.34)
 		)
 		(stroke
 			(width 0)
@@ -4091,7 +4173,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 180.34) (xy 144.78 241.3)
+			(xy 144.78 180.34)
+			(xy 144.78 241.3)
 		)
 		(stroke
 			(width 0)
@@ -4101,7 +4184,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 292.1) (xy 477.52 292.1)
+			(xy 462.28 314.96)
+			(xy 477.52 314.96)
 		)
 		(stroke
 			(width 0)
@@ -4111,7 +4195,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 172.72) (xy 144.78 172.72)
+			(xy 152.4 172.72)
+			(xy 144.78 172.72)
 		)
 		(stroke
 			(width 0)
@@ -4121,7 +4206,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 114.3) (xy 144.78 114.3)
+			(xy 139.7 114.3)
+			(xy 144.78 114.3)
 		)
 		(stroke
 			(width 0)
@@ -4131,7 +4217,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 81.28) (xy 251.46 81.28)
+			(xy 238.76 81.28)
+			(xy 251.46 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4141,7 +4228,8 @@
 	)
 	(wire
 		(pts
-			(xy 447.04 91.44) (xy 447.04 96.52)
+			(xy 447.04 91.44)
+			(xy 447.04 96.52)
 		)
 		(stroke
 			(width 0)
@@ -4151,7 +4239,8 @@
 	)
 	(wire
 		(pts
-			(xy 401.32 226.06) (xy 414.02 226.06)
+			(xy 401.32 226.06)
+			(xy 414.02 226.06)
 		)
 		(stroke
 			(width 0)
@@ -4161,7 +4250,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 210.82) (xy 63.5 210.82)
+			(xy 48.26 210.82)
+			(xy 63.5 210.82)
 		)
 		(stroke
 			(width 0)
@@ -4171,7 +4261,8 @@
 	)
 	(wire
 		(pts
-			(xy 452.12 167.64) (xy 452.12 172.72)
+			(xy 452.12 167.64)
+			(xy 452.12 172.72)
 		)
 		(stroke
 			(width 0)
@@ -4181,7 +4272,8 @@
 	)
 	(wire
 		(pts
-			(xy 490.22 109.22) (xy 490.22 114.3)
+			(xy 490.22 109.22)
+			(xy 490.22 114.3)
 		)
 		(stroke
 			(width 0)
@@ -4191,7 +4283,8 @@
 	)
 	(wire
 		(pts
-			(xy 497.84 114.3) (xy 497.84 121.92)
+			(xy 497.84 114.3)
+			(xy 497.84 121.92)
 		)
 		(stroke
 			(width 0)
@@ -4201,7 +4294,8 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 58.42) (xy 436.88 66.04)
+			(xy 436.88 58.42)
+			(xy 436.88 66.04)
 		)
 		(stroke
 			(width 0)
@@ -4211,7 +4305,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 106.68) (xy 96.52 106.68)
+			(xy 104.14 106.68)
+			(xy 96.52 106.68)
 		)
 		(stroke
 			(width 0)
@@ -4221,7 +4316,8 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 160.02) (xy 368.3 160.02)
+			(xy 342.9 160.02)
+			(xy 368.3 160.02)
 		)
 		(stroke
 			(width 0)
@@ -4231,7 +4327,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 182.88) (xy 48.26 182.88)
+			(xy 55.88 182.88)
+			(xy 48.26 182.88)
 		)
 		(stroke
 			(width 0)
@@ -4241,7 +4338,8 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 304.8) (xy 193.04 304.8)
+			(xy 200.66 304.8)
+			(xy 193.04 304.8)
 		)
 		(stroke
 			(width 0)
@@ -4251,7 +4349,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 106.68) (xy 48.26 106.68)
+			(xy 55.88 106.68)
+			(xy 48.26 106.68)
 		)
 		(stroke
 			(width 0)
@@ -4261,7 +4360,8 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 114.3) (xy 96.52 114.3)
+			(xy 91.44 114.3)
+			(xy 96.52 114.3)
 		)
 		(stroke
 			(width 0)
@@ -4271,7 +4371,8 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 213.36) (xy 368.3 213.36)
+			(xy 355.6 213.36)
+			(xy 368.3 213.36)
 		)
 		(stroke
 			(width 0)
@@ -4281,7 +4382,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 210.82) (xy 160.02 210.82)
+			(xy 144.78 210.82)
+			(xy 160.02 210.82)
 		)
 		(stroke
 			(width 0)
@@ -4291,7 +4393,8 @@
 	)
 	(wire
 		(pts
-			(xy 548.64 96.52) (xy 548.64 93.98)
+			(xy 548.64 96.52)
+			(xy 548.64 93.98)
 		)
 		(stroke
 			(width 0)
@@ -4301,7 +4404,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 279.4) (xy 477.52 279.4)
+			(xy 462.28 279.4)
+			(xy 477.52 279.4)
 		)
 		(stroke
 			(width 0)
@@ -4311,7 +4415,8 @@
 	)
 	(wire
 		(pts
-			(xy 469.9 60.96) (xy 469.9 66.04)
+			(xy 469.9 60.96)
+			(xy 469.9 66.04)
 		)
 		(stroke
 			(width 0)
@@ -4321,7 +4426,8 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 93.98) (xy 368.3 93.98)
+			(xy 342.9 93.98)
+			(xy 368.3 93.98)
 		)
 		(stroke
 			(width 0)
@@ -4331,7 +4437,8 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 307.34) (xy 48.26 307.34)
+			(xy 43.18 307.34)
+			(xy 48.26 307.34)
 		)
 		(stroke
 			(width 0)
@@ -4341,7 +4448,8 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 66.04) (xy 121.92 58.42)
+			(xy 121.92 66.04)
+			(xy 121.92 58.42)
 		)
 		(stroke
 			(width 0)
@@ -4351,7 +4459,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 109.22) (xy 193.04 109.22)
+			(xy 187.96 109.22)
+			(xy 193.04 109.22)
 		)
 		(stroke
 			(width 0)
@@ -4361,7 +4470,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 93.98) (xy 251.46 93.98)
+			(xy 238.76 93.98)
+			(xy 251.46 93.98)
 		)
 		(stroke
 			(width 0)
@@ -4371,7 +4481,8 @@
 	)
 	(wire
 		(pts
-			(xy 474.98 271.78) (xy 474.98 269.24)
+			(xy 474.98 271.78)
+			(xy 474.98 269.24)
 		)
 		(stroke
 			(width 0)
@@ -4381,7 +4492,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 172.72) (xy 96.52 172.72)
+			(xy 104.14 172.72)
+			(xy 96.52 172.72)
 		)
 		(stroke
 			(width 0)
@@ -4391,7 +4503,8 @@
 	)
 	(wire
 		(pts
-			(xy 474.98 269.24) (xy 474.98 261.62)
+			(xy 474.98 269.24)
+			(xy 474.98 261.62)
 		)
 		(stroke
 			(width 0)
@@ -4401,7 +4514,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 276.86) (xy 208.28 276.86)
+			(xy 193.04 276.86)
+			(xy 208.28 276.86)
 		)
 		(stroke
 			(width 0)
@@ -4411,7 +4525,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 172.72) (xy 48.26 172.72)
+			(xy 55.88 172.72)
+			(xy 48.26 172.72)
 		)
 		(stroke
 			(width 0)
@@ -4421,7 +4536,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 281.94) (xy 477.52 281.94)
+			(xy 462.28 281.94)
+			(xy 477.52 281.94)
 		)
 		(stroke
 			(width 0)
@@ -4431,7 +4547,8 @@
 	)
 	(wire
 		(pts
-			(xy 482.6 86.36) (xy 482.6 96.52)
+			(xy 482.6 86.36)
+			(xy 482.6 96.52)
 		)
 		(stroke
 			(width 0)
@@ -4441,7 +4558,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 180.34) (xy 193.04 180.34)
+			(xy 187.96 180.34)
+			(xy 193.04 180.34)
 		)
 		(stroke
 			(width 0)
@@ -4451,7 +4569,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 312.42) (xy 144.78 312.42)
+			(xy 139.7 312.42)
+			(xy 144.78 312.42)
 		)
 		(stroke
 			(width 0)
@@ -4461,7 +4580,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 312.42) (xy 144.78 355.6)
+			(xy 144.78 312.42)
+			(xy 144.78 355.6)
 		)
 		(stroke
 			(width 0)
@@ -4471,7 +4591,8 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 248.92) (xy 193.04 248.92)
+			(xy 200.66 248.92)
+			(xy 193.04 248.92)
 		)
 		(stroke
 			(width 0)
@@ -4481,7 +4602,8 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 307.34) (xy 96.52 307.34)
+			(xy 91.44 307.34)
+			(xy 96.52 307.34)
 		)
 		(stroke
 			(width 0)
@@ -4491,7 +4613,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 307.34) (xy 144.78 307.34)
+			(xy 139.7 307.34)
+			(xy 144.78 307.34)
 		)
 		(stroke
 			(width 0)
@@ -4501,7 +4624,8 @@
 	)
 	(wire
 		(pts
-			(xy 444.5 60.96) (xy 444.5 66.04)
+			(xy 444.5 60.96)
+			(xy 444.5 66.04)
 		)
 		(stroke
 			(width 0)
@@ -4511,7 +4635,8 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 276.86) (xy 111.76 276.86)
+			(xy 96.52 276.86)
+			(xy 111.76 276.86)
 		)
 		(stroke
 			(width 0)
@@ -4521,7 +4646,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 248.92) (xy 96.52 248.92)
+			(xy 104.14 248.92)
+			(xy 96.52 248.92)
 		)
 		(stroke
 			(width 0)
@@ -4531,7 +4657,8 @@
 	)
 	(wire
 		(pts
-			(xy 474.98 322.58) (xy 474.98 330.2)
+			(xy 474.98 322.58)
+			(xy 474.98 330.2)
 		)
 		(stroke
 			(width 0)
@@ -4541,7 +4668,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 182.88) (xy 96.52 182.88)
+			(xy 104.14 182.88)
+			(xy 96.52 182.88)
 		)
 		(stroke
 			(width 0)
@@ -4551,7 +4679,8 @@
 	)
 	(wire
 		(pts
-			(xy 543.56 269.24) (xy 530.86 269.24)
+			(xy 543.56 269.24)
+			(xy 530.86 269.24)
 		)
 		(stroke
 			(width 0)
@@ -4561,7 +4690,8 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 147.32) (xy 368.3 147.32)
+			(xy 355.6 147.32)
+			(xy 368.3 147.32)
 		)
 		(stroke
 			(width 0)
@@ -4571,7 +4701,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 144.78) (xy 160.02 144.78)
+			(xy 144.78 144.78)
+			(xy 160.02 144.78)
 		)
 		(stroke
 			(width 0)
@@ -4581,7 +4712,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 116.84) (xy 96.52 116.84)
+			(xy 104.14 116.84)
+			(xy 96.52 116.84)
 		)
 		(stroke
 			(width 0)
@@ -4591,7 +4723,8 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 81.28) (xy 368.3 81.28)
+			(xy 355.6 81.28)
+			(xy 368.3 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4601,7 +4734,8 @@
 	)
 	(wire
 		(pts
-			(xy 474.98 322.58) (xy 487.68 322.58)
+			(xy 474.98 322.58)
+			(xy 487.68 322.58)
 		)
 		(stroke
 			(width 0)
@@ -4611,7 +4745,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 297.18) (xy 477.52 297.18)
+			(xy 462.28 297.18)
+			(xy 477.52 297.18)
 		)
 		(stroke
 			(width 0)
@@ -4621,7 +4756,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 307.34) (xy 477.52 307.34)
+			(xy 462.28 307.34)
+			(xy 477.52 307.34)
 		)
 		(stroke
 			(width 0)
@@ -4631,7 +4767,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 246.38) (xy 48.26 307.34)
+			(xy 48.26 246.38)
+			(xy 48.26 307.34)
 		)
 		(stroke
 			(width 0)
@@ -4641,7 +4778,8 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 81.28) (xy 309.88 81.28)
+			(xy 297.18 81.28)
+			(xy 309.88 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4651,7 +4789,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 289.56) (xy 477.52 289.56)
+			(xy 462.28 312.42)
+			(xy 477.52 312.42)
 		)
 		(stroke
 			(width 0)
@@ -4661,7 +4800,8 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 180.34) (xy 48.26 180.34)
+			(xy 43.18 180.34)
+			(xy 48.26 180.34)
 		)
 		(stroke
 			(width 0)
@@ -4671,7 +4811,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 246.38) (xy 193.04 246.38)
+			(xy 187.96 246.38)
+			(xy 193.04 246.38)
 		)
 		(stroke
 			(width 0)
@@ -4681,7 +4822,8 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 241.3) (xy 48.26 241.3)
+			(xy 43.18 241.3)
+			(xy 48.26 241.3)
 		)
 		(stroke
 			(width 0)
@@ -4691,7 +4833,8 @@
 	)
 	(wire
 		(pts
-			(xy 530.86 322.58) (xy 530.86 330.2)
+			(xy 530.86 322.58)
+			(xy 530.86 330.2)
 		)
 		(stroke
 			(width 0)
@@ -4701,7 +4844,8 @@
 	)
 	(wire
 		(pts
-			(xy 548.64 170.18) (xy 538.48 170.18)
+			(xy 548.64 170.18)
+			(xy 538.48 170.18)
 		)
 		(stroke
 			(width 0)
@@ -4711,7 +4855,8 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 114.3) (xy 48.26 114.3)
+			(xy 43.18 114.3)
+			(xy 48.26 114.3)
 		)
 		(stroke
 			(width 0)
@@ -4721,7 +4866,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 210.82) (xy 208.28 210.82)
+			(xy 193.04 210.82)
+			(xy 208.28 210.82)
 		)
 		(stroke
 			(width 0)
@@ -4731,7 +4877,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 109.22) (xy 193.04 66.04)
+			(xy 193.04 109.22)
+			(xy 193.04 66.04)
 		)
 		(stroke
 			(width 0)
@@ -4741,7 +4888,8 @@
 	)
 	(wire
 		(pts
-			(xy 530.86 320.04) (xy 530.86 322.58)
+			(xy 530.86 320.04)
+			(xy 530.86 322.58)
 		)
 		(stroke
 			(width 0)
@@ -4751,7 +4899,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 213.36) (xy 251.46 213.36)
+			(xy 238.76 213.36)
+			(xy 251.46 213.36)
 		)
 		(stroke
 			(width 0)
@@ -4761,7 +4910,8 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 210.82) (xy 111.76 210.82)
+			(xy 96.52 210.82)
+			(xy 111.76 210.82)
 		)
 		(stroke
 			(width 0)
@@ -4771,7 +4921,8 @@
 	)
 	(wire
 		(pts
-			(xy 523.24 154.94) (xy 513.08 154.94)
+			(xy 523.24 154.94)
+			(xy 513.08 154.94)
 		)
 		(stroke
 			(width 0)
@@ -4781,7 +4932,8 @@
 	)
 	(wire
 		(pts
-			(xy 523.24 165.1) (xy 523.24 172.72)
+			(xy 523.24 165.1)
+			(xy 523.24 172.72)
 		)
 		(stroke
 			(width 0)
@@ -4791,7 +4943,8 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 172.72) (xy 193.04 172.72)
+			(xy 200.66 172.72)
+			(xy 193.04 172.72)
 		)
 		(stroke
 			(width 0)
@@ -4801,7 +4954,8 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 106.68) (xy 193.04 106.68)
+			(xy 200.66 106.68)
+			(xy 193.04 106.68)
 		)
 		(stroke
 			(width 0)
@@ -4811,7 +4965,8 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 109.22) (xy 96.52 66.04)
+			(xy 96.52 109.22)
+			(xy 96.52 66.04)
 		)
 		(stroke
 			(width 0)
@@ -4821,7 +4976,8 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 114.3) (xy 96.52 175.26)
+			(xy 96.52 114.3)
+			(xy 96.52 175.26)
 		)
 		(stroke
 			(width 0)
@@ -4831,7 +4987,8 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 312.42) (xy 48.26 312.42)
+			(xy 43.18 312.42)
+			(xy 48.26 312.42)
 		)
 		(stroke
 			(width 0)
@@ -4841,7 +4998,8 @@
 	)
 	(wire
 		(pts
-			(xy 497.84 71.12) (xy 497.84 88.9)
+			(xy 497.84 71.12)
+			(xy 497.84 88.9)
 		)
 		(stroke
 			(width 0)
@@ -4851,7 +5009,8 @@
 	)
 	(wire
 		(pts
-			(xy 497.84 88.9) (xy 548.64 88.9)
+			(xy 497.84 88.9)
+			(xy 548.64 88.9)
 		)
 		(stroke
 			(width 0)
@@ -4861,7 +5020,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 314.96) (xy 48.26 314.96)
+			(xy 55.88 314.96)
+			(xy 48.26 314.96)
 		)
 		(stroke
 			(width 0)
@@ -4871,7 +5031,8 @@
 	)
 	(wire
 		(pts
-			(xy 543.56 320.04) (xy 530.86 320.04)
+			(xy 543.56 320.04)
+			(xy 530.86 320.04)
 		)
 		(stroke
 			(width 0)
@@ -4881,7 +5042,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 241.3) (xy 144.78 241.3)
+			(xy 139.7 241.3)
+			(xy 144.78 241.3)
 		)
 		(stroke
 			(width 0)
@@ -4891,7 +5053,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 314.96) (xy 96.52 314.96)
+			(xy 104.14 314.96)
+			(xy 96.52 314.96)
 		)
 		(stroke
 			(width 0)
@@ -4901,7 +5064,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 248.92) (xy 144.78 248.92)
+			(xy 152.4 248.92)
+			(xy 144.78 248.92)
 		)
 		(stroke
 			(width 0)
@@ -4911,7 +5075,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 304.8) (xy 477.52 304.8)
+			(xy 462.28 304.8)
+			(xy 477.52 304.8)
 		)
 		(stroke
 			(width 0)
@@ -4921,7 +5086,8 @@
 	)
 	(wire
 		(pts
-			(xy 523.24 160.02) (xy 523.24 152.4)
+			(xy 523.24 160.02)
+			(xy 523.24 152.4)
 		)
 		(stroke
 			(width 0)
@@ -4931,7 +5097,8 @@
 	)
 	(wire
 		(pts
-			(xy 523.24 142.24) (xy 523.24 137.16)
+			(xy 523.24 142.24)
+			(xy 523.24 137.16)
 		)
 		(stroke
 			(width 0)
@@ -4941,7 +5108,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 276.86) (xy 160.02 276.86)
+			(xy 144.78 276.86)
+			(xy 160.02 276.86)
 		)
 		(stroke
 			(width 0)
@@ -4951,7 +5119,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 114.3) (xy 193.04 114.3)
+			(xy 187.96 114.3)
+			(xy 193.04 114.3)
 		)
 		(stroke
 			(width 0)
@@ -4961,7 +5130,8 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 226.06) (xy 309.88 226.06)
+			(xy 284.48 226.06)
+			(xy 309.88 226.06)
 		)
 		(stroke
 			(width 0)
@@ -4971,7 +5141,8 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 241.3) (xy 96.52 241.3)
+			(xy 91.44 241.3)
+			(xy 96.52 241.3)
 		)
 		(stroke
 			(width 0)
@@ -4981,7 +5152,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 109.22) (xy 144.78 109.22)
+			(xy 139.7 109.22)
+			(xy 144.78 109.22)
 		)
 		(stroke
 			(width 0)
@@ -4991,7 +5163,8 @@
 	)
 	(wire
 		(pts
-			(xy 533.4 157.48) (xy 548.64 157.48)
+			(xy 533.4 157.48)
+			(xy 548.64 157.48)
 		)
 		(stroke
 			(width 0)
@@ -5001,7 +5174,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 182.88) (xy 144.78 182.88)
+			(xy 152.4 182.88)
+			(xy 144.78 182.88)
 		)
 		(stroke
 			(width 0)
@@ -5011,7 +5185,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 271.78) (xy 474.98 271.78)
+			(xy 462.28 271.78)
+			(xy 474.98 271.78)
 		)
 		(stroke
 			(width 0)
@@ -5021,7 +5196,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 312.42) (xy 193.04 355.6)
+			(xy 193.04 312.42)
+			(xy 193.04 355.6)
 		)
 		(stroke
 			(width 0)
@@ -5031,7 +5207,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 116.84) (xy 48.26 116.84)
+			(xy 55.88 116.84)
+			(xy 48.26 116.84)
 		)
 		(stroke
 			(width 0)
@@ -5041,7 +5218,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 238.76) (xy 144.78 238.76)
+			(xy 152.4 238.76)
+			(xy 144.78 238.76)
 		)
 		(stroke
 			(width 0)
@@ -5051,7 +5229,8 @@
 	)
 	(wire
 		(pts
-			(xy 543.56 322.58) (xy 530.86 322.58)
+			(xy 543.56 322.58)
+			(xy 530.86 322.58)
 		)
 		(stroke
 			(width 0)
@@ -5061,7 +5240,8 @@
 	)
 	(wire
 		(pts
-			(xy 492.76 55.88) (xy 497.84 55.88)
+			(xy 492.76 55.88)
+			(xy 497.84 55.88)
 		)
 		(stroke
 			(width 0)
@@ -5071,7 +5251,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 180.34) (xy 193.04 241.3)
+			(xy 193.04 180.34)
+			(xy 193.04 241.3)
 		)
 		(stroke
 			(width 0)
@@ -5081,7 +5262,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 66.04) (xy 505.46 66.04)
+			(xy 462.28 66.04)
+			(xy 505.46 66.04)
 		)
 		(stroke
 			(width 0)
@@ -5091,7 +5273,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 269.24) (xy 474.98 269.24)
+			(xy 462.28 269.24)
+			(xy 474.98 269.24)
 		)
 		(stroke
 			(width 0)
@@ -5101,7 +5284,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 175.26) (xy 144.78 175.26)
+			(xy 139.7 175.26)
+			(xy 144.78 175.26)
 		)
 		(stroke
 			(width 0)
@@ -5111,7 +5295,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 355.6) (xy 193.04 355.6)
+			(xy 48.26 355.6)
+			(xy 193.04 355.6)
 		)
 		(stroke
 			(width 0)
@@ -5121,7 +5306,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 114.3) (xy 193.04 175.26)
+			(xy 193.04 114.3)
+			(xy 193.04 175.26)
 		)
 		(stroke
 			(width 0)
@@ -5131,7 +5317,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 114.3) (xy 467.36 114.3)
+			(xy 462.28 114.3)
+			(xy 467.36 114.3)
 		)
 		(stroke
 			(width 0)
@@ -5141,7 +5328,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 238.76) (xy 48.26 238.76)
+			(xy 55.88 238.76)
+			(xy 48.26 238.76)
 		)
 		(stroke
 			(width 0)
@@ -5151,7 +5339,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 309.88) (xy 477.52 309.88)
+			(xy 462.28 309.88)
+			(xy 477.52 309.88)
 		)
 		(stroke
 			(width 0)
@@ -5161,7 +5350,8 @@
 	)
 	(wire
 		(pts
-			(xy 441.96 132.08) (xy 441.96 137.16)
+			(xy 441.96 132.08)
+			(xy 441.96 137.16)
 		)
 		(stroke
 			(width 0)
@@ -5171,7 +5361,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 287.02) (xy 477.52 287.02)
+			(xy 462.28 287.02)
+			(xy 477.52 287.02)
 		)
 		(stroke
 			(width 0)
@@ -5181,7 +5372,8 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 226.06) (xy 368.3 226.06)
+			(xy 342.9 226.06)
+			(xy 368.3 226.06)
 		)
 		(stroke
 			(width 0)
@@ -5191,7 +5383,8 @@
 	)
 	(wire
 		(pts
-			(xy 487.68 269.24) (xy 487.68 261.62)
+			(xy 487.68 269.24)
+			(xy 487.68 261.62)
 		)
 		(stroke
 			(width 0)
@@ -5201,7 +5394,8 @@
 	)
 	(wire
 		(pts
-			(xy 530.86 180.34) (xy 495.3 180.34)
+			(xy 530.86 180.34)
+			(xy 495.3 180.34)
 		)
 		(stroke
 			(width 0)
@@ -5211,7 +5405,8 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 246.38) (xy 48.26 246.38)
+			(xy 43.18 246.38)
+			(xy 48.26 246.38)
 		)
 		(stroke
 			(width 0)
@@ -5221,7 +5416,8 @@
 	)
 	(wire
 		(pts
-			(xy 505.46 71.12) (xy 497.84 71.12)
+			(xy 505.46 71.12)
+			(xy 497.84 71.12)
 		)
 		(stroke
 			(width 0)
@@ -5231,7 +5427,8 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 312.42) (xy 96.52 312.42)
+			(xy 91.44 312.42)
+			(xy 96.52 312.42)
 		)
 		(stroke
 			(width 0)
@@ -5241,7 +5438,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 246.38) (xy 193.04 307.34)
+			(xy 193.04 246.38)
+			(xy 193.04 307.34)
 		)
 		(stroke
 			(width 0)
@@ -5251,7 +5449,8 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 175.26) (xy 96.52 175.26)
+			(xy 91.44 175.26)
+			(xy 96.52 175.26)
 		)
 		(stroke
 			(width 0)
@@ -5261,7 +5460,8 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 175.26) (xy 48.26 175.26)
+			(xy 43.18 175.26)
+			(xy 48.26 175.26)
 		)
 		(stroke
 			(width 0)
@@ -5271,7 +5471,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 248.92) (xy 48.26 248.92)
+			(xy 55.88 248.92)
+			(xy 48.26 248.92)
 		)
 		(stroke
 			(width 0)
@@ -5281,7 +5482,8 @@
 	)
 	(wire
 		(pts
-			(xy 530.86 269.24) (xy 530.86 274.32)
+			(xy 530.86 269.24)
+			(xy 530.86 274.32)
 		)
 		(stroke
 			(width 0)
@@ -5291,7 +5493,8 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 160.02) (xy 309.88 160.02)
+			(xy 284.48 160.02)
+			(xy 309.88 160.02)
 		)
 		(stroke
 			(width 0)
@@ -5301,7 +5504,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 304.8) (xy 96.52 304.8)
+			(xy 104.14 304.8)
+			(xy 96.52 304.8)
 		)
 		(stroke
 			(width 0)
@@ -5311,7 +5515,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 114.3) (xy 48.26 175.26)
+			(xy 48.26 114.3)
+			(xy 48.26 175.26)
 		)
 		(stroke
 			(width 0)
@@ -5321,7 +5526,8 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 213.36) (xy 309.88 213.36)
+			(xy 297.18 213.36)
+			(xy 309.88 213.36)
 		)
 		(stroke
 			(width 0)
@@ -5331,7 +5537,8 @@
 	)
 	(wire
 		(pts
-			(xy 441.96 137.16) (xy 533.4 137.16)
+			(xy 441.96 137.16)
+			(xy 533.4 137.16)
 		)
 		(stroke
 			(width 0)
@@ -5341,7 +5548,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 109.22) (xy 48.26 66.04)
+			(xy 48.26 109.22)
+			(xy 48.26 66.04)
 		)
 		(stroke
 			(width 0)
@@ -5351,7 +5559,8 @@
 	)
 	(wire
 		(pts
-			(xy 538.48 170.18) (xy 538.48 187.96)
+			(xy 538.48 170.18)
+			(xy 538.48 187.96)
 		)
 		(stroke
 			(width 0)
@@ -5361,7 +5570,8 @@
 	)
 	(wire
 		(pts
-			(xy 452.12 132.08) (xy 452.12 137.16)
+			(xy 452.12 132.08)
+			(xy 452.12 137.16)
 		)
 		(stroke
 			(width 0)
@@ -5371,7 +5581,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 106.68) (xy 144.78 106.68)
+			(xy 152.4 106.68)
+			(xy 144.78 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5381,7 +5592,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 307.34) (xy 193.04 307.34)
+			(xy 187.96 307.34)
+			(xy 193.04 307.34)
 		)
 		(stroke
 			(width 0)
@@ -5391,7 +5603,8 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 116.84) (xy 193.04 116.84)
+			(xy 200.66 116.84)
+			(xy 193.04 116.84)
 		)
 		(stroke
 			(width 0)
@@ -5401,7 +5614,8 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 147.32) (xy 309.88 147.32)
+			(xy 297.18 147.32)
+			(xy 309.88 147.32)
 		)
 		(stroke
 			(width 0)
@@ -5411,7 +5625,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 314.96) (xy 144.78 314.96)
+			(xy 152.4 314.96)
+			(xy 144.78 314.96)
 		)
 		(stroke
 			(width 0)
@@ -5421,7 +5636,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 312.42) (xy 48.26 355.6)
+			(xy 48.26 312.42)
+			(xy 48.26 355.6)
 		)
 		(stroke
 			(width 0)
@@ -5431,7 +5647,8 @@
 	)
 	(wire
 		(pts
-			(xy 533.4 137.16) (xy 533.4 157.48)
+			(xy 533.4 137.16)
+			(xy 533.4 157.48)
 		)
 		(stroke
 			(width 0)
@@ -5441,7 +5658,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 144.78) (xy 208.28 144.78)
+			(xy 193.04 144.78)
+			(xy 208.28 144.78)
 		)
 		(stroke
 			(width 0)
@@ -5451,7 +5669,8 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 238.76) (xy 96.52 238.76)
+			(xy 104.14 238.76)
+			(xy 96.52 238.76)
 		)
 		(stroke
 			(width 0)
@@ -5461,7 +5680,8 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 304.8) (xy 48.26 304.8)
+			(xy 55.88 304.8)
+			(xy 48.26 304.8)
 		)
 		(stroke
 			(width 0)
@@ -5471,7 +5691,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 246.38) (xy 144.78 307.34)
+			(xy 144.78 246.38)
+			(xy 144.78 307.34)
 		)
 		(stroke
 			(width 0)
@@ -5481,7 +5702,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 109.22) (xy 144.78 66.04)
+			(xy 144.78 109.22)
+			(xy 144.78 66.04)
 		)
 		(stroke
 			(width 0)
@@ -5491,7 +5713,8 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 104.14) (xy 436.88 96.52)
+			(xy 436.88 104.14)
+			(xy 436.88 96.52)
 		)
 		(stroke
 			(width 0)
@@ -5501,7 +5724,8 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 238.76) (xy 193.04 238.76)
+			(xy 200.66 238.76)
+			(xy 193.04 238.76)
 		)
 		(stroke
 			(width 0)
@@ -5511,7 +5735,8 @@
 	)
 	(wire
 		(pts
-			(xy 548.64 160.02) (xy 523.24 160.02)
+			(xy 548.64 160.02)
+			(xy 523.24 160.02)
 		)
 		(stroke
 			(width 0)
@@ -5521,7 +5746,8 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 180.34) (xy 96.52 241.3)
+			(xy 96.52 180.34)
+			(xy 96.52 241.3)
 		)
 		(stroke
 			(width 0)
@@ -5531,7 +5757,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 180.34) (xy 144.78 180.34)
+			(xy 139.7 180.34)
+			(xy 144.78 180.34)
 		)
 		(stroke
 			(width 0)
@@ -5541,7 +5768,8 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 246.38) (xy 96.52 246.38)
+			(xy 91.44 246.38)
+			(xy 96.52 246.38)
 		)
 		(stroke
 			(width 0)
@@ -5551,7 +5779,8 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 246.38) (xy 96.52 307.34)
+			(xy 96.52 246.38)
+			(xy 96.52 307.34)
 		)
 		(stroke
 			(width 0)
@@ -5561,7 +5790,8 @@
 	)
 	(wire
 		(pts
-			(xy 485.14 157.48) (xy 485.14 162.56)
+			(xy 485.14 157.48)
+			(xy 485.14 162.56)
 		)
 		(stroke
 			(width 0)
@@ -5571,7 +5801,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 175.26) (xy 193.04 175.26)
+			(xy 187.96 175.26)
+			(xy 193.04 175.26)
 		)
 		(stroke
 			(width 0)
@@ -5581,7 +5812,8 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 314.96) (xy 193.04 314.96)
+			(xy 200.66 314.96)
+			(xy 193.04 314.96)
 		)
 		(stroke
 			(width 0)
@@ -5591,7 +5823,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 276.86) (xy 477.52 276.86)
+			(xy 462.28 276.86)
+			(xy 477.52 276.86)
 		)
 		(stroke
 			(width 0)
@@ -5601,7 +5834,8 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 182.88) (xy 193.04 182.88)
+			(xy 200.66 182.88)
+			(xy 193.04 182.88)
 		)
 		(stroke
 			(width 0)
@@ -5611,7 +5845,8 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 144.78) (xy 111.76 144.78)
+			(xy 96.52 144.78)
+			(xy 111.76 144.78)
 		)
 		(stroke
 			(width 0)
@@ -5621,7 +5856,8 @@
 	)
 	(wire
 		(pts
-			(xy 474.98 269.24) (xy 487.68 269.24)
+			(xy 474.98 269.24)
+			(xy 487.68 269.24)
 		)
 		(stroke
 			(width 0)
@@ -5631,7 +5867,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 160.02) (xy 251.46 160.02)
+			(xy 238.76 160.02)
+			(xy 251.46 160.02)
 		)
 		(stroke
 			(width 0)
@@ -5641,7 +5878,8 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 114.3) (xy 144.78 175.26)
+			(xy 144.78 114.3)
+			(xy 144.78 175.26)
 		)
 		(stroke
 			(width 0)
@@ -5651,7 +5889,8 @@
 	)
 	(wire
 		(pts
-			(xy 523.24 172.72) (xy 441.96 172.72)
+			(xy 523.24 172.72)
+			(xy 441.96 172.72)
 		)
 		(stroke
 			(width 0)
@@ -5661,7 +5900,8 @@
 	)
 	(wire
 		(pts
-			(xy 487.68 322.58) (xy 487.68 330.2)
+			(xy 487.68 322.58)
+			(xy 487.68 330.2)
 		)
 		(stroke
 			(width 0)
@@ -5671,7 +5911,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 144.78) (xy 63.5 144.78)
+			(xy 48.26 144.78)
+			(xy 63.5 144.78)
 		)
 		(stroke
 			(width 0)
@@ -5681,7 +5922,8 @@
 	)
 	(wire
 		(pts
-			(xy 548.64 165.1) (xy 523.24 165.1)
+			(xy 548.64 165.1)
+			(xy 523.24 165.1)
 		)
 		(stroke
 			(width 0)
@@ -5691,7 +5933,8 @@
 	)
 	(wire
 		(pts
-			(xy 548.64 162.56) (xy 477.52 162.56)
+			(xy 548.64 162.56)
+			(xy 477.52 162.56)
 		)
 		(stroke
 			(width 0)
@@ -5701,7 +5944,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 294.64) (xy 477.52 294.64)
+			(xy 462.28 317.5)
+			(xy 477.52 317.5)
 		)
 		(stroke
 			(width 0)
@@ -5711,7 +5955,8 @@
 	)
 	(wire
 		(pts
-			(xy 492.76 66.04) (xy 492.76 55.88)
+			(xy 492.76 66.04)
+			(xy 492.76 55.88)
 		)
 		(stroke
 			(width 0)
@@ -5721,7 +5966,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 276.86) (xy 63.5 276.86)
+			(xy 48.26 276.86)
+			(xy 63.5 276.86)
 		)
 		(stroke
 			(width 0)
@@ -5731,7 +5977,8 @@
 	)
 	(wire
 		(pts
-			(xy 548.64 167.64) (xy 530.86 167.64)
+			(xy 548.64 167.64)
+			(xy 530.86 167.64)
 		)
 		(stroke
 			(width 0)
@@ -5741,7 +5988,8 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 322.58) (xy 474.98 322.58)
+			(xy 462.28 322.58)
+			(xy 474.98 322.58)
 		)
 		(stroke
 			(width 0)
@@ -5751,7 +5999,8 @@
 	)
 	(wire
 		(pts
-			(xy 482.6 66.04) (xy 482.6 76.2)
+			(xy 482.6 66.04)
+			(xy 482.6 76.2)
 		)
 		(stroke
 			(width 0)
@@ -5761,7 +6010,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 116.84) (xy 144.78 116.84)
+			(xy 152.4 116.84)
+			(xy 144.78 116.84)
 		)
 		(stroke
 			(width 0)
@@ -5771,7 +6021,8 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 109.22) (xy 48.26 109.22)
+			(xy 43.18 109.22)
+			(xy 48.26 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5781,7 +6032,8 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 180.34) (xy 96.52 180.34)
+			(xy 91.44 180.34)
+			(xy 96.52 180.34)
 		)
 		(stroke
 			(width 0)
@@ -5791,7 +6043,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 241.3) (xy 193.04 241.3)
+			(xy 187.96 241.3)
+			(xy 193.04 241.3)
 		)
 		(stroke
 			(width 0)
@@ -5801,7 +6054,8 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 304.8) (xy 144.78 304.8)
+			(xy 152.4 304.8)
+			(xy 144.78 304.8)
 		)
 		(stroke
 			(width 0)
@@ -5811,7 +6065,8 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 312.42) (xy 193.04 312.42)
+			(xy 187.96 312.42)
+			(xy 193.04 312.42)
 		)
 		(stroke
 			(width 0)
@@ -5829,7 +6084,7 @@
 		)
 		(uuid "0f66f69d-6b3e-5eb2-b917-cb53cf1eff45")
 	)
-	(label "N12"
+	(label "N32"
 		(at 111.76 276.86 180)
 		(effects
 			(font
@@ -5839,7 +6094,7 @@
 		)
 		(uuid "1269db50-14bd-58c9-95ec-a891716608af")
 	)
-	(label "N14"
+	(label "N34"
 		(at 414.02 226.06 180)
 		(effects
 			(font
@@ -5849,7 +6104,7 @@
 		)
 		(uuid "17e9448a-3aac-5d95-b8f5-d24dc60b8f8b")
 	)
-	(label "SW_CTRL_32"
+	(label "SW_CTRL_21"
 		(at 477.52 284.48 180)
 		(effects
 			(font
@@ -5859,7 +6114,7 @@
 		)
 		(uuid "180558bf-aed3-510f-a4b5-edd9d73dd758")
 	)
-	(label "N33"
+	(label "N13"
 		(at 353.06 93.98 0)
 		(effects
 			(font
@@ -5869,7 +6124,7 @@
 		)
 		(uuid "2041cc50-f849-59c4-b89d-93ec8a0e1932")
 	)
-	(label "SW_CTRL_32"
+	(label "SW_CTRL_12"
 		(at 297.18 81.28 0)
 		(effects
 			(font
@@ -5889,7 +6144,7 @@
 		)
 		(uuid "263ab1f9-ebd6-558a-8fc4-46449093910a")
 	)
-	(label "N33"
+	(label "N13"
 		(at 160.02 144.78 180)
 		(effects
 			(font
@@ -5899,7 +6154,7 @@
 		)
 		(uuid "2c1e2ab6-8d08-5887-915f-a683f09a2c5b")
 	)
-	(label "SW_CTRL_11"
+	(label "I2C_SDA"
 		(at 477.52 297.18 180)
 		(effects
 			(font
@@ -5909,8 +6164,8 @@
 		)
 		(uuid "404d4a0e-07ca-5e3a-9cdd-624c717e9aa3")
 	)
-	(label "SW_CTRL_12"
-		(at 477.52 289.56 180)
+	(label "SW_CTRL_31"
+		(at 477.52 312.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5919,7 +6174,7 @@
 		)
 		(uuid "41ea4369-42ad-5c7a-b807-a8f91152faf9")
 	)
-	(label "N11"
+	(label "N31"
 		(at 63.5 276.86 180)
 		(effects
 			(font
@@ -5929,7 +6184,7 @@
 		)
 		(uuid "4bebaf3f-f6c9-5e90-999d-abd0f832dc9b")
 	)
-	(label "N12"
+	(label "N32"
 		(at 294.64 226.06 0)
 		(effects
 			(font
@@ -5939,7 +6194,7 @@
 		)
 		(uuid "4bf35d5b-0de8-5145-b7b8-7453b8700443")
 	)
-	(label "N34"
+	(label "N14"
 		(at 208.28 144.78 180)
 		(effects
 			(font
@@ -5949,7 +6204,7 @@
 		)
 		(uuid "54e1492e-0f25-5c5e-9d01-0f6c011dafab")
 	)
-	(label "N14"
+	(label "N34"
 		(at 208.28 276.86 180)
 		(effects
 			(font
@@ -5979,7 +6234,7 @@
 		)
 		(uuid "5fe828c0-8d84-557f-b50d-2517ee96e060")
 	)
-	(label "N32"
+	(label "N12"
 		(at 294.64 93.98 0)
 		(effects
 			(font
@@ -5989,7 +6244,7 @@
 		)
 		(uuid "611bb7d5-9353-56fe-9e58-bea61d26da58")
 	)
-	(label "SW_CTRL_31"
+	(label "SW_CTRL_11"
 		(at 238.76 81.28 0)
 		(effects
 			(font
@@ -5999,8 +6254,8 @@
 		)
 		(uuid "624495aa-fbe4-59c3-b23f-7a16b9a78d59")
 	)
-	(label "SW_CTRL_31"
-		(at 477.52 292.1 180)
+	(label "SW_CTRL_32"
+		(at 477.52 314.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6019,7 +6274,7 @@
 		)
 		(uuid "655eb0a6-c7ef-502c-b364-e7a5d71e7bc8")
 	)
-	(label "N11"
+	(label "N31"
 		(at 238.76 226.06 0)
 		(effects
 			(font
@@ -6029,7 +6284,7 @@
 		)
 		(uuid "67ae5dda-0e70-56a9-be2f-9db41016d29a")
 	)
-	(label "N32"
+	(label "N12"
 		(at 111.76 144.78 180)
 		(effects
 			(font
@@ -6039,8 +6294,8 @@
 		)
 		(uuid "680d86dc-ce34-56c6-8b9f-b28d554acc55")
 	)
-	(label "SW_CTRL_21"
-		(at 477.52 294.64 180)
+	(label "SW_CTRL_33"
+		(at 477.52 317.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6059,7 +6314,7 @@
 		)
 		(uuid "70438519-591c-59b1-9efd-80a0bc1fd785")
 	)
-	(label "N13"
+	(label "N33"
 		(at 160.02 276.86 180)
 		(effects
 			(font
@@ -6069,7 +6324,7 @@
 		)
 		(uuid "72b05756-35b4-5a5f-804e-3a0426032bc2")
 	)
-	(label "I2C_SDA"
+	(label "SW_CTRL_22"
 		(at 477.52 307.34 180)
 		(effects
 			(font
@@ -6079,7 +6334,7 @@
 		)
 		(uuid "75baef2e-9df9-5bf7-a7d8-c6b26af157fe")
 	)
-	(label "N13"
+	(label "N33"
 		(at 353.06 226.06 0)
 		(effects
 			(font
@@ -6089,7 +6344,7 @@
 		)
 		(uuid "7de005d5-ac60-5510-bc53-0fea8f658100")
 	)
-	(label "INA_ALERT"
+	(label "I2C_SCL"
 		(at 477.52 304.8 180)
 		(effects
 			(font
@@ -6099,7 +6354,7 @@
 		)
 		(uuid "803bc061-ad9c-5259-9ab3-312ad73b51e6")
 	)
-	(label "N31"
+	(label "N11"
 		(at 63.5 144.78 180)
 		(effects
 			(font
@@ -6119,7 +6374,7 @@
 		)
 		(uuid "85f551d8-96a2-574d-bb36-a9dcd749d07f")
 	)
-	(label "I2C_SCL"
+	(label "SW_CTRL_23"
 		(at 477.52 309.88 180)
 		(effects
 			(font
@@ -6129,7 +6384,7 @@
 		)
 		(uuid "86c9a857-6992-593e-b081-4103a9004ce8")
 	)
-	(label "SW_CTRL_22"
+	(label "INA_ALERT"
 		(at 477.52 287.02 180)
 		(effects
 			(font
@@ -6169,7 +6424,7 @@
 		)
 		(uuid "baccff2c-590b-5b30-8de4-118bbc7bb7cd")
 	)
-	(label "SW_CTRL_13"
+	(label "SW_CTRL_33"
 		(at 355.6 213.36 0)
 		(effects
 			(font
@@ -6179,7 +6434,7 @@
 		)
 		(uuid "c3372b1b-9071-5007-8dfe-eccdbb012d9b")
 	)
-	(label "N31"
+	(label "N11"
 		(at 238.76 93.98 0)
 		(effects
 			(font
@@ -6209,7 +6464,7 @@
 		)
 		(uuid "d5d51ce8-1c90-520c-9156-3a989e5d596a")
 	)
-	(label "SW_CTRL_33"
+	(label "SW_CTRL_13"
 		(at 355.6 81.28 0)
 		(effects
 			(font
@@ -6239,7 +6494,7 @@
 		)
 		(uuid "de10b450-d275-5d31-9f99-f3f377d8664c")
 	)
-	(label "SW_CTRL_23"
+	(label "SW_CTRL_12"
 		(at 477.52 279.4 180)
 		(effects
 			(font
@@ -6249,7 +6504,7 @@
 		)
 		(uuid "e09a7231-acb2-5ef0-802f-972d512de3d8")
 	)
-	(label "SW_CTRL_33"
+	(label "SW_CTRL_11"
 		(at 477.52 276.86 180)
 		(effects
 			(font
@@ -6259,7 +6514,7 @@
 		)
 		(uuid "e85fc764-7c6b-586c-836e-ec8d8b71d116")
 	)
-	(label "SW_CTRL_12"
+	(label "SW_CTRL_32"
 		(at 297.18 213.36 0)
 		(effects
 			(font
@@ -6279,7 +6534,7 @@
 		)
 		(uuid "ed2260f8-1c77-5605-8489-abd5d955b712")
 	)
-	(label "SW_CTRL_11"
+	(label "SW_CTRL_31"
 		(at 238.76 213.36 0)
 		(effects
 			(font
@@ -6299,7 +6554,7 @@
 		)
 		(uuid "f1318f67-9100-5af6-ac37-e61ed2c6f826")
 	)
-	(label "N34"
+	(label "N14"
 		(at 414.02 93.98 180)
 		(effects
 			(font
@@ -6365,7 +6620,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "000b6c3a-a1d9-50ed-b78a-48f7959fd2b0")
-		(property "Reference" "J12"
+		(property "Reference" "J42"
 			(at 86.36 304.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6427,14 +6682,14 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J12")
+					(reference "J42")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 104.14 309.88 0)
 		(unit 1)
 		(body_style 1)
@@ -6445,7 +6700,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0209726d-cb43-5620-8c4b-79e581194ab3")
-		(property "Reference" "D12"
+		(property "Reference" "D42"
 			(at 107.95 308.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6456,7 +6711,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 107.95 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6467,7 +6722,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 104.14 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -6478,7 +6733,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 104.14 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -6489,7 +6744,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 104.14 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -6509,14 +6764,14 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D12")
+					(reference "D42")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 152.4 177.8 0)
 		(unit 1)
 		(body_style 1)
@@ -6527,7 +6782,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "034c74b9-c4fb-54f8-b326-d3ffabce862c")
-		(property "Reference" "D33"
+		(property "Reference" "D23"
 			(at 156.21 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6538,7 +6793,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 156.21 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6549,7 +6804,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 152.4 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -6560,7 +6815,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 152.4 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -6571,7 +6826,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 152.4 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -6591,7 +6846,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D33")
+					(reference "D23")
 					(unit 1)
 				)
 			)
@@ -6672,7 +6927,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 104.14 177.8 0)
 		(unit 1)
 		(body_style 1)
@@ -6683,7 +6938,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0670b69f-5346-5820-a3b7-e59832c116d9")
-		(property "Reference" "D32"
+		(property "Reference" "D22"
 			(at 107.95 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6694,7 +6949,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 107.95 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6705,7 +6960,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 104.14 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -6716,7 +6971,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 104.14 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -6727,7 +6982,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 104.14 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -6747,7 +7002,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D32")
+					(reference "D22")
 					(unit 1)
 				)
 			)
@@ -7028,7 +7283,7 @@
 				)
 			)
 		)
-		(property "Description" "SMD 1206 100nF 50V X7R Ceramic Capacitor (IC7222)"
+		(property "Description" "SMD 1206 ceramic capacitor, use instance value"
 			(at 523.24 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -7055,7 +7310,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 200.66 111.76 0)
 		(unit 1)
 		(body_style 1)
@@ -7066,7 +7321,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "116e9aed-1a16-5795-953a-866d769fb99d")
-		(property "Reference" "D44"
+		(property "Reference" "D14"
 			(at 204.47 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7077,7 +7332,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 204.47 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7088,7 +7343,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 200.66 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7099,7 +7354,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 200.66 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7110,7 +7365,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 200.66 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7130,7 +7385,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D44")
+					(reference "D14")
 					(unit 1)
 				)
 			)
@@ -7148,7 +7403,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1225bc68-90f2-5135-835d-c918268be587")
-		(property "Reference" "J21"
+		(property "Reference" "J31"
 			(at 38.1 238.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7210,7 +7465,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J21")
+					(reference "J31")
 					(unit 1)
 				)
 			)
@@ -7316,7 +7571,7 @@
 				)
 			)
 		)
-		(property "Value" "SCL:IO11"
+		(property "Value" "SCL:IO9"
 			(at 485.14 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7372,7 +7627,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 152.4 243.84 0)
 		(unit 1)
 		(body_style 1)
@@ -7383,7 +7638,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "21b57bf8-df5e-5e67-bc51-4bf6feb218f8")
-		(property "Reference" "D23"
+		(property "Reference" "D33"
 			(at 156.21 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7394,7 +7649,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 156.21 245.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7405,7 +7660,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 152.4 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -7416,7 +7671,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 152.4 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -7427,7 +7682,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 152.4 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -7447,7 +7702,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D23")
+					(reference "D33")
 					(unit 1)
 				)
 			)
@@ -7534,7 +7789,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 200.66 309.88 0)
 		(unit 1)
 		(body_style 1)
@@ -7545,7 +7800,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "23642a08-8139-550c-8515-a71b78cb7453")
-		(property "Reference" "D14"
+		(property "Reference" "D44"
 			(at 204.47 308.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7556,7 +7811,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 204.47 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7567,7 +7822,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 200.66 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -7578,7 +7833,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 200.66 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -7589,7 +7844,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 200.66 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -7609,7 +7864,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D14")
+					(reference "D44")
 					(unit 1)
 				)
 			)
@@ -7844,7 +8099,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "350232ea-8083-52f4-9dc8-b6d510148d11")
-		(property "Reference" "J11"
+		(property "Reference" "J41"
 			(at 38.1 304.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7906,7 +8161,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J11")
+					(reference "J41")
 					(unit 1)
 				)
 			)
@@ -7924,7 +8179,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3661520d-0a26-5833-92eb-5aab28a60463")
-		(property "Reference" "J42"
+		(property "Reference" "J12"
 			(at 86.36 106.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7986,7 +8241,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J42")
+					(reference "J12")
 					(unit 1)
 				)
 			)
@@ -8165,7 +8420,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "43814189-281b-5658-b384-51a372899bea")
-		(property "Reference" "J32"
+		(property "Reference" "J22"
 			(at 86.36 172.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8227,7 +8482,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J32")
+					(reference "J22")
 					(unit 1)
 				)
 			)
@@ -8366,7 +8621,7 @@
 				)
 			)
 		)
-		(property "Description" "PV Array Main Positive Bus before 15A Fuse (34.20V max, 10.80A)"
+		(property "Description" "PV Array Main Positive Bus before 15A Fuse (PV+ before F1)"
 			(at 121.92 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8468,7 +8723,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 55.88 111.76 0)
 		(unit 1)
 		(body_style 1)
@@ -8479,7 +8734,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4cd7da14-9084-5720-b828-7552987c5da1")
-		(property "Reference" "D41"
+		(property "Reference" "D11"
 			(at 59.69 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8490,7 +8745,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 59.69 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8501,7 +8756,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 55.88 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -8512,7 +8767,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 55.88 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -8523,7 +8778,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 55.88 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -8543,14 +8798,14 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D41")
+					(reference "D11")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 152.4 111.76 0)
 		(unit 1)
 		(body_style 1)
@@ -8561,7 +8816,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "507dfd42-5c91-5a1a-8a4a-3b45ea0b4743")
-		(property "Reference" "D43"
+		(property "Reference" "D13"
 			(at 156.21 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8572,7 +8827,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 156.21 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8583,7 +8838,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 152.4 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -8594,7 +8849,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 152.4 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -8605,7 +8860,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 152.4 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -8625,7 +8880,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D43")
+					(reference "D13")
 					(unit 1)
 				)
 			)
@@ -8877,7 +9132,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5be1bab0-e5f7-50b2-888a-3cd6a6f1fc71")
-		(property "Reference" "J44"
+		(property "Reference" "J14"
 			(at 182.88 106.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8939,7 +9194,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J44")
+					(reference "J14")
 					(unit 1)
 				)
 			)
@@ -8999,7 +9254,7 @@
 				)
 			)
 		)
-		(property "Description" "6-pin 2.54mm Signal Header to External Module INA228 R015 (Method 2)"
+		(property "Description" "6-pin 2.54mm Signal Header to External Module INA228 R005 (Method 2)"
 			(at 556.26 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -9116,7 +9371,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 55.88 177.8 0)
 		(unit 1)
 		(body_style 1)
@@ -9127,7 +9382,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6bdbbdda-8e02-565c-9faa-6b82e0f8cc31")
-		(property "Reference" "D31"
+		(property "Reference" "D21"
 			(at 59.69 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9138,7 +9393,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 59.69 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9149,7 +9404,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 55.88 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -9160,7 +9415,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 55.88 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -9171,7 +9426,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 55.88 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -9191,14 +9446,14 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D31")
+					(reference "D21")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 152.4 309.88 0)
 		(unit 1)
 		(body_style 1)
@@ -9209,7 +9464,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "758f6b02-121e-5845-91c6-2369c94c6a75")
-		(property "Reference" "D13"
+		(property "Reference" "D43"
 			(at 156.21 308.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9220,7 +9475,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 156.21 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9231,7 +9486,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 152.4 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -9242,7 +9497,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 152.4 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -9253,7 +9508,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 152.4 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -9273,7 +9528,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D13")
+					(reference "D43")
 					(unit 1)
 				)
 			)
@@ -9291,7 +9546,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "76fbbf14-9e60-51c5-b323-e71a7bd2c1f3")
-		(property "Reference" "J13"
+		(property "Reference" "J43"
 			(at 134.62 304.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9353,7 +9608,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J13")
+					(reference "J43")
 					(unit 1)
 				)
 			)
@@ -9599,7 +9854,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "895d1f0f-a95c-5a47-8153-fe377d5bc2f7")
-		(property "Reference" "J14"
+		(property "Reference" "J44"
 			(at 182.88 304.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9661,7 +9916,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J14")
+					(reference "J44")
 					(unit 1)
 				)
 			)
@@ -9679,7 +9934,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8b3826cd-827d-5421-9b52-6802d52a91f3")
-		(property "Reference" "J22"
+		(property "Reference" "J32"
 			(at 86.36 238.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9741,7 +9996,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J22")
+					(reference "J32")
 					(unit 1)
 				)
 			)
@@ -9759,7 +10014,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8f45e9d6-cbc8-568d-b9fc-f8f794760507")
-		(property "Reference" "J43"
+		(property "Reference" "J13"
 			(at 134.62 106.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9821,7 +10076,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J43")
+					(reference "J13")
 					(unit 1)
 				)
 			)
@@ -9839,7 +10094,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "93d97c25-5139-50ae-b4a1-121f6edefa72")
-		(property "Reference" "J41"
+		(property "Reference" "J11"
 			(at 38.1 106.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9901,14 +10156,14 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J41")
+					(reference "J11")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 55.88 243.84 0)
 		(unit 1)
 		(body_style 1)
@@ -9919,7 +10174,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "96cab2ff-a0ad-5a19-a436-d5fa302677da")
-		(property "Reference" "D21"
+		(property "Reference" "D31"
 			(at 59.69 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9930,7 +10185,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 59.69 245.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9941,7 +10196,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 55.88 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -9952,7 +10207,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 55.88 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -9963,7 +10218,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 55.88 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -9983,7 +10238,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D21")
+					(reference "D31")
 					(unit 1)
 				)
 			)
@@ -10072,7 +10327,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 200.66 243.84 0)
 		(unit 1)
 		(body_style 1)
@@ -10083,7 +10338,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "995df5fc-f282-536f-b64d-df77ab1b2118")
-		(property "Reference" "D24"
+		(property "Reference" "D34"
 			(at 204.47 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10094,7 +10349,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 204.47 245.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10105,7 +10360,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 200.66 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -10116,7 +10371,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 200.66 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -10127,7 +10382,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 200.66 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -10147,7 +10402,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D24")
+					(reference "D34")
 					(unit 1)
 				)
 			)
@@ -10232,7 +10487,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 200.66 177.8 0)
 		(unit 1)
 		(body_style 1)
@@ -10243,7 +10498,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b10bd56c-6b7c-524c-94e6-bdf05360e658")
-		(property "Reference" "D34"
+		(property "Reference" "D24"
 			(at 204.47 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10254,7 +10509,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 204.47 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10265,7 +10520,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 200.66 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -10276,7 +10531,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 200.66 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -10287,7 +10542,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 200.66 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -10307,7 +10562,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D34")
+					(reference "D24")
 					(unit 1)
 				)
 			)
@@ -10368,7 +10623,7 @@
 				)
 			)
 		)
-		(property "Description" "PV Array Main Positive Bus before 15A Fuse (34.20V max, 10.80A)"
+		(property "Description" "PV Array Main Positive Bus before 15A Fuse (PV+ before F1)"
 			(at 436.88 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10546,7 +10801,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 104.14 243.84 0)
 		(unit 1)
 		(body_style 1)
@@ -10557,7 +10812,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c7b9e17f-f46d-53a6-ba20-5293f22e3436")
-		(property "Reference" "D22"
+		(property "Reference" "D32"
 			(at 107.95 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10568,7 +10823,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 107.95 245.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10579,7 +10834,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 104.14 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -10590,7 +10845,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 104.14 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -10601,7 +10856,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 104.14 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -10621,14 +10876,14 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D22")
+					(reference "D32")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 55.88 309.88 0)
 		(unit 1)
 		(body_style 1)
@@ -10639,7 +10894,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d27441e6-df7f-5208-9547-403600aee7f7")
-		(property "Reference" "D11"
+		(property "Reference" "D41"
 			(at 59.69 308.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10650,7 +10905,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 59.69 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10661,7 +10916,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 55.88 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -10672,7 +10927,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 55.88 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -10683,7 +10938,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 55.88 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -10703,7 +10958,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D11")
+					(reference "D41")
 					(unit 1)
 				)
 			)
@@ -10955,7 +11210,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "df367508-d6a5-5d0c-908d-62eaef01a698")
-		(property "Reference" "J34"
+		(property "Reference" "J24"
 			(at 182.88 172.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11017,7 +11272,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J34")
+					(reference "J24")
 					(unit 1)
 				)
 			)
@@ -11113,7 +11368,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e7075d60-86ab-545d-a188-2926ed424635")
-		(property "Reference" "J23"
+		(property "Reference" "J33"
 			(at 134.62 238.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11175,7 +11430,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J23")
+					(reference "J33")
 					(unit 1)
 				)
 			)
@@ -11348,7 +11603,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f273c4cb-6729-5706-922c-2424aeff219d")
-		(property "Reference" "J31"
+		(property "Reference" "J21"
 			(at 38.1 172.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11410,7 +11665,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J31")
+					(reference "J21")
 					(unit 1)
 				)
 			)
@@ -11506,7 +11761,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f3954781-d64c-5d3e-83c6-89c00af135dd")
-		(property "Reference" "J33"
+		(property "Reference" "J23"
 			(at 134.62 172.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11568,7 +11823,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J33")
+					(reference "J23")
 					(unit 1)
 				)
 			)
@@ -11586,7 +11841,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f6f4f795-753b-54f5-9da2-8abe443615ff")
-		(property "Reference" "J24"
+		(property "Reference" "J34"
 			(at 182.88 238.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11648,7 +11903,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "J24")
+					(reference "J34")
 					(unit 1)
 				)
 			)
@@ -11676,7 +11931,7 @@
 				)
 			)
 		)
-		(property "Value" "SDA:IO10"
+		(property "Value" "SDA:IO8"
 			(at 452.12 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11732,7 +11987,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PV_Reconfig_4x4:1N5822")
+		(lib_id "PV_Reconfig_4x4:STPS10L60D")
 		(at 104.14 111.76 0)
 		(unit 1)
 		(body_style 1)
@@ -11743,7 +11998,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ff08e23d-8952-5a38-a68c-70d9e1948be8")
-		(property "Reference" "D42"
+		(property "Reference" "D12"
 			(at 107.95 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11754,7 +12009,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "STPS10L60D"
 			(at 107.95 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11765,7 +12020,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PV_Reconfig_4x4:D_DO-201AD_P5.08mm_Vertical_KathodeUp"
+		(property "Footprint" "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 			(at 104.14 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -11776,7 +12031,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/88526/1n5820.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
 			(at 104.14 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -11787,7 +12042,7 @@
 				)
 			)
 		)
-		(property "Description" "40V 3A Schottky Barrier Bypass Diode, DO-201AD Vertical P=5.08mm"
+		(property "Description" "TO-220AC Schottky bypass, 1=K/tab, 2=A"
 			(at 104.14 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -11807,7 +12062,7 @@
 		(instances
 			(project "PV_Reconfig_4x4"
 				(path "/3258a342-19b6-504b-a3c4-42a030976f02"
-					(reference "D42")
+					(reference "D12")
 					(unit 1)
 				)
 			)
@@ -11906,7 +12161,7 @@
 			(color 255 255 230 1)
 		)
 		(uuid "418a76c2-6cbc-54e0-bf67-d189fd8375de")
-		(property "Sheetname" "SW_S12"
+		(property "Sheetname" "SW_S32"
 			(at 309.88 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12059,7 +12314,7 @@
 			(color 255 255 230 1)
 		)
 		(uuid "53cc890c-bfbb-55ed-a3e4-9a17be3bb0be")
-		(property "Sheetname" "SW_S33"
+		(property "Sheetname" "SW_S13"
 			(at 368.3 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12136,7 +12391,7 @@
 			(color 255 255 230 1)
 		)
 		(uuid "9a0fadfc-eac3-54ed-ab2d-922a32c1c84e")
-		(property "Sheetname" "SW_S31"
+		(property "Sheetname" "SW_S11"
 			(at 251.46 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12213,7 +12468,7 @@
 			(color 255 255 230 1)
 		)
 		(uuid "9ef8d009-df94-57bf-bdc0-2650e23a0ecd")
-		(property "Sheetname" "SW_S13"
+		(property "Sheetname" "SW_S33"
 			(at 368.3 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12367,7 +12622,7 @@
 			(color 255 255 230 1)
 		)
 		(uuid "f20d82b4-4651-5119-8ff9-fa5ff4142f97")
-		(property "Sheetname" "SW_S32"
+		(property "Sheetname" "SW_S12"
 			(at 309.88 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12444,7 +12699,7 @@
 			(color 255 255 230 1)
 		)
 		(uuid "f508946f-66c0-583f-a50d-7448b75bf6b1")
-		(property "Sheetname" "SW_S11"
+		(property "Sheetname" "SW_S31"
 			(at 251.46 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)

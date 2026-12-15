@@ -1,0 +1,36 @@
+** Drc report for PV_Reconfig_4x4.kicad_pcb **
+** Created on 2026-12-15T22:53:23 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 6 DRC violations **
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.6000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(112.5400 mm, 57.3000 mm): Track [PV_NEG] on F.Cu, length 1.4500 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(119.0000 mm, 61.5000 mm): Track [PV_PROT_POS] on F.Cu, length 3.7000 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(106.0000 mm, 50.5000 mm): Track [PV_PROT_POS] on F.Cu, length 7.0711 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(113.0000 mm, 55.5000 mm): Track [PV_PROT_POS] on F.Cu, length 8.4853 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(111.0000 mm, 55.5000 mm): Track [PV_PROT_POS] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(122.7000 mm, 61.5000 mm): Track [PV_PROT_POS] on F.Cu, length 2.5000 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

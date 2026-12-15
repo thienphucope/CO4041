@@ -657,11 +657,11 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "PWR_BRANCH_3A",
+        "name": "PWR_BRANCH",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 1.8,
+        "track_width": 3.0,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.5,
@@ -676,11 +676,11 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "PWR_MAIN_11A",
+        "name": "PWR_MAIN",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 5.0,
+        "track_width": 10.0,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.5,
@@ -695,11 +695,11 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "PWR_MID_6A",
+        "name": "PWR_MID",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 2.5,
+        "track_width": 3.0,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.5,
@@ -732,131 +732,135 @@
     "netclass_assignments": {},
     "netclass_patterns": [
       {
-        "netclass": "PWR_MAIN_11A",
+        "netclass": "GATE_FLOAT",
+        "pattern": "*/GATE_*"
+      },
+      {
+        "netclass": "PWR_MAIN",
         "pattern": "PV_POS_RAW"
       },
       {
-        "netclass": "PWR_MAIN_11A",
+        "netclass": "PWR_MAIN",
         "pattern": "/PV_POS_RAW"
       },
       {
-        "netclass": "PWR_MAIN_11A",
+        "netclass": "PWR_MAIN",
         "pattern": "PV_PROT_POS"
       },
       {
-        "netclass": "PWR_MAIN_11A",
+        "netclass": "PWR_MAIN",
         "pattern": "/PV_PROT_POS"
       },
       {
-        "netclass": "PWR_MAIN_11A",
+        "netclass": "PWR_MAIN",
         "pattern": "PV_OUT_POS"
       },
       {
-        "netclass": "PWR_MAIN_11A",
+        "netclass": "PWR_MAIN",
         "pattern": "/PV_OUT_POS"
       },
       {
-        "netclass": "PWR_MAIN_11A",
+        "netclass": "PWR_MAIN",
         "pattern": "PV_NEG"
       },
       {
-        "netclass": "PWR_MAIN_11A",
+        "netclass": "PWR_MAIN",
         "pattern": "/PV_NEG"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "/N12"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "/N13"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "/N22"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "/N23"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "/N32"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "/N33"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "N12"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "N13"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "N22"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "N23"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "N32"
       },
       {
-        "netclass": "PWR_MID_6A",
+        "netclass": "PWR_MID",
         "pattern": "N33"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "/N11"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "/N14"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "/N21"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "/N24"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "/N31"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "/N34"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "N11"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "N14"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "N21"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "N24"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "N31"
       },
       {
-        "netclass": "PWR_BRANCH_3A",
+        "netclass": "PWR_BRANCH",
         "pattern": "N34"
       },
       {
@@ -1113,8 +1117,8 @@
     ]
   ],
   "text_variables": {
-    "INA228_MODE": "Method 2 External (J51 KF7.62-2 + J3 1x6), ADCRANGE=0, SHUNT_CAL=4096",
-    "PCB_SPEC": "Tier 1 (~125x95 mm), 2-Layer 2oz Copper (70 um), KiCad 10",
+    "INA228_MODE": "R005 External (J51 KF7.62-2 + J3 1x6), ADCRANGE=0, SHUNT_CAL=4096",
+    "PCB_SPEC": "P10 (150x150 mm), 2-Layer 2oz Copper (70 um), KiCad 10",
     "PROJECT_TITLE": "Dynamic 4x4 PV Array Reconfiguration (SP, BL, HC, TCT)"
   },
   "tuning_profiles": {

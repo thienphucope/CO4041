@@ -4,6 +4,16 @@
 
 ---
 
+## KiCad P10 ngày 15/12/2026
+
+[P10 trên nhánh PhucPhan](p10/README.md) dùng sơ đồ điện R9 trong project `kicad/`. [Hai cách xếp trên 125 × 95 mm](p10/trial-125.csv) vướng bốn lỗ gá và các hàng khóa. Đã mở bo lên 150 × 150 mm theo chỉ đạo, đi dây, đổ đồng và kiểm lại 512 mã. [DRC](p10/check.rpt) còn sáu cảnh báo tại NT1 và J3.6, không có lỗi, kết nối hở hay sai khác sơ đồ. Dùng [bản in mới](../../output/pdf/layout-P10.pdf) và [tọa độ mới](p10/assembly-map.csv) để kiểm mẫu.
+
+## KiCad R9 ngày 15/12/2026
+
+[So sánh](4x4-so-sanh-phucphan.md) · [Sơ đồ, BOM, ERC và kiểm 512 mã](r9/README.md). Tạo bản riêng từ PhucPhan `2ac185e`. Giữ Suoer sạc ắc quy và nguồn USB độc lập. Đổi sang STPS10L60D TO-220AC, INA228 R005, thêm Rg và Cgs. Đồng bộ hàng, bit và GPIO theo MATLAB và Compact. ALERT tạm ở GPIO15.
+
+Đã đi dây và đổ đồng [R9 264 × 180 mm](../../output/pdf/layout-R9.pdf). [DRC](r9/check.rpt) có 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ, còn hai cảnh báo ở NT1 và J3.6. [Kiểm hình học](r9/audit.txt) đạt 16 cặp dấu cực, chín cầu source và 126 via. Cần kiểm mass, kích trực tiếp, R005, nhiệt và bảo vệ trên mẫu. Chưa duyệt gia công hoặc ghép dàn.
+
 ## KiCad R8 ngày 14/12/2026
 
 [Project R8 thu gọn](r8/README.md) nằm riêng trong `PV_Reconfig_4x4_compact`. Bố trí thử 180 × 120 mm vướng hàng khóa và diode. Bản 200 × 150 mm đã đi dây, đổ đồng và kiểm, giảm 57,8% diện tích so với R7. Giữ nguyên linh kiện và quy tắc R7. Còn kiểm mẫu và P1-A–G trước khi duyệt sản xuất.
