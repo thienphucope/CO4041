@@ -7,7 +7,7 @@
 | Hạng mục | Giá trị |
 |---|---|
 | Lệnh | `matlab -batch "cd('D:/Documents/261/4041/pvreconfig-sim'); parpool('Threads', 6); run('grid/run_exhaustive_4x4_full.m')" -logfile results/exhaustive_4x4_full_do_log.txt`, khởi chạy tách session bằng `Start-Process`, đặt BelowNormal cho tiến trình `MATLAB` |
-| Bắt đầu | 17/12/2026 khoảng 01:40 |
+| Bắt đầu | 17/12/2026 khoảng 01:25 |
 | Thông số | Bộ số đo `'do'`, mặc định của `pv_module_params`; diode STPS10L60D; tấm che 300 W/m²; `kmax` 16; đợt 1000 kiểu che |
 | Pool | **6 worker dạng luồng** (`parpool('Threads', 6)` tạo trước, script dùng lại pool có sẵn). Dùng chung bộ nhớ: cả MATLAB khoảng 1,6 GB, so với khoảng 5,4 GB khi chạy 5 worker dạng tiến trình. Chạy đủ 6 lõi. |
 | Thứ tự | NOCT trước, rồi 25 °C; mỗi chế độ 17 đợt, khoảng 13 giờ theo lần chạy bộ nhãn 18/11 |
