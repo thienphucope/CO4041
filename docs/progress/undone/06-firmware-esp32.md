@@ -2,6 +2,8 @@
 
 **Ưu tiên:** trung bình (sau khi có PCB) · **Phụ trách:** firmware (Hoàng Ngô Thiên Phúc) · Kế hoạch: tuần 6–8
 
+> **17/12/2026 · Chuyển sang kỳ sau:** GĐ1 không có bo thật, kỳ sau mới đặt làm bo. Báo cáo ch.06 đã có giả mã thuật toán 4 × 4 và bảng tham số khởi đầu (`fig:gia-ma`, `tab:tham-so-fw`): tập ứng viên 86 mã, t_on 10 ms, một lần quét khoảng 2,2 s, ngưỡng đổi 5 %, T_q chưa chọn. Ngưỡng bảo vệ khởi đầu theo dòng bus 13,75 A và áp 38,85 V; P10 không có cảm biến nhiệt. Viết firmware và chỉnh tham số khi có bo.
+
 ## Cập nhật cho bản sau P6 ngày 14/12/2026
 
 ESP32 dùng [USB 5 V độc lập](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo). Kiểm khởi động lại sau khi nguồn ngoài ngắt và xác nhận module INA228 đã có dữ liệu mới trước khi quét. Cập nhật địa chỉ I²C và hiệu chuẩn theo module và shunt thực.

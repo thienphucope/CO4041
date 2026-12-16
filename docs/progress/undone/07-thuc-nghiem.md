@@ -2,6 +2,8 @@
 
 **Ưu tiên:** trung bình (sau PCB + firmware) · **Phụ trách:** cả nhóm · Kế hoạch: tuần 9–11
 
+> **17/12/2026 · Chuyển sang kỳ sau:** GĐ1 không có bo thật, kỳ sau mới đặt làm bo. Báo cáo ch.07 đã bỏ hai chỗ `\dien` về số lần lặp, thời lượng ca, tải thay thế và bảng công suất đo; mốc so sánh khi có số đo dàn là bảng Simulink `tab:sl-4x4-ca`.
+
 ## Việc cần làm
 
 Theo [bản sau P6](../../pcb/4x4-phase-6.md#phương-án-sau-p6), ghi phiên bản PCB, phương án kích ST, diode, module, shunt, nguồn độc lập và cấu hình đo trên phiếu thử. Các ca và mã từ P6 dưới đây là mốc đối chứng. Bổ sung ca cực trị và mã tốt nhất sau khi quét lại. Chỉ so với dữ liệu mô phỏng có cùng điều kiện và linh kiện.

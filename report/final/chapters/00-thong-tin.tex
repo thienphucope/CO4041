@@ -3,19 +3,22 @@
 
 \noindent\begin{tabular}{@{}p{4.5cm}p{10.5cm}@{}}
 \textbf{Mã đề tài:} & HK261-DAGD1-133 \\[2pt]
-\textbf{Học phần:} & CO4041 -- Đồ án chuyên ngành / Đồ án môn học Kỹ thuật Máy tính, HK261 \\[2pt]
+\textbf{Học phần:} & CO4041 -- Đồ án môn học Kỹ thuật Máy tính, HK261 \\[2pt]
 \textbf{GVHD:} & ThS. Phạm Công Thái, TS. Lê Trọng Nhân \\[2pt]
-\textbf{Sinh viên thực hiện:} & Lê Thanh Phú (2212581), Phan Trần Nguyên Phúc (2212643), Hoàng Ngô Thiên Phúc (2212612) \\[2pt]
-\textbf{Ngày cập nhật:} & \dien{dd/mm/2026} \\
+\textbf{Sinh viên thực hiện:} & Lê Thanh Phú, MSSV 2212581; Phan Trần Nguyên Phúc, MSSV 2212643; Hoàng Ngô Thiên Phúc, MSSV 2212612 \\[2pt]
+\textbf{Ngày cập nhật:} & 17/12/2026 \\
 \end{tabular}
 
 \section*{Tóm tắt}
 \addcontentsline{toc}{section}{Tóm tắt}
 
-% Gợi ý 3 đoạn: (1) bài toán và phạm vi; (2) việc đã làm và kết quả chính (có số);
-% (3) kết luận và hạn chế. Viết sau cùng, khi các chương đã xong.
-\dien{đoạn 1: bài toán, phạm vi giai đoạn 1}
+% Viết sau cùng, khi các chương đã xong. Mọi số ở đây phải khớp với chương 03, 04, 05.
+Khi một phần dàn pin mặt trời bị che, các tấm nhận bức xạ khác nhau và dàn mất công suất do không tương hợp. Hệ nhỏ dùng bộ sạc PWM ghim điện áp dàn gần điện áp ắc quy, khoảng 12,5--14,3~V, nên công suất thu được là công suất tại điện áp pin chứ không phải công suất cực đại. Báo cáo hỏi: với bộ sạc PWM, chọn cách nối các tấm theo bóng che có tăng công suất so với giữ cấu hình TCT cố định hay không.
 
-\dien{đoạn 2: mô phỏng MATLAB, đặc tính tấm đo được, PCB, kết quả chính kèm số}
+Nhóm bắt đầu với dàn \(3\times3\) và bốn công tắc. Mô phỏng cho thấy khi tấm nóng, giữ TCT cố định đã gần như tốt nhất. Theo góp ý của giảng viên, nhóm thử dàn \(4\times4\), rồi đo đường I--V của một tấm TEKI 6~V/15~W lúc nóng với mặt sau 50--58~\(^\circ\)C: công suất cực đại khoảng 7,5~W so với 15~W ghi trên nhãn, hệ số điền đầy khoảng 0,46, \(V_{mp}\) khoảng 5,2~V. Phân tích điểm làm việc giải thích kết quả: ở 13~V, dàn \(3\times3\) đã giữ mỗi tấm gần \(V_{mp}\), còn dàn \(4\times4\) ép tấm xuống dưới \(V_{mp}\) nên đổi cấu hình có chỗ để lợi. Nhóm vì vậy chốt dàn \(4\times4\) với 9 khóa ngang và 512 trạng thái.
 
-\dien{đoạn 3: kết luận và hạn chế}
+Với đường đo, chọn mã tốt nhất trong 512 mã ở 13~V hơn TCT trung bình khoảng 3,5\,\% trên 9 ca che chuẩn ở mức che 300~W/m\(^2\). Hai cách tính độc lập, nội suy đường đo và model Simulink có đúng 9 khóa như PCB, cho 3,53\,\% và 3,52\,\%. Ca che chéo lợi 13--17\,\%. Mức lợi tăng lên 7--8\,\% khi bóng đặc và giảm còn 1,6--2,2\,\% khi bóng nhạt, gần như không đổi khi điện trở khóa tăng tới 40~m\(\Omega\), và gần như bằng không khi dùng MPPT. Dàn \(3\times3\) gần như không lợi khi tấm nóng, chỉ 0,3--0,8\,\% theo ước nhanh. Các số này chưa trừ năng lượng mất khi quét.
+
+Thiết kế PCB đã đến bản P10 \(150\times150\)~mm, hai lớp đồng 70~\(\mu\)m, qua ERC không lỗi, DRC không lỗi với 6 cảnh báo bề rộng, và kiểm 512/512 mã GPIO. Mỗi khóa gồm hai STP55NF06L chung source kích bằng driver quang điện VOM1271T; diode bypass là STPS10L60D vì dòng gom qua một diode có thể tới 5,4~A; công suất đo bằng module INA228 với shunt 5~m\(\Omega\).
+
+Kết luận hiện có là kết luận của mô phỏng, dựa vào một tấm đo ở một nhiệt độ; mô hình tấm bị che chưa khớp số đo nắng yếu. Nhóm chưa có firmware, chưa gia công và thử bo, chưa đo công suất trên dàn, nên chưa có mức tăng công suất đo thực. Các việc này thuộc giai đoạn tiếp theo, nêu ở \Cref{sec:ket-luan}.

@@ -33,11 +33,22 @@
 % Tham chiếu chéo: dùng \Cref{}
 \usepackage[nameinlink]{cleveref}
 \crefname{table}{bảng}{các bảng}
-\Crefname{table}{Bảng}{Các bảng}
+\Crefname{table}{Bảng}{Bảng}
 \crefname{section}{mục}{các mục}
-\Crefname{section}{Mục}{Các mục}
+\Crefname{section}{Mục}{Mục}
 \crefname{figure}{hình}{các hình}
-\Crefname{figure}{Hình}{Các hình}
+\Crefname{figure}{Hình}{Hình}
+% Liên từ tiếng Việt khi tham chiếu nhiều nhãn: "Bảng 4.9 và 4.10"
+\newcommand{\crefpairconjunction}{ và }
+\newcommand{\crefmiddleconjunction}{, }
+\newcommand{\creflastconjunction}{ và }
+\newcommand{\crefpairgroupconjunction}{ và }
+\newcommand{\crefmiddlegroupconjunction}{, }
+\newcommand{\creflastgroupconjunction}{ và }
+\newcommand{\crefrangeconjunction}{ đến }
+
+% Cho phép ngắt dòng rộng hơn, tránh tràn lề ở tên file dài
+\setlength{\emergencystretch}{3em}
 
 % Chỗ còn phải viết: chữ đỏ trong ngoặc vuông
 \newcommand{\dien}[1]{{\color{red}[Điền: #1]}}
@@ -45,7 +56,7 @@
 % ------------------------------------------------------------
 % Cấu hình trang bìa
 % ------------------------------------------------------------
-\coursename{Đồ án chuyên ngành / Đồ án môn học Kỹ thuật Máy tính}
+\coursename{Đồ án môn học Kỹ thuật Máy tính}
 \coursecode{CO4041 - HK261}
 \reporttype{BÁO CÁO CUỐI KỲ}
 \topiccode{HK261-DAGD1-133}

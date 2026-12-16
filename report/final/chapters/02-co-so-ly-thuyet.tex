@@ -2,21 +2,133 @@
 \label{sec:ly-thuyet}
 
 % Nguồn: report/proposal/chapters/04-co-so-ly-thuyet.tex và 07-pv-array-config.tex,
-% docs/info/guides/core-pv-model.md, core-partial-shading.md, core-pv-reconfig.md, glossary.md.
+% docs/info/guides/core-pv-model.md, core-partial-shading.md, core-pv-reconfig.md, glossary.md;
+% pvreconfig-sim/common/pv_module_params.m (cách trích tham số), docs/pcb/4x4-plan.md (quy ước mã).
 
-\subsection{Mô hình một diode của tấm PV}
+\subsection{Mô hình tấm PV}
 
-\dien{phương trình và sơ đồ tương đương (Iph, I0, n, Rs, Rsh); đặc tính I--V, P--V; Voc, Isc, Vmp, Imp, Pmax, hệ số điền đầy FF; ảnh hưởng của nắng (dòng) và nhiệt độ (áp); cách trích 4 tham số từ 4 điểm Voc, Isc, Vmp, Imp}
+Theo \cite{yaqoob,pvpmc}, một tấm PV gồm \(N_s\) cell nối tiếp được mô tả bằng nguồn dòng quang sinh \(I_{\mathrm{ph}}\), một diode, điện trở nối tiếp \(R_s\) và điện trở song song \(R_{\mathrm{sh}}\), như \Cref{fig:mach-1diode}. Dòng ra \(I\) tại điện áp \(V\) thỏa
+\begin{equation}
+I=I_{\mathrm{ph}}
+-I_0\left[\exp\!\left(\frac{V+IR_s}{a}\right)-1\right]
+-\frac{V+IR_s}{R_{\mathrm{sh}}},
+\qquad
+a=nN_sV_T,\quad V_T=\frac{kT_K}{q},
+\label{eq:1diode}
+\end{equation}
+trong đó \(I_0\) là dòng bão hòa diode, \(n\) là hệ số lý tưởng, \(k\) là hằng số Boltzmann, \(q\) là điện tích nguyên tố và \(T_K\) là nhiệt độ tuyệt đối của cell. Các điện trở \(R_s\), \(R_{\mathrm{sh}}\) ở đây là giá trị của cả tấm, nên không nhân thêm \(N_s\); hệ số \(a\) đã chứa \(N_s\) một lần \cite{pvpmc}.
 
-\subsection{Che bóng một phần và tổn hao do không tương hợp}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,thick,font=\footnotesize]
+  % thanh dẫn
+  \draw (0.3,2.4) -- (5.5,2.4);
+  \draw (6.5,2.4) -- (8,2.4);
+  \draw (0.3,0) -- (8,0);
+  % nguồn dòng Iph
+  \draw (1.2,0) -- (1.2,0.8);
+  \draw (1.2,2.4) -- (1.2,1.8);
+  \draw (1.2,1.3) circle (0.5);
+  \draw[->] (1.2,1.0) -- (1.2,1.6);
+  \node[left] at (0.65,1.3) {\(I_{\mathrm{ph}}\)};
+  % diode (dòng chảy xuống)
+  \draw (3.0,0) -- (3.0,0.9);
+  \draw (3.0,2.4) -- (3.0,1.9);
+  \draw (2.75,1.9) -- (3.25,1.9) -- (3.0,1.4) -- cycle;
+  \draw (2.75,1.4) -- (3.25,1.4);
+  \draw (3.0,1.4) -- (3.0,0.9);
+  \node[right] at (3.3,1.45) {\(I_0,\,n\)};
+  % Rsh
+  \draw (4.6,0) -- (4.6,0.7);
+  \draw (4.6,2.4) -- (4.6,1.9);
+  \draw (4.45,0.7) rectangle (4.75,1.9);
+  \node[right] at (4.8,1.3) {\(R_{\mathrm{sh}}\)};
+  % Rs nối tiếp
+  \draw (5.5,2.28) rectangle (6.5,2.52);
+  \node[above] at (6.0,2.55) {\(R_s\)};
+  % cực ra
+  \fill (8,2.4) circle (0.06);
+  \fill (8,0) circle (0.06);
+  \draw[->] (7.0,2.65) -- (7.6,2.65) node[midway,above] {\(I\)};
+  \draw[<->] (8.35,0.1) -- (8.35,2.3);
+  \node[right] at (8.4,1.2) {\(V\)};
+\end{tikzpicture}
+\caption{Sơ đồ tương đương một diode của tấm PV, ứng với phương trình~\eqref{eq:1diode}.}
+\label{fig:mach-1diode}
+\end{figure}
 
-\dien{tấm bị che trong chuỗi nối tiếp, vai trò diode bypass (tấm thật không có sẵn, nhóm lắp ngoài STPS10L60D), nhiều đỉnh trên đường P--V; che một phần cell trong tấm 12 cell nối tiếp không có bypass trong tấm}
+Từ đường I--V, công suất là \(P(V)=V\,I(V)\). Các điểm đặc trưng là dòng ngắn mạch \(I_{sc}\), điện áp hở mạch \(V_{oc}\) và điểm công suất cực đại \((V_{mp},I_{mp})\) với \(P_{\max}=V_{mp}I_{mp}\). Hệ số điền đầy
+\[
+FF=\frac{P_{\max}}{V_{oc}\,I_{sc}}
+\]
+cho biết đường cong ``vuông'' đến mức nào: tấm tốt có \(FF\) cỡ 0,75--0,8, đường cong mềm có \(FF\) thấp.
 
-\subsection{Điểm làm việc khi nối với bộ sạc PWM}
+\subsubsection{Ảnh hưởng của bức xạ và nhiệt độ}
+
+Ở nhiệt độ cố định, \(I_{\mathrm{ph}}\) và do đó \(I_{sc}\) tăng gần tỉ lệ với bức xạ \(G\); \(V_{oc}\) chỉ thay đổi theo logarit của \(G\). Khi nhiệt độ tăng, \(I_{sc}\) tăng rất ít còn \(V_{oc}\) giảm khoảng 0,34\,\%/\(^\circ\)C, nên \(V_{mp}\) và \(P_{\max}\) giảm \cite{yaqoob}. Nhiệt độ cell không bằng nhiệt độ không khí. Mô phỏng dùng \(T_{cell}=T_{kk}+\tfrac{G}{800}(45-20)\) với NOCT 45~\(^\circ\)C; khi trời 30~\(^\circ\)C, tấm nắng đầy khoảng 61~\(^\circ\)C và tấm bị che khoảng 39~\(^\circ\)C.
+
+\subsubsection{Trích tham số từ bốn điểm}
+
+Với \(n\) chọn trước, nhóm dùng \(n=1{,}3\), và \(N_s=12\), bốn tham số \(I_{\mathrm{ph}}, I_0, R_s, R_{\mathrm{sh}}\) được giải từ bốn điều kiện: đường cong đi qua \((0,I_{sc})\), \((V_{oc},0)\), \((V_{mp},I_{mp})\) và có \(dP/dV=0\) tại \((V_{mp},I_{mp})\). Cách này cần bốn số nhãn hoặc bốn số đo; kết quả với số đo của nhóm ở \Cref{sec:khop-mo-hinh}.
+
+\subsection{Che bóng và diode bypass}
+
+Các tấm nối tiếp có cùng dòng, các tấm song song có cùng áp. Khi một tấm trong chuỗi nối tiếp bị che, dòng quang sinh của nó giảm; nếu không có đường vòng, cả chuỗi bị giới hạn bởi dòng thấp đó. Diode bypass mắc ngược song song với tấm cho dòng đi vòng khi tấm bị phân cực ngược. Nhờ đó chuỗi vẫn dẫn dòng của các tấm sáng, nhưng tấm bị che đóng góp áp gần bằng \(-V_{bp}\), là sụt áp thuận của diode, ước 0,5~V. Phần năng lượng bị che không lấy lại được \cite{thanh}. Khi nhiều tấm bị che ở mức khác nhau, đường P--V có nhiều đỉnh.
+
+Tấm TEKI của nhóm có 12 cell nối tiếp theo ảnh mặt trước và \emph{không có diode bypass sẵn}; che một cell sẽ kéo dòng cả tấm xuống. Vì vậy dàn \(4\times4\) lắp 16 diode bypass ngoài STPS10L60D, mỗi diode song song với một tấm, như \Cref{sec:pcb}. Trong mô phỏng, diode bypass có đường V--F của STPS10L60D và tấm bị che được quy về bức xạ tương đương theo tỉ lệ diện tích. Cách quy này lạc quan hơn thực tế, như thảo luận ở \Cref{sec:mo-phong}.
+
+\subsection{Bộ sạc PWM và điểm làm việc}
 \label{sec:pwm}
 
-\dien{PWM ghim áp dàn bằng áp pin (12,5--14,3 V), nên áp mỗi tấm bằng áp pin chia số tấm nối tiếp: \(3\times3\) khoảng 4,3 V/tấm, \(4\times4\) khoảng 3,25 V/tấm ở 13 V; so với Vmp để thấy chỗ mất công suất. Khác MPPT: chỉ tiêu chính là P tại áp pin, không phải Pmax}
+Bộ điều khiển sạc MPPT điều chỉnh điện áp dàn về điểm công suất cực đại, nên chỉ tiêu là \(P_{\max}\), hay \(P_{GMPP}\) khi có nhiều đỉnh \cite{thanh}. Bộ điều khiển sạc PWM nối dàn với pin qua khóa đóng ngắt. Khi khóa dẫn, điện áp dàn xấp xỉ điện áp pin, nên công suất thu được là
+\[
+P_{\mathrm{PWM}}=P(V_{\mathrm{pin}}),
+\]
+không phải \(P_{\max}\). Với ắc quy axit-chì 12~V và ngưỡng sạc 14,3~V, \(V_{\mathrm{pin}}\) đi từ khoảng 12,5~V lên 14,3~V trong một chu kỳ sạc. Nhóm so sánh ở 12,5, 13 và 14,3~V; mô phỏng thêm 13,7~V.
 
-\subsection{Các kiểu nối dàn và cấu hình lại}
+Nếu dàn có \(N\) tấm nối tiếp trên đường dòng và đang chia đều, mỗi tấm làm việc ở \(V_{\mathrm{pin}}/N\). Khi \(k\) tấm trong cột bị bypass, mỗi tấm sáng phải gánh \((V_{\mathrm{pin}}+kV_{bp})/(N-k)\). \Cref{tab:diem-lam-viec} cho các con số ở \(V_{\mathrm{pin}}=13\)~V với \(V_{bp}=0{,}52\)~V, là giá trị giả định dùng trong phân tích ban đầu.
 
-\dien{SP, TCT, BL, HC; dàn \(N\times N\) có \((N-1)^2\) khóa ngang nối các nút giữa hai cột kề nhau; \(4\times4\): 9 khóa S11..S33, mã 9 bit (S11 là bit 8), SP = 0, TCT = 511, BL = 341, HC = 170; cấu hình tĩnh và cấu hình lại; chỉ số đánh giá (công suất, EI); DES (Ref 3) như hướng mở rộng đã mô phỏng cho \(3\times3\)}
+\begin{table}[htbp]
+\centering
+\caption{Điện áp mỗi tấm sáng ở \(V_{\mathrm{pin}}=13\)~V, \(V_{bp}=0{,}52\)~V. So với \(V_{mp}\approx5{,}2\)~V của tấm đo được lúc nóng ở \Cref{sec:dac-tinh}.}
+\label{tab:diem-lam-viec}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Tình huống & \(3\times3\), \(N=3\) & \(4\times4\), \(N=4\) \\
+\midrule
+Không che, TCT, mỗi tấm chia đều & 4,33~V & 3,25~V \\
+Một tấm trong cột bị bypass, cột đó tách riêng, \(k=1\) & 6,76~V & 4,51~V \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ý nghĩa của bảng là như sau. Với \(3\times3\), TCT giữ các tấm ở 4,33~V, gần \(V_{mp}\); muốn đổi cấu hình có lợi thì phải dồn tấm sáng lên 6,76~V, vượt \(V_{mp}\) nhiều. Với \(4\times4\), TCT đẩy tấm xuống 3,25~V, dưới \(V_{mp}\); tách cột có tấm bị che đưa các tấm còn lại lên 4,51~V, gần \(V_{mp}\). Mức lợi vì vậy do vị trí điểm làm việc so với \(V_{mp}\) và dáng đường cong quyết định. Đó là lý do báo cáo so sánh tại điện áp pin thay vì chỉ so \(P_{\max}\), và cũng là cơ sở của việc chuyển sang \(4\times4\) ở \Cref{sec:vi-sao-4x4}.
+
+\subsection{Cấu hình dàn và tái cấu hình}
+
+Dàn \(N\times N\) gồm \(N\) cột, mỗi cột \(N\) tấm nối tiếp; hàng 1 ở PV\(+\), hàng \(N\) ở PV\(-\). Giữa hai cột kề nhau có \(N-1\) điểm nối chéo, nên có \((N-1)^2\) khóa ngang. Khóa \(S_{lc}\) nối nút \(N_{l,c}\), nằm giữa hàng \(l\) và \(l+1\) của cột \(c\), với nút \(N_{l,c+1}\) \cite{thanh}.
+\begin{itemize}
+    \item \textbf{SP}, nối tiếp--song song: mọi khóa mở, \(N\) cột nối tiếp độc lập và song song với nhau.
+    \item \textbf{TCT}: mọi khóa đóng, các tấm cùng hàng được nối song song, các hàng nối tiếp.
+    \item \textbf{BL} và \textbf{HC}: đóng xen kẽ theo quy tắc \(l+c\) chẵn với BL hoặc lẻ với HC, cho các cấu hình trung gian.
+\end{itemize}
+
+Với \(4\times4\) có 9 khóa, mã 9 bit theo thứ tự \(S_{11}S_{12}S_{13}\,|\,S_{21}S_{22}S_{23}\,|\,S_{31}S_{32}S_{33}\); \(S_{11}\) là bit 8, \(S_{33}\) là bit 0, bit 1 là đóng. Bốn cấu hình chuẩn ở \Cref{tab:ma-chuan}. Mô phỏng, KiCad, firmware và phiếu đo dùng chung quy ước này.
+
+\begin{table}[htbp]
+\centering
+\caption{Bốn cấu hình chuẩn của dàn \(4\times4\) và mã 9 bit.}
+\label{tab:ma-chuan}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Tên & Mã 9 bit & Mã thập phân & Khóa đóng \\
+\midrule
+SP  & 000000000 & 0   & không có \\
+TCT & 111111111 & 511 & cả 9 khóa \\
+BL  & 101010101 & 341 & S11, S13, S22, S31, S33 \\
+HC  & 010101010 & 170 & S12, S21, S23, S32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Cấu hình tĩnh} giữ một mã cố định. \emph{Cấu hình lại} đổi mã theo bóng che: bộ điều khiển thử một tập mã, đo công suất và chọn mã cho \(P(V_{\mathrm{pin}})\) lớn nhất. Cách này khác với phương pháp DES trong \cite{thanh}, vốn đổi nhóm từng tấm giữa các hàng, dùng chỉ số cân bằng bức xạ EI \(=\max_i G_i-\min_i G_i\) của các hàng và cần ma trận chuyển mạch lớn hơn nhiều: 54 công tắc cho \(3\times3\). DES đã được mô phỏng cho \(3\times3\) như hướng mở rộng; phần cứng của nhóm chỉ có 9 khóa ngang. Các nghiên cứu khác cho thấy đánh đổi giữa số cảm biến, số khóa và tổn hao do đo \cite{vicente,etarhouni,ngertugrul}; chỉ tiêu cuối vẫn là công suất thực thu được sau khi tính tổn hao chuyển mạch và thời gian đo. Hướng chuyển giữa SP và TCT bằng công tắc trên dàn \(3\times3\) cũng được dùng trong thực nghiệm của \cite{pachauri}.

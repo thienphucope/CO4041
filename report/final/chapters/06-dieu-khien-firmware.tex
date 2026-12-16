@@ -1,22 +1,168 @@
-\section{Điều khiển và firmware}
+\section{Thiết kế điều khiển}
 \label{sec:firmware}
 
 % Nguồn: docs/progress/undone/06-firmware-esp32.md, docs/pcb/4x4-phase-3.md (pinout, mặt nạ GPIO),
 % docs/pcb/4x4-phan-tich-phase-1.md (đo công suất dưới PWM), pvreconfig-sim/grid/pv_window_4x4.m,
-% report/proposal/chapters/08-kien-truc-he-thong.tex. Firmware chưa viết: chương này là thiết kế và kế hoạch.
+% pvreconfig-sim/algo/ (mức 2), docs/pcb/p10/README.md. Firmware chưa viết: chương này là thiết kế.
+
+Chương này là thiết kế điều khiển dựa trên bo P10 và kết quả mô phỏng. \textbf{Firmware chưa được viết và chưa chạy trên phần cứng}; phần đã chạy được là hàm MATLAB tích phân công suất theo cửa sổ PWM, thử trên tín hiệu giả lập.
 
 \subsection{Kiến trúc điều khiển}
 
-\dien{ESP32-S3 đọc INA228 qua I\(^2\)C cách ly, xuất 9 tín hiệu khóa; luồng: đo, chọn mã, đổi khóa, chờ ổn định, đo lại; sơ đồ khối}
+\begin{itemize}
+    \item ESP32-S3 đọc công suất phía PV từ module INA228 qua I\(^2\)C: GPIO8 là SDA, GPIO9 là SCL, địa chỉ 7 bit 0x40, ALERT tạm ở GPIO15.
+    \item Chín GPIO 4, 5, 6, 7, 10, 11, 12, 13, 14 điều khiển chín khóa.
+    \item Trạng thái khóa là mã 9 bit \(s\in[0,511]\), \(S_{11}\) ở bit 8, \(S_{33}\) ở bit 0, mức cao là đóng; mã được ánh xạ sang mặt nạ GPIO theo \Cref{sec:pl-pinout}.
+    \item Vòng điều khiển: đo, chọn mã, đổi khóa, chờ ổn định, đo lại.
+    \item ESP32 dùng USB 5~V độc lập nên reset và mất nguồn là chuyện thường gặp. Mục tiêu là mọi khóa mở, tức SP, khi GPIO ở trạng thái trở kháng cao; trạng thái này phải kiểm trên bo thật vì phụ thuộc cực tính lệnh và các chân strapping.
+\end{itemize}
 
 \subsection{Đo công suất dưới bộ sạc PWM}
+\label{sec:firmware-do}
 
-\dien{dòng dàn bị bộ sạc đóng cắt nên phải tích phân công suất trong cửa sổ khớp chu kỳ PWM (đã thử bằng tín hiệu giả lập); cấu hình INA228 ADCRANGE = 0, SHUNT\_CAL = 0x1000, 62,5 \(\mu\)A/LSB, 200 \(\mu\)W/LSB; còn hiệu chuẩn với dòng chuẩn}
+\begin{itemize}
+    \item Dòng dàn bị bộ sạc đóng ngắt, nên công suất tức thời dao động.
+    \item Giá trị chuẩn là \emph{trung bình của tích tức thời} \(\overline{v(t)i(t)}\) trong cửa sổ từ một cạnh PWM tới cạnh cùng loại sau số nguyên chu kỳ, thử 20 rồi 40 chu kỳ.
+    \item Không dùng tích hai giá trị trung bình, vì khi \(v\) và \(i\) lệch pha sai số rất lớn, như \Cref{tab:cua-so}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Ví dụ trên tín hiệu giả lập: PWM 1~kHz, duty 50\,\%, khi dẫn 13~V\(\times\)8~A, khi ngắt 34,2~V\(\times\)0~A, cửa sổ 10~ms.}
+\label{tab:cua-so}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Cách tính & Công suất \\
+\midrule
+Trung bình tích tức thời & 52~W \\
+Tích hai giá trị trung bình & 94,4~W \\
+Trung bình tích, dòng trễ 50~\(\mu\)s & 60,48~W \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ví dụ này chỉ minh họa sai số theo pha; tần số PWM thật của bộ sạc chưa đo.
+
+Cấu hình INA228 dự kiến ở \Cref{tab:ina228}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu hình INA228 dự kiến cho shunt 5~m\(\Omega\).}
+\label{tab:ina228}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Thanh ghi hoặc đại lượng & Giá trị \\
+\midrule
+ADCRANGE & 0, dải \(\pm163{,}84\)~mV \\
+SHUNT\_CAL & 0x1000 \\
+CURRENT\_LSB & 62,5~\(\mu\)A \\
+POWER\_LSB & 200~\(\mu\)W \\
+Thời gian một cặp VBUS--VSHUNT & 100~\(\mu\)s danh định, không lấy trung bình \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các kênh ADC chuyển đổi tuần tự, nên cần đối chiếu INA228 với một chuẩn đồng bộ ở nhiều duty. Nếu sai lệch vượt 1\,\% khi công suất đủ lớn, chỉ xếp hạng ở chế độ đã kiểm và giữ TCT khi chênh lệch nằm trong bất định đo.
 
 \subsection{Thuật toán chọn cấu hình}
 
-\dien{mức cơ bản: quét một tập mã rút gọn (mô phỏng chỉ ra số trạng thái cần) và chọn mã cho P lớn nhất tại áp pin; chu kỳ quét và năng lượng mất do quét; giả mã}
+Mục tiêu là chọn mã cho \(P(V_{\mathrm{pin}})\) lớn nhất sau khi trừ năng lượng mất khi quét:
+\[
+E_{\text{mất}}=\int\bigl(P_{\mathrm{TCT}}(t)-P_{\text{quét}}(t)\bigr)\,dt .
+\]
+Nếu mã chọn hơn TCT một lượng \(\Delta P>0\), thời gian giữ mã để bù chi phí quét là \(\max(0,E_{\text{mất}})/\Delta P\). Ca Chéo với \(\Delta P\) khoảng 10~W bù nhanh hơn nhiều so với các ca chỉ lợi 1--2~W.
 
-\subsection{Các chế độ an toàn}
+Ba cách quét được xét ở \Cref{tab:cach-quet}, với giả định 5~ms chuyển và 20~ms đo mỗi mã.
 
-\dien{thứ tự đóng cắt (cắt trước đóng sau), giới hạn dòng, áp và nhiệt, trạng thái mặc định khi khởi động hoặc mất kết nối (TCT hay SP), xử lý khi cảm biến lỗi}
+\begin{table}[htbp]
+\centering
+\caption{Ba cách quét mã cho dàn \(4\times4\).}
+\label{tab:cach-quet}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+Cách & Số mã & Thời gian & Ghi chú \\
+\midrule
+Quét đủ & 512 & khoảng 12,8~s & quá lâu khi bóng di chuyển \\
+Quét tập rút gọn & 86 & khoảng 2,2~s & 86 mã đủ để mọi kiểu che đạt trong 0,5\,\% mã tốt nhất, theo \Cref{tab:4x4-quet} \\
+Leo đồi & 9 lân cận & khoảng 0,23~s & với \(3\times3\), điện năng ngang quét 16 trạng thái mỗi 2~s, ít lần đổi mã hơn \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{fig:gia-ma} là giả mã của thuật toán ở mức cơ bản. Hàm \textsf{dat\_ma}\((c)\) ghi mặt nạ GPIO của mã \(c\); hàm \textsf{do\_cua\_so}\(()\) trả về \(\overline{v\,i}\) trong cửa sổ khớp PWM, hoặc báo lỗi nếu không có mẫu mới.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\begin{minipage}{0.92\textwidth}
+\small
+\textbf{Vào:} tập mã ứng viên \(C\); thời gian chờ \(t_{on}\); ngưỡng quyết định \(\delta\); chu kỳ quét \(T_q\); ngưỡng đổi công suất 5\,\%.
+\begin{enumerate}[leftmargin=2.2em,itemsep=1pt]
+    \item \textsf{dat\_ma}(0) để về SP; khởi tạo INA228; chờ cờ CNVRF báo có mẫu mới.
+    \item \textsf{dat\_ma}(511); chờ \(t_{on}\); \(P_{\mathrm{TCT}}\leftarrow\) \textsf{do\_cua\_so}(); \(s^*\leftarrow511\); \(P^*\leftarrow P_{\mathrm{TCT}}\).
+    \item Với mỗi mã \(c\in C\):
+    \begin{enumerate}[label=\alph*.,itemsep=0pt]
+        \item \textsf{dat\_ma}\((c)\); chờ \(t_{on}\); \(P_c\leftarrow\) \textsf{do\_cua\_so}();
+        \item nếu đo lỗi thì ghi nhật ký và bỏ qua \(c\);
+        \item nếu \(P_c>P^*\) thì \(s^*\leftarrow c\), \(P^*\leftarrow P_c\).
+    \end{enumerate}
+    \item \textsf{dat\_ma}(511); đo lại TCT; \(P_{\mathrm{ref}}\leftarrow\) TCT nội suy theo thời điểm đo \(P^*\).
+    \item Nếu \(P^*-P_{\mathrm{ref}}>\delta\) thì \textsf{dat\_ma}\((s^*)\), ngược lại giữ 511.
+    \item Lặp đo \(P\) theo từng cửa sổ. Nếu \(P\) lệch quá 5\,\% so với lúc chọn, hoặc đã qua \(T_q\), quay lại bước 2.
+    \item Bất kỳ lúc nào mất I\(^2\)C, đo lỗi liên tiếp, hoặc dòng, áp vượt ngưỡng: \textsf{dat\_ma}(0), ghi nhật ký, dừng quét.
+\end{enumerate}
+\end{minipage}}
+\caption{Giả mã thuật toán chọn cấu hình cho dàn \(4\times4\), mức cơ bản.}
+\label{fig:gia-ma}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Giá trị khởi đầu của các tham số thuật toán, chưa kiểm trên phần cứng.}
+\label{tab:tham-so-fw}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
+\toprule
+Tham số & Giá trị khởi đầu & Căn cứ \\
+\midrule
+Tập ứng viên \(C\) & 86 mã, luôn gồm SP, TCT, BL, HC & Quét đủ với bộ nhãn ở NOCT, \Cref{tab:4x4-quet}; cập nhật theo lần quét với bộ số đo \\
+Thời gian chờ \(t_{on}\) & 10~ms & Lớn hơn cận 9~ms ước từ 54~nC và 6~\(\mu\)A, và lớn hơn 3,78~ms của LTspice \\
+Cửa sổ đo & 20 rồi 40 chu kỳ PWM & Kiểm độ lặp \\
+Một lần quét & khoảng 2,2~s & 86 mã nhân 25~ms \\
+Ngưỡng \(\delta\) & tổng bất định hai phép đo & Mục tiêu sai lệch INA228 dưới 1\,\% \\
+Ngưỡng đổi công suất & 5\,\% & Đã dùng ở mô phỏng bóng di chuyển \(3\times3\) \\
+Chu kỳ \(T_q\) & chưa chọn & Muốn thời gian quét dưới 5\,\% thì \(T_q\) từ 44~s; chọn cuối bằng mô phỏng bóng di chuyển \(4\times4\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mô phỏng bóng di chuyển hiện mới có cho \(3\times3\). Khi thử trên phần cứng, thời gian chuyển và đo phải khớp giả thiết của mô phỏng, hoặc được đưa ngược vào mô phỏng.
+
+\subsection{Bảo vệ và ghi dữ liệu}
+
+\subsubsection{Trạng thái an toàn}
+
+\begin{itemize}
+    \item Về SP khi khởi động, reset, mất nguồn hoặc mất I\(^2\)C. Không suy ra khóa đã ngắt từ LED hay mức GPIO.
+    \item Không quét khi chưa có mẫu đo mới: sau mỗi lần cấp nguồn, khởi tạo INA228 theo shunt và dải đo, chờ cờ CNVRF.
+    \item Từ chối mã ngoài dải \(s>511\).
+    \item Chờ ổn định sau mỗi lần đổi; mẫu mất lúc chuyển ghi là thiếu dữ liệu, không thay bằng 0.
+\end{itemize}
+
+\subsubsection{Ngưỡng bảo vệ}
+
+Firmware chỉ thấy dòng tổng và điện áp bus; P10 không có cảm biến nhiệt.
+\begin{itemize}
+    \item Ngưỡng dòng khởi đầu 13,75~A, theo mốc thiết kế của bus; ngưỡng áp 38,85~V, theo kịch bản lạnh. Có thể dùng chân ALERT để báo vượt ngưỡng ngay.
+    \item Dòng từng khóa, từng diode và nhiệt độ không giám sát được; giới hạn của chúng dựa vào thiết kế ở \Cref{sec:pcb-chon} và phải kiểm bằng đo.
+    \item Thứ tự đóng cắt chưa chọn: mô phỏng quá độ cho thấy đóng lần lượt cách 1~ms không giảm đỉnh dòng, nên cần đo dạng sóng trên một kênh.
+\end{itemize}
+
+\subsubsection{Ghi dữ liệu}
+
+\begin{itemize}
+    \item Mỗi lần đo ghi: thời điểm, mã đang dùng, \(V_{BUS}\), \(I\), \(P\), cờ lỗi.
+    \item Dữ liệu gửi qua Wi-Fi của ESP32 lên nền tảng IoT; nền tảng cụ thể chưa chọn.
+\end{itemize}
+
+Các nguyên tắc trên cần kiểm trên phần cứng lúc boot, reset, mất nguồn ngoài, và lúc Wi-Fi phát khi cả chín kênh cùng đóng.

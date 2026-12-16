@@ -2,22 +2,217 @@
 \label{sec:pl-so-lieu}
 
 % Bảng đầy đủ từng lượt đo (panel-characteristics/tam-1/<ngày>/diem.csv).
-\dien{bảng điểm đo lượt 20261209-1 và các lượt khác, kèm điều kiện đo}
+\Cref{tab:pl-diem-09dec} là bảng điểm đo của lượt chính: tấm 1, ngày 09/12/2026, lúc nóng, vuông góc, mặt sau 50--58~\(^\circ\)C, trời mây mỏng, \(V\) kẹp ở cực tấm. Ghi chú:
+\begin{itemize}
+    \item \(I_{sc}^{tb}\) là trung bình \(I_{sc}\) đo ngay trước và ngay sau điểm; \(I_{quy}=I\cdot2{,}05/I_{sc}^{tb}\).
+    \item Điểm 1 ở 15~\(\Omega\) có \(V/I\) lớn hơn \(R\) khoảng 0,52~\(\Omega\) nên bị đánh dấu nghi ngờ.
+    \item Một số chỗ đọc chưa chắc trên phiếu giấy: giờ của điểm 10, \(I\) ở điểm 7, \(V\) ở điểm 4 và 9.
+    \item Điểm 5 đo lúc 13:02, không theo thứ tự bảng.
+\end{itemize}
 
-\section{Tham số mô phỏng và cách chạy lại}
+\begin{table}[htbp]
+\centering
+\caption{Điểm đo tấm 1 ngày 09/12/2026, theo thứ tự trên phiếu đo.}
+\label{tab:pl-diem-09dec}
+\footnotesize
+\begin{tabular}{@{}rrcccccccc@{}}
+\toprule
+STT & \(R\) (\(\Omega\)) & \(V_{oc}\) (V) & \(I_{sc}^{tb}\) (A) & \(V\) (V) & \(I\) (A) & \(P\) (W) & \(I/I_{sc}\) & \(I_{quy}\) (A) & \(P_{quy}\) (W) \\
+\midrule
+1  & 15    & 8,10 & 2,05 & 7,45 & 0,48 & 3,58 & 0,23 & 0,48 & 3,58 \\
+2  & 10    & 8,05 & 1,98 & 7,05 & 0,69 & 4,86 & 0,35 & 0,71 & 5,04 \\
+3  & 6,8   & 8,02 & 2,10 & 6,60 & 0,95 & 6,27 & 0,45 & 0,93 & 6,12 \\
+4  & 5     & 7,99 & 2,10 & 6,07 & 1,17 & 7,10 & 0,56 & 1,14 & 6,93 \\
+5  & 4,7   & 8,08 & 2,22 & 5,98 & 1,26 & 7,53 & 0,57 & 1,17 & 6,97 \\
+6  & 3,75  & 7,93 & 2,09 & 5,41 & 1,39 & 7,52 & 0,67 & 1,37 & 7,39 \\
+7  & 3,20  & 7,90 & 2,05 & 4,92 & 1,52 & 7,48 & 0,74 & 1,52 & 7,50 \\
+8  & 2,78  & 8,18 & 2,05 & 4,68 & 1,63 & 7,63 & 0,80 & 1,63 & 7,63 \\
+9  & 2,17  & 8,02 & 2,03 & 3,90 & 1,70 & 6,63 & 0,84 & 1,72 & 6,71 \\
+10 & 1,79  & 8,22 & 2,27 & 3,67 & 1,93 & 7,08 & 0,85 & 1,74 & 6,40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Thông số mô phỏng}
 \label{sec:pl-tham-so}
 
 % pvreconfig-sim/common/pv_module_params.m, simulink/sl_config.m, README.md.
-\dien{bảng tham số tấm (bộ nhãn và bộ số đo), diode bypass, điện trở khóa, dây, Cpv, nhiệt độ; lệnh chạy (run\_all, sl\_check\_grid, sl\_demo\_4x4, run\_exhaustive\_4x4\_full) và tên file kết quả}
+\Cref{tab:pl-tam} là hai bộ thông số tấm; \(R_s\), \(R_{\mathrm{sh}}\), \(I_0\), \(I_{\mathrm{ph}}\) được giải từ bốn điều kiện như \Cref{sec:khop-mo-hinh}. \Cref{tab:pl-khac} là các thông số còn lại.
 
-\section{Pinout và bảng mã trạng thái}
+\begin{table}[htbp]
+\centering
+\caption{Hai bộ thông số tấm. Chung cho cả hai: \(N_s=12\), \(n=1{,}3\), \(k_i=0{,}0005\)/K, \(E_g=1{,}12\)~eV.}
+\label{tab:pl-tam}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Bộ số đo & Bộ nhãn \\
+\midrule
+\(V_{oc}\), V & 8,1 & 7,2 \\
+\(I_{sc}\), A & 2,05 & 2,7 \\
+\(V_{mp}\), V & 5,2 & 6,0 \\
+\(I_{mp}\), A & 1,45 & 2,5 \\
+Nhiệt độ cell, \(^\circ\)C & 54 & 25 \\
+\midrule
+\(R_s\), \(\Omega\) & 1,30 & 0,037 \\
+\(R_{\mathrm{sh}}\), \(\Omega\) & 9,8 & 184 \\
+\(I_0\), A & \(1{,}5\cdot10^{-8}\) & \(4{,}2\cdot10^{-8}\) \\
+\(I_{\mathrm{ph}}\), A & 2,32 & 2,70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Các thông số mô phỏng khác.}
+\label{tab:pl-khac}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+Thông số & Giá trị \\
+\midrule
+Diode bypass STPS10L60D & \(I_s=5{,}34\cdot10^{-4}\)~A, \(n=2{,}17\); khớp đường \(V_F\) tối đa 25~\(^\circ\)C trong 0,5--6~A, lệch không quá 11~mV; dùng đường 25~\(^\circ\)C ở mọi nhiệt độ \\
+Diode bypass Schottky điển hình & \(I_s=10^{-6}\)~A, \(n=1{,}5\), theo nhiệt độ tấm; dùng cho các kết quả trước 14/12/2026 \\
+Khóa ngang đóng & 20~m\(\Omega\) trong Simulink; 40~m\(\Omega\) ở lần chạy độ nhạy; 0,1~m\(\Omega\) khi kiểm chéo; 1~m\(\Omega\) ở model DES; cặp 18 hoặc 24~m\(\Omega\) trong 9 ca ngày 13/12; độ nhạy 0, 4 và 40~m\(\Omega\) \\
+Điện áp pin & 12,5, 13, 13,7 và 14,3~V; bảng ``tại 13~V'' dùng 13~V \\
+Nhiệt độ tấm & 25~\(^\circ\)C mọi tấm; hoặc NOCT: \(T=30+G/800\cdot(45-20)\)~\(^\circ\)C, cho tấm nắng 61~\(^\circ\)C và tấm che 39~\(^\circ\)C \\
+Mức che & 300~W/m\(^2\), giả định; Simulink ngày 16/12 thêm 50 và 500~W/m\(^2\); tấm sáng 1000~W/m\(^2\) \\
+Quá độ & \(C_{pv}=5\)~\(\mu\)F, quét 1--10~\(\mu\)F; dây ra bộ sạc 50~m\(\Omega\) và 1~\(\mu\)H; pin 13~V \\
+Thời gian mỗi trạng thái khi bóng di chuyển & MOSFET: chuyển 5~ms và đo 20~ms; relay: 20~ms và 100~ms; đều là giả định \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Gán chân và mã trạng thái}
 \label{sec:pl-pinout}
 
-% docs/pcb/phase3/pinout.csv, switches.csv, states.csv.
-\dien{bảng 44 chân ESP32-S3, 9 khóa, mặt nạ GPIO của các mã SP, TCT, BL, HC}
+% docs/pcb/phase3/pinout.csv, switches.csv, states.csv (Phase 3), kiểm lại theo netlist P10 (docs/pcb/p10/verify.py).
+\Cref{tab:pl-khoa} liệt kê các chân ESP32-S3 mà P10 dùng; các chân còn lại không nối.
+\begin{itemize}
+    \item Socket J1 và J2 mỗi cái 22 chân; pin 1 của J1 ở phía anten, pin 22 ở phía USB-C.
+    \item Tránh GPIO35--37 của PSRAM và các chân strapping.
+    \item J1.8 dùng cho ALERT của INA228.
+\end{itemize}
 
-\section{BOM}
+\begin{table}[htbp]
+\centering
+\caption{Chín khóa ngang và chân GPIO của bo P10. Mã 9 bit: \(S_{11}\) là bit 8, \(S_{33}\) là bit 0; mức cao đóng khóa.}
+\label{tab:pl-khoa}
+\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Khóa & Bit & GPIO & Chân J1 & Nút trái \(\leftrightarrow\) phải \\
+\midrule
+S11 & 8 & 4  & 4  & N11 \(\leftrightarrow\) N12 \\
+S12 & 7 & 5  & 5  & N12 \(\leftrightarrow\) N13 \\
+S13 & 6 & 6  & 6  & N13 \(\leftrightarrow\) N14 \\
+S21 & 5 & 7  & 7  & N21 \(\leftrightarrow\) N22 \\
+S22 & 4 & 10 & 16 & N22 \(\leftrightarrow\) N23 \\
+S23 & 3 & 11 & 17 & N23 \(\leftrightarrow\) N24 \\
+S31 & 2 & 12 & 18 & N31 \(\leftrightarrow\) N32 \\
+S32 & 1 & 13 & 19 & N32 \(\leftrightarrow\) N33 \\
+S33 & 0 & 14 & 20 & N33 \(\leftrightarrow\) N34 \\
+\midrule
+SDA (INA228) & -- & 8  & 12 & TP6 \\
+SCL (INA228) & -- & 9  & 15 & TP7 \\
+ALERT (INA228) & -- & 15 & 8  & tạm dùng \\
+3V3, GND, 5V (USB) & -- & -- & 1--2, 22, 21 & cấp từ DevKit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Mặt nạ GPIO của bốn mã chuẩn; mức cao là đóng.}
+\label{tab:pl-mask}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cấu hình & Mã thập phân & Mã 9 bit & Mặt nạ GPIO \\
+\midrule
+SP  & 0   & 000000000 & 0x00000000 \\
+HC  & 170 & 010101010 & 0x000028A0 \\
+BL  & 341 & 101010101 & 0x00005450 \\
+TCT & 511 & 111111111 & 0x00007CF0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các mã khác suy ra theo cùng quy tắc: mã 256 chỉ đóng S11, mã 1 chỉ đóng S33. Cả 512 mã đã được đối chiếu tự động giữa netlist và bảng mã.
+
+\section{Danh mục linh kiện}
 \label{sec:pl-bom}
 
-% docs/pcb/phase5/bom.csv.
-\dien{bảng BOM rút gọn kèm giá và trạng thái mua}
+% docs/pcb/p10/bom.csv (142 vị trí), du-toan-P10.xlsx. Dự toán ngày 16/12/2026.
+\Cref{tab:pl-bom} là danh mục rút gọn của P10, 142 vị trí. REVIEW là chờ rà soát cùng nhóm; HOLD là chưa chốt mã. Chi phí tạm tính ở \Cref{tab:p10-gia}.
+
+\begin{table}[htbp]
+\centering
+\caption{Danh mục linh kiện P10, rút gọn theo giá trị và footprint.}
+\label{tab:pl-bom}
+\footnotesize
+\begin{tabular}{@{}p{4.6cm}rp{4.4cm}p{1.6cm}@{}}
+\toprule
+Ký hiệu & SL & Giá trị / mã & Trạng thái \\
+\midrule
+Q111\ldots Q332 & 18 & STP55NF06L, TO-220 & REVIEW \\
+U11\ldots U33 & 9 & VOM1271T, SOP-4 & REVIEW \\
+D11\ldots D44 & 16 & STPS10L60D, TO-220AC & REVIEW \\
+J11\ldots J44 & 16 & KF301-2, cọc 5,08~mm & REVIEW \\
+RGA*, RGB* & 18 & 10~\(\Omega\), 1206 & REVIEW \\
+CGSA*, CGSB* & 18 & 1~nF, 1206 & REVIEW \\
+R111\ldots R331 & 9 & 180~\(\Omega\) 1\,\%, 1206 & REVIEW \\
+R112\ldots R332 & 9 & 1~k\(\Omega\) 1\,\%, 1206 & REVIEW \\
+D111\ldots D331 & 9 & LED đỏ 1206 & REVIEW \\
+C1 & 1 & 100~nF, 1206 & REVIEW \\
+J1, J2 & 2 & socket 1\(\times\)22 cho ESP32-S3, bước 2,54~mm & REVIEW \\
+J3 & 1 & socket 1\(\times\)6 cho INA228 & REVIEW \\
+J50, J51 & 2 & KF7.62-2, tới Suoer và INA228 & REVIEW \\
+NT1 & 1 & net-tie GND logic \(\leftrightarrow\) PV\(-\) & REVIEW \\
+TP1\ldots TP7 & 7 & điểm đo 1,5~mm & REVIEW \\
+H1\ldots H4 & 4 & lỗ M3 & REVIEW \\
+F1 & 1 & cầu chì 15~A, 6\(\times\)30~mm sứ & HOLD \\
+D50 & 1 & TVS 1.5KE43A, DO-201AD & HOLD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ghi chú cho \Cref{tab:p10-gia}:
+\begin{itemize}
+    \item module INA228 có shunt R005, nằm ngoài bo, cắm qua J3 và J51;
+    \item bốn lỗ M3, bảy điểm đo và NT1 không phát sinh chi phí;
+    \item giả định chưa có linh kiện trong kho; F1 và D50 chỉ là khoản dự trù.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Dự toán mua mới cho một bo, ngày 16/12/2026, tỷ giá giả định 26\,000~đ/USD.}
+\label{tab:p10-gia}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Nhóm & Lắp & Mua & Đơn giá, đ & Thành tiền, đ \\
+\midrule
+MOSFET STP55NF06L & 18 & 18 & 37\,700 & 678\,600 \\
+Diode STPS10L60D & 16 & 16 & 30\,940 & 495\,040 \\
+Driver VOM1271T & 9 & 10 & 41\,080 & 410\,800 \\
+Cọc KF301 2 chân & 16 & 16 & 2\,000 & 32\,000 \\
+Cọc KF7.62 2 chân & 2 & 2 & 3\,200 & 6\,400 \\
+Socket J1, J2 và J3 & 3 & 3 & 4\,000 & 12\,000 \\
+Điện trở 1206 & 36 & 36 & 100 & 3\,600 \\
+Tụ 1206 & 19 & 19 & 300 & 5\,700 \\
+LED đỏ 1206 & 9 & 9 & 500 & 4\,500 \\
+Cầu chì F1 và đế, dự trù & 1 & 1 & 30\,000 & 30\,000 \\
+TVS D50, dự trù & 1 & 1 & 10\,000 & 10\,000 \\
+\midrule Linh kiện trên bo & 130 & 131 & & 1\,688\,640 \\
+ESP32-S3 N16R8 & 1 & 1 & 120\,000 & 120\,000 \\
+Module INA228 & 1 & 1 & 200\,000 & 200\,000 \\
+\midrule
+\textbf{Tổng gồm hai module} & & & & \textbf{2\,008\,640} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item Mua 10 VOM1271T theo giá bậc tốn 15,80~USD, rẻ hơn 19,17~USD cho 9 chiếc.
+    \item Dự toán chưa gồm PCB, công hàn, thuế và giao hàng.
+\end{itemize}

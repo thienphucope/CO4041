@@ -1,22 +1,81 @@
-\section{Thực nghiệm và đối chiếu mô phỏng}
+\section{Kiểm chứng và kế hoạch thực nghiệm}
 \label{sec:thuc-nghiem}
 
 % Nguồn: docs/progress/undone/07-thuc-nghiem.md, docs/pcb/phase6/kiem-thu.md (quy trình thử bo),
-% docs/pcb/4x4-ca-thu.md, docs/pcb/4x4-linh-kien-thu.md; số đo tấm ở panel-characteristics/.
-% Đến 14/12/2026 chưa có bo và linh kiện thử: viết phần đã làm, phần còn lại ghi là kế hoạch.
+% docs/pcb/4x4-ca-thu.md, docs/progress/undone/12-pcb-4x4-ke-hoach-6-phase.md (P1-A..G); panel-characteristics/.
 
-\subsection{Đã làm: đo tấm và đối chiếu mô hình}
+Chương này tổng hợp các phép kiểm chứng đã làm và kế hoạch thử mạch, thử dàn. Chưa có số đo công suất trên dàn; mọi con số công suất của báo cáo là kết quả mô phỏng, đã đối chiếu với đường I--V của một tấm. Khi có số đo dàn, \Cref{tab:sl-4x4-ca} là mốc để so sánh.
 
-\dien{tóm tắt các lượt đo tấm 1 và mức khớp của mô hình (\Cref{sec:dac-tinh}); đo thông mạch Suoer}
+\subsection{Các kiểm chứng đã thực hiện}
 
-\subsection{Kế hoạch thử phần cứng}
+\subsubsection{Đo tấm pin}
 
-\dien{thử một kênh khóa (2 \(\times\) CSD18533KCS + VOM1271T) và diode STPS10L60D trên bàn: nhiệt, xung, SOA, thời gian chuyển; thử bo theo quy trình Phase 6 từng khối: nguồn, cách ly, đo INA228, khóa, rồi cả dàn}
+\begin{table}[htbp]
+\centering
+\caption{Các lượt đo trên tấm 1.}
+\label{tab:nhat-ky-do}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Ngày & Nội dung & Trạng thái \\
+\midrule
+04/12 & \(V_{oc}\) mát và nóng; I--V nóng 8 điểm từ 15 xuống 3,2~\(\Omega\); \(I_{sc}\) trong bóng râm & V kẹp ở đầu tải; \(I_{sc}\) chỉ đo đầu lượt \\
+07/12 & 3 lượt ngắn, 7 điểm 2,78--3,8~\(\Omega\) & thiếu giờ, nhiệt độ \\
+09/12 & I--V nóng 10 điểm, vuông góc & đạt; dùng để khớp mô hình \\
+10/12 & che bằng vật đục, kín và một phần & thiếu giờ, diện tích che \\
+13/12 & quét \(V_{oc}\)--\(I_{sc}\) theo góc, hai lượt & chưa đủ; trời nhiều mây \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Đối chiếu mô hình với lượt 09/12:
+\begin{itemize}
+    \item Sai số dòng 48~mA RMS, lớn nhất 82~mA.
+    \item \(P_{\max}\) mô hình 7,54~W tại 5,21~V, đo 7,5--7,6~W.
+    \item \(V_{oc}\) dự báo ở 25~\(^\circ\)C là 8,66~V, đo 8,55~V.
+    \item Đây là khớp \emph{trong mẫu} trên một lượt; chưa có lượt độc lập để kiểm \emph{ngoài mẫu}, và tấm bị che chưa khớp.
+\end{itemize}
+
+\subsubsection{Kiểm tra trên máy tính}
+
+\begin{itemize}
+    \item PCB P10: ERC, DRC, đối chiếu netlist 512/512 mã và kiểm hình học, ở \Cref{tab:kiem-tra-p10}.
+    \item Simulink so với mô hình tham chiếu, ở \Cref{tab:kiem-cheo}.
+    \item Mô phỏng Simulink \(4\times4\) với bộ số đo, ở \Cref{sec:sl-4x4}.
+\end{itemize}
+Các kết quả này là dự báo để so với thử nghiệm, không thay được số đo trên dàn.
+
+\subsection{Kế hoạch thử mạch}
+
+Nguyên tắc chung: mỗi khối thử bằng nguồn giới hạn dòng trên đồ gá, chưa ghép dàn hay ắc quy; giữ F1 hở nếu chưa chọn được cầu chì; không nối tắt; dừng khi vượt giới hạn, có đường mass ngoài dự kiến, mất điều khiển hoặc reset. Thứ tự ở \Cref{tab:thu-bo}.
+
+\begin{table}[htbp]
+\centering
+\caption{Thứ tự thử bo P10.}
+\label{tab:thu-bo}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{10.3cm}@{}}
+\toprule
+& Bước & Nội dung \\
+\midrule
+1 & Chưa cấp điện & Đối chiếu bản in 1:1, BOM, sơ đồ; cực cọc, hướng diode, chân G, D, S; chập rail và giữa các mass; NT1 là điểm duy nhất nối GND logic với PV\(-\). Dùng đầu đo vi sai hoặc cách ly. \\
+2 & Nguồn và I\(^2\)C & 3,3~V và 5~V lúc boot, reset, Wi-Fi phát, tải chín kênh; I\(^2\)C 100~kHz, ACK 0x40, cờ CNVRF; chênh áp PV\(-\) và GND USB so với BAT\(-\) khi PWM dẫn và ngắt. \\
+3 & Một khóa rồi chín khóa & Một kênh ở năng lượng thấp: dòng LED, \(V_{GS}\), \(V_{DS}\), dòng khóa khi đóng, mở, reset, mất nguồn, cả hai chiều; đặt thời gian chờ firmware. Sau đó kiểm từng mã theo chuỗi 0, mã thử, 0. \\
+4 & Hiệu chuẩn và đo công suất & DC tại 0, 1, 5, 10~A, kỳ vọng sụt 0, 5, 25, 50~mV trên R005; điểm không, trôi nhiệt; so INA228 với trung bình \(v(t)i(t)\) đồng bộ ở nhiều duty. \\
+5 & Bảo vệ và nhiệt & Đỉnh áp tại đầu sạc và từng khóa; F1 và TVS với dòng sự cố; nhiệt diode ở ca D22 và ca 8 diode, cặp MOSFET, cọc, shunt khi giữ mã lâu. \\
+6 & Tấm, sạc, bình & Giới hạn PV của bộ sạc ở hệ 12~V, dòng và áp nạp cho bình 20~Ah, \(V_{oc}\) lạnh, \(I_{sc}\) từng tấm. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Kịch bản thử dàn}
 
-\dien{các kiểu che (bìa, bóng thật), thời gian, nhiệt độ, điện áp pin; số lần lặp; dàn ghép với ST-S1230 và ắc quy}
-
-\subsection{Kết quả và đối chiếu với mô phỏng}
-
-\dien{bảng công suất theo cấu hình và kiểu che, sai lệch với mô phỏng và nguyên nhân (điện trở dây, nhiệt độ, nắng dao động); nếu chưa có thì ghi rõ chưa làm}
+\begin{itemize}
+    \item Ghép dàn \(4\times4\) với bộ sạc và ắc quy, tái tạo 9 ca chuẩn ở \Cref{tab:ca-che}.
+    \item Ưu tiên ca Sáng đều, nơi gain mô phỏng bằng 0, để kiểm sai lệch của chính phép đo; và ca Chéo, nơi gain lớn nhất.
+    \item Mỗi lần đo ghi mức che \(r=I_{sc}^{\text{bóng}}/I_{sc}^{\text{nắng}}\), nhiệt độ mặt sau, điện áp pin.
+    \item So mã chọn với TCT bằng chuỗi TCT, mã thử, TCT, với TCT nội suy theo thời điểm; tính \(\Delta P\), gain, thời gian và năng lượng quét.
+    \item Với ca Chéo, mô phỏng dự báo mã 0 hoặc 8 hơn TCT 14--17\,\% ở 13~V, theo \Cref{tab:sl-4x4-ca}.
+    \item Sau đó chạy thuật toán với bóng di chuyển và so điện năng với cấu hình cố định.
+    \item Chỉ kết luận khi \(\Delta P\) vượt tổng bất định của hai phép đo và độ trôi.
+\end{itemize}
