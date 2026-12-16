@@ -19,4 +19,5 @@
   (pad "1" thru_hole roundrect (at -2.540 0.000) (size 2.000 2.400) (drill 1.300) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25))
   (pad "2" thru_hole oval (at 0.000 0.000) (size 2.000 2.400) (drill 1.300) (layers "*.Cu" "*.Mask"))
   (pad "3" thru_hole oval (at 2.540 0.000) (size 2.000 2.400) (drill 1.300) (layers "*.Cu" "*.Mask"))
+  (model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step" (offset (xyz -2.54 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

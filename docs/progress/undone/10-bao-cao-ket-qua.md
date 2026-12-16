@@ -4,6 +4,8 @@
 
 ## Việc cần làm
 
+- [ ] Chương 05 và phụ lục D đã có [dự toán linh kiện P10 ngày 16/12](../../../outputs/p10-20261216/du-toan-P10.xlsx). Còn cập nhật vào báo cáo, xác nhận giá mua, báo giá xưởng 2 oz và tổng chi phí. Xem [bàn giao PCB](../../pcb/p10/HANDOFF.md) trước khi kết luận về vùng cấm đồng dưới VOM1271T.
+
 - [x] 14/12/2026 · [Cơ sở thiết kế toàn hệ thống](../../pcb/4x4-co-so-thiet-ke.md) và [thiết kế sáu phase](../../pcb/4x4-plan.md#lộ-trình-sáu-phase) cho chương 3–7 và phụ lục.
 - [ ] Khi viết lại dàn ý chương 5, sửa cách gọi 34,2 V là Voc khi lạnh. Đây là 4 × 8,55 V từ số đo tạm, chưa rõ nhiệt độ. 38,85 V là giả định sàng lọc ở −10 °C cộng 5%. Tách các kết quả P6 khỏi phương án mới ở cả hình, BOM và kết luận.
 

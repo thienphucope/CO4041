@@ -6,11 +6,15 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 ## Handoff PCB 4 × 4 — làm tiếp trên nền PhucPhan
 
-**Cập nhật 15/12/2026 · Mở [P10 trong kicad/](../../kicad/PV_Reconfig_4x4.kicad_pro) trên nhánh local `PhucPhan`.** Đã thử hai cách xếp trên 125 × 95 mm. Cả hai vướng M3 và các hàng khóa nên đã chuyển sang 150 × 150 mm theo chỉ đạo. [Bố trí, sơ đồ và cách kiểm](../pcb/p10/README.md) · [Mặt trước 1:1](../../output/pdf/layout-P10.pdf) · [Mặt sau](../../output/pdf/back-P10.pdf) · [Hai lớp đồng](../../output/pdf/copper-P10.pdf).
+[Bàn giao P10](../pcb/p10/HANDOFF.md) ghi thứ tự xử lý vùng cấm đồng, các bước kiểm trước khi đặt bo và những phép đo còn thiếu.
+
+**Cập nhật 16/12/2026 · Mở [P10 trong kicad/](../../kicad/PV_Reconfig_4x4.kicad_pro) trên nhánh local `PhucPhan`.** Bo 150 × 150 mm, hai lớp đồng 2 oz. [Bố trí, sơ đồ và cách kiểm](../pcb/p10/README.md) · [Mặt trước 1:1](../../output/pdf/layout-P10.pdf) · [Mặt sau](../../output/pdf/back-P10.pdf) · [Hai lớp đồng](../../output/pdf/copper-P10.pdf).
 
 Đã đi dây, đổ đồng và kiểm 512/512 mã. ERC không có lỗi hoặc cảnh báo. [DRC P10](../pcb/p10/check.rpt) ghi 0 lỗi, 0 hở, 0 sai khác sơ đồ. Sáu cảnh báo bề rộng thuộc nhánh NT1 và J3.6. Dùng [tọa độ P10](../pcb/p10/assembly-map.csv) cho mọi kiểm tra lắp ráp mới. TP4–TP7 nằm ở mặt sau.
 
-**Việc tiếp theo** là đối chiếu bản in với mẫu thật, xác minh đường mass, module R005, F1/D50 và kiểm chứng [P1-A–G](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). Chưa duyệt đặt bo hoặc ghép dàn. Giữ nguyên các thay đổi local và bản đối chiếu R8, R9.
+Đã kiểm đúng 16 diode và 18 MOSFET, giữ đủ 9 LED đỏ. [Mô hình 3D](../pcb/p10/P10-3D.glb) có đủ 130 vị trí linh kiện. [Dự toán](../../outputs/p10-20261216/du-toan-P10.xlsx) khoảng 1,69 triệu đồng cho linh kiện trên bo, 2,01 triệu đồng nếu mua thêm cả hai module. Chưa gồm PCB, công hàn, thuế và vận chuyển.
+
+**Chưa duyệt đặt bo hoặc ghép dàn.** Ưu tiên [rà vùng cấm đồng dưới VOM1271T](../pcb/p10/doi-chieu-D-Q.pdf). Sơ đồ ghi 4,90 mm, nhưng B.Cu chỉ chừa khoảng 1,60 mm qua tâm tám kênh và đường N33 đi dưới U33. Tiếp tục theo [task 05](undone/05-thiet-ke-pcb.md) và [P1-A–G](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). Giữ nguyên các thay đổi local và bản đối chiếu R8, R9.
 
 <details>
 <summary>Handoff trước khi làm P10, các bước chuyển nhánh và thử khung đã hoàn tất</summary>
@@ -145,7 +149,7 @@ R8 giữ mạch đệm và cách ly. Các lựa chọn cho R9 được ghi riên
 | 02 | [Chạy đầy đủ mức 2 (ARR-05) và phân tích](undone/02-chay-muc-2-day-du.md) | Cao | — (MATLAB đã có) | Mô phỏng |
 | 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn dạng sóng PWM, tải USB và buổi đo tấm 1 | Đo lường |
 | 04 | [Chốt mẫu BL/HC; quyết định có làm DES trong GĐ1](undone/04-chot-bl-hc-va-des.md) | Trung bình | Hỏi giảng viên | Cả nhóm |
-| 05 | [Thiết kế PCB (M4), layout và kiểm thử 4 × 4](undone/05-thiet-ke-pcb.md) | Cao | Chọn diode, tầng kích, module, kiểm nhiệt và bảo vệ | PCB |
+| 05 | [Thiết kế PCB (M4), layout và kiểm thử 4 × 4](undone/05-thiet-ke-pcb.md) | Cao | [P10 đã có 3D](../pcb/p10/HANDOFF.md), còn rà vùng cấm đồng, bảo vệ và thử mẫu | PCB |
 | 06 | [Firmware ESP32 (M5)](undone/06-firmware-esp32.md) | Trung bình | PCB | Firmware |
 | 07 | [Thực nghiệm và đối chiếu mô phỏng (M6)](undone/07-thuc-nghiem.md) | Trung bình | PCB + firmware | Cả nhóm |
 | 08 | [Phần mô phỏng còn thiếu / mở rộng](undone/08-mo-phong-mo-rong.md) | Thấp – TB | Thông số, linh kiện | Mô phỏng |

@@ -4,6 +4,13 @@
 
 ## Phiên tiếp theo
 
+Đọc [bàn giao P10](../../pcb/p10/HANDOFF.md) trước khi sửa KiCad hoặc đặt bo.
+
+- [x] 16/12/2026 · [Đối chiếu 16 diode và 18 MOSFET](../../pcb/p10/doi-chieu-D-Q.pdf). Đã gắn model cho đủ 130 vị trí linh kiện, gồm 9 LED đỏ. [Ảnh mặt trên](../../pcb/p10/P10-3D-top.png) · [Mô hình xoay 3D](../../pcb/p10/P10-3D.glb).
+- [x] Lập [dự toán P10](../../../outputs/p10-20261216/du-toan-P10.xlsx) cho linh kiện trên bo và hai module rời.
+- [ ] **Ưu tiên trước khi đặt bo** — chốt yêu cầu 4,90 mm dưới VOM1271T. Kiểm lại các vùng đổ, via source và N33 dưới U33 theo [kết quả rà soát P10](../../pcb/p10/README.md). Cập nhật đồng bộ sơ đồ, layout và luật kiểm theo yêu cầu đã chốt.
+- [ ] Sửa chữ Q111 đè lên ký hiệu trong `Switch_Channel.kicad_sch`, kiểm lại cả chín kênh khi xuất PDF.
+- [ ] Xác nhận giá mua thực tế và xin báo giá PCB 150 × 150 mm, hai lớp đồng 2 oz. Tách phí vận chuyển, thuế và công hàn.
 - [x] 15/12/2026 · [P10 trên nền PhucPhan](../../pcb/p10/README.md). Đã thử hai hướng diode trên khung 125 × 95 mm, [lưu các cặp chồng lấn](../../pcb/p10/trial-125.csv) và mở khung lên 150 × 150 mm. Hoàn tất đi dây, đổ đồng, kiểm sơ đồ, 512 mã và [bản in](../../../output/pdf/layout-P10.pdf). Giữ R8/R9 riêng.
 - [ ] Rà [6 cảnh báo P10](../../pcb/p10/check.rpt) tại đường hồi NT1 và sense J3.6. Kiểm cả [bốn điểm đo mặt sau](../../../output/pdf/back-P10.pdf) khi lắp vào hộp.
 - [x] 14/12/2026 · [Thử 180 × 120 mm và hoàn thành R8 ở 200 × 150 mm](../../pcb/r8/README.md). Giữ nguyên sơ đồ và linh kiện R7.
@@ -23,7 +30,7 @@
 - [x] Mục 6 · Ngày 14/12 chọn USB 5 V độc lập cho ESP32 theo kế hoạch gốc, ưu tiên pin dự phòng chạy riêng.
 - [ ] [Kiểm đường mass](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo) khi chạy, nạp firmware và đo trước khi bỏ cách ly nguồn và I²C. Kiểm khả năng cấp tải và tự tắt của pin dự phòng. Rà bảo vệ và dự toán lại.
 - [x] [Dựng 3D R7](../../pcb/r7/R7.png) với hai hàng socket và vỏ linh kiện tham khảo. Còn kiểm kích thước cả cụm, dây, bộ DC-DC, anten và USB trong hộp.
-- [ ] Dùng hình 3D để cùng nhóm rà lại linh kiện theo [BOM thiết kế](../../pcb/4x4-phase-2.md). Ghi các lựa chọn đã thống nhất và những mục còn chờ đo.
+- [ ] Dùng [hình 3D P10](../../pcb/p10/P10-3D.png) để cùng nhóm rà lại linh kiện theo [BOM P10](../../pcb/p10/bom.csv). Ghi các lựa chọn đã thống nhất và những mục còn chờ đo.
 
 ## Hồ sơ P6 và các phiên bản trước khi đổi linh kiện
 

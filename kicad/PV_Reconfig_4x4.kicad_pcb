@@ -374,6 +374,17 @@
 			(uuid "9d5e25b1-bd01-4012-809b-b755c03a741c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -668,6 +679,17 @@
 			(uuid "1ca4a442-e954-464f-8529-5092e56e237d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:VOM1271T_SOP-4_P2.54mm_HandSolder"
 		(layer "F.Cu")
@@ -844,6 +866,17 @@
 			(uuid "1836dfb3-65a5-4a8d-a51a-01b2437dc7a6")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -1138,6 +1171,17 @@
 			(uuid "74302fbd-1632-4677-bd28-d7514743b985")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:LED_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -1282,6 +1326,17 @@
 			(uuid "4dc541a7-2690-4c3a-96ca-aba227809720")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -1592,6 +1647,17 @@
 			(uuid "42d8267f-3c68-4a4c-b068-ee070bf6e693")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -1714,6 +1780,17 @@
 			(uuid "bce1a9e5-7ef7-49de-a6e7-21ee98dff361")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -1836,6 +1913,17 @@
 			(uuid "2623aefe-79bc-4092-a737-e38bc517541d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:LED_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -1980,6 +2068,17 @@
 			(uuid "5b4fa8fa-1793-4da5-805f-3665824ea685")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -2102,6 +2201,17 @@
 			(uuid "e6819947-9838-4608-9120-816c5e2858fa")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
@@ -2371,6 +2481,17 @@
 			(uuid "7c189781-da2e-4cca-937f-6a21715f12d3")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -2493,6 +2614,17 @@
 			(uuid "73d147a9-6a72-4057-88ec-381354bc1488")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -2654,6 +2786,17 @@
 			(uuid "6bf913be-01a7-4b39-b20c-7d15dd3cc29f")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -2776,6 +2919,17 @@
 			(uuid "89492d4b-c43a-40b1-89ed-4da7827c331d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
@@ -3016,6 +3170,17 @@
 			(uuid "c1530412-ec23-444a-878a-19be65373bec")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -3154,6 +3319,17 @@
 			(uuid "3c7a5a13-1f60-4b85-b10a-5ad5fd05ba7a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -3487,6 +3663,17 @@
 			(uuid "f32b5ace-c17d-43d2-afe8-d887c0d71918")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -3609,6 +3796,17 @@
 			(uuid "4332cda2-7ba4-47e6-b44b-33feea6f1e71")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -3731,6 +3929,17 @@
 			(uuid "214c9bcd-15a1-46c1-b839-c407e16cfb37")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -3869,6 +4078,17 @@
 			(uuid "ffa9ca10-3f91-482b-9a82-f63d203263f1")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -3991,6 +4211,17 @@
 			(uuid "d37d95d2-f483-4acb-81c0-ab9a200a7df7")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -4113,6 +4344,17 @@
 			(uuid "724472a0-317a-4b23-8d13-c7a5889e7fb6")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -4235,6 +4477,17 @@
 			(uuid "b19e10fc-3c49-4aa7-8fa0-c05e114985ee")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -4396,6 +4649,17 @@
 			(uuid "8274fabd-10ed-4bd0-8194-727724134734")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -4518,6 +4782,17 @@
 			(uuid "a2763cf0-0e50-41de-8322-2f036f14f35b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -4640,6 +4915,17 @@
 			(uuid "8e1f18a6-671a-4cab-a850-4390f96c24ce")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:LED_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -4784,6 +5070,17 @@
 			(uuid "009b6368-6758-42fe-b346-102815f329b5")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:KF7.62_1x02_P7.62mm_D1.65mm"
 		(layer "F.Cu")
@@ -4922,6 +5219,17 @@
 			(uuid "cbeed04d-4bd9-44da-acd7-6b5e54591c3c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF762_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -5060,6 +5368,17 @@
 			(uuid "3217e842-4a70-4dc8-b8db-37186595d750")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -5590,6 +5909,17 @@
 			(uuid "179d93c1-1e8e-4088-b2f1-d22aca6b4aa2")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x22_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:NetTie-2_SMD_Pad2.0mm"
 		(layer "F.Cu")
@@ -5838,6 +6168,17 @@
 			(uuid "6727d4de-b29d-432c-b57e-f572bbf26edd")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:LED_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -5982,6 +6323,17 @@
 			(uuid "985b5c24-6a54-4512-9ad1-c5626d9a4cd1")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -6104,6 +6456,17 @@
 			(uuid "be2da292-8537-45b9-9729-82cab1d02d4b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -6265,6 +6628,17 @@
 			(uuid "53a69460-e891-4c12-826e-503f4db4241c")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -6387,6 +6761,17 @@
 			(uuid "095eb1e8-8052-417e-a16c-b1e88a602f6d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
@@ -6602,6 +6987,17 @@
 			(uuid "6afe8821-9943-40a1-b99c-a11c1f52f205")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -6724,6 +7120,17 @@
 			(uuid "555b7959-4f66-4c16-91f9-8cf34742ad61")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -6846,6 +7253,17 @@
 			(uuid "d1c2673a-6f3b-441f-8353-729d7a69ce36")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:LED_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -6990,6 +7408,17 @@
 			(uuid "4e597059-822a-4e07-812d-56a370f9ea92")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -7128,6 +7557,17 @@
 			(uuid "d61e6b98-0f57-4586-8b53-51ee716f9946")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -7250,6 +7690,17 @@
 			(uuid "ef1eb95b-5838-4d35-aed7-331aee17d521")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:LED_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -7394,6 +7845,17 @@
 			(uuid "1651dba1-e584-4e11-9f61-6aa37d85cd6d")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -7516,6 +7978,17 @@
 			(uuid "3212d36f-8f88-47b3-9cff-1f8a2237d90f")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -7849,6 +8322,17 @@
 			(uuid "ea64e298-282a-4240-8339-dbd0b5a8a1f9")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:VOM1271T_SOP-4_P2.54mm_HandSolder"
 		(layer "F.Cu")
@@ -8025,6 +8509,17 @@
 			(uuid "e032637b-377e-4bea-9041-50c41580fd1d")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -8186,6 +8681,17 @@
 			(uuid "8014680b-ea8e-434e-a3d1-3fb06aff6687")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -8347,6 +8853,17 @@
 			(uuid "bc5a558c-d251-42a4-8461-22b4dfae06ac")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:VOM1271T_SOP-4_P2.54mm_HandSolder"
 		(layer "F.Cu")
@@ -8523,6 +9040,17 @@
 			(uuid "4cc78f74-b7e8-487d-96a4-af701a68a7ef")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -8645,6 +9173,17 @@
 			(uuid "637105c0-62f8-4d5d-be2b-d1961cdaeca2")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -8806,6 +9345,17 @@
 			(uuid "be1e245f-ecd4-48df-8c34-e048597fdaa4")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -9122,6 +9672,17 @@
 			(uuid "52a173bb-d23c-4f0f-9ecb-cc5c9ac228a3")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -9244,6 +9805,17 @@
 			(uuid "a84fbadb-51d6-4bb8-a733-a050ffb091ff")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
@@ -9468,6 +10040,17 @@
 			(uuid "67651717-d87a-435f-aca3-edc4cf6bd442")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -9762,6 +10345,17 @@
 			(uuid "87c196f3-4eb0-4aee-9089-5008fb5e63a5")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -9884,6 +10478,17 @@
 			(uuid "100a6514-383f-411c-bbb1-3342c741dd49")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -10045,6 +10650,17 @@
 			(uuid "a2588402-ee3d-4779-b873-497090761258")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -10167,6 +10783,17 @@
 			(uuid "d173f284-f534-4edc-823b-3ddfccf29c0e")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -10289,6 +10916,17 @@
 			(uuid "e206c18b-0591-4e7c-8601-d448c2eb5cea")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -10411,6 +11049,17 @@
 			(uuid "b0d415a2-84d6-45e7-b72b-fbd7f8d930fa")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:VOM1271T_SOP-4_P2.54mm_HandSolder"
 		(layer "F.Cu")
@@ -10587,6 +11236,17 @@
 			(uuid "72af4f92-262c-4e0e-98e3-c29f14e40cac")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -10903,6 +11563,17 @@
 			(uuid "466dcd21-aa2a-4001-83b7-b600f7413a22")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -11064,6 +11735,17 @@
 			(uuid "902d4e3a-51a7-40b2-b082-2fa2baf6d43f")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -11186,6 +11868,17 @@
 			(uuid "08ba7bb1-e815-4a42-af12-956a3e134260")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -11308,6 +12001,17 @@
 			(uuid "cf950ffc-28ad-4380-a77c-f96661cf22d5")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:VOM1271T_SOP-4_P2.54mm_HandSolder"
 		(layer "F.Cu")
@@ -11484,6 +12188,17 @@
 			(uuid "ca45f679-79cc-4d72-a101-255eab98ce8e")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:D_DO-201AD_P15.24mm_Horizontal"
 		(layer "F.Cu")
@@ -11641,6 +12356,17 @@
 			(uuid "aa2d8d9c-1fd5-449c-9073-48c2d5677532")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-201AD_P15.24mm_Horizontal.step"
+			(offset
+				(xyz -7.62 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -12123,6 +12849,17 @@
 			(uuid "b7a8be1e-0b3d-44af-b863-4c8fdcb8988f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -12245,6 +12982,17 @@
 			(uuid "4db50daa-e282-4e78-a311-972fdeb3accf")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:VOM1271T_SOP-4_P2.54mm_HandSolder"
 		(layer "F.Cu")
@@ -12421,6 +13169,17 @@
 			(uuid "d610da41-2630-4e50-a0a9-e5138cfaccb4")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -12582,6 +13341,17 @@
 			(uuid "3448edc1-d60d-4eff-9685-b59ae8a2a2da")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -12704,6 +13474,17 @@
 			(uuid "5ddf0358-9ce0-4122-b4bb-79ed0d68ff39")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -12826,6 +13607,17 @@
 			(uuid "337b64e2-9bf9-4adf-8b2c-6f32816a64df")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -12964,6 +13756,17 @@
 			(uuid "21058128-84f7-41d7-b082-85764be1a328")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -13086,6 +13889,17 @@
 			(uuid "e640af27-f884-493f-aeb4-02c3591d08a3")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -13419,6 +14233,17 @@
 			(uuid "dd4d2800-8ecc-444a-a610-c7dfc71f3f53")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -13580,6 +14405,17 @@
 			(uuid "7f530ca2-eafd-4957-aaa5-fb6caa5445a1")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -13702,6 +14538,17 @@
 			(uuid "67a653cb-c6a3-43f9-8e98-9867d1a30d5b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -13840,6 +14687,17 @@
 			(uuid "1f1b7ddf-a005-40d2-8cad-1919d36008cc")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -13962,6 +14820,17 @@
 			(uuid "ff330a77-8c6e-424a-837d-ac8ea490408b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -14123,6 +14992,17 @@
 			(uuid "81b21172-9d11-4332-9dc0-14b1151abbe0")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -14284,6 +15164,17 @@
 			(uuid "e8ebd814-3027-4ac1-88e4-6d1b2d48c19f")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:VOM1271T_SOP-4_P2.54mm_HandSolder"
 		(layer "F.Cu")
@@ -14460,6 +15351,17 @@
 			(uuid "049c8c0c-ef96-4d48-b0af-e58baaaaecd2")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:VOM1271T_SOP-4_P2.54mm_HandSolder"
 		(layer "F.Cu")
@@ -14636,6 +15538,17 @@
 			(uuid "13435ee6-ac57-4290-a01c-0fa78e118501")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x4.3mm_P2.54mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -14797,6 +15710,17 @@
 			(uuid "a157e6cd-a841-4637-ad94-bce17a0100cf")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -14919,6 +15843,17 @@
 			(uuid "4f04df72-d260-473e-9d4b-c0f17744b8cd")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
@@ -15159,6 +16094,17 @@
 			(uuid "22d55c2b-2190-4bb1-b9c0-7f430daa897e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:KF7.62_1x02_P7.62mm_D1.65mm"
 		(layer "F.Cu")
@@ -15297,6 +16243,17 @@
 			(uuid "36595adf-5f7f-4c84-803b-f83ad8df2125")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF762_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -15419,6 +16376,17 @@
 			(uuid "8cce593e-cdf9-4131-b9ce-b219f151e0ca")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
@@ -15643,6 +16611,17 @@
 			(uuid "bc7fc01d-7f28-4476-b13a-9a4873957c1b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -15781,6 +16760,17 @@
 			(uuid "72bb3db7-454d-4c82-b6bc-7568fdde6470")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -15903,6 +16893,17 @@
 			(uuid "f7437961-9405-45ac-9b1b-44cf1553de93")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -16064,6 +17065,17 @@
 			(uuid "ec4cd624-0303-4ab7-a0f9-07f4602589e8")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -16202,6 +17214,17 @@
 			(uuid "1889a4c8-be8f-42c3-87bd-16fe4420513c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -16512,6 +17535,17 @@
 			(uuid "3c748153-d474-4bf8-8248-f06588c9d5c9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -16634,6 +17668,17 @@
 			(uuid "273bc569-4cc2-4ece-bb10-223f5d8fa8fc")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -16772,6 +17817,17 @@
 			(uuid "4683b5d3-fc1b-46a2-be64-ffc960ef9290")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -16933,6 +17989,17 @@
 			(uuid "894deadf-9766-4922-9146-7001bd2930ee")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -17055,6 +18122,17 @@
 			(uuid "754f77b9-7d82-4e46-80c1-bfcb70bf7dd2")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:PinSocket_1x22_P2.54mm_Vertical_H8.5mm"
 		(layer "F.Cu")
@@ -17413,6 +18491,17 @@
 			(uuid "6d9e6add-57a8-4bd3-bf9f-30e94f76b192")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x22_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TerminalBlock_KF301_1x02_P5.08mm"
 		(layer "F.Cu")
@@ -17551,6 +18640,17 @@
 			(uuid "2b71fdde-c710-4745-9ad9-f2b66147f20a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -17673,6 +18773,17 @@
 			(uuid "a9f14b49-b8d4-466d-bc30-021884c3cd1a")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -17795,6 +18906,17 @@
 			(uuid "6c938a02-5d03-473b-8912-70065367a5a1")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -17917,6 +19039,17 @@
 			(uuid "af4a02f9-e673-473d-be3b-09ef27c435bb")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -18039,6 +19172,17 @@
 			(uuid "857ca1ba-2490-417c-97de-e9d572778494")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -18348,6 +19492,17 @@
 			(uuid "257c7ff6-45f2-4897-a055-25dff70f02cc")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/F1_6x30_preview.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"
 		(layer "F.Cu")
@@ -18509,6 +19664,17 @@
 			(uuid "993679af-3df6-4f45-9d8a-635a89b218f5")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step"
+			(offset
+				(xyz -2.54 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -18631,6 +19797,17 @@
 			(uuid "3d7fc2d8-3b84-4a98-a4ac-1a918d75032f")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -18753,6 +19930,17 @@
 			(uuid "51972b25-3296-4648-934f-0fe9f0c29f12")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TO220AC_STPS10L60D"
 		(layer "F.Cu")
@@ -19219,6 +20407,17 @@
 			(uuid "ad83316e-d440-4161-969a-55d951290b4c")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:C_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -19341,6 +20540,17 @@
 			(uuid "b8a48a18-d711-4f58-98fb-57fa0808c25e")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -19463,6 +20673,17 @@
 			(uuid "b22cfe48-1569-42f7-9cbe-b903a39f151f")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -19585,6 +20806,17 @@
 			(uuid "869e12c2-88c0-4cb0-ad9c-6db6c7a96f8b")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:LED_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -19729,6 +20961,17 @@
 			(uuid "93d4c42b-2d4d-49c1-9e92-16a7a2712009")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:R_1206_3216Metric_HandSolder"
 		(layer "F.Cu")
@@ -19851,6 +21094,17 @@
 			(uuid "dbbbf157-1d30-406d-b036-e4cb5ccd3498")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PV_Reconfig_4x4:TestPoint_Pad_D1.5mm"
 		(layer "B.Cu")

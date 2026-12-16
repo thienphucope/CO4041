@@ -19,4 +19,5 @@
   (fp_rect (start -9.400 -2.900) (end 9.400 2.900) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
   (pad "1" thru_hole rect (at -7.620 0.000) (size 3.200 3.200) (drill 1.600) (layers "*.Cu" "*.Mask"))
   (pad "2" thru_hole circle (at 7.620 0.000) (size 3.200 3.200) (drill 1.600) (layers "*.Cu" "*.Mask"))
+  (model "${KICAD10_3DMODEL_DIR}/Diode_THT.3dshapes/D_DO-201AD_P15.24mm_Horizontal.step" (offset (xyz -7.62 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

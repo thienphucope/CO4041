@@ -4,6 +4,12 @@
 
 ---
 
+## KiCad P10 ngày 16/12/2026
+
+[Rà soát P10](p10/README.md) xác nhận đúng 16 diode bypass và 18 MOSFET. Đã bổ sung 114 model vào PCB và 11 footprint thư viện, xuất [GLB đủ 130 vị trí](p10/P10-3D.glb) và lập [dự toán linh kiện](../../outputs/p10-20261216/du-toan-P10.xlsx). Sơ đồ và đường đồng giữ nguyên. DRC vẫn còn sáu cảnh báo bề rộng.
+
+Chưa duyệt gia công. [Bản đối chiếu](p10/doi-chieu-D-Q.pdf) ghi nhận đồng dưới cả chín VOM1271T chưa đáp ứng ghi chú 4,90 mm trên sơ đồ. Cần chốt yêu cầu này và sửa chữ đè lên ký hiệu MOSFET trong sheet kênh. Theo dõi ở [task 05](../progress/undone/05-thiet-ke-pcb.md).
+
 ## KiCad P10 ngày 15/12/2026
 
 [P10 trên nhánh PhucPhan](p10/README.md) dùng sơ đồ điện R9 trong project `kicad/`. [Hai cách xếp trên 125 × 95 mm](p10/trial-125.csv) vướng bốn lỗ gá và các hàng khóa. Đã mở bo lên 150 × 150 mm theo chỉ đạo, đi dây, đổ đồng và kiểm lại 512 mã. [DRC](p10/check.rpt) còn sáu cảnh báo tại NT1 và J3.6, không có lỗi, kết nối hở hay sai khác sơ đồ. Dùng [bản in mới](../../output/pdf/layout-P10.pdf) và [tọa độ mới](p10/assembly-map.csv) để kiểm mẫu.

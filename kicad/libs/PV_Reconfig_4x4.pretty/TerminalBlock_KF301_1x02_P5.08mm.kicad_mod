@@ -17,4 +17,5 @@
   (fp_rect (start -5.330 -4.050) (end 5.330 4.050) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
   (pad "1" thru_hole rect (at -2.540 0.000) (size 3.000 3.000) (drill 1.520) (layers "*.Cu" "*.Mask"))
   (pad "2" thru_hole circle (at 2.540 0.000) (size 3.000 3.000) (drill 1.520) (layers "*.Cu" "*.Mask"))
+  (model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/KF301_2P_preview.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

@@ -1,8 +1,29 @@
 # P10 · PV 4 × 4 trên nền PhucPhan
 
-**15/12/2026 · Bản rà soát 150 × 150 mm, hai lớp đồng 70 µm. Chưa duyệt gia công hoặc ghép dàn.** Mở [project KiCad 10](../../../kicad/PV_Reconfig_4x4.kicad_pro), [PCB](../../../kicad/PV_Reconfig_4x4.kicad_pcb), [sơ đồ chính](../../../kicad/PV_Reconfig_4x4.kicad_sch) và [kênh khóa](../../../kicad/Switch_Channel.kicad_sch).
+[Bàn giao và danh sách việc còn lại](HANDOFF.md)
+
+**16/12/2026 · Bản rà soát 150 × 150 mm, hai lớp đồng 70 µm. Chưa duyệt gia công hoặc ghép dàn.** Mở [project KiCad 10](../../../kicad/PV_Reconfig_4x4.kicad_pro), [PCB](../../../kicad/PV_Reconfig_4x4.kicad_pcb), [sơ đồ chính](../../../kicad/PV_Reconfig_4x4.kicad_sch) và [kênh khóa](../../../kicad/Switch_Channel.kicad_sch).
 
 [Mặt trước 1:1](../../../output/pdf/layout-P10.pdf) · [Mặt sau nhìn từ dưới](../../../output/pdf/back-P10.pdf) · [Hai lớp đồng nhìn từ trên](../../../output/pdf/copper-P10.pdf) · [BOM](bom.csv) · [Tọa độ](assembly-map.csv)
+
+## Kết quả rà soát ngày 16/12
+
+- [Đối chiếu sơ đồ và PCB](doi-chieu-D-Q.pdf) · [Ảnh đánh dấu linh kiện](P10-vi-tri-linh-kien.png) · [Bản SVG](P10-vi-tri-linh-kien.svg). Cả 16 diode STPS10L60D đều đúng cực, chân 1 và tab nối cực dương của từng tấm. Cả 18 MOSFET STP55NF06L đều đúng footprint ba chân. Đã bổ sung 114 model 3D, giữ nguyên 16 model diode, sơ đồ và đường đồng. DRC sau cập nhật vẫn còn sáu cảnh báo bề rộng, không có lỗi, kết nối hở hay sai khác sơ đồ.
+- **Cần chốt vùng cấm đồng dưới VOM1271T trước khi đặt bo.** Sơ đồ kênh ghi ≥ 4,90 mm trên cả hai lớp. Trên B.Cu, khe giữa vùng source và GND đo qua tâm tám kênh chỉ khoảng 1,60 mm. Riêng U33 có đường N33 rộng 4 mm đi qua tâm. Trên F.Cu, mép via source cách mép pad 2 khoảng 3,70 mm ở cả chín kênh. Luật khoảng cách logic–PV hiện đặt 1,50 mm, nên DRC chưa kiểm được yêu cầu 4,90 mm này. Đối chiếu yêu cầu với thiết kế nối mass tại NT1. Nếu giữ 4,90 mm, sửa layout và bổ sung luật kiểm tương ứng.
+- **Sơ đồ kênh** còn lỗi chữ đè lên ký hiệu MOSFET bên trái ở cả chín kênh. Sửa vị trí tên và giá trị Q111 trên sheet dùng chung rồi xuất lại để kiểm.
+
+## Dự toán một bo
+
+[Bảng tính ngày 16/12](../../../outputs/p10-20261216/du-toan-P10.xlsx) dùng tỷ giá dự toán 26.000 đ/USD. Khi mua mới toàn bộ, linh kiện trên bo khoảng **1.688.640 đ**. Cộng ESP32-S3 và INA228 dự trù 320.000 đ, tổng khoảng **2.008.640 đ**. Lắp 9 VOM1271T, dự tính mua 10 vì tổng giá thấp hơn mua 9. Chưa gồm PCB, công hàn, thuế và vận chuyển. Cần báo giá xưởng cho bo 150 × 150 mm, hai lớp đồng 2 oz và xác nhận mã F1, D50, module R005.
+
+## Xem 3D trong KiCad 10
+
+[Góc nghiêng](P10-3D.png) · [Mặt trên](P10-3D-top.png) · [Mô hình GLB để xoay xem](P10-3D.glb)
+
+Mở PCB rồi nhấn **Alt+3**. Bản ngày 16/12/2026 có 130 vị trí gắn model, gồm 16 diode hai chân ở hai bên và 18 MOSFET ba chân ở giữa. Mỗi kênh có một LED đỏ. J1, J2 và J3 hiển thị socket, chưa lắp module ESP32-S3 và INA228. Mười hai vị trí còn lại là bốn lỗ bắt vít, bảy điểm đo và cầu đồng NT1.
+
+- Thư viện 3D chuẩn KiCad 10 dùng `KICAD10_3DMODEL_DIR`. Chân 1 của model TO-220-3 và DO-201AD lệch lần lượt −2,54 mm và −7,62 mm theo trục X cục bộ so với gốc footprint P10.
+- [Thư viện riêng](../../../kicad/libs/PV_Reconfig_4x4.3dshapes/) chứa LED đỏ 1206, hai loại cọc KF và cụm F1. Giữ thư mục này trong project khi chia sẻ. Các model dựng theo footprint để minh họa vị trí. Chiều cao, hình dạng vỏ, khe dây và kích thước đế cầu chì cần đối chiếu với mẫu thật. F1 và D50 vẫn HOLD.
 
 ## Vì sao mở khung
 

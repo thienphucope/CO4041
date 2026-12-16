@@ -18,4 +18,5 @@
   (fp_rect (start -2.650 -1.350) (end 2.550 1.350) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
   (pad "1" smd roundrect (at -1.550 0.000) (size 1.420 1.750) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25))
   (pad "2" smd roundrect (at 1.550 0.000) (size 1.420 1.750) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25))
+  (model "${KIPRJMOD}/libs/PV_Reconfig_4x4.3dshapes/LED_1206_Red.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
