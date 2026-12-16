@@ -3,19 +3,19 @@
 ## P10 trên nền PhucPhan
 
 - [x] 15/12/2026 · [Thử 125 × 95 mm và hoàn thành P10 ở 150 × 150 mm](../../pcb/p10/README.md). Đã cập nhật sơ đồ, thư viện, luật và [PCB](../../../kicad/PV_Reconfig_4x4.kicad_pcb). [ERC](../../pcb/p10/erc.rpt) sạch, [DRC](../../pcb/p10/check.rpt) 0 lỗi, 0 hở, 0 sai khác sơ đồ. Đã kiểm 512/512 mã, [vùng source, gate, via và khoảng cách danh định](../../pcb/p10/audit.txt).
-- [ ] Dùng [bản in 100% P10](../../../output/pdf/layout-P10.pdf), [mặt sau](../../../output/pdf/back-P10.pdf) và [tọa độ](../../pcb/p10/assembly-map.csv) kiểm mẫu. Rà sáu cảnh báo tại NT1 và J3.6, xác minh F1, D50 và hoàn tất P1-A–G. Chưa duyệt gia công hoặc ghép dàn.
+- [ ] Dùng [bản in 100% P10](../../pcb/p10/pdf/layout-P10.pdf), [mặt sau](../../pcb/p10/pdf/back-P10.pdf) và [tọa độ](../../pcb/p10/assembly-map.csv) kiểm mẫu. Rà sáu cảnh báo tại NT1 và J3.6, xác minh F1, D50 và hoàn tất P1-A–G. Chưa duyệt gia công hoặc ghép dàn.
 
 ## KiCad R9
 
 - [x] 15/12/2026 · [Sơ đồ, BOM và kiểm tra R9](../../pcb/r9/README.md). Đã kiểm 16 nhánh, 9 khóa và 512 mã. Suoer tiếp tục sạc ắc quy. ESP32 dùng USB độc lập.
-- [x] 15/12/2026 · [Layout R9 hai lớp 2 oz](../../../PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_pcb), [DRC và đối chiếu sơ đồ](../../pcb/r9/check.rpt), [kiểm vùng hồi và via](../../pcb/r9/audit.txt), [PDF A4 1:1](../../../output/pdf/layout-R9.pdf). 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ. Hai cảnh báo độ rộng còn mở.
+- [x] 15/12/2026 · [Layout R9 hai lớp 2 oz](../../archives/PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_pcb), [DRC và đối chiếu sơ đồ](../../pcb/r9/check.rpt), [kiểm vùng hồi và via](../../pcb/r9/audit.txt), [PDF A4 1:1](../../pcb/r9/layout-R9.pdf). 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ. Hai cảnh báo độ rộng còn mở.
 - [ ] Đối chiếu mẫu với bản in. Rà NT1 và đường mass, VOM kích trực tiếp, Rg 10 Ω và Cgs 1 nF mỗi gate, module R005 và bảo vệ theo P1-A–G. F1 và D50 vẫn HOLD.
 
 ## KiCad R8
 
 - [ ] [Dựng cảnh 3D sản phẩm hoàn chỉnh](../../pcb/r8/handoff-3d.md) để xem bố trí trong hộp, cụm ESP32, bộ đo, dây và các khoảng hở. Đã xuất thử GLB nền và trích tọa độ 214 footprint.
 
-**14/12/2026** · [Project thu gọn](../../../PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pro) · [So sánh hai bố trí và kết quả kiểm](../../pcb/r8/README.md) · [Bản in A4](../../../output/pdf/layout-R8.pdf)
+**14/12/2026** · [Project thu gọn](../../archives/PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pro) · [So sánh hai bố trí và kết quả kiểm](../../pcb/r8/README.md) · [Bản in A4](../../pcb/r8/layout-R8.pdf)
 
 - [x] Thử 180 × 120 mm. Với bước hàng 26,5 mm, QB23 và RIN23 vướng QMB33, QB31 vướng D32. Dùng phương án dự phòng 200 × 150 mm. Giữ nguyên [R7](#kicad-r7) để đối chiếu.
 - [x] Bố trí lại cọc PV, diode, chín cụm khóa, tám lỗ gá, khối đo và DevKit. Diện tích còn 300 cm², giảm 57,8%. Không thay sơ đồ, BOM hoặc quy tắc điện.
@@ -24,7 +24,7 @@
 
 ## KiCad R7
 
-**14/12/2026** · [Project chính](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) · [Sơ đồ, BOM, layout, ảnh 3D và kết quả kiểm](../../pcb/r7/README.md) · [Thiết kế sáu phase](../../pcb/4x4-plan.md#lộ-trình-sáu-phase) · [Giải thích thiết kế cho báo cáo](../../pcb/4x4-co-so-thiet-ke.md)
+**14/12/2026** · [Project chính](../../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) · [Sơ đồ, BOM, layout, ảnh 3D và kết quả kiểm](../../pcb/r7/README.md) · [Thiết kế sáu phase](../../pcb/4x4-plan.md#lộ-trình-sáu-phase) · [Giải thích thiết kế cho báo cáo](../../pcb/4x4-co-so-thiet-ke.md)
 
 - [x] Thay 18 MOSFET bằng STP55NF06L. Giữ chín VOM1271T và tạm giữ đệm DMN2056U.
 - [x] Bỏ 16 tản và 32 lỗ neo. Giữ tám lỗ M3 và 16 diode trên bo. [Phương án đưa diode ra sau tấm PV](../../pcb/4x4-phase-6.md#phương-án-sau-p6) còn mở.
@@ -46,7 +46,7 @@ Code, dữ liệu quét công suất và bộ kiểm cũ vẫn theo P6. Mốc P6
 | [ ] P1-D | [Cặp ST và VOM](../../pcb/4x4-kich-gate.md) | [Mô phỏng Rg/Cgs](../../pcb/r8/gate/README.md) đã có. Thử mẫu R9 với GPIO qua 180 Ω, 10 Ω + 1 nF mỗi gate. Ghi IF, VGS, VDS, ID, boot/reset, Miller, SOA, nhiệt và thời gian ổn định ở cả hai chiều. Đánh giá nhu cầu đệm và thời gian chờ. |
 | [ ] P1-E | [Công suất PWM](../../pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm) | Xác nhận shunt thật và dải đo. Hiệu chuẩn tại điểm không và nhiều mức dòng, kiểm trôi nhiệt. Đối chiếu trung bình V(t)I(t) với chuẩn đồng bộ ở nhiều duty, ghi riêng dòng bình. |
 | [ ] P1-F | [Bảo vệ và xung](../../pcb/4x4-phan-tich-phase-1.md#tvs-và-xung-chuyển-mạch) | Ghi đỉnh áp tại sạc và từng khóa, năng lượng xung, dòng sự cố và chiều dòng ngược. Đối chiếu đặc tuyến cắt, dây, đế, ngắt DC, bảo vệ bình và TVS trước khi duyệt. |
-| [ ] P1-G | [Nhiệt đồng thời](../../pcb/4x4-phan-tich-phase-1.md#nhiệt-đồng-thời) | Thử không có tản rời, đo nhiệt cục bộ, Tc và ước lượng Tj cho diode và khóa ST. Dùng ca D22, 8 diode, TCT, quét, kẹt mã và cực trị mới. Kiểm module, shunt, cọc, đoạn drain 2,5 mm, cầu source 3,2 mm và cụm via trên [hai lớp R9](../../../output/pdf/copper-R9.pdf). |
+| [ ] P1-G | [Nhiệt đồng thời](../../pcb/4x4-phan-tich-phase-1.md#nhiệt-đồng-thời) | Thử không có tản rời, đo nhiệt cục bộ, Tc và ước lượng Tj cho diode và khóa ST. Dùng ca D22, 8 diode, TCT, quét, kẹt mã và cực trị mới. Kiểm module, shunt, cọc, đoạn drain 2,5 mm, cầu source 3,2 mm và cụm via trên [hai lớp R9](../../pcb/r9/copper-R9.pdf). |
 
 Khi đủ điều kiện chạy cả dàn, chuyển [task 07](07-thuc-nghiem.md) để so sáng đều và che chéo với TCT, kể cả năng lượng quét.
 
@@ -65,7 +65,7 @@ Khi đủ điều kiện chạy cả dàn, chuyển [task 07](07-thuc-nghiem.md)
 
 ## Bàn giao Phase 4
 
-**14/12/2026.** [Kết quả](../done/13-pcb-4x4-phase-4.md) và [tài liệu kỹ thuật](../../pcb/4x4-phase-4.md). Project chính đã có [10 nhóm net](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và [22 quy tắc](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) cho 2 oz. Đã thử 1 oz riêng. KiCad 10.0.6 nhận đúng 108 net và phát hiện 124/124 ca sai cho mỗi phương án.
+**14/12/2026.** [Kết quả](../done/13-pcb-4x4-phase-4.md) và [tài liệu kỹ thuật](../../pcb/4x4-phase-4.md). Project chính đã có [10 nhóm net](../../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và [22 quy tắc](../../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) cho 2 oz. Đã thử 1 oz riêng. KiCad 10.0.6 nhận đúng 108 net và phát hiện 124/124 ca sai cho mỗi phương án.
 
 [Phase 5](05-thiet-ke-pcb.md) đã dùng BOM, bảng kiểm và netlist đích. Đã sửa điều kiện PS_ISO1 và kiểm lại cả hai cấu hình đồng.
 

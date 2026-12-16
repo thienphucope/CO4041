@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 NAME = 'PV_Reconfig_4x4'
-R9 = HERE.parents[2] / (NAME + '_R9')
+R9 = HERE.parents[1] / 'archives' / (NAME + '_R9')
 CLI = Path(sys.executable).with_name('kicad-cli.exe')
 
 

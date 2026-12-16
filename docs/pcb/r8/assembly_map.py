@@ -5,7 +5,7 @@ from pathlib import Path
 import pcbnew as pcb
 
 HERE = Path(__file__).resolve().parent
-BOARD = HERE.parents[2] / 'PV_Reconfig_4x4_compact' / 'PV_Reconfig_4x4.kicad_pcb'
+BOARD = HERE.parents[1] / 'archives' / 'PV_Reconfig_4x4_compact' / 'PV_Reconfig_4x4.kicad_pcb'
 
 
 def write_map():

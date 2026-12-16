@@ -47,7 +47,7 @@ Mép dưới     P31  P41   P32  P42   P33  P43   P34  P44
 <details>
 <summary>Hồ sơ lịch sử Phase 6 của P6 trước khi đổi linh kiện</summary>
 
-**14/12/2026 · KiCad 10.0.6 · P6 để rà soát.** Đã đi dây [bo chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) và đối chiếu với [sơ đồ](phase5/schematic.pdf). Chưa duyệt sản xuất, cấp tải hay ghép dàn. F1 và D_TVS1 đang HOLD. F1 trống làm hở đầu ra, tuyệt đối không nối tắt. Mười sáu vị trí tản cũng chờ xác nhận. [Quy trình thử](phase6/kiem-thu.md) chưa có kết quả phần cứng.
+**14/12/2026 · KiCad 10.0.6 · P6 để rà soát.** Đã đi dây [bo chính](phase6/layout-review.pdf) và đối chiếu với [sơ đồ](phase5/schematic.pdf). Chưa duyệt sản xuất, cấp tải hay ghép dàn. F1 và D_TVS1 đang HOLD. F1 trống làm hở đầu ra, tuyệt đối không nối tắt. Mười sáu vị trí tản cũng chờ xác nhận. [Quy trình thử](phase6/kiem-thu.md) chưa có kết quả phần cứng.
 
 | Tệp | Cách dùng |
 |---|---|
@@ -68,7 +68,7 @@ Giữ cách đưa dây ra hai cạnh dài từ bản thử 175 × 87 mm. Thay đ
 | Mép phải | J_OUT1, + phía dưới | Kiểm cọc, đường tua vít và bán kính uốn dây |
 | Giữa bo | S11–S13, S21–S23, S31–S33 theo hàng | Đối chiếu [bit, GPIO và hai nút](phase3/switches.csv) trước khi đấu 32 dây |
 
-- **Cơ khí.** Tám lỗ M3 không mạ Ø3,2. Có 16 [vị trí V5229W](../../PV_Reconfig_4x4/libs/PV_Custom.pretty/V5229W_HOLD.kicad_mod) với cặp neo mạ riêng, không gán net. Bước 35 trừ bề rộng 32 còn 3 mm giữa các tản. Đối chiếu [bản vẽ Assmann](https://www.assmann-wsw.com/uploads/datasheets/ASS_0871_HS.pdf) và [tab K của diode ST](https://www.st.com/resource/en/datasheet/stps10l60.pdf#page=5). Cần lắp thử độ cao, đệm cách điện, vít và chiều dài chân. Đo cách điện từng tab với tản và khung. Hình bao trên bo chưa kiểm được va chạm theo chiều cao.
+- **Cơ khí.** Tám lỗ M3 không mạ Ø3,2. Có 16 [vị trí V5229W](../archives/PV_Reconfig_4x4/libs/PV_Custom.pretty/V5229W_HOLD.kicad_mod) với cặp neo mạ riêng, không gán net. Bước 35 trừ bề rộng 32 còn 3 mm giữa các tản. Đối chiếu [bản vẽ Assmann](https://www.assmann-wsw.com/uploads/datasheets/ASS_0871_HS.pdf) và [tab K của diode ST](https://www.st.com/resource/en/datasheet/stps10l60.pdf#page=5). Cần lắp thử độ cao, đệm cách điện, vít và chiều dài chân. Đo cách điện từng tab với tản và khung. Hình bao trên bo chưa kiểm được va chạm theo chiều cao.
 - **DevKit.** J1 tại (312, 140). Lắp duy nhất một hàng J3 ứng với 22,86 hoặc 25,40 theo [bản vẽ S3](esp32-s3-n16r8.md). USB hướng xuống, từ hình bao đến cạnh còn 26,66 mm. Kiểm đầu cáp, vỏ và nút nhấn. Anten trong lòng bo. S3_ANTENNA và S3_RF cấm track, via và đổ đồng hai lớp tại x = 296–351, y = 117–137 và x = 314–333, y = 136,9–146. [Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#positioning-a-module-on-a-base-board) ưu tiên anten nhô ra cạnh, khuyến nghị chừa 15 mm quanh anten nếu nằm trên bo. Chưa chứng minh khoảng này cho module thực. Kiểm vùng anten, dây và chất lượng RF trong hộp trước khi chốt, dời socket nếu cần.
 - **Hai miền.** B.Cu tách GND_USB và PV_MINUS. Nguồn đo và I²C qua PS_ISO1 và U_ISO1. Giữ [quy tắc Phase 4](4x4-phase-4.md) cách miền 1 mm, ngoại lệ giữa pad PS_ISO1 ở 0,80 mm. Cần kiểm cả gầm linh kiện, dây, vít, dụng cụ đo và điều kiện môi trường.
 

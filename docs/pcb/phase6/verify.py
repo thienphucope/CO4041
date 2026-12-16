@@ -13,7 +13,7 @@ import pcbnew as pcb
 
 HERE = Path(__file__).resolve().parent
 NAME = 'PV_Reconfig_4x4'
-ROOT = HERE.parents[2] / NAME
+ROOT = HERE.parents[1] / 'archives' / NAME
 PCB = ROOT / (NAME + '.kicad_pcb')
 F, B = pcb.F_Cu, pcb.B_Cu
 

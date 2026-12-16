@@ -2,7 +2,7 @@
 
 **15/12/2026 · Nhóm vẫn dùng Suoer ST-S1230 để sạc ắc quy.** ESP32-S3 lấy USB 5 V độc lập. Cổng USB 5 V của Suoer không cấp nguồn cho ESP32. Các bài kiểm PWM, xung chuyển mạch và đường về BAT− vẫn cần thực hiện.
 
-[Bản R9 để rà soát](r9/README.md) · [Sơ đồ KiCad](../../PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_sch) · [BOM trên bo](r9/bom.csv) · [R8 gốc](r8/README.md)
+[Bản R9 để rà soát](r9/README.md) · [Sơ đồ KiCad](../archives/PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_sch) · [BOM trên bo](r9/bom.csv) · [R8 gốc](r8/README.md)
 
 R9 lấy sơ đồ và thư viện từ `origin/PhucPhan` tại `2ac185e`, dùng footprint diode của R8 và quy ước [MATLAB](4x4-plan.md#quy-ước-matlab). Giữ riêng R8 và nhánh PhucPhan. R9 có [DRC riêng](r9/check.rpt). Kết quả DRC và hình 3D của R8 chỉ áp dụng cho R8.
 
@@ -23,7 +23,7 @@ Cả ba dùng ESP32-S3 44 chân, 9 khóa ngang, 18 STP55NF06L đấu ngược ch
 | GPIO theo S11…S33 | 4, 5, 6, 7, 10, 11, 12, 13, 14 | 8, 16, 6, 18, 15, 5, 17, 7, 4 | Chưa xét | Giữ dãy Compact, kiểm cả 512 mã |
 | SDA / SCL / ALERT | 8 / 9 / chưa dùng | 10 / 11 / 9 | Chưa xét | 8 / 9 / 15. GPIO15 là lựa chọn tạm để tránh trùng SCL |
 | BL / HC | 341 / 170 | 170 / 133 hoặc 341 | Chưa xét | BL 341, HC 170 theo MATLAB, SP 0 và TCT 511 |
-| Layout | 200 × 150 mm đã đi dây | Mục tiêu 125 × 95 mm, chưa đi dây | Thu nhỏ sau khi đổi diode | [264 × 180 mm đã đi dây](../../output/pdf/layout-R9.pdf), hai lớp 2 oz, chờ kiểm mẫu |
+| Layout | 200 × 150 mm đã đi dây | Mục tiêu 125 × 95 mm, chưa đi dây | Thu nhỏ sau khi đổi diode | [264 × 180 mm đã đi dây](r9/layout-R9.pdf), hai lớp 2 oz, chờ kiểm mẫu |
 
 ## Căn cứ thay đổi
 

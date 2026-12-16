@@ -1,6 +1,6 @@
 # PCB 4 × 4 Phase 6 — Layout và hồ sơ rà soát
 
-**14/12/2026.** Đã hoàn thành phần thiết kế [PCB chính](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) và [quy trình thử](../../pcb/phase6/kiem-thu.md). Chưa đo phần cứng hoặc duyệt sản xuất.
+**14/12/2026.** Đã hoàn thành phần thiết kế [PCB chính](../../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) và [quy trình thử](../../pcb/phase6/kiem-thu.md). Chưa đo phần cứng hoặc duyệt sản xuất.
 
 - Đường bao 368 × 228 mm, hai lớp 2 oz, 16 cọc đấu tấm, một đầu ra, chín khóa, 16 vị trí tản HOLD và tám lỗ M3.
 - KiCad 10.0.6 báo ERC và DRC sạch, 0 kết nối bỏ ngỏ và 0 sai khác schematic–PCB sau khi đổ lại đồng. MATLAB R2026b đạt 512/512 từ netlist KiCad. Xem [báo cáo và lệnh chạy lại](../../pcb/4x4-phase-6.md).

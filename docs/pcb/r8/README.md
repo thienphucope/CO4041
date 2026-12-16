@@ -1,8 +1,8 @@
 # PCB 4 × 4 R8 · 200 × 150 mm
 
-**Bản rà soát ngày 14/12/2026. Chưa duyệt gia công hay ghép dàn.** Mở [project R8](../../../PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pro) hoặc [layout](../../../PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pcb) trong thư mục `PV_Reconfig_4x4_compact`. [R7](../r7/README.md) còn nguyên trong thư mục gốc.
+**Bản rà soát ngày 14/12/2026. Chưa duyệt gia công hay ghép dàn.** Mở [project R8](../../archives/PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pro) hoặc [layout](../../archives/PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pcb) trong thư mục `docs/archives/PV_Reconfig_4x4_compact`. [R7](../r7/README.md) nằm bên cạnh trong `docs/archives/PV_Reconfig_4x4`.
 
-[Bản in A4 1:1](../../../output/pdf/layout-R8.pdf) · [Mặt trên](R8.png) · [Sơ đồ giữ nguyên](../r7/schematic-R7.pdf) · [BOM giữ nguyên](../r7/bom-R7.csv) · [ERC](erc.rpt) · [DRC và đối chiếu schematic](check.rpt) · [Kiểm tra bổ sung](audit.txt)
+[Bản in A4 1:1](layout-R8.pdf) · [Mặt trên](R8.png) · [Sơ đồ giữ nguyên](../r7/schematic-R7.pdf) · [BOM giữ nguyên](../r7/bom-R7.csv) · [ERC](erc.rpt) · [DRC và đối chiếu schematic](check.rpt) · [Kiểm tra bổ sung](audit.txt)
 
 [Bàn giao dựng 3D sản phẩm hoàn chỉnh](handoff-3d.md) · [Tọa độ 214 footprint](assembly-map.csv)
 
@@ -32,7 +32,7 @@ Chạy ở thư mục gốc với Python đi kèm KiCad 10. Nếu đã sửa lay
 
 ```powershell
 $bin = 'D:/Programs/KiCad/10.0/bin'
-$base = 'PV_Reconfig_4x4_compact/PV_Reconfig_4x4'
+$base = 'docs/archives/PV_Reconfig_4x4_compact/PV_Reconfig_4x4'
 & "$bin/kicad-cli.exe" sch erc --exit-code-violations -o docs/pcb/r8/erc.rpt "$base.kicad_sch"
 & "$bin/kicad-cli.exe" pcb drc --refill-zones --all-track-errors --schematic-parity --exit-code-violations -o docs/pcb/r8/check.rpt "$base.kicad_pcb"
 & "$bin/python.exe" -B docs/pcb/r8/verify.py

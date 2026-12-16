@@ -63,7 +63,7 @@ R7 có 494 pad điện. TP1–TP3 lần lượt đo 5V_USB, 3V3_USB, GND_USB. TP
 <details>
 <summary>Hồ sơ lịch sử Phase 5 của P6 trước khi đổi linh kiện</summary>
 
-**14/12/2026 · KiCad 10.0.6.** [Mở project](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) hoặc xem [sơ đồ 10 trang](phase5/schematic.pdf). Trang 1 nối dàn, điều khiển, đo và nguồn. Trang 2–10 là chín sheet S11 đến S33 theo hàng. [PCB](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) đã nhận linh kiện và net. Bản tạm cuối Phase 5 còn 373 kết nối. [Phase 6](4x4-phase-6.md) đã đi dây đủ. Chưa phát hành sản xuất.
+**14/12/2026 · KiCad 10.0.6.** [Mở project](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) hoặc xem [sơ đồ 10 trang](phase5/schematic.pdf). Trang 1 nối dàn, điều khiển, đo và nguồn. Trang 2–10 là chín sheet S11 đến S33 theo hàng. [PCB](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) đã nhận linh kiện và net. Bản tạm cuối Phase 5 còn 373 kết nối. [Phase 6](4x4-phase-6.md) đã đi dây đủ. Chưa phát hành sản xuất.
 
 ## Kết quả kiểm tra
 

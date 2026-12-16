@@ -4,17 +4,28 @@
 
 **16/12/2026 · Bản rà soát 150 × 150 mm, hai lớp đồng 70 µm. Chưa duyệt gia công hoặc ghép dàn.** Mở [project KiCad 10](../../../kicad/PV_Reconfig_4x4.kicad_pro), [PCB](../../../kicad/PV_Reconfig_4x4.kicad_pcb), [sơ đồ chính](../../../kicad/PV_Reconfig_4x4.kicad_sch) và [kênh khóa](../../../kicad/Switch_Channel.kicad_sch).
 
-[Mặt trước 1:1](../../../output/pdf/layout-P10.pdf) · [Mặt sau nhìn từ dưới](../../../output/pdf/back-P10.pdf) · [Hai lớp đồng nhìn từ trên](../../../output/pdf/copper-P10.pdf) · [BOM](bom.csv) · [Tọa độ](assembly-map.csv)
+[Sơ đồ 10 trang](pdf/schematic-P10.pdf) · [Mặt trước 1:1](pdf/layout-P10.pdf) · [Mặt sau nhìn từ dưới](pdf/back-P10.pdf) · [Hai lớp đồng nhìn từ trên](pdf/copper-P10.pdf) · [BOM](bom.csv) · [Tọa độ](assembly-map.csv)
 
 ## Kết quả rà soát ngày 16/12
 
-- [Đối chiếu sơ đồ và PCB](doi-chieu-D-Q.pdf) · [Ảnh đánh dấu linh kiện](P10-vi-tri-linh-kien.png) · [Bản SVG](P10-vi-tri-linh-kien.svg). Cả 16 diode STPS10L60D đều đúng cực, chân 1 và tab nối cực dương của từng tấm. Cả 18 MOSFET STP55NF06L đều đúng footprint ba chân. Đã bổ sung 114 model 3D, giữ nguyên 16 model diode, sơ đồ và đường đồng. DRC sau cập nhật vẫn còn sáu cảnh báo bề rộng, không có lỗi, kết nối hở hay sai khác sơ đồ.
-- **Cần chốt vùng cấm đồng dưới VOM1271T trước khi đặt bo.** Sơ đồ kênh ghi ≥ 4,90 mm trên cả hai lớp. Trên B.Cu, khe giữa vùng source và GND đo qua tâm tám kênh chỉ khoảng 1,60 mm. Riêng U33 có đường N33 rộng 4 mm đi qua tâm. Trên F.Cu, mép via source cách mép pad 2 khoảng 3,70 mm ở cả chín kênh. Luật khoảng cách logic–PV hiện đặt 1,50 mm, nên DRC chưa kiểm được yêu cầu 4,90 mm này. Đối chiếu yêu cầu với thiết kế nối mass tại NT1. Nếu giữ 4,90 mm, sửa layout và bổ sung luật kiểm tương ứng.
-- **Sơ đồ kênh** còn lỗi chữ đè lên ký hiệu MOSFET bên trái ở cả chín kênh. Sửa vị trí tên và giá trị Q111 trên sheet dùng chung rồi xuất lại để kiểm.
+- [Đối chiếu diode và MOSFET trước khi sửa](doi-chieu-D-Q.pdf) · [Bản đồ linh kiện](P10-vi-tri-linh-kien.png) · [SVG](P10-vi-tri-linh-kien.svg). Giữ nguyên vị trí và chiều của 16 diode, 18 MOSFET và 9 LED. Ảnh đồng và nhận xét thiếu model trong bản đối chiếu cũ chỉ dùng để so sánh lịch sử.
+- [Sơ đồ mới](pdf/schematic-P10.pdf) đã tách tên và giá trị Q111, R111, R112 khỏi ký hiệu trên sheet dùng chung. Đã kiểm cả chín trang, chỉnh nhãn TP1 trên trang chính và thu gọn khung tên.
+- [Ảnh 3D](P10-3D.png), [góc trên](P10-3D-top.png), [GLB](P10-3D.glb) và [hai lớp đồng](pdf/copper-P10.pdf) đã xuất lại. BOM, tọa độ và hình lắp 1:1 vẫn áp dụng vì không đổi linh kiện, lỗ bắt vít hay vị trí lắp.
+
+### Vùng cấm đồng tại VOM1271T
+
+Giữ yêu cầu ≥ 4,90 mm đã ghi trên sơ đồ để ngăn đồng đi qua khe giữa hai hàng pad. Đây là lựa chọn bố trí cục bộ cần nhóm xác nhận. NT1 nối GND_LOGIC với PV_NEG nên không suy ra cách ly toàn hệ thống từ [thông số của VOM1271T](https://www.vishay.com/docs/83469/vom1271.pdf).
+
+Mỗi vùng VOM_U11…VOM_U33 trong PCB rộng 5,00 mm theo X và cao 4,90 mm theo Y, tâm trùng tâm footprint. Luật cấm pad, via, đường mạch và đồng đổ trên F.Cu lẫn B.Cu. Luật khoảng cách logic–PV 1,50 mm và ngoại lệ tại NT1, J3.6 vẫn giữ nguyên. Kích thước này chỉ áp dụng trong chín hình chữ nhật.
+
+- Via source chuyển sang bên phải pad 3, lệch tâm U theo X và Y lần lượt +2,45 và −3,20 mm. Mép vùng source và GND lùi khỏi tâm theo Y ít nhất 2,50 mm trong dải rộng 14 mm. Cầu source 3,2 mm và đường gate không đổi.
+- N33 giữ rộng 4 mm, đoạn ngang B.Cu chuyển từ Y = 109,4 tới 112,8 mm theo góc trên trái của bo. Đã dời đường 3V3, SW_CTRL_33 và via GND lân cận. Cần đo lại nhiễu và nhiệt khi thử tải.
+- [Bộ kiểm](audit.py) đối chiếu bốn đỉnh, hai lớp, các cờ cấm và giao đa giác với từng vùng đồng đã đổ. Các điểm mẫu source theo Y so với chân source là 3…9 và 9,25 mm. Mốc cũ 10 mm đã nằm trong dải phải để trống. DRC kiểm tra pad, via và đường mạch.
+- Đã chạy lại [layout.py](layout.py) trên bản sao từ khung trống. Sau khi bỏ qua UUID, 530 đoạn mạch và 121 via khớp bản lưu. Bản dựng lại cũng đạt kiểm hình học và còn cùng sáu cảnh báo.
 
 ## Dự toán một bo
 
-[Bảng tính ngày 16/12](../../../outputs/p10-20261216/du-toan-P10.xlsx) dùng tỷ giá dự toán 26.000 đ/USD. Khi mua mới toàn bộ, linh kiện trên bo khoảng **1.688.640 đ**. Cộng ESP32-S3 và INA228 dự trù 320.000 đ, tổng khoảng **2.008.640 đ**. Lắp 9 VOM1271T, dự tính mua 10 vì tổng giá thấp hơn mua 9. Chưa gồm PCB, công hàn, thuế và vận chuyển. Cần báo giá xưởng cho bo 150 × 150 mm, hai lớp đồng 2 oz và xác nhận mã F1, D50, module R005.
+[Bảng tính ngày 16/12](du-toan-P10.xlsx) dùng tỷ giá dự toán 26.000 đ/USD. Khi mua mới toàn bộ, linh kiện trên bo khoảng **1.688.640 đ**. Cộng ESP32-S3 và INA228 dự trù 320.000 đ, tổng khoảng **2.008.640 đ**. Lắp 9 VOM1271T, dự tính mua 10 vì tổng giá thấp hơn mua 9. Chưa gồm PCB, công hàn, thuế và vận chuyển. Cần báo giá xưởng cho bo 150 × 150 mm, hai lớp đồng 2 oz và xác nhận mã F1, D50, module R005.
 
 ## Xem 3D trong KiCad 10
 
@@ -56,14 +67,14 @@ In A4 ngang ở 100%, tắt co vừa giấy. Đo vạch 50 mm ở đầu trang m
 | [ERC](erc.rpt) | 0 lỗi, 0 cảnh báo |
 | [Đối chiếu netlist](verify.py) | 142 vị trí, 16 cặp cọc–diode, 9 khóa, INA228, 512/512 mặt nạ GPIO khớp Phase 3 |
 | [DRC và đối chiếu sơ đồ](check.rpt) | 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ, 6 cảnh báo bề rộng |
-| [Kiểm hình học và đồng đã đổ](audit.txt) | 349 pad điện, 525 đoạn, 121 via. 9 cầu source rộng 3,2 mm. Gate ở F.Cu, không via. Đã kiểm 1.368 điểm trên 9 vùng source B.Cu |
+| [Kiểm hình học và đồng đã đổ](audit.txt) | 349 pad điện, 530 đoạn, 121 via. 9 cầu source rộng 3,2 mm. Gate ở F.Cu, không via. Đã kiểm 1.368 điểm trên 9 vùng source B.Cu |
 
 Đường chính dùng 6 mm. Mỗi nút N11…N34 của ba hàng trung gian dùng 6 via đường kính 1 mm, lỗ 0,5 mm. Các nhánh rộng từ 2,5 mm ở đoạn thu vào drain. Sáu cảnh báo theo luật 6 mm thuộc hai đường sau.
 
 - Một đoạn PV_NEG rộng 0,6 mm, dài 1,45 mm từ via tới NT1. Tâm NT1 cách J3.2 3,90 mm.
 - Năm đoạn PV_PROT_POS rộng 0,3 mm, tổng chiều dài 23,76 mm từ phía sau F1 tới J3.6 để đo VBUS.
 
-Giữ nguyên cảnh báo để rà đường hồi và nhánh đo. Các mục KiCad bỏ qua theo cấu hình được liệt kê cuối báo cáo. Kiểm 512 mã chỉ đối chiếu netlist với bảng GPIO. Chưa thử firmware hoặc đóng cắt trên phần cứng.
+Đã kiểm từng đầu đoạn trên F.Cu trong audit.py. Sáu đoạn nằm trên hai nhánh rẽ. Giữ nguyên cảnh báo đến khi xác minh đường hồi ngoài bo và VBUS trên module thật. Xem [điều kiện còn thiếu](HANDOFF.md). Các mục KiCad bỏ qua theo cấu hình được liệt kê cuối báo cáo. Kiểm 512 mã chỉ đối chiếu netlist với bảng GPIO. Chưa thử firmware hoặc đóng cắt trên phần cứng.
 
 ## Trước khi duyệt
 

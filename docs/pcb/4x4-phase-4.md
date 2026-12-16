@@ -30,14 +30,14 @@ Ví dụ có hai đoạn bus như trên, tổng R đồng là 6 mΩ. Nếu modul
 | USB và đo | Với phương án trực tiếp, dòng trả của dàn không đi qua mass tín hiệu. Với phương án cách ly, duy trì ranh giới hai miền trên cả hai lớp. | Quy tắc PS_ISO1, V_RAW, SENSE ngoài và pull-up hai phía của P6 chỉ có ý nghĩa khi phần cứng đó còn tồn tại. |
 | Giao tiếp và RF | I²C và điều khiển 0,25 mm mục tiêu. Chừa khoảng không anten, cáp và vùng cấm đồng theo DevKit thật. | Tránh vùng nhiễu chuyển mạch và che anten bằng bus hoặc kim loại. |
 
-[Quy tắc KiCad R7](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) giữ cách ly và bỏ lớp Kelvin, vùng INA_FINE dành cho IC rời. [DRC sau đổ đồng](r7/check.rpt) đạt. [Bảng tổn hao cũ](phase4/losses.csv) thuộc P6. Chưa đo nhiệt trong hộp.
+[Quy tắc KiCad R7](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) giữ cách ly và bỏ lớp Kelvin, vùng INA_FINE dành cho IC rời. [DRC sau đổ đồng](r7/check.rpt) đạt. [Bảng tổn hao cũ](phase4/losses.csv) thuộc P6. Chưa đo nhiệt trong hộp.
 
 ---
 
 <details>
 <summary>Hồ sơ lịch sử Phase 4 của P6 trước khi đổi linh kiện</summary>
 
-**13–14/12/2026 · KiCad 10.0.6.** Project chính dùng quy tắc **hai lớp, đồng 2 oz**. Đã cập nhật [net class trong project](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [custom rules](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Có thể xuất riêng phương án 1 oz. Hai tệp này quy định hình học đi dây. [Phase 6](4x4-phase-6.md) đã đi dây và đặt 70 µm mỗi lớp trong stackup. Cần xác nhận với xưởng trước khi phát hành.
+**13–14/12/2026 · KiCad 10.0.6.** Project chính dùng quy tắc **hai lớp, đồng 2 oz**. Đã cập nhật [net class trong project](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [custom rules](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Có thể xuất riêng phương án 1 oz. Hai tệp này quy định hình học đi dây. [Phase 6](4x4-phase-6.md) đã đi dây và đặt 70 µm mỗi lớp trong stackup. Cần xác nhận với xưởng trước khi phát hành.
 
 ## Dòng, sụt áp và nhiệt
 

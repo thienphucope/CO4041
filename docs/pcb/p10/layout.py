@@ -112,7 +112,7 @@ def via(net, x, y, size=0.8, drill=0.4):
     board.Add(v)
 
 
-def rect(name, x1, y1, x2, y2, net=None, layer=B):
+def rect(name, x1, y1, x2, y2, net=None, layer=B, *, notch_y=None):
     z = p.ZONE(board)
     z.SetZoneName(name)
     if net:
@@ -131,8 +131,13 @@ def rect(name, x1, y1, x2, y2, net=None, layer=B):
         z.SetDoNotAllowVias(True)
         z.SetDoNotAllowZoneFills(True)
         z.SetDoNotAllowPads(True)
-        z.SetDoNotAllowFootprints(True)
-    z.AddPolygon(p.VECTOR_VECTOR2I([xy(x1, y1), xy(x2, y1), xy(x2, y2), xy(x1, y2)]))
+        z.SetDoNotAllowFootprints(name == "ESP32_ANT")
+    points = [xy(x1, y1)]
+    if notch_y is not None:
+        for x in XS:
+            points.extend([xy(x-7, y1), xy(x-7, notch_y), xy(x+7, notch_y), xy(x+7, y1)])
+    points.extend([xy(x2, y1), xy(x2, y2), xy(x1, y2)])
+    z.AddPolygon(p.VECTOR_VECTOR2I(points))
     board.Add(z)
 
 
@@ -336,7 +341,7 @@ path(
     (133.5, 97.46),
 )
 path("N33", F, 4, (133.5, 106), (122, 106))
-path("N33", B, 4, (122, 106), (118.6, 109.4), (97.9, 109.4), (94.5, 106), (94.5, 90))
+path("N33", B, 4, (122, 106), (115.2, 112.8), (101.3, 112.8), (94.5, 106), (94.5, 90))
 for n, y, v in [("N14", 49, 30), ("N24", 65, 60), ("N34", 81, 90)]:
     path(n, F, 4, (133.5, y), (122, y))
     path(n, B, 4, (122, y), (122, v))
@@ -379,12 +384,13 @@ for row, y in enumerate(ROWS):
             path(src, F, 0.6, (s, y), (s, y + 2.72), (x + sign * 6.34, y + 4.6))
             path(drv, F, 0.5, (x + sign * 4.4, y + 8.8), (x + sign * 2.6, y + 7), (x, y + 7))
         path(src, B, 3.2, (x - 3.8, y), (x + 3.8, y))
-        rect("SRC_S" + k, x - 10.5, y + 2, x + 10.5, y + 11.4, src)
+        rect("SRC_S" + k, x - 10.5, y + 2, x + 10.5, y + 9.5, src)
+        rect("VOM_U" + k, x - 2.5, y + 9.55, x + 2.5, y + 14.45)
         path(src, B, 1, (x, y), (x, y + 4))
         part("U" + k, x, y + 12, 90, (x + 5, y + 12.4))
         path(drv, F, 0.5, (x - 1.27, y + 8.8), (x - 1.27, y + 7))
-        path(src, F, 0.5, (x + 1.27, y + 8.8), (x + 1.27, y + 10.4))
-        via(src, x + 1.27, y + 10.4)
+        path(src, F, 0.5, (x + 1.27, y + 8.8), (x + 2.45, y + 8.8))
+        via(src, x + 2.45, y + 8.8)
         part("R" + k + "1", x - 5, y + 15.2, 0, (x - 11.4, y + 15.2))
         part("R" + k + "2", x - 5, y + 19.2, 0, (x - 12.8, y + 19.2))
         part("D" + k + "1", x + 1, y + 19.2, 180, (x + 6.7, y + 19.2))
@@ -393,6 +399,7 @@ for row, y in enumerate(ROWS):
         label("S D G", x + 7, y - 5.6, 0.9)
         path(local + "OPTO_ANODE", F, 0.35, (x - 3.4, y + 15.2), (x - 1.27, y + 15.2))
         path(local + "LED_ANODE", F, 0.35, (x - 3.4, y + 19.2), (x - 0.55, y + 19.2))
+        gnd_end = (112.5, 117) if k == "33" else (x + 4.5, y + (16.42 if row < 2 else 18.45))
         path(
             GND,
             F,
@@ -401,11 +408,13 @@ for row, y in enumerate(ROWS):
             (x + 1.27, y + 16.8),
             (x + 2.55, y + 18.08),
             (x + 2.55, y + 19.2),
-            (x + 4.5, y + (16.42 if row < 2 else 18.45)),
+            *([(110.7, 115.2)] if k == "33" else []),
+            gnd_end,
         )
-        via(GND, x + 4.5, y + (16.42 if row < 2 else 18.45))
-        path(ctrl, F, 0.35, (x - 6.6, y + 15.2), (x - 6.6, y + 19.2), (x - 8.6, y + 19.2))
-        via(ctrl, x - 8.6, y + 19.2)
+        via(GND, *gnd_end)
+        lead = [(99.4, 117.2), (99.4, 118.8)] if k == "33" else [(x - 8.6, y + 19.2)]
+        path(ctrl, F, 0.35, (x - 6.6, y + 15.2), (x - 6.6, y + 19.2), *lead)
+        via(ctrl, *lead[-1])
 
 # Protection and sense bay. Both current terminals point out of the top edge.
 part("F1", 43, 10.5, 0, (43, 3.6))
@@ -482,7 +491,7 @@ for i, (net, start, x, dest) in enumerate(
         (dest, 124),
     )
 via("3V3", 59.35, 113.2)
-path("3V3", B, 0.5, (59.35, 113.2), (100, 113.2), (102, 115.3), (102, 124), (99.46, 124))
+path("3V3", B, 0.5, (59.35, 113.2), (95, 113.2), (98.7, 116.9), (101, 116.9), (102, 117.9), (102, 124), (99.46, 124))
 via(GND, 60.35, 115.5)
 for i, (net, pin) in enumerate([("3V3", 99.46), ("I2C_SDA", 74.06), ("I2C_SCL", 66.44)]):
     path(net, B, 0.4, (pin, 124), (pin, 130))
@@ -506,7 +515,7 @@ for row, y in enumerate(ROWS[:2]):
             path(n, F, 0.3, (v, lane), (v, z))
             via(n, v, z, 0.7, 0.35)
             path(n, B, 0.3, (v, z), (dest + 1, z), (dest, z + 1), (dest, 124))
-    rect("GND_ROW_" + str(row + 1), 31, y + 13, 120, y + 22.5, GND)
+    rect("GND_ROW_" + str(row + 1), 31, y + 13, 120, y + 22.5, GND, notch_y=y + 14.5)
     via(GND, 60.35, y + 14)
     via(GND, 60.35, y + 20)
 path("SW_CTRL_31", B, 0.3, (33.4, 115.2), (34.4, 116.2), (59.3, 116.2))
@@ -517,7 +526,8 @@ path(
     "SW_CTRL_33",
     B,
     0.3,
-    (99.4, 115.2),
+    (99.4, 118.8),
+    (95.8, 115.2),
     (80.9, 115.2),
     (79.9, 116.2),
     (69, 116.2),
@@ -528,8 +538,8 @@ path(
     (53.74, 119.2),
     (53.74, 124),
 )
-rect("GND_CTRL_B", 29, 109, 121, 149, GND, B)
-rect("GND_CTRL_F", 28, 110, 120, 149, GND, F)
+rect("GND_CTRL_B", 29, 109, 121, 149, GND, B, notch_y=110.5)
+rect("GND_CTRL_F", 28, 110, 120, 149, GND, F, notch_y=110.5)
 for x, y in [(47, 127), (52, 143), (81, 139), (101, 141), (70, 128), (98, 132)]:
     via(GND, x, y)
 assert placed == set(parts), set(parts) - placed

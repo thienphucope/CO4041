@@ -7,7 +7,7 @@ from pathlib import Path
 import pcbnew as p
 
 HERE = Path(__file__).resolve().parent
-PCB = HERE.parents[2] / 'PV_Reconfig_4x4_R9' / 'PV_Reconfig_4x4.kicad_pcb'
+PCB = HERE.parents[1] / 'archives' / 'PV_Reconfig_4x4_R9' / 'PV_Reconfig_4x4.kicad_pcb'
 b = p.LoadBoard(str(PCB))
 F, B = p.F_Cu, p.B_Cu
 parts = {f.GetReference(): f for f in b.GetFootprints()}

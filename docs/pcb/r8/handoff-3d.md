@@ -6,8 +6,8 @@
 
 ## Bắt đầu từ R8
 
-- Dùng [PCB 200 × 150 mm](../../../PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pcb) trong `PV_Reconfig_4x4_compact`. Thư mục `PV_Reconfig_4x4` chứa R7 cũ. Giữ nguyên file điện, vị trí linh kiện, lớp đồng và chữ in của R8. Dựng cụm lắp ráp ở cảnh riêng.
-- [Ảnh KiCad hiện tại](R8-angle.png) và [bản in 1:1](../../../output/pdf/layout-R8.pdf) dùng để đối chiếu. [Bảng tọa độ](assembly-map.csv) liệt kê 214 footprint với trạng thái lắp và đường dẫn model. Tọa độ là gốc footprint, có thể lệch tâm thân linh kiện. Đọc hình học pad khi đặt chân, vít và đầu dây.
+- Dùng [PCB 200 × 150 mm](../../archives/PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pcb) trong `docs/archives/PV_Reconfig_4x4_compact`. Thư mục `docs/archives/PV_Reconfig_4x4` chứa R7 cũ. Giữ nguyên file điện, vị trí linh kiện, lớp đồng và chữ in của R8. Dựng cụm lắp ráp ở cảnh riêng.
+- [Ảnh KiCad hiện tại](R8-angle.png) và [bản in 1:1](layout-R8.pdf) dùng để đối chiếu. [Bảng tọa độ](assembly-map.csv) liệt kê 214 footprint với trạng thái lắp và đường dẫn model. Tọa độ là gốc footprint, có thể lệch tâm thân linh kiện. Đọc hình học pad khi đặt chân, vít và đầu dây.
 - [BOM R7 dùng chung](../r7/bom-R7.csv) có 103 FIT, 29 REVIEW, 36 DNP và 2 HOLD. Ngoài BOM còn 36 pad thử và 8 lỗ M3. Không dựng linh kiện trên các pad thử.
 
 ## Hai chế độ xem
@@ -21,7 +21,7 @@
 
 ```powershell
 $bin = 'D:/Programs/KiCad/10.0/bin'
-$pcb = 'PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pcb'
+$pcb = 'docs/archives/PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pcb'
 New-Item -ItemType Directory -Force -Path 'tmp/r8-3d'
 & "$bin/python.exe" -B docs/pcb/r8/assembly_map.py
 & "$bin/kicad-cli.exe" pcb export glb --no-dnp --include-silkscreen --include-soldermask --include-pads --include-tracks --user-origin 0x0mm -o tmp/r8-3d/R8-base.glb $pcb
@@ -36,9 +36,9 @@ Hệ tọa độ KiCad tính bằng mm, gốc ở góc trên trái, X sang phả
 | Cụm | Cách đặt và đặc điểm cần thấy |
 |---|---|
 | ESP32-S3 N16R8 | [Ảnh và kích thước tham chiếu](../esp32-s3-n16r8.md). Dựng cả PCB con, vỏ chắn kim loại, anten, hai USB-C, nút BOOT và RST, hàng chân cắm. J1.1 tại (152, 87) mm, J3.1 tại (174,86, 87) mm. Dùng khoảng cách hàng 22,86 mm như model socket hiện tại. Nếu chọn bo rộng 25,40 mm, dời duy nhất socket J3 sang dãy dự phòng X = 177,40 mm. Không lắp cả hai dãy. Anten hướng lên, USB hướng cạnh dưới. |
-| PS_ISO1 | [Footprint B0505S-1WR3](../../../PV_Reconfig_4x4_compact/libs/PV_Custom.pretty/B0505S_1WR3.kicad_mod) có thân SIP-4 kích thước 11,60 × 6,00 × 10,16 mm. Chân 1 tại X = 171, Y = 56,81 mm, xoay 90°. Đặt thân theo F.Fab, bốn chân cách nhau 2,54 mm. |
+| PS_ISO1 | [Footprint B0505S-1WR3](../../archives/PV_Reconfig_4x4_compact/libs/PV_Custom.pretty/B0505S_1WR3.kicad_mod) có thân SIP-4 kích thước 11,60 × 6,00 × 10,16 mm. Chân 1 tại X = 171, Y = 56,81 mm, xoay 90°. Đặt thân theo F.Fab, bốn chân cách nhau 2,54 mm. |
 | INA228 | Dựng module riêng trong hộp, có shunt và đầu nối. [Đối chiếu chân R7](../r7/README.md#ina228-đặt-riêng-trong-hộp). Hai dây dòng ở J_INA1 đều nằm trên đường dương. J_INA2 có bốn dây tín hiệu và nguồn đo. Chưa chốt biến thể module, kích thước, shunt hay vị trí gá. Dùng hình tham khảo có thể thay thế. |
-| Công suất | Kiểm đủ 18 STP55NF06L, 16 diode TO-220 và chín VOM1271T. Không thêm tản rời của P6. Hình bao F1 và D_TVS1 lấy từ [FL1](../../../PV_Reconfig_4x4_compact/libs/PV_Custom.pretty/FL1_HOLD.kicad_mod) và [DO-201AD](../../../PV_Reconfig_4x4_compact/libs/PV_Custom.pretty/DO201AD_TVS_HOLD.kicad_mod). Không tự chọn định mức. |
+| Công suất | Kiểm đủ 18 STP55NF06L, 16 diode TO-220 và chín VOM1271T. Không thêm tản rời của P6. Hình bao F1 và D_TVS1 lấy từ [FL1](../../archives/PV_Reconfig_4x4_compact/libs/PV_Custom.pretty/FL1_HOLD.kicad_mod) và [DO-201AD](../../archives/PV_Reconfig_4x4_compact/libs/PV_Custom.pretty/DO201AD_TVS_HOLD.kicad_mod). Không tự chọn định mức. |
 | Dây ngoài | Đủ 16 cặp dây PV đi ra hai cạnh dài, hai dây ra J_OUT1 bên phải, một dây USB cấp nguồn độc lập từ cạnh dưới. Theo dấu cực và [thứ tự cọc R8](README.md#cần-thử-với-mẫu-thật). Cho dây đi từ miệng cọc, chừa chỗ siết vít. Có thể kết thúc dây tại mép cảnh để nhìn rõ bo. |
 | Cơ khí | Đặt trụ và vít theo H1–H8 trong CSV. Dựng đáy, thành hộp, lối dây, khe cắm USB và nắp có thể ẩn. Để hở khu vực anten. Chọn kích thước vỏ theo khoảng bao cụm đã lắp và ghi lại các khoảng hở giả định. |
 

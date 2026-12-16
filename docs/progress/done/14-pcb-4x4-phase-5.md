@@ -1,6 +1,6 @@
 # PCB 4 × 4 — Phase 5, schematic và đồng bộ PCB
 
-**14/12/2026.** [Project KiCad](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) đã có ESP32-S3 44 chân, chín sheet khóa S11–S33, 16 đầu tấm và diode, khối đo INA228 với R005, nguồn và I²C cách ly. Đã bỏ NT1 và nhánh cấp 12 V cũ.
+**14/12/2026.** [Project KiCad](../../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) đã có ESP32-S3 44 chân, chín sheet khóa S11–S33, 16 đầu tấm và diode, khối đo INA228 với R005, nguồn và I²C cách ly. Đã bỏ NT1 và nhánh cấp 12 V cũ.
 
 - [Schematic PDF](../../pcb/phase5/schematic.pdf) có 10 trang. ERC đạt 0 lỗi và 0 cảnh báo.
 - [BOM từ KiCad](../../pcb/phase5/bom.csv) gồm 174 vị trí. Cộng 36 điểm đo thành 210 footprint. Đã kiểm 508 pad điện.

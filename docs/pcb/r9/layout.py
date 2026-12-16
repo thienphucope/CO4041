@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 import pcbnew as p
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parents[2] / 'PV_Reconfig_4x4_R9'
+PROJECT = HERE.parents[1] / 'archives' / 'PV_Reconfig_4x4_R9'
 xml, output = map(Path, sys.argv[1:])
 if output.exists():
     raise FileExistsError(output)

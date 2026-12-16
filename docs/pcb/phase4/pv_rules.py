@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NAME = "PV_Reconfig_4x4"
-ROOT = HERE.parents[2] / NAME
+ROOT = HERE.parents[1] / 'archives' / NAME
 PRO = ROOT / (NAME + ".kicad_pro")
 DRU = ROOT / (NAME + ".kicad_dru")
 # Class: nominal width at 2 oz, minimum width, clearance, Phase 3 names.

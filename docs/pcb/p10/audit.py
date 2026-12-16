@@ -146,12 +146,34 @@ for row in "123":
         ]
         check(len(bridges) == 1 and all(bridges[0].HitTest(d.GetPosition()) for d in [left, right]), k)
         check(sum(v.GetNetname() == name for v in vias) == 1, k)
+        # The old y+10 samples were inside the new copper-free band.
         for dx in range(-9, 10):
-            for dy in range(3, 11):
+            for dy in (*range(3, 10), 9.25):
                 check(z.HitTestFilledArea(B, p.VECTOR2I_MM(center + dx, y + dy)), (k, dx, dy))
+        u = parts["U" + k]
+        area = zones["VOM_U" + k]
+        check(u.GetOrientationDegrees() == 90 and area.GetIsRuleArea()
+              and set(area.GetLayerSet().Seq()) == {F, B}
+              and area.GetDoNotAllowTracks() and area.GetDoNotAllowVias()
+              and area.GetDoNotAllowPads() and area.GetDoNotAllowZoneFills(), ("keepout", k))
+        x0, y0 = pos(u)
+        outline = area.Outline()
+        check(outline.OutlineCount() == 1 and outline.HoleCount(0) == 0 and outline.Outline(0).PointCount() == 4, k)
+        corners = {tuple(p.ToMM(outline.Outline(0).CPoint(i))) for i in range(4)}
+        check(corners == {(x0 + dx, y0 + dy) for dx in (-2.5, 2.5) for dy in (-2.45, 2.45)}, ("VOM span", k))
+        # Test the saved polygons themselves. DRC checks pads, tracks and vias.
+        for pour in zones.values():
+            if pour.GetIsRuleArea():
+                continue
+            overlap = p.SHAPE_POLY_SET()
+            overlap.BooleanIntersection(outline, pour.GetFilledPolysList(pour.GetLayer()))
+            check(overlap.OutlineCount() == 0, (k, pour.GetZoneName()))
+        sv = next(v for v in vias if v.GetNetname() == name)
+        check(dist(pos(sv), (x0+2.45, y0-3.2)) < 0.001, ("source via", k))
 report.append(
     "9 source bridges 3.2 mm on B.Cu. All 1368 samples in source fills. All gates F.Cu without vias."
 )
+report.append("9 VOM rule areas 5.00 x 4.90 mm on F+B, centred on U11..U33. No filled polygon inside.")
 
 power = [v for v in vias if v.GetNetname().startswith(("/N", "PV_"))]
 expected = Counter({"/N" + r + c: 6 for r in "123" for c in "1234"})
@@ -174,6 +196,19 @@ report.append(
     "12 x 6 branch vias and 1 PV_NEG sense via, 1.0/0.5 mm. All via centres touch copper on both layers."
 )
 report.append(f"PWR_MAIN below 6 mm (net, width, length in mm): {sorted(taps)}")
+# Check actual branches, including every endpoint, not just sorted lengths.
+for net, chain in [
+    ("PV_NEG", [pos(next(v for v in power if v.GetNetname() == "PV_NEG")), (112.54, 58.75)]),
+    ("PV_PROT_POS", [pos(pad("F1", 2)), (111, 55.5), (113, 55.5), (119, 61.5),
+                     (122.7, 61.5), pos(pad("J3", 6))]),
+]:
+    branch = [t for t in tracks if t.GetNetname() == net and t.GetWidth() < p.FromMM(6)]
+    check(len(branch) == len(chain)-1, net)
+    for a, c in zip(chain, chain[1:]):
+        check(any(t.GetLayer() == F and all(min(dist(pt, p.ToMM(end)) for end in
+                  (t.GetStart(), t.GetEnd())) < 0.001 for pt in (a, c)) for t in branch), (net, a, c))
+check(pad("NT1", 1).HitTest(p.VECTOR2I_MM(112.54, 58.75)), "NT1 entry")
+report.append("Verified six narrow F.Cu segments: PV_NEG via to NT1.1 and F1.2 to J3.6.")
 for prefix in ["Q", "D"]:
     refs = sorted(
         r for r in parts if r.startswith(prefix) and parts[r].GetValue() in ["STP55NF06L", "STPS10L60D"]

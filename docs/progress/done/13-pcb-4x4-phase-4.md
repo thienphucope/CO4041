@@ -6,8 +6,8 @@
 
 | Đầu ra | Kết quả |
 |---|---|
-| [Project KiCad](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) | 10 net class ngoài Default. Mỗi net trong [108 net Phase 3](../../pcb/phase3/netlist.csv) khớp đúng một nhóm thiết kế |
-| [Custom rules](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) | 22 quy tắc cho độ rộng, via, vành đồng, mép bo, lớp, khoảng cách USB và các vùng ngoại lệ |
+| [Project KiCad](../../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) | 10 net class ngoài Default. Mỗi net trong [108 net Phase 3](../../pcb/phase3/netlist.csv) khớp đúng một nhóm thiết kế |
+| [Custom rules](../../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru) | 22 quy tắc cho độ rộng, via, vành đồng, mép bo, lớp, khoảng cách USB và các vùng ngoại lệ |
 | [Tính toán](../../pcb/4x4-phase-4.md) và [CSV tổn hao](../../pcb/phase4/losses.csv) | 22 trường hợp cho 2 oz và 1 oz. Bus 13,75 A, khóa 6,875 A, bypass 6,775 A dựa trên dự phòng Phase 1 |
 | [Xuất cấu hình](../../pcb/phase4/pv_rules.py) | Kiểm cả 22 tên quy tắc, độ rộng của từng nhóm và khả năng từ chối ghi đè thư mục có sẵn |
 | [Kiểm thử KiCad 10.0.6](../../pcb/phase4/test_rules.py) | Mỗi bo thử phát hiện đủ 124 ca sai dự kiến. 125 báo lỗi vì một cặp pad xuyên lỗ xuất hiện trên hai lớp. Không có lỗi hình học ngoài dự kiến |

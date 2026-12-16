@@ -1,8 +1,10 @@
-150 x 150 mm, 2 x 70 um. 142 footprints, 349 electrical pads, 525 tracks, 121 vias.
+150 x 150 mm, 2 x 70 um. 142 footprints, 349 electrical pads, 530 tracks, 121 vias.
 16 KF301 polarity pairs. Only NT1 ties nets, 3.90 mm centre to J3.2. J1-J2 22.86 mm. RF keepout F+B.
 9 source bridges 3.2 mm on B.Cu. All 1368 samples in source fills. All gates F.Cu without vias.
+9 VOM rule areas 5.00 x 4.90 mm on F+B, centred on U11..U33. No filled polygon inside.
 12 x 6 branch vias and 1 PV_NEG sense via, 1.0/0.5 mm. All via centres touch copper on both layers.
 PWR_MAIN below 6 mm (net, width, length in mm): [('PV_NEG', 0.6, 1.45), ('PV_PROT_POS', 0.3, 2.0), ('PV_PROT_POS', 0.3, 2.5), ('PV_PROT_POS', 0.3, 3.7), ('PV_PROT_POS', 0.3, 7.07), ('PV_PROT_POS', 0.3, 8.49)]
+Verified six narrow F.Cu segments: PV_NEG via to NT1.1 and F1.2 to J3.6.
 Q minimum same-family F.Fab gap 3.60 mm (Q111, Q112).
 D minimum same-family F.Fab gap 3.60 mm (D12, D22).
 Minimum Q to D body gap 12.20 mm (Q111, D12).

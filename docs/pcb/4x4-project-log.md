@@ -6,23 +6,23 @@
 
 ## KiCad P10 ngày 16/12/2026
 
-[Rà soát P10](p10/README.md) xác nhận đúng 16 diode bypass và 18 MOSFET. Đã bổ sung 114 model vào PCB và 11 footprint thư viện, xuất [GLB đủ 130 vị trí](p10/P10-3D.glb) và lập [dự toán linh kiện](../../outputs/p10-20261216/du-toan-P10.xlsx). Sơ đồ và đường đồng giữ nguyên. DRC vẫn còn sáu cảnh báo bề rộng.
+[Rà soát P10](p10/README.md) xác nhận đúng 16 diode bypass và 18 MOSFET. Đã bổ sung 114 model vào PCB và 11 footprint thư viện, xuất [GLB đủ 130 vị trí](p10/P10-3D.glb) và lập [dự toán linh kiện](p10/du-toan-P10.xlsx). Sơ đồ và đường đồng giữ nguyên. DRC vẫn còn sáu cảnh báo bề rộng.
 
 Chưa duyệt gia công. [Bản đối chiếu](p10/doi-chieu-D-Q.pdf) ghi nhận đồng dưới cả chín VOM1271T chưa đáp ứng ghi chú 4,90 mm trên sơ đồ. Cần chốt yêu cầu này và sửa chữ đè lên ký hiệu MOSFET trong sheet kênh. Theo dõi ở [task 05](../progress/undone/05-thiet-ke-pcb.md).
 
 ## KiCad P10 ngày 15/12/2026
 
-[P10 trên nhánh PhucPhan](p10/README.md) dùng sơ đồ điện R9 trong project `kicad/`. [Hai cách xếp trên 125 × 95 mm](p10/trial-125.csv) vướng bốn lỗ gá và các hàng khóa. Đã mở bo lên 150 × 150 mm theo chỉ đạo, đi dây, đổ đồng và kiểm lại 512 mã. [DRC](p10/check.rpt) còn sáu cảnh báo tại NT1 và J3.6, không có lỗi, kết nối hở hay sai khác sơ đồ. Dùng [bản in mới](../../output/pdf/layout-P10.pdf) và [tọa độ mới](p10/assembly-map.csv) để kiểm mẫu.
+[P10 trên nhánh PhucPhan](p10/README.md) dùng sơ đồ điện R9 trong project `kicad/`. [Hai cách xếp trên 125 × 95 mm](p10/trial-125.csv) vướng bốn lỗ gá và các hàng khóa. Đã mở bo lên 150 × 150 mm theo chỉ đạo, đi dây, đổ đồng và kiểm lại 512 mã. [DRC](p10/check.rpt) còn sáu cảnh báo tại NT1 và J3.6, không có lỗi, kết nối hở hay sai khác sơ đồ. Dùng [bản in mới](p10/pdf/layout-P10.pdf) và [tọa độ mới](p10/assembly-map.csv) để kiểm mẫu.
 
 ## KiCad R9 ngày 15/12/2026
 
 [So sánh](4x4-so-sanh-phucphan.md) · [Sơ đồ, BOM, ERC và kiểm 512 mã](r9/README.md). Tạo bản riêng từ PhucPhan `2ac185e`. Giữ Suoer sạc ắc quy và nguồn USB độc lập. Đổi sang STPS10L60D TO-220AC, INA228 R005, thêm Rg và Cgs. Đồng bộ hàng, bit và GPIO theo MATLAB và Compact. ALERT tạm ở GPIO15.
 
-Đã đi dây và đổ đồng [R9 264 × 180 mm](../../output/pdf/layout-R9.pdf). [DRC](r9/check.rpt) có 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ, còn hai cảnh báo ở NT1 và J3.6. [Kiểm hình học](r9/audit.txt) đạt 16 cặp dấu cực, chín cầu source và 126 via. Cần kiểm mass, kích trực tiếp, R005, nhiệt và bảo vệ trên mẫu. Chưa duyệt gia công hoặc ghép dàn.
+Đã đi dây và đổ đồng [R9 264 × 180 mm](r9/layout-R9.pdf). [DRC](r9/check.rpt) có 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ, còn hai cảnh báo ở NT1 và J3.6. [Kiểm hình học](r9/audit.txt) đạt 16 cặp dấu cực, chín cầu source và 126 via. Cần kiểm mass, kích trực tiếp, R005, nhiệt và bảo vệ trên mẫu. Chưa duyệt gia công hoặc ghép dàn.
 
 ## KiCad R8 ngày 14/12/2026
 
-[Project R8 thu gọn](r8/README.md) nằm riêng trong `PV_Reconfig_4x4_compact`. Bố trí thử 180 × 120 mm vướng hàng khóa và diode. Bản 200 × 150 mm đã đi dây, đổ đồng và kiểm, giảm 57,8% diện tích so với R7. Giữ nguyên linh kiện và quy tắc R7. Còn kiểm mẫu và P1-A–G trước khi duyệt sản xuất.
+[Project R8 thu gọn](r8/README.md) nằm riêng trong `docs/archives/PV_Reconfig_4x4_compact`. Bố trí thử 180 × 120 mm vướng hàng khóa và diode. Bản 200 × 150 mm đã đi dây, đổ đồng và kiểm, giảm 57,8% diện tích so với R7. Giữ nguyên linh kiện và quy tắc R7. Còn kiểm mẫu và P1-A–G trước khi duyệt sản xuất.
 
 ## KiCad R7 ngày 14/12/2026
 
@@ -38,7 +38,7 @@ Sau khi đối chiếu P6, nhóm nhận phản hồi chọn bỏ 16 tản V5229W
 
 ## Phase 6 — Layout và kiểm tra ngày 14/12/2026
 
-**Mục tiêu và trạng thái.** Hoàn thành [PCB chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) theo yêu cầu chuyển Phase 6. Chọn đường bao 368 × 228 mm để bố trí 32 dây, 16 diode có tản rời và chín kênh theo MATLAB. Đã đi hết 373 kết nối. KiCad 10.0.6 báo ERC sạch, DRC sau đổ lại đồng có 0 vi phạm, 0 kết nối bỏ ngỏ và 0 sai khác schematic–PCB. MATLAB đạt 512/512. [Bộ tệp rà soát và cách kiểm lại](4x4-phase-6.md) đi kèm [phiếu thử](phase6/kiem-thu.md). Chưa có mẫu, chưa duyệt sản xuất. Chờ nhóm xác nhận.
+**Mục tiêu và trạng thái.** Hoàn thành [PCB chính](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) theo yêu cầu chuyển Phase 6. Chọn đường bao 368 × 228 mm để bố trí 32 dây, 16 diode có tản rời và chín kênh theo MATLAB. Đã đi hết 373 kết nối. KiCad 10.0.6 báo ERC sạch, DRC sau đổ lại đồng có 0 vi phạm, 0 kết nối bỏ ngỏ và 0 sai khác schematic–PCB. MATLAB đạt 512/512. [Bộ tệp rà soát và cách kiểm lại](4x4-phase-6.md) đi kèm [phiếu thử](phase6/kiem-thu.md). Chưa có mẫu, chưa duyệt sản xuất. Chờ nhóm xác nhận.
 
 **Giả định và tính toán.** Hai lớp 70 µm, FR4 1,44 mm, hai lớp mask 10 µm, tổng 1,60 mm. Xét riêng dải 224 × 10 mm trên B.Cu, R nóng = 0,021 × 224 / (10 × 0,07) = 6,72 mΩ. Với 13,75 A, sụt 92,4 mV và tỏa 1,27 W nếu toàn dòng đi hết đoạn. Các cụm N2/N3 dùng 12 via, PV_ARRAY_PLUS dùng 20 via so với dự trù ceil(13,75 / 1,5) + 1 = 11 via cho toàn dòng. Cần xác nhận mạ lỗ, phân bố dòng và nhiệt. Phương án 1 oz cần đi lại.
 
@@ -46,7 +46,7 @@ Sau khi đối chiếu P6, nhóm nhận phản hồi chọn bỏ 16 tản V5229W
 
 | Vị trí và nguồn | Đối chiếu với thư viện và bản vẽ | Còn xác minh |
 |---|---|---|
-| HS11–HS44 · [Assmann ASS 0871 HS rev05](https://www.assmann-wsw.com/uploads/datasheets/ASS_0871_HS.pdf) | [V5229W_HOLD](../../PV_Reconfig_4x4/libs/PV_Custom.pretty/V5229W_HOLD.kicad_mod), 32 × 14 mm, cao 25 mm. Hai neo 1/2 không phân cực, không gán net, bước 17,78 ±0,05 mm, lỗ hoàn thiện Ø1,80 ±0,05 mm theo hãng. Chọn pad Ø3 mm, vành 0,60 mm. F.Fab kín và lụa ba cạnh, kiểm hình bao bằng script do lắp chung diode. Bước 35 mm còn 3 mm. | Chốt dung sai xưởng, cách điện tab K, đệm, vít, lắp đủ 16 cụm và thử nhiệt P1-G. |
+| HS11–HS44 · [Assmann ASS 0871 HS rev05](https://www.assmann-wsw.com/uploads/datasheets/ASS_0871_HS.pdf) | [V5229W_HOLD](../archives/PV_Reconfig_4x4/libs/PV_Custom.pretty/V5229W_HOLD.kicad_mod), 32 × 14 mm, cao 25 mm. Hai neo 1/2 không phân cực, không gán net, bước 17,78 ±0,05 mm, lỗ hoàn thiện Ø1,80 ±0,05 mm theo hãng. Chọn pad Ø3 mm, vành 0,60 mm. F.Fab kín và lụa ba cạnh, kiểm hình bao bằng script do lắp chung diode. Bước 35 mm còn 3 mm. | Chốt dung sai xưởng, cách điện tab K, đệm, vít, lắp đủ 16 cụm và thử nhiệt P1-G. |
 | D11–D44 · [STPS10L60D, tr. 5–6](https://www.st.com/resource/en/datasheet/stps10l60.pdf#page=5) | Lỗ vít tản Ø3,2 mm cao 18,3 mm. Từ đáy thân diode đến trục vít tính L6 − L5 = 12,30–13,10 mm, cần nâng thân khoảng 5,20–6,00 mm khi tản ngồi sát PCB. Tạm đặt hàng neo cách hàng chân diode 5,1 mm gồm 3,1 mm dự kiến đến mặt tiếp xúc và 2 mm đến neo. | Kiểm vị trí tab, chiều dài chân hữu dụng và độ dày cách điện bằng mẫu. Nếu lệch phải sửa vị trí và xuất lại. |
 | H1–H8 | Footprint chuẩn KiCad MountingHole_3.2mm_M3, một lỗ NPTH Ø3,2 mm mỗi vị trí, không nối điện. | Kiểm đầu vít, trụ và khoảng hở với hộp. |
 
@@ -62,7 +62,7 @@ Sau khi đối chiếu P6, nhóm nhận phản hồi chọn bỏ 16 tản V5229W
 
 ## Phase 5 — Schematic và đồng bộ ngày 14/12/2026
 
-**Mục tiêu và kết quả.** Thay [schematic](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_sch) và đồng bộ [PCB](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) theo yêu cầu chuyển Phase 5. Đã kiểm [sơ đồ phân cấp](phase5/schematic.pdf), [BOM](phase5/bom.csv), 108 net, 423 đầu nối và 512/512 mã với MATLAB R2026b. 423 + 27 NC + 36 TP + 22 pad J3 bổ sung = 508 pad điện. KiCad 10.0.6 báo ERC sạch, không sai khác schematic–PCB, không vi phạm hình học và còn 373 kết nối chưa đi dây. [Chi tiết và cách kiểm lại](4x4-phase-5.md).
+**Mục tiêu và kết quả.** Thay [schematic](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_sch) và đồng bộ [PCB](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) theo yêu cầu chuyển Phase 5. Đã kiểm [sơ đồ phân cấp](phase5/schematic.pdf), [BOM](phase5/bom.csv), 108 net, 423 đầu nối và 512/512 mã với MATLAB R2026b. 423 + 27 NC + 36 TP + 22 pad J3 bổ sung = 508 pad điện. KiCad 10.0.6 báo ERC sạch, không sai khác schematic–PCB, không vi phạm hình học và còn 373 kết nối chưa đi dây. [Chi tiết và cách kiểm lại](4x4-phase-5.md).
 
 | Sự cố | Nguyên nhân và xử lý | Kiểm lại |
 |---|---|---|
@@ -74,7 +74,7 @@ Sau khi đối chiếu P6, nhóm nhận phản hồi chọn bỏ 16 tản V5229W
 
 ### Kích thước đã áp dụng
 
-Đơn vị mm. Bổ sung cho [bảng Phase 2](#bảng-kiểm-footprint-phase-2) về mã vỏ, thứ tự chân và chiều cao. [Thư viện dự án](../../PV_Reconfig_4x4/libs/PV_Custom.pretty/) có F.Fab, F.CrtYd và dấu hướng. Kiểm lại mask, dung sai lỗ sau mạ, chiều cao lắp và tản khi có mẫu. [Bản in 1:1](phase5/footprints-1to1.pdf) dùng cho đối chiếu cơ khí.
+Đơn vị mm. Bổ sung cho [bảng Phase 2](#bảng-kiểm-footprint-phase-2) về mã vỏ, thứ tự chân và chiều cao. [Thư viện dự án](../archives/PV_Reconfig_4x4/libs/PV_Custom.pretty/) có F.Fab, F.CrtYd và dấu hướng. Kiểm lại mask, dung sai lỗ sau mạ, chiều cao lắp và tản khi có mẫu. [Bản in 1:1](phase5/footprints-1to1.pdf) dùng cho đối chiếu cơ khí.
 
 | Vị trí | Hình học Phase 5 và căn cứ |
 |---|---|
@@ -86,11 +86,11 @@ Sau khi đối chiếu P6, nhóm nhận phản hồi chọn bỏ 16 tản V5229W
 | R_SHUNT1, J1/J3 | [Bourns CRE R005](https://www.bourns.com/docs/product-datasheets/cre.pdf#page=2) hai pad 2,10 × 4,00, khe 4,10. [Socket](esp32-s3-n16r8.md) bước 2,54, lỗ 1,00, pad 1,70. Hai lựa chọn J3 cùng số pad. |
 | F1, D_TVS1 | FL1 giữ hai lỗ 1,50, pad 3,00 cách 8,00, chốt Ø2,70 lệch 0,80 so với trục chân. [Vishay DO-201AD](https://www.vishay.com/docs/88301/15ke.pdf#page=5) bước 15,24, lỗ 1,60, pad 3,20, thân 9,50 × 5,30. Cả hai đang HOLD. |
 
-**Bàn giao.** Đã thêm [thư viện symbol](../../PV_Reconfig_4x4/libs/PV_Custom.kicad_sym), sym-lib-table, footprint, S11–S33, điểm đo, vùng INA_FINE, cập nhật project, DRU, mã Phase 4–5, kế hoạch và tiến độ. Giữ các footprint lịch sử không dùng. Chưa lắp thử, chưa nghiệm thu P1-A đến P1-G. Chờ xác nhận trước Phase 6.
+**Bàn giao.** Đã thêm [thư viện symbol](../archives/PV_Reconfig_4x4/libs/PV_Custom.kicad_sym), sym-lib-table, footprint, S11–S33, điểm đo, vùng INA_FINE, cập nhật project, DRU, mã Phase 4–5, kế hoạch và tiến độ. Giữ các footprint lịch sử không dùng. Chưa lắp thử, chưa nghiệm thu P1-A đến P1-G. Chờ xác nhận trước Phase 6.
 
 ## Phase 4 — Quy tắc thiết kế PCB ngày 13–14/12/2026
 
-**Mục tiêu và kết quả.** Phân [108 net Phase 3](phase3/netlist.csv) vào 10 nhóm, cập nhật [project chính](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [22 quy tắc](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Chọn 2 oz làm phương án chính. Với ρ = 0,021 Ω·mm²/m, bus 100 mm rộng 10 mm dày 70 µm có R = 3 mΩ, sụt 41,25 mV và tỏa 0,567 W ở 13,75 A. Đồng 35 µm tăng rộng lên 20 mm để giữ tiết diện. [Phép tính, via và ngoại lệ](4x4-phase-4.md) dùng giả định để kiểm hình học. Chưa nghiệm thu nhiệt thực.
+**Mục tiêu và kết quả.** Phân [108 net Phase 3](phase3/netlist.csv) vào 10 nhóm, cập nhật [project chính](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) và thêm [22 quy tắc](../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_dru). Chọn 2 oz làm phương án chính. Với ρ = 0,021 Ω·mm²/m, bus 100 mm rộng 10 mm dày 70 µm có R = 3 mΩ, sụt 41,25 mV và tỏa 0,567 W ở 13,75 A. Đồng 35 µm tăng rộng lên 20 mm để giữ tiết diện. [Phép tính, via và ngoại lệ](4x4-phase-4.md) dùng giả định để kiểm hình học. Chưa nghiệm thu nhiệt thực.
 
 | Sự cố | Nguyên nhân | Xử lý và ảnh hưởng |
 |---|---|---|
@@ -179,7 +179,7 @@ Sau khi đối chiếu P6, nhóm nhận phản hồi chọn bỏ 16 tản V5229W
 
 ### ISS-1.15 — Chi phí cách ly và dòng LED khi TCT
 
-**13/12/2026, Phase 1.** Nhóm chưa chốt UCC, ISO hay VOM. Đã đối chiếu sơ đồ cục bộ `PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_sch` có 9 VOM1271, chưa có UCC12050 hay ISO164x. Đề xuất dưới đây cập nhật thứ tự thử ở ISS-1.14.
+**13/12/2026, Phase 1.** Nhóm chưa chốt UCC, ISO hay VOM. Đã đối chiếu sơ đồ cục bộ `docs/archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_sch` có 9 VOM1271, chưa có UCC12050 hay ISO164x. Đề xuất dưới đây cập nhật thứ tự thử ở ISS-1.14.
 
 - **Nguồn đo** — [B0505S-1WR3 + MCP1702-3302E/TO + ISO1640BDR](4x4-nguon-do.md#phương-án-tiết-kiệm) khoảng 147.240 đ cho ba linh kiện theo giá tham khảo, chưa tính trở, tụ và phí mua. Tải sau ổn áp khoảng 11,11 mA theo phép cộng tĩnh, dưới mức tối thiểu 20 mA của Mornsun. Đặt trở 180 Ω 1 W song song đầu ra thô để thử. Kiểm 4,2–6,5 V trước ổn áp và 3,0–3,6 V sau ổn áp khi xác lập. Giữ UCC12050 dự phòng và xác minh lại báo giá.
 - **Kích gate** — [Ưu tiên thử DMN2056U phía USB](4x4-kich-gate.md) vì dòng LED khi kích trực tiếp có thể dưới 10 mA nếu GPIO sụt áp. Thử 270 Ω từ 5 V với VOM1271T. Dự trù tải qua LDO DevKit giảm 699 → 574 mA, tổng USB tăng 899 → 934 mA. Đo lúc reset, TCT và Wi-Fi phát. Chưa duyệt TLP3906 thay trực tiếp vì dải dòng LED khác.
@@ -994,7 +994,7 @@ Toàn bộ các công trình trích dẫn dưới đây đều là tài liệu b
   - `1× ESP32-S3 DevKit N16R8` (cắm 2×22 Female Header 2.54 mm cao 8.5 mm); `1× Module INA228 R015` (shunt $0.015\,\Omega$, 2512 2W, 10A).
   - `17× Domino 2P` (hoặc tổ hợp 4P/8P) bước `5.08 mm` (Tier 1) hoặc `3.81 mm` cho 32 chân vào + `5.08 mm` cho 2 chân ra (Tier 2) = 34 chân.
 - **Tệp đã tạo/cập nhật:**
-  - `docs/pcb/4x4-project-log.md` (Khởi tạo và ghi đầy đủ Phase 1; trước đây ở `kicad/project_log.md` của repo `CO4041-pcb`). Project KiCad chính: `PV_Reconfig_4x4/`.
+  - `docs/pcb/4x4-project-log.md` (Khởi tạo và ghi đầy đủ Phase 1; trước đây ở `kicad/project_log.md` của repo `CO4041-pcb`). Project KiCad chính: `docs/archives/PV_Reconfig_4x4/`.
 
 ---
 

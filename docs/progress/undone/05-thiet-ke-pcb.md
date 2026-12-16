@@ -2,17 +2,21 @@
 
 **Ưu tiên:** cao (gia công là rủi ro tiến độ chính) · **Phụ trách:** PCB (Lê Thanh Phú) · Kế hoạch: tuần 3–5, làm song song với mô phỏng
 
+> **17/12/2026 · Nhóm chốt:** GĐ1 dừng ở thiết kế P10. Kỳ sau mới mua linh kiện và đặt làm bo, nên các mục HOLD (D50, F1), xác nhận khe VOM, pinout module INA228 và P1-A–G là việc của kỳ sau, trước khi gửi xưởng. Báo cáo cuối kỳ không nhắc lịch đặt bo.
+
 ## Phiên tiếp theo
 
 Đọc [bàn giao P10](../../pcb/p10/HANDOFF.md) trước khi sửa KiCad hoặc đặt bo.
 
 - [x] 16/12/2026 · [Đối chiếu 16 diode và 18 MOSFET](../../pcb/p10/doi-chieu-D-Q.pdf). Đã gắn model cho đủ 130 vị trí linh kiện, gồm 9 LED đỏ. [Ảnh mặt trên](../../pcb/p10/P10-3D-top.png) · [Mô hình xoay 3D](../../pcb/p10/P10-3D.glb).
-- [x] Lập [dự toán P10](../../../outputs/p10-20261216/du-toan-P10.xlsx) cho linh kiện trên bo và hai module rời.
-- [ ] **Ưu tiên trước khi đặt bo** — chốt yêu cầu 4,90 mm dưới VOM1271T. Kiểm lại các vùng đổ, via source và N33 dưới U33 theo [kết quả rà soát P10](../../pcb/p10/README.md). Cập nhật đồng bộ sơ đồ, layout và luật kiểm theo yêu cầu đã chốt.
-- [ ] Sửa chữ Q111 đè lên ký hiệu trong `Switch_Channel.kicad_sch`, kiểm lại cả chín kênh khi xuất PDF.
+- [x] Lập [dự toán P10](../../pcb/p10/du-toan-P10.xlsx) cho linh kiện trên bo và hai module rời.
+- [x] Giữ khe 4,90 mm theo sơ đồ, chuyển via source và N33. [Đã kiểm cả chín vùng trên hai lớp](../../pcb/p10/audit.txt).
+- [ ] Xác nhận với nhóm phạm vi dải cấm đồng tại VOM1271T trước khi duyệt.
+- [x] Sửa chữ Q111 đè lên ký hiệu trong `Switch_Channel.kicad_sch`, kiểm lại cả chín kênh khi xuất PDF.
 - [ ] Xác nhận giá mua thực tế và xin báo giá PCB 150 × 150 mm, hai lớp đồng 2 oz. Tách phí vận chuyển, thuế và công hàn.
-- [x] 15/12/2026 · [P10 trên nền PhucPhan](../../pcb/p10/README.md). Đã thử hai hướng diode trên khung 125 × 95 mm, [lưu các cặp chồng lấn](../../pcb/p10/trial-125.csv) và mở khung lên 150 × 150 mm. Hoàn tất đi dây, đổ đồng, kiểm sơ đồ, 512 mã và [bản in](../../../output/pdf/layout-P10.pdf). Giữ R8/R9 riêng.
-- [ ] Rà [6 cảnh báo P10](../../pcb/p10/check.rpt) tại đường hồi NT1 và sense J3.6. Kiểm cả [bốn điểm đo mặt sau](../../../output/pdf/back-P10.pdf) khi lắp vào hộp.
+- [x] 15/12/2026 · [P10 trên nền PhucPhan](../../pcb/p10/README.md). Đã thử hai hướng diode trên khung 125 × 95 mm, [lưu các cặp chồng lấn](../../pcb/p10/trial-125.csv) và mở khung lên 150 × 150 mm. Hoàn tất đi dây, đổ đồng, kiểm sơ đồ, 512 mã và [bản in](../../pcb/p10/pdf/layout-P10.pdf). Giữ R8/R9 riêng.
+- [x] Đã truy từng đoạn trong [6 cảnh báo P10](../../pcb/p10/check.rpt) tại đường hồi NT1 và sense J3.6.
+- [ ] Xác minh dòng hồi và VBUS trên mẫu. Kiểm cả [bốn điểm đo mặt sau](../../pcb/p10/pdf/back-P10.pdf) khi lắp vào hộp.
 - [x] 14/12/2026 · [Thử 180 × 120 mm và hoàn thành R8 ở 200 × 150 mm](../../pcb/r8/README.md). Giữ nguyên sơ đồ và linh kiện R7.
 - [ ] Đối chiếu mẫu với bản in 1:1, kiểm tab TO-220, vít, dây, anten, USB và nhiệt trong hộp.
 - [x] 15/12/2026 · [Sơ đồ R9](../../pcb/r9/README.md) dựa trên [PhucPhan và R8](../../pcb/4x4-so-sanh-phucphan.md). Giữ Suoer sạc bình, dùng USB 5 V độc lập cho ESP32. ERC 0 lỗi và cảnh báo, netlist khớp 512 mã.
@@ -56,7 +60,7 @@ Dùng dàn **4 × 4** với 9 khóa theo [quy ước MATLAB](../../pcb/4x4-plan.
 
 - **Topology:** 4 công tắc nối chéo S1–S4; phần nối tiếp đấu cứng nên không thể tạo 9S hay 9P ([done/03](../done/03-chot-pham-vi-va-cau-hinh.md)).
 - **Ứng suất mỗi công tắc:** dòng max 3,55 A, áp max 7,77 V (tính với Voc 7,2 V; tấm thật Voc khoảng 8,5–8,8 V lúc mát nên áp có thể tới khoảng 9–10 V, vẫn dư). Gợi ý MOSFET có V_DS ≥ 20 V, dòng ≥ 5 A ([done/05](../done/05-ung-suat-cong-tac.md)).
-- **Project KiCad chính:** `PV_Reconfig_4x4/` trên máy nhóm (schematic 4 × 4 và board; xem [12](12-pcb-4x4-ke-hoach-6-phase.md)).
+- **Project KiCad đang dùng** là [P10](../../../kicad/PV_Reconfig_4x4.kicad_pro). Xem [các bản đã lưu](../../archives/README.md) và [lịch sử thiết kế](12-pcb-4x4-ke-hoach-6-phase.md).
 - **Báo giá gia công:** thienlampcb.com ([`docs/pcb/order-pcb-at.md`](../../pcb/order-pcb-at.md)).
 
 ## Đi dây và linh kiện dự kiến (30/10/2026)
@@ -103,7 +107,7 @@ Khoảng 40–50 linh kiện; bo ước lượng 10 × 8 cm, hộp khoảng 16 �
 - [ ] Vẽ schematic và layout, rà soát chéo, xuất BOM và file gia công, rồi đặt gia công.
 - [ ] Sau khi chọn MOSFET: cập nhật `cfg.tr.Rsw` trong `pvreconfig-sim/simulink/sl_config.m` và thời gian chuyển mạch trong `algo/run_arr05.m`.
 
-## Schematic 4 × 4 trong `PV_Reconfig_4x4/` (rà soát 07/12/2026)
+## Schematic 4 × 4 trong `docs/archives/PV_Reconfig_4x4/` (rà soát 07/12/2026)
 
 Kế hoạch 6 phase và log Phase 1 của bản 4 × 4, kèm bảng lệch giữa log và schematic: [12](12-pcb-4x4-ke-hoach-6-phase.md).
 

@@ -5,9 +5,9 @@
 	(uuid "27e88a22-e447-519b-9006-b496f0e488dd")
 	(paper "A4")
 	(title_block
-		(title "Bidirectional Cross-Tie Switch Channel (Back-to-Back MOSFET + VOM1271T)")
+		(title "PV switch channel (VOM1271T + MOSFET pair)")
 		(date "2026-12-15")
-		(rev "P10 - schematic review only")
+		(rev "P10 review")
 		(company "4x4 Dynamic PV Reconfiguration (SP / BL / HC / TCT)")
 		(comment 1 "One channel per sheet instance, S11..S33")
 		(comment 2 "Keep local source separate from logic ground.")
@@ -1124,8 +1124,8 @@
 		(pts
 			(xy 134.62 144.78)
 			(xy 274.32 144.78)
-			(xy 274.32 175.26)
-			(xy 134.62 175.26)
+			(xy 274.32 161.29)
+			(xy 134.62 161.29)
 			(xy 134.62 144.78)
 		)
 		(stroke
@@ -1176,7 +1176,7 @@
 		)
 		(uuid "62f616d8-06ac-5135-919f-3a386de60c9f")
 	)
-	(text "3750 Vrms ISOLATION\nKeepout >= 4.90 mm\n(F.Cu & B.Cu)"
+	(text "Local Cu keepout\n>= 4.90 mm under VOM1271T\n(F.Cu & B.Cu)"
 		(exclude_from_sim no)
 		(at 116.84 43.18 0)
 		(effects
@@ -1668,10 +1668,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "15f23dac-ad38-5c67-92e0-c28e09d1452e")
 		(property "Reference" "R112"
-			(at 66.04 125.73 0)
+			(at 66.04 125.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1681,7 +1680,7 @@
 			)
 		)
 		(property "Value" "1.0k 1%"
-			(at 66.04 133.35 0)
+			(at 66.04 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1780,10 +1779,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3f70d3c6-9b0f-5ea6-a12d-37b596fd5de5")
 		(property "Reference" "R111"
-			(at 66.04 105.41 0)
+			(at 66.04 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1793,7 +1791,7 @@
 			)
 		)
 		(property "Value" "180R 1%"
-			(at 66.04 113.03 0)
+			(at 66.04 113.03 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2124,28 +2122,27 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "82aef83c-0da7-5037-8f7a-a71a1325b981")
 		(property "Reference" "Q111"
-			(at 167.64 110.49 0)
+			(at 168.91 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "STP55NF06L"
-			(at 167.64 113.03 0)
+			(at 168.91 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" "PV_Reconfig_4x4:TO-220-3_Vertical_D1.30mm"

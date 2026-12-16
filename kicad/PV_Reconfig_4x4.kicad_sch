@@ -5,9 +5,9 @@
 	(uuid "3258a342-19b6-504b-a3c4-42a030976f02")
 	(paper "A2")
 	(title_block
-		(title "Dynamic 4x4 PV Array Reconfiguration System (SP, BL, HC, TCT)")
+		(title "4x4 PV reconfiguration (SP, BL, HC, TCT)")
 		(date "2026-12-15")
-		(rev "P10 - schematic review only")
+		(rev "P10 review")
 		(company "Do An Giai Doan 1 — KiCad 10 Self-Contained Project")
 		(comment 1 "P10 - review only. 2 oz copper. 150 x 150 mm.")
 		(comment 2 "4S4P PV, 16 STPS10L60D, verify 13.75 A bus sizing.")
@@ -10733,10 +10733,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c49306a4-1f6a-5c24-a3d9-4b3c23f04118")
 		(property "Reference" "TP1"
-			(at 444.5 55.88 0)
+			(at 445.77 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10746,7 +10745,7 @@
 			)
 		)
 		(property "Value" "PV_POS_RAW"
-			(at 444.5 53.34 0)
+			(at 448.31 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

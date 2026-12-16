@@ -5,7 +5,7 @@ import math
 import pcbnew as pcb
 
 here = Path(__file__).resolve().parent
-board = pcb.LoadBoard(str(here.parents[3]/'PV_Reconfig_4x4_compact'/'PV_Reconfig_4x4.kicad_pcb'))
+board = pcb.LoadBoard(str(here.parents[2] / 'archives' / 'PV_Reconfig_4x4_compact' / 'PV_Reconfig_4x4.kicad_pcb'))
 parts = {f.GetReference():f for f in board.GetFootprints()}
 graph = {}
 for t in board.GetTracks():

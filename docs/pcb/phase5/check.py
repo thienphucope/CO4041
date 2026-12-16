@@ -223,7 +223,7 @@ def main():
                     writer.writerow([n, " ".join(sorted(p for p in actual if actual[p] == n))])
             folder = work.as_posix().replace("'", "''")
             subprocess.run(["matlab", "-batch", f"addpath('pvreconfig-sim/grid'); test_pinout_4x4('{folder}')"],
-                           check=True, cwd=ROOT.parent, timeout=240)
+                           check=True, cwd=HERE.parents[2], timeout=240)
         dest = HERE / "bom.csv"
         if args.write_bom:
             dest.write_bytes(content.encode("utf-8-sig"))

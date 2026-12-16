@@ -2,16 +2,16 @@
 
 > **Phiên sau theo [handoff PhucPhan](../../progress/README.md#handoff-pcb-4--4--làm-tiếp-trên-nền-phucphan).** Bắt đầu từ project `kicad/` và khung 125 × 95 mm trên `origin/PhucPhan`. Các file, tọa độ và kết quả kiểm dưới đây thuộc bản thử 264 × 180 mm.
 
-**Bản rà soát 264 × 180 mm, hai lớp đồng 2 oz. Chưa duyệt gia công hoặc ghép dàn.** [Project KiCad 10](../../../PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_pro) · [PCB](../../../PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_pcb) · [Sơ đồ chính](../../../PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_sch) · [Kênh lặp chín lần](../../../PV_Reconfig_4x4_R9/Switch_Channel.kicad_sch) · [So sánh và lý do chọn](../4x4-so-sanh-phucphan.md)
+**Bản rà soát 264 × 180 mm, hai lớp đồng 2 oz. Chưa duyệt gia công hoặc ghép dàn.** [Project KiCad 10](../../archives/PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_pro) · [PCB](../../archives/PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_pcb) · [Sơ đồ chính](../../archives/PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_sch) · [Kênh lặp chín lần](../../archives/PV_Reconfig_4x4_R9/Switch_Channel.kicad_sch) · [So sánh và lý do chọn](../4x4-so-sanh-phucphan.md)
 
-[Bản in A4 1:1](../../../output/pdf/layout-R9.pdf) · [Hai lớp đồng](../../../output/pdf/copper-R9.pdf) · [Tọa độ R9](assembly-map.csv) · [DRC và đối chiếu sơ đồ](check.rpt) · [Kiểm hình học](audit.txt)
+[Bản in A4 1:1](layout-R9.pdf) · [Hai lớp đồng](copper-R9.pdf) · [Tọa độ R9](assembly-map.csv) · [DRC và đối chiếu sơ đồ](check.rpt) · [Kiểm hình học](audit.txt)
 
 R9 phát triển từ `2ac185e:kicad/`. Giữ R8 đã đi dây làm đối chứng. Không dùng bảng tọa độ, hình hộp hay báo cáo DRC của R8 để nghiệm thu R9. Không mang sang viền bo thử của PhucPhan.
 
 ## Đầu nối và khóa ngang
 
 - Hàng 1 nối PV+, hàng 4 nối PV−. Nhìn trên sơ đồ, cột tăng từ trái sang phải. `Jrc` và `Drc` tương ứng `G(r,c)` trong MATLAB.
-- **Cọc tấm KF301 chân 1 âm, 2 dương**, ngược R8. [Diode STPS10L60D](../../../PV_Reconfig_4x4_R9/libs/PV_Reconfig_4x4.pretty/TO220AC_STPS10L60D.kicad_mod) chân 1 và tab là K về Jrc.2, chân 2 là A về Jrc.1. Bước chân 5,08 mm, lỗ 1,30 mm. Kiểm kích thước trên mẫu và in dấu +/− ở từng cọc. Không để các tab khác điện thế chạm nhau.
+- **Cọc tấm KF301 chân 1 âm, 2 dương**, ngược R8. [Diode STPS10L60D](../../archives/PV_Reconfig_4x4_R9/libs/PV_Reconfig_4x4.pretty/TO220AC_STPS10L60D.kicad_mod) chân 1 và tab là K về Jrc.2, chân 2 là A về Jrc.1. Bước chân 5,08 mm, lỗ 1,30 mm. Kiểm kích thước trên mẫu và in dấu +/− ở từng cọc. Không để các tab khác điện thế chạm nhau.
 - GPIO kích trực tiếp VOM qua 180 Ω và LED báo qua 1 kΩ ở nhánh song song. Để ngỏ DMN2056U. Trên mỗi MOSFET, lắp 10 Ω nối tiếp gate và 1 nF sau điện trở về source chung của chính khóa đó. Dùng vỏ 1206 theo thư viện PhucPhan. [Kết quả mô phỏng](../r8/gate/README.md) là cơ sở chọn mẫu thử.
 
 | Khóa | Bit | GPIO | Chân J1 | Hai nút |
@@ -88,13 +88,13 @@ Nếu còn nghi ngờ đường hồi, giữ trạng thái chưa ghép dàn và 
 
 ```powershell
 $bin = 'D:/Programs/KiCad/10.0/bin'
-& "$bin/kicad-cli.exe" sch erc --exit-code-violations --severity-all -o docs/pcb/r9/erc.rpt PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_sch
+& "$bin/kicad-cli.exe" sch erc --exit-code-violations --severity-all -o docs/pcb/r9/erc.rpt docs/archives/PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_sch
 & "$bin/python.exe" -B docs/pcb/r9/verify.py
-$base = 'PV_Reconfig_4x4_R9/PV_Reconfig_4x4'
+$base = 'docs/archives/PV_Reconfig_4x4_R9/PV_Reconfig_4x4'
 & "$bin/kicad-cli.exe" pcb drc --refill-zones --all-track-errors --schematic-parity --severity-all -o docs/pcb/r9/check.rpt "$base.kicad_pcb"
 & "$bin/python.exe" -B docs/pcb/r9/audit.py
-& "$bin/kicad-cli.exe" pcb export pdf --mode-single --layers F.Silkscreen,F.Mask,Edge.Cuts,Dwgs.User --black-and-white --scale 1 --no-property-popups -o output/pdf/layout-R9.pdf "$base.kicad_pcb"
-& "$bin/kicad-cli.exe" pcb export pdf --mode-multipage --layers F.Cu,B.Cu --common-layers Edge.Cuts,F.Silkscreen --scale 1 --no-property-popups -o output/pdf/copper-R9.pdf "$base.kicad_pcb"
+& "$bin/kicad-cli.exe" pcb export pdf --mode-single --layers F.Silkscreen,F.Mask,Edge.Cuts,Dwgs.User --black-and-white --scale 1 --no-property-popups -o docs/pcb/r9/layout-R9.pdf "$base.kicad_pcb"
+& "$bin/kicad-cli.exe" pcb export pdf --mode-multipage --layers F.Cu,B.Cu --common-layers Edge.Cuts,F.Silkscreen --scale 1 --no-property-popups -o docs/pcb/r9/copper-R9.pdf "$base.kicad_pcb"
 ```
 
 Đổ đồng và lưu trước khi chạy `audit.py` vì script đọc file đã lưu. Để dựng lại bố trí ban đầu, dùng [layout.py](layout.py) trên bản sao thư mục R9 có cùng tên project, giữ thư viện và quy tắc, xuất netlist bằng `sch export netlist --format kicadxml`. Truyền đường dẫn XML và đường dẫn PCB mới cho script. Script từ chối ghi đè. Đổ đồng, lưu và kiểm lại bằng KiCad. Các chỉnh sửa tay sau này cần được giữ riêng khi dựng lại.
@@ -106,4 +106,4 @@ $base = 'PV_Reconfig_4x4_R9/PV_Reconfig_4x4'
 - [ ] Xác minh [mass nguồn độc lập](../4x4-nguon-do.md) cả khi dùng USB nạp và thiết bị đo. R9 nối GND_LOGIC với PV_NEG tại NT1. Không cấp ESP32 từ USB Suoer. Nếu có đường ngoài ý muốn về BAT−, dừng phương án chung mass và rà lại cách ly.
 - [ ] Kiểm dòng LED, Wi-Fi, boot/reset, VGS, VDS, dòng hai chiều, SOA, nhiệt và thời gian chuyển trên mẫu một kênh rồi chín kênh. Chưa chốt thời gian chờ.
 - [ ] Xác minh module R005, dây và đầu nối. Kiểm mã cầu chì 15 A, đế IC20074 sơ bộ và D50 với Voc, xung PWM, khả năng cắt DC và nhiệt. Hoàn tất [P1-A đến P1-G](../../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp).
-- [ ] Kiểm mẫu trên bản in, hai cảnh báo và cổ đồng ở pad, vùng đổ, via, chân và nhiệt theo [Phase 4](../4x4-phase-4.md). Các mốc 13,75 A bus, 6,875 A khóa và 6,775 A bypass là ba ca dự phòng riêng. [Quy tắc R9](../../../PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_dru) chưa thay thế thử tải.
+- [ ] Kiểm mẫu trên bản in, hai cảnh báo và cổ đồng ở pad, vùng đổ, via, chân và nhiệt theo [Phase 4](../4x4-phase-4.md). Các mốc 13,75 A bus, 6,875 A khóa và 6,775 A bypass là ba ca dự phòng riêng. [Quy tắc R9](../../archives/PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_dru) chưa thay thế thử tải.

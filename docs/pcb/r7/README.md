@@ -1,6 +1,6 @@
 # PCB 4 × 4 R7 · 14/12/2026
 
-**Bản rà soát, chưa duyệt gia công hay ghép dàn.** [KiCad 10](../../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) · [Sơ đồ 10 trang](schematic-R7.pdf) · [Layout A3 1:1](layout-R7.pdf) · [BOM trên bo](bom-R7.csv) · [ERC](erc.rpt) · [DRC và đối chiếu sơ đồ](check.rpt)
+**Bản rà soát, chưa duyệt gia công hay ghép dàn.** [KiCad 10](../../archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pro) · [Sơ đồ 10 trang](schematic-R7.pdf) · [Layout A3 1:1](layout-R7.pdf) · [BOM trên bo](bom-R7.csv) · [ERC](erc.rpt) · [DRC và đối chiếu sơ đồ](check.rpt)
 
 ![Bo R7 với cọc tấm ở hai mép, chín khóa ở giữa và đầu nối INA228 ở góc trên bên phải](R7.png)
 
@@ -8,7 +8,7 @@ Viền bo **312 × 228 mm**, hai lớp 2 oz. Diện tích giảm từ 839,04 xu�
 
 ## Phần đã triển khai
 
-- Thay 18 MOSFET TI bằng STP55NF06L. [Bản vẽ ST trang 11](https://www.st.com/resource/en/datasheet/stp55nf06l.pdf#page=11) cho bước chân 2,40–2,70 mm, khoảng cách hai chân ngoài 4,95–5,15 mm, tiết diện chân tối đa 0,88 × 0,70 mm. [Footprint R7](../../../PV_Reconfig_4x4/libs/PV_Custom.pretty/TO220_STP55NF06L.kicad_mod) dùng bước 2,54 mm, lỗ 1,30 mm, pad 1,90 mm. Kiểm thêm dung sai lỗ thành phẩm. Tab là drain, hai tab trong một cặp khác điện thế.
+- Thay 18 MOSFET TI bằng STP55NF06L. [Bản vẽ ST trang 11](https://www.st.com/resource/en/datasheet/stp55nf06l.pdf#page=11) cho bước chân 2,40–2,70 mm, khoảng cách hai chân ngoài 4,95–5,15 mm, tiết diện chân tối đa 0,88 × 0,70 mm. [Footprint R7](../../archives/PV_Reconfig_4x4/libs/PV_Custom.pretty/TO220_STP55NF06L.kicad_mod) dùng bước 2,54 mm, lỗ 1,30 mm, pad 1,90 mm. Kiểm thêm dung sai lỗ thành phẩm. Tab là drain, hai tab trong một cặp khác điện thế.
 - Bỏ 16 V5229W, 32 lỗ neo và khung tản. Giữ 16 vị trí STPS10L60D để đánh giá nhiệt. [Đưa diode ra sau tấm PV](../4x4-phase-6.md#phương-án-sau-p6) là lựa chọn để so sau. [Bảng nhiệt MOSFET](../4x4-phan-tich-phase-1.md#nhiệt-mosfet-khi-pcb-đặt-trong-hộp) tách nhiệt trong hộp khỏi nhiệt độ tấm.
 - Giữ chín VOM1271T và tạm giữ chín DMN2056U. Bỏ QB riêng lẻ sẽ làm hở đường dòng LED của VOM. Phương án kích trực tiếp cần đổi mạch đầu vào và kiểm lại lúc reset.
 - Dùng **USB 5 V độc lập** qua DevKit, ưu tiên pin dự phòng chạy riêng. R7 giữ B0505S, LDO và ISO1640B vì chưa xác minh đường mass khi nạp và đo. Không ghép GND_USB với PV_MINUS trên bo. Vùng cấm anten vẫn nằm trong bo, cần kiểm Wi-Fi trong hộp thật.

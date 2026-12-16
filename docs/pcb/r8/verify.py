@@ -5,7 +5,7 @@ from pathlib import Path
 import pcbnew as pcb
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[1] / 'archives'
 NAME = 'PV_Reconfig_4x4'
 R7 = ROOT / NAME
 R8 = ROOT / (NAME + '_compact')

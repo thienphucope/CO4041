@@ -52,7 +52,7 @@ Khi trích [bảng đo gốc](../progress/undone/03-xac-nhan-thong-so.md#kiểm-
 ## Mốc đối chiếu và cách đọc
 
 - **Bản gốc** nằm ở thư mục `kicad/` trên nhánh `pcb` của kasgau/CO4041, commit [0d1355c ngày 13/12/2026](https://github.com/kasgau/CO4041/tree/0d1355ceb92aa86611bbbb5d5cd2138db1c42f79/kicad). Thư mục chỉ chứa [đề bài plan.md](https://github.com/kasgau/CO4041/blob/0d1355ceb92aa86611bbbb5d5cd2138db1c42f79/kicad/plan.md#L13-L42) và [nhật ký Phase 1, mục 1.3–1.4](https://github.com/kasgau/CO4041/blob/0d1355ceb92aa86611bbbb5d5cd2138db1c42f79/kicad/project_log.md#L793-L815). Dùng danh sách cuối Phase 1 làm mốc khi hai file khác nhau. Các phương án SMD Tier 2 là lựa chọn dự phòng.
-- **Bản hiện tại** là [PCB P6](../../PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_pcb) trên `main` tại `1378c84`. Xem [sơ đồ 10 trang](phase5/schematic.pdf), [BOM KiCad](phase5/bom.csv), [vị trí linh kiện](phase6/ibom-review.html) và [BOM Phase 2 gồm phụ kiện, mã thay thế, đơn giá](4x4-bom-phase-2.csv). Các mã IRLB3034, SB540, 1.5KE36A trong tài liệu về bo cũ ở repo này thuộc một mốc thiết kế khác.
+- **PCB P6** ([layout](phase6/layout-review.pdf)) trên `main` tại `1378c84`. Xem [sơ đồ 10 trang](phase5/schematic.pdf), [BOM KiCad](phase5/bom.csv), [vị trí linh kiện](phase6/ibom-review.html) và [BOM Phase 2 gồm phụ kiện, mã thay thế, đơn giá](4x4-bom-phase-2.csv). Các mã IRLB3034, SB540, 1.5KE36A trong tài liệu về bo cũ ở repo này thuộc một mốc thiết kế khác.
 - **BASE** là lựa chọn chính cho mẫu. **DNP** là vị trí mặc định bỏ trống. **HOLD** là hạng mục chưa duyệt. **ALT** là phương án thay thế trên cùng vị trí. Chỉ tính một lần khi hai phương án dùng chung pad.
 
 Đã đối chiếu 174 vị trí trong BOM với giá trị, tên footprint và cờ lắp trên PCB. Có **135 BASE, 37 DNP và 2 HOLD**. Bo có thêm 36 điểm đo, 16 vị trí tản HOLD và 8 lỗ M3, tổng cộng **234 footprint**. DevKit cắm lên hai socket, được tính riêng trong danh sách mua. iBOM gộp 37 DNP và 2 HOLD điện thành 39 vị trí bỏ trống.
@@ -79,7 +79,7 @@ Khi trích [bảng đo gốc](../progress/undone/03-xac-nhan-thong-so.md#kiểm-
 
 [Ước tính gốc](https://github.com/kasgau/CO4041/blob/0d1355ceb92aa86611bbbb5d5cd2138db1c42f79/kicad/project_log.md#L757-L789) chưa có layout để xác nhận. Riêng 8 tản xếp thẳng, mỗi chiếc rộng 32 mm với 7 khe 3 mm, đã cần 277 mm dọc một cạnh P6. Còn phải dành chỗ cho đường đồng, khối đo, anten và dây.
 
-Bản thử xếp hai hàng lệch 17 mm, giảm bước cột khóa từ 70 xuống 48 mm và bước hàng từ 48 xuống 46 mm. Diện tích giảm **103,20 cm² (12,3%)** nhưng cạnh ngắn tăng 24 mm. Có 16 đường từ cọc tới 8 diode hàng trong tăng từ 20 lên 37 mm. KiCad báo 0 vi phạm theo cấu hình P6, 0 kết nối hở và 0 sai khác với sơ đồ. Kiểm tra DRC đang bỏ qua thiếu courtyard. Cần thử chỗ bắt vít, tản, sụt áp và nhiệt trước khi chọn. Tệp xem riêng trong workspace là `PCB-292x252-review/so-sanh.html` và `PCB-292x252-review/PV-4x4-292x252-REVIEW.zip`.
+Bản thử xếp hai hàng lệch 17 mm, giảm bước cột khóa từ 70 xuống 48 mm và bước hàng từ 48 xuống 46 mm. Diện tích giảm **103,20 cm² (12,3%)** nhưng cạnh ngắn tăng 24 mm. Có 16 đường từ cọc tới 8 diode hàng trong tăng từ 20 lên 37 mm. KiCad báo 0 vi phạm theo cấu hình P6, 0 kết nối hở và 0 sai khác với sơ đồ. Kiểm tra DRC đang bỏ qua thiếu courtyard. Cần thử chỗ bắt vít, tản, sụt áp và nhiệt trước khi chọn. Tệp xem riêng trong workspace là `docs/archives/PCB-292x252-review/so-sanh.html` và `docs/archives/PCB-292x252-review/PV-4x4-292x252-REVIEW.zip`.
 
 ## 2. Chín khóa công suất và mạch kích
 

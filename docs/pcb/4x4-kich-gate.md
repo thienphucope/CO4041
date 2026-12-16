@@ -15,7 +15,7 @@ Theo [bảng so MOSFET](4x4-linh-kien-thu.md), điện tích điển hình tới
 
 **13/12/2026 · Phase 1 · Đề xuất chưa chốt.** Giữ VOM1271T cho mẫu đầu. Thêm một MOSFET nhỏ DMN2056U bên USB để bật LED của VOM bằng 5 V. Phía dàn vẫn dùng một VOM cho hai CSD18533KCS chung source. Chưa có dạng sóng để chọn thời gian chờ hay kết luận an toàn khi chuyển mạch.
 
-Sơ đồ cục bộ `PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_sch` đã có 9 VOM1271 với IRLB3034. UCC12050 và ISO164x thuộc [đề xuất cấp nguồn và truyền dữ liệu cho INA228](4x4-nguon-do.md). Chúng không thay thế VOM vì mỗi khóa có một điểm source thả nổi riêng.
+Sơ đồ cục bộ `docs/archives/PV_Reconfig_4x4/PV_Reconfig_4x4.kicad_sch` đã có 9 VOM1271 với IRLB3034. UCC12050 và ISO164x thuộc [đề xuất cấp nguồn và truyền dữ liệu cho INA228](4x4-nguon-do.md). Chúng không thay thế VOM vì mỗi khóa có một điểm source thả nổi riêng.
 
 ## Một kênh đề xuất
 
