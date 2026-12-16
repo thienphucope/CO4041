@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "PV_Reconfig_4x4")(type "KiCad")(uri "${KIPRJMOD}/libs/PV_Reconfig_4x4.pretty")(options "")(descr "Project-specific 2oz footprints for 4x4 PV Reconfiguration"))
+)

@@ -1,5 +1,7 @@
 # Cơ sở thiết kế dàn PV tái cấu hình 4 × 4
 
+**15/12/2026 · [Phương án R9](r9/README.md)** dùng GPIO kích trực tiếp VOM, thêm Rg và Cgs, chọn module INA228 R005. Giữ sạc Suoer và cấp USB độc lập cho ESP32. [Bảng thay đổi so với R8](4x4-so-sanh-phucphan.md) ghi rõ các mục cần thử.
+
 **Ghi chú cho báo cáo cuối kỳ · 14/12/2026** · [Thiết kế sáu phase](4x4-plan.md#lộ-trình-sáu-phase) · [Lịch sử đổi linh kiện](4x4-doi-chieu-linh-kien.md) · [Nhật ký PCB](4x4-project-log.md)
 
 **Câu hỏi nghiên cứu.** Dưới cùng điều kiện che bóng và điện áp làm việc của bộ sạc PWM, việc thay đổi các liên kết ngang giúp dàn PV thu thêm bao nhiêu năng lượng so với TCT cố định, sau khi tính cả chi phí quét?
@@ -27,7 +29,7 @@ Dàn 4 × 4 cũng có công suất lắp đặt lớn hơn. Vì vậy không dù
 
 - Mỗi cột có bốn tấm nối tiếp, tạo ba tầng nút bên trong. Ở mỗi tầng có ba khoảng giữa bốn cột liền kề. Do đó có 3 × 3 = **9 liên kết điều khiển**, trong khi hai đầu dàn đã nối chung. Cách bố trí này cho phép dòng phân bố lại giữa các cột, đồng thời giới hạn phần cứng ở các kết nối ngang. Không thể hoán vị tùy ý vị trí điện của từng tấm.
 - Một diode mắc song song ngược với mỗi tấm tạo đường đi vòng khi tấm bị ép phân cực ngược. Nó có thể hạn chế điện áp ngược trên hai đầu tấm nhưng chưa bảo đảm mọi cell bên trong tránh được điểm nóng. Cần xác minh diode tích hợp và cách chia nhóm cell trên tấm TEKI thực.
-- Khi đóng các liên kết ngang, dòng từ nhiều nhánh có thể tập trung vào cùng diode. Vì vậy chọn dòng diode từ nghiệm của cả mạng. [Ca D22](4x4-ca-thu.md) cho 5,416 A với bộ linh kiện P6, cao hơn mức 2,7 A dùng để ước tính riêng một tấm. Giữ chức năng bypass ở cả 16 vị trí. Mã và vỏ diode mới còn mở.
+- Khi đóng các liên kết ngang, dòng từ nhiều nhánh có thể tập trung vào cùng diode. [Ca D22](4x4-ca-thu.md) cho 5,416 A với bộ linh kiện P6. R9 giữ 16 STPS10L60D TO-220AC. Kiểm nhiệt khi nhiều diode dẫn trong hộp.
 
 ### Vì sao kiểm 512 mã nhưng có thể quét ít hơn khi chạy?
 

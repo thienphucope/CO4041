@@ -4,15 +4,66 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 [Mục lục tài liệu, Q&A và ảnh thiết bị](../info/info.md) · [Cài MATLAB](../info/guides/cai-dat-matlab.md) · [Dữ liệu đo tấm PV](../../panel-characteristics/README.md)
 
+## Handoff PCB 4 × 4 — làm tiếp trên nền PhucPhan
+
+[Bàn giao P10](../pcb/p10/HANDOFF.md) ghi thứ tự xử lý vùng cấm đồng, các bước kiểm trước khi đặt bo và những phép đo còn thiếu.
+
+**Cập nhật 16/12/2026 · Mở [P10 trong kicad/](../../kicad/PV_Reconfig_4x4.kicad_pro) trên nhánh local `PhucPhan`.** Bo 150 × 150 mm, hai lớp đồng 2 oz. [Bố trí, sơ đồ và cách kiểm](../pcb/p10/README.md) · [Mặt trước 1:1](../../output/pdf/layout-P10.pdf) · [Mặt sau](../../output/pdf/back-P10.pdf) · [Hai lớp đồng](../../output/pdf/copper-P10.pdf).
+
+Đã đi dây, đổ đồng và kiểm 512/512 mã. ERC không có lỗi hoặc cảnh báo. [DRC P10](../pcb/p10/check.rpt) ghi 0 lỗi, 0 hở, 0 sai khác sơ đồ. Sáu cảnh báo bề rộng thuộc nhánh NT1 và J3.6. Dùng [tọa độ P10](../pcb/p10/assembly-map.csv) cho mọi kiểm tra lắp ráp mới. TP4–TP7 nằm ở mặt sau.
+
+Đã kiểm đúng 16 diode và 18 MOSFET, giữ đủ 9 LED đỏ. [Mô hình 3D](../pcb/p10/P10-3D.glb) có đủ 130 vị trí linh kiện. [Dự toán](../../outputs/p10-20261216/du-toan-P10.xlsx) khoảng 1,69 triệu đồng cho linh kiện trên bo, 2,01 triệu đồng nếu mua thêm cả hai module. Chưa gồm PCB, công hàn, thuế và vận chuyển.
+
+**Chưa duyệt đặt bo hoặc ghép dàn.** Ưu tiên [rà vùng cấm đồng dưới VOM1271T](../pcb/p10/doi-chieu-D-Q.pdf). Sơ đồ ghi 4,90 mm, nhưng B.Cu chỉ chừa khoảng 1,60 mm qua tâm tám kênh và đường N33 đi dưới U33. Tiếp tục theo [task 05](undone/05-thiet-ke-pcb.md) và [P1-A–G](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp). Giữ nguyên các thay đổi local và bản đối chiếu R8, R9.
+
+<details>
+<summary>Handoff trước khi làm P10, các bước chuyển nhánh và thử khung đã hoàn tất</summary>
+
+**Chỉ đạo ngày 15/12/2026. Phiên sau làm trên nền `origin/PhucPhan` (`2ac185e`). Mở `kicad/PV_Reconfig_4x4.kicad_pro` và bắt đầu từ khung bo 125 × 95 mm có sẵn trong `kicad/PV_Reconfig_4x4.kicad_pcb`.** Bản 264 × 180 mm là phương án thử của phiên trước. Giữ riêng để đối chiếu, không tiếp tục đi dây trên bản đó.
+
+### Bắt đầu phiên sau
+
+1. Khi bàn giao, máy đang ở `main` (`ebed6ec`). Handoff, các thay đổi tài liệu và thư mục R9 còn ở máy, chưa commit hoặc push. Kiểm `git status --short --branch` và `git branch -avv`. Giữ các thay đổi này và [Compact R8](../pcb/r8/README.md). Ở mốc đã kiểm, `2ac185e` kế tiếp `ebed6ec` và chỉ thêm thư mục `kicad/`.
+2. Nếu chưa có nhánh local `PhucPhan`, dùng `git switch --track origin/PhucPhan`. Nếu đã có, dùng `git switch PhucPhan`. Kiểm lại nhánh, commit và trạng thái file trước khi sửa. Nếu Git báo xung đột, giữ nguyên thư mục hiện tại và mở worktree riêng từ `origin/PhucPhan`. Khi đó đọc cả tài liệu R9 ở thư mục ban đầu.
+3. Đọc `kicad/plan.md`, `kicad/project_log.md`, xem `Edge.Cuts` và `Cmts.User` trên PCB gốc. Bo đã có viền và phân vùng, chưa đặt footprint hay đi dây. Dùng [bảng so sánh](../pcb/4x4-so-sanh-phucphan.md) và [sơ đồ R9](../pcb/r9/README.md) để đưa các thay đổi điện đã thống nhất bên dưới vào project `kicad/`. Giữ viền bo và phân vùng gốc khi đồng bộ footprint. Không chạy `docs/pcb/r9/layout.py` để dựng bo mới vì script tạo lại bố trí 264 × 180 mm.
+
+### Bài thử bố trí đầu tiên
+
+- Thử **125 × 95 mm, hai lớp đồng 2 oz** theo PhucPhan. Đặt cọc PV cột 1–2 bên trái, 3–4 bên phải, chín khóa ở giữa, bảo vệ và đo phía trên, ESP32 phía dưới với USB hướng trái. Kiểm bốn lỗ M3, lối dây, tab TO-220 và khoảng trống anten.
+- Khung gốc dự kiến diode 1N5822 dựng đứng. Cần thử lại với 16 TO-220AC và đủ Rg/Cgs. Nếu vướng, ghi tên linh kiện, vị trí, khoảng thiếu và ảnh hoặc kết quả DRC. Thử đổi hướng và cách xếp trước khi đề xuất kích thước lớn hơn. **200 × 150 mm** là kích thước [R8 đã đi dây](../pcb/r8/README.md) để so sánh. Chưa chốt kích thước cuối cho bản mới.
+- Sau khi bố trí, đi dây, đổ đồng và kiểm lại ERC, DRC, đối chiếu sơ đồ, 16 cặp cọc–diode và 512 mã GPIO. Điều chỉnh đường dẫn của bộ kiểm để đọc đúng project `kicad/`. Bộ kiểm R9 hiện trỏ tới `PV_Reconfig_4x4_R9/`. Xuất bản in 1:1, tọa độ và báo cáo riêng cho PCB mới.
+
+</details>
+
+### Bản thử R9 chỉ dùng đối chiếu
+
+**Đã làm** · [PCB R9](../../PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_pcb) 264 × 180 mm, hai lớp đồng 2 oz, [BOM 142 vị trí](../pcb/r9/bom.csv). [ERC](../pcb/r9/erc.rpt) ghi 0 lỗi, 0 cảnh báo. [Kiểm netlist](../pcb/r9/verify.py) đạt 16 cặp cọc–diode, 9 khóa và 512/512 mã GPIO. [DRC](../pcb/r9/check.rpt) có 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ và hai cảnh báo bề rộng tại NT1 và J3.6. Chưa sửa firmware, chưa duyệt gia công hay ghép dàn.
+
+[Bản in A4 1:1](../../output/pdf/layout-R9.pdf) · [Hai lớp đồng](../../output/pdf/copper-R9.pdf) · [Kết quả kiểm và cách đọc cọc](../pcb/r9/README.md#đọc-bản-in-và-kiểm-lắp) · [Tọa độ R9](../pcb/r9/assembly-map.csv)
+
+### Các quyết định cần giữ khi làm tiếp
+
+- **Suoer ST-S1230 vẫn sạc ắc quy.** ESP32 dùng USB 5 V độc lập. R9 nối GND_LOGIC với PV− tại NT1 và dùng I²C trực tiếp. Cần xác minh đường mass khi chạy, nạp và đo.
+- Dùng 16 STPS10L60D TO-220AC và module INA228 R005. **Cọc PV KF301 chân 1 âm, chân 2 dương, ngược R8.** GPIO kích VOM qua 180 Ω, tạm bỏ DMN2056U. Đã thống nhất có Rg và Cgs, [trị số thử](../pcb/r8/gate/README.md) là 10 Ω và 1 nF mỗi MOSFET.
+- Giữ hàng 1 ở PV+, S11 bit 8, S33 bit 0, BL 341 và HC 170 theo MATLAB. SDA/SCL dùng GPIO8/9, ALERT tạm dùng GPIO15. Xem [bảng chân và hệ số đo R005](../pcb/r9/README.md#ina228-và-đường-công-suất) và [các thay đổi so với PhucPhan](../pcb/4x4-so-sanh-phucphan.md).
+
+### Kiểm chứng phần cứng còn mở
+
+1. Rà đường về BAT− qua USB, máy tính và dụng cụ đo. Nếu chưa loại trừ đường nối ngoài ý muốn, xem lại phương án cách ly trước khi ghép dàn. Đối chiếu module thật với J51 và J3, đặc biệt J3.6 mang điện áp PV.
+2. Thử một khóa rồi cả chín kênh khi reset và Wi-Fi phát. Đo dòng GPIO, VGS, thời gian chuyển và nhiệt để quyết định có cần đệm. F1 và D50 vẫn HOLD, cần kiểm khả năng cắt DC và xung PWM.
+3. Đặt linh kiện thật lên bản in 100% của PCB mới, kiểm khoảng hàng socket, tab, vít, dây, anten và USB. Mốc 22,86 mm và [hai cảnh báo R9](../pcb/r9/README.md#đường-đồng-và-hai-cảnh-báo) chỉ là dữ liệu đối chiếu. Rà lại cổ đồng và nhiệt. Khi dựng 3D dùng tọa độ xuất từ đúng PCB đang xét.
+
+Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [P1-A đến P1-G của task 12](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp).
+
 ## PCB 4 × 4 — KiCad R8 ngày 14/12/2026
 
-**Phiên tiếp theo** [dựng 3D sản phẩm R8 sau lắp ráp](../pcb/r8/handoff-3d.md) với DevKit, bộ DC-DC, INA228 rời, dây, vít và hộp mở nắp. Đã có [bảng tọa độ](../pcb/r8/assembly-map.csv) và lệnh xuất GLB từ KiCad.
+[Bàn giao dựng 3D R8](../pcb/r8/handoff-3d.md) và bảng tọa độ 214 footprint dành riêng cho bản R8.
 
 **[R8 thu gọn còn 200 × 150 mm](../pcb/r8/README.md), giảm 57,8% diện tích so với R7.** [Project riêng](../../PV_Reconfig_4x4_compact/PV_Reconfig_4x4.kicad_pro) giữ nguyên sơ đồ, BOM và quy tắc R7. Bản 180 × 120 mm vướng linh kiện. R8 đã qua ERC, DRC, đối chiếu sơ đồ và 512 mã GPIO. Tiếp theo kiểm mẫu theo [bản in A4 1:1](../../output/pdf/layout-R8.pdf), nhiệt và bảo vệ. Chưa duyệt gia công.
 
 [Thiết kế sáu phase](../pcb/4x4-plan.md#lộ-trình-sáu-phase) · [Cơ sở thiết kế cho báo cáo](../pcb/4x4-co-so-thiet-ke.md) · [Đối chiếu linh kiện](../pcb/4x4-doi-chieu-linh-kien.md) · [Nhật ký](../pcb/4x4-project-log.md)
 
-**Đã chọn** 9 cặp STP55NF06L, 9 VOM1271T, 16 diode bypass không tản rời, module INA228 và USB 5 V độc lập. Còn chọn diode, kích trực tiếp hay qua DMN2056U, mẫu module và shunt. Chỉ bỏ cách ly nguồn đo và I²C sau khi kiểm đường mass. F1 và TVS vẫn chờ duyệt.
+R8 giữ mạch đệm và cách ly. Các lựa chọn cho R9 được ghi riêng trong [bảng đối chiếu](../pcb/4x4-so-sanh-phucphan.md).
 
 **[R7 đã đi dây và kiểm](../pcb/r7/README.md)** · 312 × 228 mm, diện tích giảm 15,2% so với P6 chính. ERC và DRC sạch, khớp 512 mã. R7 tạm giữ diode trên PCB, đệm và cách ly. INA228 dùng dây nối tới module trong hộp. Firmware và mô phỏng chưa đổi. [Các phép kiểm P1-A đến P1-G](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) còn mở. Chưa duyệt sản xuất hay ghép dàn.
 
@@ -64,7 +115,7 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 ## Lịch sử cập nhật
 
-**Cập nhật:** 14/12/2026 ([Simulink 4 × 4 và demo](undone/01-hoan-thien-simulink.md#cập-nhật-14122026-simulink-4--4-và-demo), bộ số tấm mặc định theo số đo 09/12, diode bypass STPS10L60D, dọn `pvreconfig-sim/`; [Phase 6](done/15-pcb-4x4-phase-6.md), layout và hồ sơ rà soát, [Phase 5](done/14-pcb-4x4-phase-5.md), schematic và đồng bộ PCB, [bàn giao Phase 4](done/13-pcb-4x4-phase-4.md), DRC và dự phòng đồng 1 oz) · 13/12/2026 ([Phase 2](done/11-pcb-4x4-phase-2.md) và [Phase 3 PCB 4 × 4](done/12-pcb-4x4-phase-3.md), còn kiểm chứng phần cứng Phase 1 ở task 12) · 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/guides/cai-dat-matlab.md`](../info/guides/cai-dat-matlab.md)
+**Cập nhật:** 15/12/2026 ([R9 giữ sạc Suoer, ESP32 dùng USB độc lập](../pcb/4x4-so-sanh-phucphan.md), sơ đồ, BOM và kiểm 512 mã) · 14/12/2026 ([Simulink 4 × 4 và demo](undone/01-hoan-thien-simulink.md#cập-nhật-14122026-simulink-4--4-và-demo), bộ số tấm mặc định theo số đo 09/12, diode bypass STPS10L60D, dọn `pvreconfig-sim/`; [Phase 6](done/15-pcb-4x4-phase-6.md), layout và hồ sơ rà soát, [Phase 5](done/14-pcb-4x4-phase-5.md), schematic và đồng bộ PCB, [bàn giao Phase 4](done/13-pcb-4x4-phase-4.md), DRC và dự phòng đồng 1 oz) · 13/12/2026 ([Phase 2](done/11-pcb-4x4-phase-2.md) và [Phase 3 PCB 4 × 4](done/12-pcb-4x4-phase-3.md), còn kiểm chứng phần cứng Phase 1 ở task 12) · 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/guides/cai-dat-matlab.md`](../info/guides/cai-dat-matlab.md)
 
 **Quy ước:**
 - Mỗi task là một file Markdown. `done/` chứa việc đã xong, `undone/` chứa việc còn lại.
@@ -98,7 +149,7 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 | 02 | [Chạy đầy đủ mức 2 (ARR-05) và phân tích](undone/02-chay-muc-2-day-du.md) | Cao | — (MATLAB đã có) | Mô phỏng |
 | 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn dạng sóng PWM, tải USB và buổi đo tấm 1 | Đo lường |
 | 04 | [Chốt mẫu BL/HC; quyết định có làm DES trong GĐ1](undone/04-chot-bl-hc-va-des.md) | Trung bình | Hỏi giảng viên | Cả nhóm |
-| 05 | [Thiết kế PCB (M4), layout và kiểm thử 4 × 4](undone/05-thiet-ke-pcb.md) | Cao | Chọn diode, tầng kích, module, kiểm nhiệt và bảo vệ | PCB |
+| 05 | [Thiết kế PCB (M4), layout và kiểm thử 4 × 4](undone/05-thiet-ke-pcb.md) | Cao | [P10 đã có 3D](../pcb/p10/HANDOFF.md), còn rà vùng cấm đồng, bảo vệ và thử mẫu | PCB |
 | 06 | [Firmware ESP32 (M5)](undone/06-firmware-esp32.md) | Trung bình | PCB | Firmware |
 | 07 | [Thực nghiệm và đối chiếu mô phỏng (M6)](undone/07-thuc-nghiem.md) | Trung bình | PCB + firmware | Cả nhóm |
 | 08 | [Phần mô phỏng còn thiếu / mở rộng](undone/08-mo-phong-mo-rong.md) | Thấp – TB | Thông số, linh kiện | Mô phỏng |

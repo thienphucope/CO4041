@@ -1,6 +1,8 @@
 # Kế hoạch thiết kế PCB tái cấu hình PV 4 × 4 trên KiCad 10
 
-**Cập nhật 14/12/2026 cho bản sau P6.** [Phản hồi theo sáu mục](4x4-doi-chieu-linh-kien.md#lựa-chọn-cho-bản-tiếp-theo) chọn không dùng tản rời, 18 STP55NF06L, module INA228 và USB 5 V độc lập cho ESP32. Chưa chọn mã diode, tầng đệm hoặc mẫu module và shunt. Các thông số và kết quả P6 bên dưới dùng để đối chiếu.
+**Bản đang rà soát là [P10 150 × 150 mm](p10/README.md) trong [project PhucPhan](../../kicad/PV_Reconfig_4x4.kicad_pro).** Đã thử khung gốc, cập nhật sơ đồ theo R9 và kiểm PCB mới. Còn đối chiếu mẫu, rà hai nhánh có cảnh báo và hoàn tất P1-A–G.
+
+**15/12/2026 · [Sơ đồ R9](r9/README.md).** Giữ Suoer ST-S1230 sạc ắc quy và cấp USB 5 V độc lập cho ESP32. [Lựa chọn R9](4x4-so-sanh-phucphan.md) gồm 18 STP55NF06L, 9 VOM1271T, 16 STPS10L60D TO-220AC không tản rời và INA228 R005. Các kết quả cũ chỉ áp dụng cho phiên bản đã kiểm.
 
 **Chốt ngày 13/12/2026** — Dùng dàn **4 × 4** và quy ước **MATLAB** cho cả KiCad, firmware và phiếu đo. Dàn 3 × 3 là mốc so sánh. Khả năng dùng chung bo cho 3 × 3 nằm ngoài tiêu chí nghiệm thu.
 
@@ -40,7 +42,7 @@ Firmware lưu cả mã 9 bit và tên nếu có. Phần cứng cho phép 512 tr�
 | Ma trận | 16 cọc hai cực, 16 diode bypass, 9 cặp MOSFET chung source, 9 driver quang điện. Ưu tiên MOSFET logic-level ≥ 60 V. Tính VDS thực trên khóa mở và xung tại bus riêng cho từng trường hợp. |
 | Sạc và nguồn | Suoer ST-S1230 PWM sạc XUPAI 12 V 20 Ah. ESP32 lấy USB 5 V độc lập. Xác minh đường mass, dạng sóng PWM, giới hạn áp đầu PV và dòng sạc cho phép. |
 | ESP32 | **ESP32-S3 N16R8, 44 chân (2 × 22)**. [Mẫu Shopee, kích thước và bảng chân](esp32-s3-n16r8.md). Bước 2,54 mm, khoảng cách hàng chuẩn Espressif 22,86 mm. Dự trù thêm vị trí 25,40 mm cho biến thể rộng. Thay header cũ, tránh GPIO35–37, chừa chỗ USB và anten. |
-| Đo phía PV+ | Module INA228. Xác minh shunt, giới hạn đường dòng, điểm lấy VBUS so với PV− và hiệu chuẩn. Chưa chọn biến thể module. |
+| Đo phía PV+ | R9 dùng module INA228 R005 sau F1. Đo VBUS sau F1, trước shunt. Kiểm chân module, đường dòng và hiệu chuẩn. |
 
 ## Nguồn USB và mass đo
 
@@ -87,7 +89,7 @@ P6 dự kiến lấy điện từ USB Suoer và cách ly khối đo. Phép đo t
 
 ## Shunt và hiệu chuẩn INA228
 
-**Bản mới dùng module.** [So sánh shunt tại 13,75 A](4x4-phan-tich-phase-1.md#dải-đo-của-module-và-tiêu-chí-đánh-giá) cho thấy R015 vượt dải ADC. Xác minh shunt, sai số, công suất, đường dòng và điểm lấy VBUS của đúng module trước khi chọn dải ADC và tính hệ số đo.
+**R9 dùng module R005.** Với 5 mΩ chọn thử `ADCRANGE = 0`, `SHUNT_CAL = 0x1000`, `CURRENT_LSB = 62,5 µA` và `POWER_LSB = 200 µW`. [So sánh tại 13,75 A](4x4-phan-tich-phase-1.md#dải-đo-của-module-và-tiêu-chí-đánh-giá) cho thấy R015 vượt dải ADC. Kiểm module thật và hiệu chuẩn dưới PWM.
 
 ---
 
@@ -112,7 +114,7 @@ Theo [TI INA228, mục 8.1.2 và công thức 2–5](https://www.ti.com/lit/ds/s
 
 Nhóm chưa mua MOSFET, driver hoặc diode bypass. Xem [so sánh ba MOSFET, VOM1271T và phương án thay SB540](4x4-linh-kien-thu.md) trước khi chốt BOM.
 
-**Mẫu một kênh mới.** Dùng cặp STP55NF06L chung source, VOM1271T và so hai phương án đầu vào, trực tiếp hoặc qua DMN2056U. Kiểm reset, dòng LED thực, SOA và hai chiều chuyển mạch. Dùng [kênh P6](4x4-kich-gate.md) làm mốc so sánh. Chưa chốt Rg, Cgs hoặc thời gian chờ.
+**Mẫu R9.** GPIO kích VOM1271T trực tiếp qua 180 Ω, đèn báo song song qua 1 kΩ. Mỗi STP55NF06L có [Rg 10 Ω và Cgs 1 nF để thử](r8/gate/README.md). Kiểm IF, reset, Wi-Fi, SOA và hai chiều chuyển mạch trước khi chốt thời gian chờ và nhu cầu đệm DMN2056U.
 
 1. **Nhiệt độ, suy hao và $R_{DS(on)}$ của MOSFET:**
    - Tính tổn hao dẫn ($P_{cond} = I^2 \cdot R_{DS(on)}$) cho cả 2 MOSFET mắc nối tiếp trong mỗi khóa hai chiều, **có xét đến hệ số tăng $R_{DS(on)}$ theo nhiệt độ mối nối ($T_j$)**.

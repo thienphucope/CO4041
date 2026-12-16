@@ -1,5 +1,7 @@
 # Kích một khóa hai chiều dùng hai STP55NF06L
 
+**15/12/2026 · [R9](r9/README.md)** thử kích GPIO trực tiếp qua 180 Ω. LED báo có nhánh 1 kΩ. Mỗi gate có 10 Ω và 1 nF sau điện trở về source chung. [Kết quả mô phỏng](r8/gate/README.md) dùng để chọn mẫu thử. Chưa chốt thời gian chờ hoặc loại hẳn phương án đệm.
+
 **14/12/2026** · [Sơ đồ kênh S22](4x4-phase-5.md) dùng VOM1271T để kích hai gate cùng tham chiếu source. Điều cần so là dòng LED do GPIO cấp trực tiếp và dòng LED từ 5 V qua DMN2056U. Đệm giảm tải GPIO. Dòng ngõ ra quang điện còn phụ thuộc LED và điện áp gate nên chưa thể suy ra thời gian chờ từ việc có đệm.
 
 Theo [bảng so MOSFET](4x4-linh-kien-thu.md), điện tích điển hình tới 4,5 V là 2 × 27 = 54 nC cho cặp ST. Nếu giả định dòng nạp không đổi bằng 15 µA hoặc 6 µA thì Q/I lần lượt là 3,6 ms hoặc 9 ms. Đây chỉ là ví dụ về ảnh hưởng của điện tích. Hai dòng đều lấy ở điều kiện ngắn mạch của [VOM1271T](https://www.vishay.com/docs/83469/vom1271.pdf). Dòng thực thay đổi theo VGS. Không lấy hai số này làm thời gian chờ hay giới hạn trên.

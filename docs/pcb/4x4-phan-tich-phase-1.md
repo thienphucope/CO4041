@@ -13,7 +13,7 @@ Chọn 4 cột song song, mỗi cột 4 tấm nối tiếp. Với một tấm b�
 | Áp hở mạch | [Một tấm 8,55 V](../../panel-characteristics/tam-1/2026-12-13/tom-tat.md), chưa rõ nhiệt độ | 4S suy ra 34,2 V. Kịch bản lạnh −10 °C cộng 5% cho 38,85 V để so độ nhạy. |
 | Dòng dàn | 4 × 2,60 A theo số đo riêng. Mô hình tham chiếu tới 10,996 A | Làm tròn 11 A, xét thêm 13,75 A cho bus, cọc và module. |
 | Khóa ngang | Dòng nhánh phụ thuộc mã và bóng che | Xét 5,50 A và 6,875 A cho cặp ST. Tính xung VDS riêng với điện áp đầu sạc. |
-| Diode bypass | Dòng có thể gom từ nhiều nhánh | Xét 5,42 A và 6,775 A từ dữ liệu cũ. Mã diode mới chưa xác định. |
+| Diode bypass | Dòng có thể gom từ nhiều nhánh | Xét 5,42 A và 6,775 A từ dữ liệu cũ. R9 dùng STPS10L60D. |
 
 Các giá trị tăng 25% là phép thử độ nhạy riêng từng nhánh. Chúng không mô tả một trạng thái chung hoặc dòng sự cố. Dải điện áp bus dùng để so cấu hình là 12,5 / 13 / 14,3 V.
 
@@ -45,7 +45,7 @@ Dùng 35–40 °C làm kịch bản tham khảo ban đầu và 55 °C để xét
 
 Bỏ 16 tản rời để giảm diện tích và chi tiết cơ khí. Với mục tiêu thiết kế diode Tj ≤ 125 °C, không khí 55 °C, ngân sách tăng nhiệt là 70 °C. Nếu công suất liên tục là 2,824 W thì tổng RθJA hiệu dụng phải ≤ 24,8 °C/W, còn ở giả định 4,065 W là ≤ 17,2 °C/W. Đây là điều kiện tính từ P6 để so ứng viên, không phải thông số của diode mới. RθJC riêng không đủ để kết luận. Cần xét diện tích đồng, hướng đặt, đối lưu và các nguồn nhiệt lân cận.
 
-[Ca D22, mã 233](4x4-ca-thu.md) và ca 8 diode tổng 9,62 W ở mã 194 là hai đối chứng khác nhau. 1N5822 3 A chưa đáp ứng mốc dòng đã nêu. STPS10L60D là linh kiện tham chiếu, chưa xác nhận sử dụng không tản. Chưa chọn mã thay thế.
+[Ca D22, mã 233](4x4-ca-thu.md) và ca 8 diode tổng 9,62 W ở mã 194 là hai đối chứng khác nhau. 1N5822 3 A chưa đáp ứng mốc dòng đã nêu. [R9](r9/README.md) chọn STPS10L60D, còn thử nhiệt khi không có tản rời.
 
 ### Dải đo của module và tiêu chí đánh giá
 

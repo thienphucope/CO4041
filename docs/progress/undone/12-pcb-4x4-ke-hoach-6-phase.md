@@ -1,5 +1,16 @@
 # PCB 4 × 4 — triển khai thiết kế mới trên KiCad
 
+## P10 trên nền PhucPhan
+
+- [x] 15/12/2026 · [Thử 125 × 95 mm và hoàn thành P10 ở 150 × 150 mm](../../pcb/p10/README.md). Đã cập nhật sơ đồ, thư viện, luật và [PCB](../../../kicad/PV_Reconfig_4x4.kicad_pcb). [ERC](../../pcb/p10/erc.rpt) sạch, [DRC](../../pcb/p10/check.rpt) 0 lỗi, 0 hở, 0 sai khác sơ đồ. Đã kiểm 512/512 mã, [vùng source, gate, via và khoảng cách danh định](../../pcb/p10/audit.txt).
+- [ ] Dùng [bản in 100% P10](../../../output/pdf/layout-P10.pdf), [mặt sau](../../../output/pdf/back-P10.pdf) và [tọa độ](../../pcb/p10/assembly-map.csv) kiểm mẫu. Rà sáu cảnh báo tại NT1 và J3.6, xác minh F1, D50 và hoàn tất P1-A–G. Chưa duyệt gia công hoặc ghép dàn.
+
+## KiCad R9
+
+- [x] 15/12/2026 · [Sơ đồ, BOM và kiểm tra R9](../../pcb/r9/README.md). Đã kiểm 16 nhánh, 9 khóa và 512 mã. Suoer tiếp tục sạc ắc quy. ESP32 dùng USB độc lập.
+- [x] 15/12/2026 · [Layout R9 hai lớp 2 oz](../../../PV_Reconfig_4x4_R9/PV_Reconfig_4x4.kicad_pcb), [DRC và đối chiếu sơ đồ](../../pcb/r9/check.rpt), [kiểm vùng hồi và via](../../pcb/r9/audit.txt), [PDF A4 1:1](../../../output/pdf/layout-R9.pdf). 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ. Hai cảnh báo độ rộng còn mở.
+- [ ] Đối chiếu mẫu với bản in. Rà NT1 và đường mass, VOM kích trực tiếp, Rg 10 Ω và Cgs 1 nF mỗi gate, module R005 và bảo vệ theo P1-A–G. F1 và D50 vẫn HOLD.
+
 ## KiCad R8
 
 - [ ] [Dựng cảnh 3D sản phẩm hoàn chỉnh](../../pcb/r8/handoff-3d.md) để xem bố trí trong hộp, cụm ESP32, bộ đo, dây và các khoảng hở. Đã xuất thử GLB nền và trích tọa độ 214 footprint.
@@ -30,12 +41,12 @@ Code, dữ liệu quét công suất và bộ kiểm cũ vẫn theo P6. Mốc P6
 | Xong | Việc còn thiếu | Bằng chứng cần lưu và quyết định liên quan |
 |---|---|---|
 | [ ] P1-A | [Tấm, sạc và bình](03-xac-nhan-thong-so.md) | Tem đúng mẫu, giới hạn PV ở hệ 12 V, dòng và áp nạp cho XUPAI, Voc lạnh, Isc và độ lệch giữa các tấm. Chưa duyệt ghép dàn. |
-| [ ] P1-B | [USB độc lập và mass](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo) | Phân biệt GND cổng Suoer với GND nguồn độc lập. Rà đường về BAT− khi chạy, nạp và đo. Kiểm PWM, tải khi Wi-Fi phát cùng chín kênh, tự ngắt khi tải thấp, sụt áp và reset. Quyết định có đủ điều kiện dùng chung PV−. |
-| [ ] P1-C | Module và I²C | Ghi mã module, ảnh hai mặt, nguồn, chân VBUS, địa chỉ, pull-up, mức logic, thời gian lên, mất nguồn và phục hồi. Kiểm nguồn cách ly và ISO1640 nếu còn dùng. |
-| [ ] P1-D | [Cặp ST và VOM](../../pcb/4x4-kich-gate.md) | So hai cách kích. Ghi IF, VGS, VDS, ID, boot/reset, Miller, SOA, nhiệt và thời gian ổn định ở cả hai chiều. Chốt tầng đệm, Rg, Cgs và thời gian chờ. |
+| [ ] P1-B | [USB độc lập và mass](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo) | R9 nối PV− với GND_LOGIC tại NT1, cách J3.2 4,50 mm. Kiểm [nhánh 0,60 mm và ba đường về BAT−](../../pcb/r9/README.md#đường-đồng-và-hai-cảnh-báo) khi chạy, nạp và đo. Phân biệt USB Suoer với USB độc lập. Kiểm PWM, Wi-Fi cùng chín kênh, tự ngắt, sụt áp và reset trước khi quyết định dùng chung mass. |
+| [ ] P1-C | Module và I²C | R9 dùng hai chân J51 trên nhánh dương, J3.6 đo PV qua đường 0,30 mm. Đối chiếu [pinout R005](../../pcb/r9/README.md#ina228-và-đường-công-suất), ảnh hai mặt, nguồn, cầu nối VBUS, địa chỉ, pull-up, mức logic, thời gian lên, mất nguồn và phục hồi. Kiểm nguồn cách ly và ISO1640 nếu còn dùng. |
+| [ ] P1-D | [Cặp ST và VOM](../../pcb/4x4-kich-gate.md) | [Mô phỏng Rg/Cgs](../../pcb/r8/gate/README.md) đã có. Thử mẫu R9 với GPIO qua 180 Ω, 10 Ω + 1 nF mỗi gate. Ghi IF, VGS, VDS, ID, boot/reset, Miller, SOA, nhiệt và thời gian ổn định ở cả hai chiều. Đánh giá nhu cầu đệm và thời gian chờ. |
 | [ ] P1-E | [Công suất PWM](../../pcb/4x4-phan-tich-phase-1.md#đo-công-suất-dưới-pwm) | Xác nhận shunt thật và dải đo. Hiệu chuẩn tại điểm không và nhiều mức dòng, kiểm trôi nhiệt. Đối chiếu trung bình V(t)I(t) với chuẩn đồng bộ ở nhiều duty, ghi riêng dòng bình. |
 | [ ] P1-F | [Bảo vệ và xung](../../pcb/4x4-phan-tich-phase-1.md#tvs-và-xung-chuyển-mạch) | Ghi đỉnh áp tại sạc và từng khóa, năng lượng xung, dòng sự cố và chiều dòng ngược. Đối chiếu đặc tuyến cắt, dây, đế, ngắt DC, bảo vệ bình và TVS trước khi duyệt. |
-| [ ] P1-G | [Nhiệt đồng thời](../../pcb/4x4-phan-tich-phase-1.md#nhiệt-đồng-thời) | Thử không có tản rời, đo nhiệt cục bộ, Tc và ước lượng Tj cho diode và khóa ST. Dùng ca D22, 8 diode, TCT, quét, kẹt mã và cực trị mới. Đánh giá cả module, shunt, cọc và đồng trên bo mới. |
+| [ ] P1-G | [Nhiệt đồng thời](../../pcb/4x4-phan-tich-phase-1.md#nhiệt-đồng-thời) | Thử không có tản rời, đo nhiệt cục bộ, Tc và ước lượng Tj cho diode và khóa ST. Dùng ca D22, 8 diode, TCT, quét, kẹt mã và cực trị mới. Kiểm module, shunt, cọc, đoạn drain 2,5 mm, cầu source 3,2 mm và cụm via trên [hai lớp R9](../../../output/pdf/copper-R9.pdf). |
 
 Khi đủ điều kiện chạy cả dàn, chuyển [task 07](07-thuc-nghiem.md) để so sáng đều và che chéo với TCT, kể cả năng lượng quét.
 

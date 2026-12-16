@@ -4,20 +4,33 @@
 
 ## Phiên tiếp theo
 
+Đọc [bàn giao P10](../../pcb/p10/HANDOFF.md) trước khi sửa KiCad hoặc đặt bo.
+
+- [x] 16/12/2026 · [Đối chiếu 16 diode và 18 MOSFET](../../pcb/p10/doi-chieu-D-Q.pdf). Đã gắn model cho đủ 130 vị trí linh kiện, gồm 9 LED đỏ. [Ảnh mặt trên](../../pcb/p10/P10-3D-top.png) · [Mô hình xoay 3D](../../pcb/p10/P10-3D.glb).
+- [x] Lập [dự toán P10](../../../outputs/p10-20261216/du-toan-P10.xlsx) cho linh kiện trên bo và hai module rời.
+- [ ] **Ưu tiên trước khi đặt bo** — chốt yêu cầu 4,90 mm dưới VOM1271T. Kiểm lại các vùng đổ, via source và N33 dưới U33 theo [kết quả rà soát P10](../../pcb/p10/README.md). Cập nhật đồng bộ sơ đồ, layout và luật kiểm theo yêu cầu đã chốt.
+- [ ] Sửa chữ Q111 đè lên ký hiệu trong `Switch_Channel.kicad_sch`, kiểm lại cả chín kênh khi xuất PDF.
+- [ ] Xác nhận giá mua thực tế và xin báo giá PCB 150 × 150 mm, hai lớp đồng 2 oz. Tách phí vận chuyển, thuế và công hàn.
+- [x] 15/12/2026 · [P10 trên nền PhucPhan](../../pcb/p10/README.md). Đã thử hai hướng diode trên khung 125 × 95 mm, [lưu các cặp chồng lấn](../../pcb/p10/trial-125.csv) và mở khung lên 150 × 150 mm. Hoàn tất đi dây, đổ đồng, kiểm sơ đồ, 512 mã và [bản in](../../../output/pdf/layout-P10.pdf). Giữ R8/R9 riêng.
+- [ ] Rà [6 cảnh báo P10](../../pcb/p10/check.rpt) tại đường hồi NT1 và sense J3.6. Kiểm cả [bốn điểm đo mặt sau](../../../output/pdf/back-P10.pdf) khi lắp vào hộp.
 - [x] 14/12/2026 · [Thử 180 × 120 mm và hoàn thành R8 ở 200 × 150 mm](../../pcb/r8/README.md). Giữ nguyên sơ đồ và linh kiện R7.
 - [ ] Đối chiếu mẫu với bản in 1:1, kiểm tab TO-220, vít, dây, anten, USB và nhiệt trong hộp.
+- [x] 15/12/2026 · [Sơ đồ R9](../../pcb/r9/README.md) dựa trên [PhucPhan và R8](../../pcb/4x4-so-sanh-phucphan.md). Giữ Suoer sạc bình, dùng USB 5 V độc lập cho ESP32. ERC 0 lỗi và cảnh báo, netlist khớp 512 mã.
+- [x] 15/12/2026 · [Bố trí và đi dây R9](../../pcb/r9/README.md) 264 × 180 mm, hai lớp 2 oz. Đã kiểm 16 cọc KF301 chân 1 âm, 2 dương, chín vùng hồi source và 126 via. [DRC](../../pcb/r9/check.rpt) không có lỗi, kết nối hở hay sai khác sơ đồ. Hai cảnh báo độ rộng còn mở.
+- [ ] Đối chiếu bản in của PCB mới với mẫu, kiểm khoảng hàng socket, vị trí F1, D50, J51 và J3. Rà đường PV− tới NT1 và VBUS tới J3.6, đo mass, xung và nhiệt theo [P1-A–G](12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp).
 
 Đã cập nhật [thiết kế sáu phase](../../pcb/4x4-plan.md#lộ-trình-sáu-phase) và [lý do chọn từng khối](../../pcb/4x4-co-so-thiet-ke.md). [KiCad R7](../../pcb/r7/README.md) đã sửa và kiểm, còn xác minh linh kiện và mẫu trong hộp.
 
 - [x] 14/12/2026 · [Đối chiếu linh kiện từ kế hoạch gốc đến P6](../../pcb/4x4-doi-chieu-linh-kien.md), ghi lý do thay đổi, ảnh hưởng đến PCB, giá tham khảo và câu hỏi còn mở.
 - [x] 14/12/2026 · [Ghi nhận mục 1, 3 và 5](../../pcb/4x4-doi-chieu-linh-kien.md#lựa-chọn-cho-bản-tiếp-theo) cho bản tiếp theo. Không dùng tản rời, dùng 18 STP55NF06L và module INA228.
-- [ ] Mục 2 · Chọn diode theo tổn hao và khả năng thoát nhiệt qua bo. Kiểm lại ca D22 và nhiều diode cùng dẫn trên cấu hình mới.
-- [ ] Mục 4 · So sánh kích trực tiếp và qua DMN2056U với cặp ST. Cập nhật điện trở cặp trong mô phỏng, kiểm nhiệt và thời gian chuyển.
-- [ ] Mục 5 · Chọn module INA228 cụ thể, xác minh shunt, dải dòng, đầu nối, footprint, điện trở kéo lên và hệ số đo.
+- [x] Mục 2 · R9 dùng 16 STPS10L60D TO-220AC.
+- [ ] Kiểm lại ca D22 và nhiệt khi nhiều diode cùng dẫn trong hộp.
+- [ ] Mục 4 · Thử GPIO trực tiếp qua 180 Ω, 10 Ω và 1 nF mỗi gate. Rà lại DMN2056U nếu chín kênh không đạt khi boot, reset và Wi-Fi phát.
+- [ ] Mục 5 · Chọn mẫu INA228 R005, xác minh đầu nối, VBUS, pull-up, ALERT GPIO15, công suất shunt và hiệu chuẩn.
 - [x] Mục 6 · Ngày 14/12 chọn USB 5 V độc lập cho ESP32 theo kế hoạch gốc, ưu tiên pin dự phòng chạy riêng.
 - [ ] [Kiểm đường mass](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo) khi chạy, nạp firmware và đo trước khi bỏ cách ly nguồn và I²C. Kiểm khả năng cấp tải và tự tắt của pin dự phòng. Rà bảo vệ và dự toán lại.
 - [x] [Dựng 3D R7](../../pcb/r7/R7.png) với hai hàng socket và vỏ linh kiện tham khảo. Còn kiểm kích thước cả cụm, dây, bộ DC-DC, anten và USB trong hộp.
-- [ ] Dùng hình 3D để cùng nhóm rà lại linh kiện theo [BOM thiết kế](../../pcb/4x4-phase-2.md). Ghi các lựa chọn đã thống nhất và những mục còn chờ đo.
+- [ ] Dùng [hình 3D P10](../../pcb/p10/P10-3D.png) để cùng nhóm rà lại linh kiện theo [BOM P10](../../pcb/p10/bom.csv). Ghi các lựa chọn đã thống nhất và những mục còn chờ đo.
 
 ## Hồ sơ P6 và các phiên bản trước khi đổi linh kiện
 

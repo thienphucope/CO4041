@@ -1,5 +1,7 @@
 # Bàn giao dựng 3D sản phẩm PV 4 × 4 R8
 
+> **15/12/2026** · Bàn giao này chỉ dành cho R8. [R9](../r9/README.md) đã thay mạch, linh kiện và layout. Khi dựng R9 dùng [tọa độ R9](../r9/assembly-map.csv) và xuất hình học từ chính PCB đó.
+
 **14/12/2026 · Việc tiếp theo là dựng sản phẩm sau khi lắp ráp.** Người xem cần xoay được cả cụm, thấy DevKit cắm trên bo, module đo bên cạnh, dây cắm vào từng cọc và cách cố định trong hộp. Mở đầu bằng góc nhìn chéo từ phía cổng USB, nắp hộp tháo ra. Giữ bố trí đúng tỉ lệ để nhóm nhìn được những chỗ khó lắp.
 
 ## Bắt đầu từ R8

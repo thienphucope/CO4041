@@ -1,0 +1,30 @@
+ERC report (2026-12-15T22:53:22, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /SW_S31/
+
+***** Sheet /SW_S32/
+
+***** Sheet /SW_S33/
+
+***** Sheet /SW_S21/
+
+***** Sheet /SW_S22/
+
+***** Sheet /SW_S23/
+
+***** Sheet /SW_S11/
+
+***** Sheet /SW_S12/
+
+***** Sheet /SW_S13/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
