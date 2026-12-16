@@ -1,0 +1,28 @@
+
+	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
+
+
+=== Demo 4x4: Che góc 2x2 trên-trái, ngoài trời 30 °C, NOCT 45 °C, bộ số tấm "do", khóa đóng 20 mOhm
+                   cot1    cot2    cot3    cot4
+                   ____    ____    ____    ____
+
+    hang1 (PV+)     300     300    1000    1000
+    hang2           300     300    1000    1000
+    hang3          1000    1000    1000    1000
+    hang4 (PV-)    1000    1000    1000    1000
+
+Bước 1: duyệt 512 mã khóa bằng mô hình tham chiếu ...
+   xong sau 12 s. Mã chọn: 224 = 011100000 (đóng S12 S13 S21)
+Bước 2: chạy Simulink pv4x4 cho 2 cấu hình ...
+[17-Dec-2026 00:12:10] Running simulations...
+[17-Dec-2026 00:12:19] Completed 1 of 2 simulation runs
+[17-Dec-2026 00:12:24] Completed 2 of 2 simulation runs
+   xong sau 19 s
+
+Mã     bit         khóa đóng                      Pmax  P12.5V  P13.0V  P13.7V  P14.3V
+511    111111111   tất cả (TCT)                 79.00W  63.72W  65.31W  67.40W  69.08W
+224    011100000   S12 S13 S21                  74.85W  65.61W  66.90W  68.51W  69.72W
+Lợi so với TCT                                  -5.3%   +3.0%   +2.4%   +1.6%   +0.9%
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and performance might be diminished. See <a
+href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB System Requirements</a>.] 
+ghi xong

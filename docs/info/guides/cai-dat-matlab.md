@@ -28,7 +28,7 @@ Simscape Electrical cần Simscape; Simscape cần Simulink. Installer thường
 
 ## Kích hoạt / gia hạn license dùng thử
 
-Đang dùng license **dùng thử (trial) 30 ngày**. Hết hạn thì xin trial mới bằng mail edu là dùng tiếp được (đã làm 17/11/2026: trial cũ hết 11/11, trial mới hết 16/12/2026). **Trial hiện tại hết hạn 16/12/2026; gia hạn trước buổi demo Simulink** (đã đặt lịch nhắc 15/12).
+Đang dùng license **dùng thử (trial) 30 ngày**. Hết hạn thì xin trial mới bằng mail edu là dùng tiếp được (đã làm 17/11/2026: trial cũ hết 11/11, trial mới hết 16/12/2026). Gia hạn lần thứ ba ngày 16/12/2026: **trial hiện tại hết hạn 15/01/2027** (`trial_14332387_R2026b.lic`).
 
 Khi hết hạn, `matlab -batch` báo **Licensing Error 9 (mã −9.2)**. Cách kích hoạt trial mới:
 

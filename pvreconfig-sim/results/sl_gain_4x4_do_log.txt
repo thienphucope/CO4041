@@ -1,0 +1,250 @@
+sl_run_4x4_do 15-Dec-2026 23:56:01, bộ số tấm "do", diode bypass "stps10l60d", khóa 20 mOhm
+42 kịch bản
+[15-Dec-2026 23:56:28] Running simulations...
+[15-Dec-2026 23:56:43] Completed 1 of 3 simulation runs
+[15-Dec-2026 23:56:52] Completed 2 of 3 simulation runs
+[15-Dec-2026 23:57:00] Completed 3 of 3 simulation runs
+[  1/42] deu         stc   Gsh NaN   best13 511 bestPmax 511  (1.0 phút)
+[15-Dec-2026 23:57:18] Running simulations...
+[15-Dec-2026 23:57:25] Completed 1 of 4 simulation runs
+[15-Dec-2026 23:57:32] Completed 2 of 4 simulation runs
+[15-Dec-2026 23:57:40] Completed 3 of 4 simulation runs
+[15-Dec-2026 23:57:47] Completed 4 of 4 simulation runs
+[  2/42] mot-tam     stc   Gsh 300   best13   0 bestPmax 511  (1.8 phút)
+[15-Dec-2026 23:58:02] Running simulations...
+[15-Dec-2026 23:58:08] Completed 1 of 2 simulation runs
+[15-Dec-2026 23:58:14] Completed 2 of 2 simulation runs
+[  3/42] mot-tam     stc   Gsh 50    best13   0 bestPmax   0  (2.2 phút)
+[15-Dec-2026 23:58:28] Running simulations...
+[15-Dec-2026 23:58:35] Completed 1 of 2 simulation runs
+[15-Dec-2026 23:58:42] Completed 2 of 2 simulation runs
+[  4/42] mot-tam     stc   Gsh 500   best13   0 bestPmax 511  (2.7 phút)
+[15-Dec-2026 23:59:03] Running simulations...
+[15-Dec-2026 23:59:10] Completed 1 of 5 simulation runs
+[15-Dec-2026 23:59:17] Completed 2 of 5 simulation runs
+[15-Dec-2026 23:59:23] Completed 3 of 5 simulation runs
+[15-Dec-2026 23:59:30] Completed 4 of 5 simulation runs
+[15-Dec-2026 23:59:36] Completed 5 of 5 simulation runs
+[  5/42] hai-tam     stc   Gsh 300   best13  64 bestPmax 511  (3.6 phút)
+[15-Dec-2026 23:59:55] Running simulations...
+[16-Dec-2026 00:00:02] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:00:09] Completed 2 of 2 simulation runs
+[  6/42] hai-tam     stc   Gsh 50    best13   0 bestPmax   0  (4.1 phút)
+[16-Dec-2026 00:00:25] Running simulations...
+[16-Dec-2026 00:00:31] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:00:38] Completed 2 of 2 simulation runs
+[  7/42] hai-tam     stc   Gsh 500   best13   0 bestPmax 511  (4.6 phút)
+[16-Dec-2026 00:00:55] Running simulations...
+[16-Dec-2026 00:01:02] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:01:08] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:01:15] Completed 3 of 3 simulation runs
+[  8/42] hang-1      stc   Gsh 300   best13 511 bestPmax 511  (5.2 phút)
+[16-Dec-2026 00:01:37] Running simulations...
+[16-Dec-2026 00:01:45] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:01:53] Completed 2 of 2 simulation runs
+[  9/42] hang-1      stc   Gsh 50    best13 511 bestPmax 511  (5.9 phút)
+[16-Dec-2026 00:02:11] Running simulations...
+[16-Dec-2026 00:02:17] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:02:24] Completed 2 of 2 simulation runs
+[ 10/42] hang-1      stc   Gsh 500   best13 511 bestPmax 511  (6.4 phút)
+[16-Dec-2026 00:02:37] Running simulations...
+[16-Dec-2026 00:02:44] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:02:50] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:02:59] Completed 3 of 3 simulation runs
+[ 11/42] cot-1       stc   Gsh 300   best13 511 bestPmax 511  (7.0 phút)
+[16-Dec-2026 00:03:16] Running simulations...
+[16-Dec-2026 00:03:24] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:03:32] Completed 2 of 2 simulation runs
+[ 12/42] cot-1       stc   Gsh 50    best13 511 bestPmax 511  (7.5 phút)
+[16-Dec-2026 00:03:44] Running simulations...
+[16-Dec-2026 00:03:52] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:03:59] Completed 2 of 2 simulation runs
+[ 13/42] cot-1       stc   Gsh 500   best13 511 bestPmax 511  (8.0 phút)
+[16-Dec-2026 00:04:18] Running simulations...
+[16-Dec-2026 00:04:25] Completed 1 of 4 simulation runs
+[16-Dec-2026 00:04:32] Completed 2 of 4 simulation runs
+[16-Dec-2026 00:04:39] Completed 3 of 4 simulation runs
+[16-Dec-2026 00:04:45] Completed 4 of 4 simulation runs
+[ 14/42] cheo        stc   Gsh 300   best13   0 bestPmax 511  (8.7 phút)
+[16-Dec-2026 00:05:05] Running simulations...
+[16-Dec-2026 00:05:11] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:05:18] Completed 2 of 2 simulation runs
+[ 15/42] cheo        stc   Gsh 50    best13   0 bestPmax   0  (9.3 phút)
+[16-Dec-2026 00:05:36] Running simulations...
+[16-Dec-2026 00:05:43] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:05:51] Completed 2 of 2 simulation runs
+[ 16/42] cheo        stc   Gsh 500   best13   0 bestPmax 511  (9.8 phút)
+[16-Dec-2026 00:06:10] Running simulations...
+[16-Dec-2026 00:06:18] Completed 1 of 5 simulation runs
+[16-Dec-2026 00:06:25] Completed 2 of 5 simulation runs
+[16-Dec-2026 00:06:32] Completed 3 of 5 simulation runs
+[16-Dec-2026 00:06:40] Completed 4 of 5 simulation runs
+[16-Dec-2026 00:06:47] Completed 5 of 5 simulation runs
+[ 17/42] goc-2x2     stc   Gsh 300   best13 192 bestPmax 511  (10.8 phút)
+[16-Dec-2026 00:07:05] Running simulations...
+[16-Dec-2026 00:07:13] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:07:21] Completed 2 of 2 simulation runs
+[ 18/42] goc-2x2     stc   Gsh 50    best13   0 bestPmax   0  (11.3 phút)
+[16-Dec-2026 00:07:40] Running simulations...
+[16-Dec-2026 00:07:48] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:07:56] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:08:03] Completed 3 of 3 simulation runs
+[ 19/42] goc-2x2     stc   Gsh 500   best13 224 bestPmax 511  (12.0 phút)
+[16-Dec-2026 00:08:14] Running simulations...
+[16-Dec-2026 00:08:20] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:08:27] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:08:34] Completed 3 of 3 simulation runs
+[ 20/42] bong-dai    stc   Gsh NaN   best13 511 bestPmax 511  (12.5 phút)
+[16-Dec-2026 00:08:49] Running simulations...
+[16-Dec-2026 00:08:55] Completed 1 of 5 simulation runs
+[16-Dec-2026 00:09:02] Completed 2 of 5 simulation runs
+[16-Dec-2026 00:09:08] Completed 3 of 5 simulation runs
+[16-Dec-2026 00:09:14] Completed 4 of 5 simulation runs
+[16-Dec-2026 00:09:21] Completed 5 of 5 simulation runs
+[ 21/42] ngau-nhien  stc   Gsh NaN   best13  39 bestPmax 511  (13.3 phút)
+[16-Dec-2026 00:09:33] Running simulations...
+[16-Dec-2026 00:09:40] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:09:47] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:09:53] Completed 3 of 3 simulation runs
+[ 22/42] deu         noct  Gsh NaN   best13 511 bestPmax 511  (13.9 phút)
+[16-Dec-2026 00:10:07] Running simulations...
+[16-Dec-2026 00:10:13] Completed 1 of 5 simulation runs
+[16-Dec-2026 00:10:19] Completed 2 of 5 simulation runs
+[16-Dec-2026 00:10:26] Completed 3 of 5 simulation runs
+[16-Dec-2026 00:10:32] Completed 4 of 5 simulation runs
+[16-Dec-2026 00:10:39] Completed 5 of 5 simulation runs
+[ 23/42] mot-tam     noct  Gsh 300   best13   8 bestPmax 511  (14.6 phút)
+[16-Dec-2026 00:10:54] Running simulations...
+[16-Dec-2026 00:11:01] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:11:07] Completed 2 of 2 simulation runs
+[ 24/42] mot-tam     noct  Gsh 50    best13   0 bestPmax   0  (15.1 phút)
+[16-Dec-2026 00:11:21] Running simulations...
+[16-Dec-2026 00:11:27] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:11:34] Completed 2 of 2 simulation runs
+[ 25/42] mot-tam     noct  Gsh 500   best13   0 bestPmax 511  (15.6 phút)
+[16-Dec-2026 00:11:52] Running simulations...
+[16-Dec-2026 00:11:58] Completed 1 of 4 simulation runs
+[16-Dec-2026 00:12:06] Completed 2 of 4 simulation runs
+[16-Dec-2026 00:12:12] Completed 3 of 4 simulation runs
+[16-Dec-2026 00:12:19] Completed 4 of 4 simulation runs
+[ 26/42] hai-tam     noct  Gsh 300   best13   0 bestPmax 511  (16.3 phút)
+[16-Dec-2026 00:12:38] Running simulations...
+[16-Dec-2026 00:12:45] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:12:53] Completed 2 of 2 simulation runs
+[ 27/42] hai-tam     noct  Gsh 50    best13   0 bestPmax   0  (16.9 phút)
+[16-Dec-2026 00:13:08] Running simulations...
+[16-Dec-2026 00:13:14] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:13:21] Completed 2 of 2 simulation runs
+[ 28/42] hai-tam     noct  Gsh 500   best13   0 bestPmax 511  (17.3 phút)
+[16-Dec-2026 00:13:37] Running simulations...
+[16-Dec-2026 00:13:43] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:13:50] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:13:56] Completed 3 of 3 simulation runs
+[ 29/42] hang-1      noct  Gsh 300   best13 511 bestPmax 511  (17.9 phút)
+[16-Dec-2026 00:14:15] Running simulations...
+[16-Dec-2026 00:14:22] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:14:29] Completed 2 of 2 simulation runs
+[ 30/42] hang-1      noct  Gsh 50    best13 511 bestPmax 511  (18.5 phút)
+[16-Dec-2026 00:14:44] Running simulations...
+[16-Dec-2026 00:14:51] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:14:58] Completed 2 of 2 simulation runs
+[ 31/42] hang-1      noct  Gsh 500   best13 511 bestPmax 511  (19.0 phút)
+[16-Dec-2026 00:15:09] Running simulations...
+[16-Dec-2026 00:15:16] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:15:22] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:15:29] Completed 3 of 3 simulation runs
+[ 32/42] cot-1       noct  Gsh 300   best13 511 bestPmax 511  (19.5 phút)
+[16-Dec-2026 00:15:42] Running simulations...
+[16-Dec-2026 00:15:48] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:15:55] Completed 2 of 2 simulation runs
+[ 33/42] cot-1       noct  Gsh 50    best13 511 bestPmax 511  (19.9 phút)
+[16-Dec-2026 00:16:08] Running simulations...
+[16-Dec-2026 00:16:14] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:16:21] Completed 2 of 2 simulation runs
+[ 34/42] cot-1       noct  Gsh 500   best13 511 bestPmax 511  (20.3 phút)
+[16-Dec-2026 00:16:38] Running simulations...
+[16-Dec-2026 00:16:44] Completed 1 of 5 simulation runs
+[16-Dec-2026 00:16:51] Completed 2 of 5 simulation runs
+[16-Dec-2026 00:16:58] Completed 3 of 5 simulation runs
+[16-Dec-2026 00:17:05] Completed 4 of 5 simulation runs
+[16-Dec-2026 00:17:12] Completed 5 of 5 simulation runs
+[ 35/42] cheo        noct  Gsh 300   best13   8 bestPmax 511  (21.2 phút)
+[16-Dec-2026 00:17:30] Running simulations...
+[16-Dec-2026 00:17:36] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:17:43] Completed 2 of 2 simulation runs
+[ 36/42] cheo        noct  Gsh 50    best13   0 bestPmax   0  (21.7 phút)
+[16-Dec-2026 00:17:59] Running simulations...
+[16-Dec-2026 00:18:06] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:18:12] Completed 2 of 2 simulation runs
+[ 37/42] cheo        noct  Gsh 500   best13   0 bestPmax 511  (22.2 phút)
+[16-Dec-2026 00:18:29] Running simulations...
+[16-Dec-2026 00:18:36] Completed 1 of 5 simulation runs
+[16-Dec-2026 00:18:43] Completed 2 of 5 simulation runs
+[16-Dec-2026 00:18:50] Completed 3 of 5 simulation runs
+[16-Dec-2026 00:18:57] Completed 4 of 5 simulation runs
+[16-Dec-2026 00:19:04] Completed 5 of 5 simulation runs
+[ 38/42] goc-2x2     noct  Gsh 300   best13 224 bestPmax 511  (23.1 phút)
+[16-Dec-2026 00:19:22] Running simulations...
+[16-Dec-2026 00:19:29] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:19:37] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:19:44] Completed 3 of 3 simulation runs
+[ 39/42] goc-2x2     noct  Gsh 50    best13   1 bestPmax   0  (23.7 phút)
+[16-Dec-2026 00:20:01] Running simulations...
+[16-Dec-2026 00:20:08] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:20:15] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:20:22] Completed 3 of 3 simulation runs
+[ 40/42] goc-2x2     noct  Gsh 500   best13 472 bestPmax 511  (24.3 phút)
+[16-Dec-2026 00:20:34] Running simulations...
+[16-Dec-2026 00:20:40] Completed 1 of 3 simulation runs
+[16-Dec-2026 00:20:47] Completed 2 of 3 simulation runs
+[16-Dec-2026 00:20:53] Completed 3 of 3 simulation runs
+[ 41/42] bong-dai    noct  Gsh NaN   best13 511 bestPmax 511  (24.9 phút)
+[16-Dec-2026 00:21:09] Running simulations...
+[16-Dec-2026 00:21:15] Completed 1 of 5 simulation runs
+[16-Dec-2026 00:21:22] Completed 2 of 5 simulation runs
+[16-Dec-2026 00:21:28] Completed 3 of 5 simulation runs
+[16-Dec-2026 00:21:34] Completed 4 of 5 simulation runs
+[16-Dec-2026 00:21:40] Completed 5 of 5 simulation runs
+[ 42/42] ngau-nhien  noct  Gsh NaN   best13  39 bestPmax 511  (25.7 phút)
+
+== Lợi so với TCT cố định, trung bình 9 ca (Simulink, bộ số "do")
+nhiet  Gsh            g13   g13_R40     g12.5     gPmax
+stc    300          4.38%     4.38%     4.64%     0.00%
+stc    50           8.40%     0.93%     8.16%     2.71%
+stc    500          2.21%     0.93%     2.34%     0.00%
+noct   300          3.52%     3.52%     3.79%     0.00%
+noct   50           7.25%     0.61%     7.89%     1.71%
+noct   500          1.64%     0.61%     1.90%     0.00%
+
+=== Demo 4x4: Che theo đường chéo, ngoài trời 30 °C, NOCT 45 °C, bộ số tấm "do", khóa đóng 20 mOhm
+                   cot1    cot2    cot3    cot4
+                   ____    ____    ____    ____
+
+    hang1 (PV+)     300    1000    1000    1000
+    hang2          1000     300    1000    1000
+    hang3          1000    1000     300    1000
+    hang4 (PV-)    1000    1000    1000     300
+
+Bước 1: duyệt 512 mã khóa bằng mô hình tham chiếu ...
+   xong sau 20 s. Mã chọn: 0 = 000000000 (đóng không khóa nào (SP))
+Bước 2: chạy Simulink pv4x4 cho 2 cấu hình ...
+[16-Dec-2026 00:22:01] Running simulations...
+[16-Dec-2026 00:22:09] Completed 1 of 2 simulation runs
+[16-Dec-2026 00:22:16] Completed 2 of 2 simulation runs
+   xong sau 14 s
+
+Mã     bit         khóa đóng                      Pmax  P12.5V  P13.0V  P13.7V  P14.3V
+511    111111111   tất cả (TCT)                 91.53W  70.45W  72.63W  75.57W  77.99W
+0      000000000   không khóa nào (SP)          86.11W  81.22W  82.95W  84.82W  85.80W
+Lợi so với TCT                                  -5.9%  +15.3%  +14.2%  +12.2%  +10.0%
+
+Quá độ: TCT -> mã 0 lúc 10 ms, pin 13.0 V qua dây 50 mOhm ...
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and performance might be diminished. See <a
+href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB System Requirements</a>.] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In sl_demo_4x4>run_transient (line 150)
+In sl_demo_4x4 (line 83)
+In sl_run_4x4_do (line 139)] 
+   I dàn 5.56 A -> 6.30 A

@@ -1,0 +1,63 @@
+
+	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
+
+    ----------------------------------------------------
+	Your license will expire in 0 days.
+	Please contact your system administrator or
+	go to MathWorks.com to renew this license.
+    ----------------------------------------------------
+
+=== Demo 4x4: Che theo đường chéo, ngoài trời 30 °C, NOCT 45 °C, bộ số tấm "do", khóa đóng 20 mOhm
+                   cot1    cot2    cot3    cot4
+                   ____    ____    ____    ____
+
+    hang1 (PV+)     300    1000    1000    1000
+    hang2          1000     300    1000    1000
+    hang3          1000    1000     300    1000
+    hang4 (PV-)    1000    1000    1000     300
+
+Bước 1: duyệt 512 mã khóa bằng mô hình tham chiếu ...
+   xong sau 13 s. Mã chọn: 0 = 000000000 (đóng không khóa nào (SP))
+Bước 2: chạy Simulink pv4x4 cho 2 cấu hình ...
+[16-Dec-2026 23:57:40] Running simulations...
+[16-Dec-2026 23:58:10] Completed 1 of 2 simulation runs
+[16-Dec-2026 23:58:15] Completed 2 of 2 simulation runs
+   xong sau 85 s
+
+Mã     bit         khóa đóng                      Pmax  P12.5V  P13.0V  P13.7V  P14.3V
+511    111111111   tất cả (TCT)                 91.53W  70.45W  72.63W  75.57W  77.99W
+0      000000000   không khóa nào (SP)          86.11W  81.22W  82.95W  84.82W  85.80W
+Lợi so với TCT                                  -5.9%  +15.3%  +14.2%  +12.2%  +10.0%
+
+Quá độ: TCT -> mã 0 lúc 10 ms, pin 13.0 V qua dây 50 mOhm ...
+   I dàn 5.56 A -> 6.30 A
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and performance might be diminished. See <a
+href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB System Requirements</a>.] 
+   ghi D:\Documents\261\4041\pvreconfig-sim\simulink\..\..\report\final\graphics\sl-demo-cheo.png
+   ghi D:\Documents\261\4041\pvreconfig-sim\simulink\..\..\report\final\graphics\sl-qua-do-cheo.png
+
+=== Demo 4x4: Che góc 2x2 trên-trái, ngoài trời 30 °C, NOCT 45 °C, bộ số tấm "do", khóa đóng 20 mOhm
+                   cot1    cot2    cot3    cot4
+                   ____    ____    ____    ____
+
+    hang1 (PV+)     300     300    1000    1000
+    hang2           300     300    1000    1000
+    hang3          1000    1000    1000    1000
+    hang4 (PV-)    1000    1000    1000    1000
+
+Bước 1: duyệt 512 mã khóa bằng mô hình tham chiếu ...
+   xong sau 12 s. Mã chọn: 224 = 011100000 (đóng S12 S13 S21)
+Bước 2: chạy Simulink pv4x4 cho 2 cấu hình ...
+[16-Dec-2026 23:58:57] Running simulations...
+[16-Dec-2026 23:59:02] Completed 1 of 2 simulation runs
+[16-Dec-2026 23:59:08] Completed 2 of 2 simulation runs
+   xong sau 11 s
+
+Mã     bit         khóa đóng                      Pmax  P12.5V  P13.0V  P13.7V  P14.3V
+511    111111111   tất cả (TCT)                 79.00W  63.72W  65.31W  67.40W  69.08W
+224    011100000   S12 S13 S21                  74.85W  65.61W  66.90W  68.51W  69.72W
+Lợi so với TCT                                  -5.3%   +3.0%   +2.4%   +1.6%   +0.9%
+   ghi D:\Documents\261\4041\pvreconfig-sim\simulink\..\..\report\final\graphics\sl-demo-goc2x2.png
+   ghi D:\Documents\261\4041\pvreconfig-sim\simulink\..\..\report\final\graphics\sl-model-pv4x4.png
+
+Đã ghi hình vào D:\Documents\261\4041\pvreconfig-sim\simulink\..\..\report\final\graphics

@@ -106,7 +106,7 @@ end
 best = D.codes(end);  on = logical(bitget(best, 9:-1:1));
 [~, ~, lc] = sl_grid_names(4);
 hold on;
-for k = find(on)'                           % khóa đóng: vạch ngang ở nút giữa hàng l và l+1
+for k = reshape(find(on), 1, [])            % khóa đóng: vạch ngang ở nút giữa hàng l và l+1
     plot(lc(k, 2) + [0 1], lc(k, 1) + 0.5 * [1 1], 'Color', [0.1 0.45 0.9], 'LineWidth', 3);
 end
 title(sprintf('Bóng và khóa đóng (mã %d)', best));

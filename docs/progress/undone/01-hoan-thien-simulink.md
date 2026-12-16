@@ -3,12 +3,14 @@
 **Ưu tiên:** trung bình · **Phụ trách:** mô phỏng · **Chờ:** —
 **Kết quả lần chạy đầu:** [done/10](../done/10-chay-simulink.md)
 
+> **17/12/2026.** Đã có: Simulink 4 × 4 với bộ số đo ở ba mức che ([sl_run_4x4_do.m](../../../pvreconfig-sim/simulink/sl_run_4x4_do.m), `results/sl_gain_4x4_do*.csv`, 16/12); bốn hình báo cáo gồm ảnh model `pv4x4`, demo che chéo, góc 2 × 2 và quá độ ([sl_hinh_bao_cao.m](../../../pvreconfig-sim/simulink/sl_hinh_bao_cao.m), log `results/sl_hinh_*_log.txt`); sửa lỗi vẽ vạch khóa trong `sl_demo_4x4.m`. Quét toàn bộ 2^16 kiểu che × 512 mã với bộ số đo đang chạy, xem [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md).
+
 ## Việc cần làm
 
 - [x] Tìm nguyên nhân DES `mot-tam` chia hàng 4-4-1 lệch P@13 V 1,5 % (79,15 so với 80,36 W), 30/10/2026: do model DES có R công tắc đóng 1 mΩ (`cfg.R_closed`) còn tham chiếu coi lý tưởng. Mỗi tấm đi qua 2 công tắc; ở 13 V tấm sáng sát Voc nên vài mV đổi dòng nhiều. Tính lại tham chiếu với 1 mΩ: 79,19 W (Simulink 79,15), hang-1 chia theo hàng 63,33 W (trùng). Không phải lỗi.
 - [ ] Thêm R công tắc vào mô hình DES tham chiếu (`pv_des_subsets`). Với R_on thật khoảng 20 mΩ, chia lệch tầng 4-4-1 tụt Pmax 113,8 → 107,9 W (thấp hơn TCT), nên chọn cách chia phải tính R_on.
 - [x] Chạy lại phần tham chiếu trên MATLAB (30/10/2026, `matlab -batch "run_all"`): trùng số cũ.
-- [ ] Chụp ảnh model (toàn dàn, subsystem `PV`, hộp tham số Solar Cell) cho báo cáo.
+- [x] Chụp ảnh model cho báo cáo (17/12/2026): ảnh toàn dàn `pv4x4` ở `report/final/graphics/sl-model-pv4x4.png`. Subsystem `PV` và hộp tham số Solar Cell chưa chụp, không bắt buộc.
 - [ ] (Tùy chọn) Độ nhạy theo điện trở công tắc thật: chạy lại mức 1 và DES với `cfg.R_closed = 0.02` (MOSFET back-to-back) để biết tổn hao do dòng ngang trên thanh N1, N2 / S1–S4.
 
 ## Cập nhật 14/12/2026: Simulink 4 × 4 và demo

@@ -2,6 +2,8 @@
 
 **Ưu tiên:** cao (trả lời góp ý của thầy) · **Phụ trách:** mô phỏng · **Ngày:** 31/10/2026 · **Chờ:** báo lại thầy
 
+> **Cập nhật 16–17/12/2026** — Simulink 4 × 4 với bộ số đo, trung bình 9 ca ở 13 V: NOCT 7,25 / 3,52 / 1,64 % và 25 °C 8,40 / 4,38 / 2,21 % ở G_sh 50 / 300 / 500 W/m²; che chéo 14,2–17,3 %; MPPT 0 trừ G_sh 50. Báo cáo ch.04 đã trình bày đủ dòng lập luận 3 × 3 → 4 × 4. Quét toàn bộ 2^16 kiểu che với bộ số đo đang chạy từ 17/12 theo số lý thuyết, không chờ số đo nắng yếu; đọc kết quả theo [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md). Mục "Độ nhạy theo mức che" đã có bằng Simulink ba mức G_sh.
+
 > **Cập nhật MATLAB 13/12/2026** — [Quét 512 mã 4 × 4 với linh kiện dự kiến](../../pcb/4x4-ca-thu.md) ở 13 V theo đường nóng tấm 1 cho gain trung bình 3,53–3,83% trên 9 ca chuẩn so với TCT, che chéo 12,79–13,17%. Chưa trừ quét. Hai bộ thông số thay cả điện trở khóa và đặc tuyến diode. Tập ca khác ước tính 09/12. [Thực nghiệm](07-thuc-nghiem.md) còn chờ phần cứng.
 
 > **Ước tính trước đây (09/12/2026, ước nhanh theo đường đo tấm thật, chưa phải sim chính thức):** với tấm thật và bộ sạc PWM, **3x3 nóng gần như không lợi** khi đổi cấu hình (+0,3–0,8 % ở 13 V), đấu cứng TCT là đủ. **4x4 nóng vẫn lợi khoảng +6–8 %** (mạng 9 công tắc), và có lợi cả khi chỉ che 1–2 tấm. Chi tiết ở mục [Ước nhanh theo đường đo tấm thật](#ước-nhanh-theo-đường-đo-tấm-thật-09122026). Các mục cũ bên dưới dùng thông số nhãn hoặc giả định, đọc kèm phần đính chính.
