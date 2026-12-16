@@ -6,26 +6,27 @@
 
 | Hạng mục | Giá trị |
 |---|---|
-| Lệnh | `run('grid/run_exhaustive_4x4_full.m')`, khởi chạy tách session bằng `Start-Process matlab -batch ... -logfile results/exhaustive_4x4_full_do_log.txt`, đặt BelowNormal cho các tiến trình `MATLAB` |
-| Bắt đầu | 17/12/2026 khoảng 01:30, ngay sau commit báo cáo và mô phỏng |
-| Thông số | Bộ số đo `'do'`, mặc định của `pv_module_params`; diode STPS10L60D; tấm che 300 W/m²; `kmax` 16; đợt 1000 kiểu che; 5 worker |
+| Lệnh | `matlab -batch "cd('D:/Documents/261/4041/pvreconfig-sim'); parpool('Threads', 6); run('grid/run_exhaustive_4x4_full.m')" -logfile results/exhaustive_4x4_full_do_log.txt`, khởi chạy tách session bằng `Start-Process`, đặt BelowNormal cho tiến trình `MATLAB` |
+| Bắt đầu | 17/12/2026 khoảng 01:40 |
+| Thông số | Bộ số đo `'do'`, mặc định của `pv_module_params`; diode STPS10L60D; tấm che 300 W/m²; `kmax` 16; đợt 1000 kiểu che |
+| Pool | **6 worker dạng luồng** (`parpool('Threads', 6)` tạo trước, script dùng lại pool có sẵn). Dùng chung bộ nhớ: cả MATLAB khoảng 1,6 GB, so với khoảng 5,4 GB khi chạy 5 worker dạng tiến trình. Chạy đủ 6 lõi. |
 | Thứ tự | NOCT trước, rồi 25 °C; mỗi chế độ 17 đợt, khoảng 13 giờ theo lần chạy bộ nhãn 18/11 |
 | Chỉ tiêu lưu | P tại 13, 26, 28,8 V và Pmax. Không có 12,5 hay 14,3 V vì `Vbat` trong `run_exhaustive_4x4.m` cố định `[13 26 28.8]` |
 | Không ghi đè | Tên file có hậu tố `_do`; bản bộ nhãn `exhaustive_4x4_full*.mat` giữ nguyên, đang ở chế độ chỉ đọc |
 | Sao lưu trước khi chạy | `D:\Documents\261\backup_sim\truoc_quet_du_4x4_do_20261217`, chỉ đọc |
 
-**Lần chạy trước bị dừng.** Lần khởi chạy lúc 00:30 ngày 17/12 dừng ngay sau khi parpool kết nối 5 worker, chưa lưu đợt nào, không có crash dump hay lỗi trong Event Log. Máy lúc đó chỉ còn khoảng 0,4 GB RAM trống. Log giữ ở `results/exhaustive_4x4_full_do_log_run1.txt`.
+**Các lần khởi chạy trước.**
+- 00:30: dừng ngay sau khi parpool kết nối 5 worker dạng tiến trình, chưa lưu đợt nào, không có crash dump hay lỗi trong Event Log; máy còn khoảng 0,4 GB RAM trống. Log `results/exhaustive_4x4_full_do_log_run1.txt`.
+- 01:18: 5 worker dạng tiến trình, nhóm dừng sau vài phút để đổi sang pool luồng cho nhanh và nhẹ RAM hơn. Log `results/exhaustive_4x4_full_do_log_run2.txt`.
+
+**Muốn nhanh hơn.** Profile "Threads" giới hạn 6 worker, bằng số lõi P; không đổi được bằng lệnh. Nếu user mở MATLAB desktop: Home → Parallel → Create and Manage Clusters → chọn `Threads` → Edit → `NumWorkers` = 14 → Done. Sau đó dừng lần chạy hiện tại và chạy lại lệnh trên với `parpool('Threads', 14)`; các đợt đã có trong cache không tính lại.
 
 ## Kiểm tiến độ
 
 - Đọc cuối `results/exhaustive_4x4_full_do_log.txt`. Mỗi đợt xong in `Đợt k/17` kèm ước lượng thời gian còn lại.
 - Cache từng đợt ở `results/cache/exhaustive_4x4_full_noct_do/` và `results/cache/exhaustive_4x4_full_do/`, đã gitignore.
 - Kiểm tiến trình: `Get-Process MATLAB`. Không tự `Stop-Process` MATLAB; nếu cần dừng, nhờ user chạy `! taskkill /F /IM MATLAB.exe`.
-- **Bị ngắt thì chạy lại đúng lệnh**; các đợt đã có trong cache được nạp lại, không tính lại. Nếu máy đơ, chạy với 4 worker:
-
-```
-matlab -batch "cd('D:/Documents/261/4041/pvreconfig-sim'); setup_path(); addpath('grid'); for t = {'noct','stc'}, run_exhaustive_4x4(pv_thermal(t{1}), 300, 16, 1000, 4); end" -logfile results/exhaustive_4x4_full_do_log.txt
-```
+- **Bị ngắt thì chạy lại đúng lệnh ở bảng trên**; các đợt đã có trong cache được nạp lại, không tính lại. Đổi tên log cũ trước để không mất. Pool luồng chạy được vì vòng `parfor` chỉ dùng `pv_grid_iv`, `interp1` và hàm ẩn danh.
 
 Khởi chạy tách session ở mức ưu tiên thấp, không dùng `run_in_background` của Bash vì harness có thể dừng MATLAB khi thiếu RAM.
 
