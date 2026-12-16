@@ -245,6 +245,12 @@ ROWS = [36, 66, 96]
 XS = [42, 75, 108]
 
 
+def drain_x(col, sign):
+    # Leave the I2C and ALERT corridor clear beside the middle column.
+    offset = 7.45 if col == 1 and sign < 0 else 7.7
+    return XS[col] + sign * offset
+
+
 def bank(n, x, y):
     for dx in [-1.1, 0, 1.1]:
         for dy in [-0.7, 0.7]:
@@ -296,10 +302,10 @@ path(
     (16.5, 13.46),
     (20.46, 13.46),
     (25, 18),
-    (52.5, 18),
-    (55.5, 21),
-    (55.5, 115),
-    (50.9, 119.6),
+    (52.6, 18),
+    (55.6, 21),
+    (55.6, 115),
+    (51, 119.6),
     (23.56, 119.6),
     (20.5, 116.54),
     (16.5, 116.54),
@@ -324,7 +330,7 @@ path(
     (24.24, 88.46),
     (16.5, 88.46),
 )
-path("N13", F, 3.6, (133.5, 24), (99, 24), (93, 30))
+path("N13", F, 3.6, (133.5, 24), (98.5, 24), (92.5, 30))
 path(
     "N23",
     F,
@@ -332,35 +338,41 @@ path(
     (133.5, 32.54),
     (128, 32.54),
     (127.46, 32),
-    (97, 32),
-    (94.7, 34.3),
-    (94.7, 88),
-    (98.7, 92),
+    (96.55, 32),
+    (94.35, 34.2),
+    (94.35, 45),
+    (94.7, 45.35),
+    (94.7, 62),
+    (94.42, 62.28),
+    (94.42, 70.07),
+    (94.7, 70.35),
+    (94.7, 88.35),
+    (98.35, 92),
     (124, 92),
     (129.46, 97.46),
     (133.5, 97.46),
 )
 path("N33", F, 4, (133.5, 106), (122, 106))
-path("N33", B, 4, (122, 106), (115.2, 112.8), (101.3, 112.8), (94.5, 106), (94.5, 90))
+path("N33", B, 4, (122, 106), (115.2, 112.8), (100.95, 112.8), (94.15, 106), (94.15, 90))
 for n, y, v in [("N14", 49, 30), ("N24", 65, 60), ("N34", 81, 90)]:
     path(n, F, 4, (133.5, y), (122, y))
     path(n, B, 4, (122, y), (122, v))
 for r, y in enumerate(ROWS):
     for c, (u, h) in enumerate(
         [
-            [(27.1, 48), (51, 30), (93, 30), (122, 49)],
-            [(27.1, 60), (55.5, 60), (94.7, 60), (122, 65)],
+            [(27.1, 48), (51, 30), (92.5, 30), (122, 49)],
+            [(27.1, 60), (55.6, 60), (94.7, 60), (122, 65)],
             [(27.1, 80), (51, 90), (122, 106), (122, 81)],
         ][r]
     ):
         n = "N" + str(r + 1) + str(c + 1)
         bank(n, u, h)
-        rail = [27.1, u, 94.5 if r == 2 else u, 122][c]
+        rail = 94.15 if n == "N33" else u
         for direction in [-1, 1]:
             j = c if direction == 1 else c - 1
             if not 0 <= j < 3:
                 continue
-            q = XS[j] - direction * 7
+            q = drain_x(j, -direction)
             path(n, B, 3.5, (rail, y - 6), (q - direction * 1.5, y - 6), (q, y - 4.5), (q, y - 3))
             path(n, B, 2.5, (q, y - 3), (q, y - 1.7))
 
@@ -375,15 +387,17 @@ for row, y in enumerate(ROWS):
         for side, digit, sign in [("A", "1", -1), ("B", "2", 1)]:
             angle = 0 if sign < 0 else 180
             gate = local + "GATE_" + side
-            q = x + 7 * sign
+            q = drain_x(col, sign)
             g, s = q + sign * 2.54, q - sign * 2.54
             part("Q" + k + digit, q, y, angle, (q, y - 3.6))
             part("CGS" + side + k, x + sign * 7.94, y + 4.6, angle, (x + sign * 13.7, y + 4.6))
             part("RG" + side + k, x + sign * 6, y + 8.8, 180 - angle, (x + sign * 12, y + 8.8))
-            path(gate, F, 0.5, (g, y), (g, y + 4.6), (g, y + 6.86), (x + sign * 7.6, y + 8.8))
-            path(src, F, 0.6, (s, y), (s, y + 2.72), (x + sign * 6.34, y + 4.6))
+            cg, cs = x + sign * 9.54, x + sign * 6.34
+            path(gate, F, 0.5, (g, y), (g, y + 4.6 - abs(g - cg)), (cg, y + 4.6),
+                 (cg, y + 6.86), (x + sign * 7.6, y + 8.8))
+            path(src, F, 0.6, (s, y), (s, y + 4.6 - abs(s - cs)), (cs, y + 4.6))
             path(drv, F, 0.5, (x + sign * 4.4, y + 8.8), (x + sign * 2.6, y + 7), (x, y + 7))
-        path(src, B, 3.2, (x - 3.8, y), (x + 3.8, y))
+        path(src, B, 3.2, (x - 4.25, y), (x + 4.25, y))
         rect("SRC_S" + k, x - 10.5, y + 2, x + 10.5, y + 9.5, src)
         rect("VOM_U" + k, x - 2.5, y + 9.55, x + 2.5, y + 14.45)
         path(src, B, 1, (x, y), (x, y + 4))
@@ -395,8 +409,8 @@ for row, y in enumerate(ROWS):
         part("R" + k + "2", x - 5, y + 19.2, 0, (x - 12.8, y + 19.2))
         part("D" + k + "1", x + 1, y + 19.2, 180, (x + 6.7, y + 19.2))
         label("S" + k, x + 10.5, y + 14, 1.6)
-        label("G D S", x - 7, y - 5.6, 0.9)
-        label("S D G", x + 7, y - 5.6, 0.9)
+        label("G D S", drain_x(col, -1), y - 5.6, 0.9)
+        label("S D G", drain_x(col, 1), y - 5.6, 0.9)
         path(local + "OPTO_ANODE", F, 0.35, (x - 3.4, y + 15.2), (x - 1.27, y + 15.2))
         path(local + "LED_ANODE", F, 0.35, (x - 3.4, y + 19.2), (x - 0.55, y + 19.2))
         gnd_end = (112.5, 117) if k == "33" else (x + 4.5, y + (16.42 if row < 2 else 18.45))
@@ -471,11 +485,11 @@ label("PV     1 = -     2 = +", 24, 130, 1)
 label("INDEPENDENT USB", 27, 140, 1)
 # Serial bus on the front, with a continuous ground trace next to SCL.
 path("3V3", F, 0.5, (60, 24), (60, 27.9), (59.9, 28), (59.9, 30), (59.35, 30.55), (59.35, 113.2))
-path(GND, F, 0.55, (62.54, 24), (62.54, 27.44), (63.1, 28), (63.1, 29.5), (60.35, 32.25), (60.35, 115.5))
+path(GND, F, 0.55, (62.54, 24), (62.54, 27.44), (63.1, 28), (63.1, 29.5), (60.25, 32.35), (60.25, 115.5))
 for i, (net, start, x, dest) in enumerate(
-    [("I2C_SCL", 65.08, 61.2, 66.44), ("I2C_SDA", 67.62, 62, 74.06), ("INA_ALERT", 70.16, 62.8, 84.22)]
+    [("I2C_SCL", 65.08, 61.03, 66.44), ("I2C_SDA", 67.62, 61.76, 74.06), ("INA_ALERT", 70.16, 62.3, 84.22)]
 ):
-    top = 29 - i * 1.05
+    top = 28.95 - i * 1.25
     y = 121.6 - i * 1.35
     path(
         net,
@@ -492,7 +506,7 @@ for i, (net, start, x, dest) in enumerate(
     )
 via("3V3", 59.35, 113.2)
 path("3V3", B, 0.5, (59.35, 113.2), (95, 113.2), (98.7, 116.9), (101, 116.9), (102, 117.9), (102, 124), (99.46, 124))
-via(GND, 60.35, 115.5)
+via(GND, 60.25, 115.5)
 for i, (net, pin) in enumerate([("3V3", 99.46), ("I2C_SDA", 74.06), ("I2C_SCL", 66.44)]):
     path(net, B, 0.4, (pin, 124), (pin, 130))
 for row, y in enumerate(ROWS[:2]):
@@ -505,19 +519,25 @@ for row, y in enumerate(ROWS[:2]):
         path(n, B, 0.3, (u, lead), (u, lane), (v, lane))
         via(n, v, lane, 0.7, 0.35)
         index = row * 3 + col
+        # Fan the six controls between Q322 and the N33 rail, then return to via pitch.
+        narrow = 90.85 - index * 0.58
+        delta = abs(narrow - v)
+        entry = 88 + index * 0.5
+        leave = 103 - index * 0.5
+        trunk = [(v, lane), (v, entry), (narrow, entry + delta), (narrow, leave), (v, leave + delta)]
         if index < 4:
             dest = 94.38 - 2.54 * index
             z = 119 + index * 0.9 if index < 3 else 122
-            path(n, F, 0.3, (v, lane), (v, z), (dest, z + abs(dest - v)), (dest, 124))
+            path(n, F, 0.3, *trunk, (v, z), (dest, z + abs(dest - v)), (dest, 124))
         else:
             z = 121 if index == 4 else 119.5
             dest = 63.9 if index == 4 else 61.36
-            path(n, F, 0.3, (v, lane), (v, z))
+            path(n, F, 0.3, *trunk, (v, z))
             via(n, v, z, 0.7, 0.35)
             path(n, B, 0.3, (v, z), (dest + 1, z), (dest, z + 1), (dest, 124))
     rect("GND_ROW_" + str(row + 1), 31, y + 13, 120, y + 22.5, GND, notch_y=y + 14.5)
-    via(GND, 60.35, y + 14)
-    via(GND, 60.35, y + 20)
+    via(GND, 60.25, y + 14)
+    via(GND, 60.25, y + 20)
 path("SW_CTRL_31", B, 0.3, (33.4, 115.2), (34.4, 116.2), (59.3, 116.2))
 via("SW_CTRL_31", 59.3, 116.2)
 path("SW_CTRL_31", F, 0.3, (59.3, 116.2), (59.3, 121), (58.82, 121.48), (58.82, 124))

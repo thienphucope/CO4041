@@ -4,6 +4,14 @@
 
 ---
 
+## KiCad P10 ngày 17/12/2026
+
+Nhóm giữ [P10 sau khi giãn 18 MOSFET](p10/README.md#giãn-cách-mosfet-ngày-1712) làm nền cho GĐ2. Giữ nguyên hai dãy diode, sơ đồ và BOM, gồm INA228 R005 5 mΩ và F1 có đế. Từ review độc lập, chỉ theo dõi nhiệt diode và MOSFET ở GĐ2. Chưa duyệt đặt bo hoặc ghép dàn.
+
+Đã kiểm lại bản sao bằng KiCad 10.0.6. [Kiểm hình học](p10/audit.txt) xác nhận 578 đoạn, 121 via và chín vùng cấm đồng VOM. [ERC](p10/erc.rpt) sạch, [DRC](p10/check.rpt) còn sáu cảnh báo bề rộng tại NT1 và J3.6, không có lỗi, hở mạch hoặc sai khác sơ đồ. Ánh xạ GPIO đạt 512/512 mã. Chưa có số đo phần cứng.
+
+[Bàn giao ngày 18/12](p10/HANDOFF.md#việc-ngày-18122026) gồm cân nhắc phương án mua linh kiện và rà báo cáo cuối kỳ. GĐ1 dừng ở thiết kế và mô phỏng.
+
 ## KiCad P10 ngày 16/12/2026
 
 [Rà soát P10](p10/README.md) xác nhận đúng 16 diode bypass và 18 MOSFET. Đã bổ sung 114 model vào PCB và 11 footprint thư viện, xuất [GLB đủ 130 vị trí](p10/P10-3D.glb) và lập [dự toán linh kiện](p10/du-toan-P10.xlsx). Sơ đồ và đường đồng giữ nguyên. DRC vẫn còn sáu cảnh báo bề rộng.

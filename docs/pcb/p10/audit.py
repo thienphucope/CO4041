@@ -209,16 +209,17 @@ for net, chain in [
                   (t.GetStart(), t.GetEnd())) < 0.001 for pt in (a, c)) for t in branch), (net, a, c))
 check(pad("NT1", 1).HitTest(p.VECTOR2I_MM(112.54, 58.75)), "NT1 entry")
 report.append("Verified six narrow F.Cu segments: PV_NEG via to NT1.1 and F1.2 to J3.6.")
-for prefix in ["Q", "D"]:
+# Nominal body gaps for P10 with straight diode rows. Allow 1 um for coordinate rounding.
+for prefix, min_gap in [("Q", 4.75), ("D", 3.60)]:
     refs = sorted(
         r for r in parts if r.startswith(prefix) and parts[r].GetValue() in ["STP55NF06L", "STPS10L60D"]
     )
     check(len(refs) == (18 if prefix == "Q" else 16), prefix)
     d, a, c = min((separation(a, c), a, c) for a, c in combinations(refs, 2))
-    check(d >= 3.5, (a, c))
+    check(d >= min_gap - 0.001, (a, c, d))
     report.append(f"{prefix} minimum same-family F.Fab gap {d:.2f} mm ({a}, {c}).")
 d, a, c = min((separation(a, c), a, c) for a in parts if a.startswith("Q") for c in refs)
-check(d >= 3.5, (a, c))
+check(d >= 11.50 - 0.001, (a, c, d))
 report.append(f"Minimum Q to D body gap {d:.2f} mm ({a}, {c}).")
 report.append("Four M3 centres 5 mm from edges. TP4 to TP7 on back. USB to left.")
 check(all(pos(pad(j, 1))[0] > pos(pad(j, 22))[0] for j in ["J1", "J2"]), "socket orientation")

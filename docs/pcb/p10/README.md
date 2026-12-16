@@ -2,9 +2,24 @@
 
 [Bàn giao và danh sách việc còn lại](HANDOFF.md)
 
-**16/12/2026 · Bản rà soát 150 × 150 mm, hai lớp đồng 70 µm. Chưa duyệt gia công hoặc ghép dàn.** Mở [project KiCad 10](../../../kicad/PV_Reconfig_4x4.kicad_pro), [PCB](../../../kicad/PV_Reconfig_4x4.kicad_pcb), [sơ đồ chính](../../../kicad/PV_Reconfig_4x4.kicad_sch) và [kênh khóa](../../../kicad/Switch_Channel.kicad_sch).
+**17/12/2026 · Bản rà soát 150 × 150 mm, hai lớp đồng 70 µm. Chưa duyệt gia công hoặc ghép dàn.** Mở [project KiCad 10](../../../kicad/PV_Reconfig_4x4.kicad_pro), [PCB](../../../kicad/PV_Reconfig_4x4.kicad_pcb), [sơ đồ chính](../../../kicad/PV_Reconfig_4x4.kicad_sch) và [kênh khóa](../../../kicad/Switch_Channel.kicad_sch).
 
 [Sơ đồ 10 trang](pdf/schematic-P10.pdf) · [Mặt trước 1:1](pdf/layout-P10.pdf) · [Mặt sau nhìn từ dưới](pdf/back-P10.pdf) · [Hai lớp đồng nhìn từ trên](pdf/copper-P10.pdf) · [BOM](bom.csv) · [Tọa độ](assembly-map.csv)
+
+## Giãn cách MOSFET ngày 17/12
+
+Giữ nguyên sơ đồ, BOM và kích thước bo. Giữ hai dãy diode thẳng như bản 16/12. Bước tâm hai MOSFET trong mỗi khóa tăng từ 14 mm lên 15,15 mm ở cột giữa và 15,40 mm ở hai cột ngoài. Chỉ 18 MOSFET đổi tọa độ. Giữ nguyên chiều lắp, 121 via và bề rộng các đường công suất.
+
+| Khe thân gần nhất theo F.Fab | 16/12 | 17/12 |
+|---|---:|---:|
+| Diode – diode | 3,60 mm | 3,60 mm |
+| MOSFET – MOSFET | 3,60 mm | 4,75 mm |
+| MOSFET – diode | 12,20 mm | 11,50 mm |
+
+> [!WARNING]
+> **Nhiệt diode và MOSFET khi giữ mã lâu.** Giữ hai ca mô phỏng để thử riêng. [Mã 233](../../../pvreconfig-sim/results/candidate_4x4_diode.csv) cho D22 đạt 5,416 A và 2,824 W khi che `split-22`. [Mã 194](../../../pvreconfig-sim/results/candidate_4x4_heat.csv) cho tám diode cùng tỏa tổng cộng 9,62 W khi che `split-21`. Chưa có số đo nhiệt trên bo. Khi thử mẫu, đo nhiệt độ vỏ diode, MOSFET và không khí trong hộp lúc quét và khi giữ mã liên tục.
+
+Xem [ảnh 3D mới](P10-3D-top.png), [tọa độ](assembly-map.csv) và [kiểm hình học](audit.txt). Các bản đồ có chú thích dưới đây lưu vị trí cũ.
 
 ## Kết quả rà soát ngày 16/12
 
@@ -67,7 +82,7 @@ In A4 ngang ở 100%, tắt co vừa giấy. Đo vạch 50 mm ở đầu trang m
 | [ERC](erc.rpt) | 0 lỗi, 0 cảnh báo |
 | [Đối chiếu netlist](verify.py) | 142 vị trí, 16 cặp cọc–diode, 9 khóa, INA228, 512/512 mặt nạ GPIO khớp Phase 3 |
 | [DRC và đối chiếu sơ đồ](check.rpt) | 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ, 6 cảnh báo bề rộng |
-| [Kiểm hình học và đồng đã đổ](audit.txt) | 349 pad điện, 530 đoạn, 121 via. 9 cầu source rộng 3,2 mm. Gate ở F.Cu, không via. Đã kiểm 1.368 điểm trên 9 vùng source B.Cu |
+| [Kiểm hình học và đồng đã đổ](audit.txt) | 349 pad điện, 578 đoạn, 121 via. 9 cầu source rộng 3,2 mm. Gate ở F.Cu, không via. Đã kiểm 1.368 điểm trên 9 vùng source B.Cu |
 
 Đường chính dùng 6 mm. Mỗi nút N11…N34 của ba hàng trung gian dùng 6 via đường kính 1 mm, lỗ 0,5 mm. Các nhánh rộng từ 2,5 mm ở đoạn thu vào drain. Sáu cảnh báo theo luật 6 mm thuộc hai đường sau.
 
@@ -78,7 +93,7 @@ In A4 ngang ở 100%, tắt co vừa giấy. Đo vạch 50 mm ở đầu trang m
 
 ## Trước khi duyệt
 
-1. Đặt linh kiện thật lên bản in. Kiểm tab, vít, đế cầu chì, socket, khe USB, lối dây và anten trong hộp. Khe F.Fab nhỏ nhất giữa hai MOSFET và giữa hai diode cùng là 3,60 mm. Số này chưa tính nghiêng chân, sai số lắp hay tản nhiệt.
+1. Đặt linh kiện thật lên bản in. Kiểm tab, vít, đế cầu chì, socket, khe USB, lối dây và anten trong hộp. Khe F.Fab nhỏ nhất là 4,75 mm giữa hai MOSFET và 3,60 mm giữa hai diode. Số này chưa tính nghiêng chân, sai số lắp hay tản nhiệt.
 2. Xác minh [đường về BAT−](../4x4-nguon-do.md) khi chạy, nạp và đo. NT1 nối hai mass. Xác nhận pinout R005, đường VBUS và shunt. **F1 và D50 vẫn HOLD.** Phải rà khả năng cắt DC, xung PWM, cổ đồng và nhiệt trước khi ghép dàn.
 3. Hoàn tất [P1-A–G](../../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp), gồm thử một khóa rồi chín kênh với boot, reset, Wi-Fi, đo dòng GPIO, VGS, thời gian chuyển và nhiệt. Chưa xuất bộ đặt hàng.
 

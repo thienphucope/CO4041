@@ -6,15 +6,22 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 [Mục lục tài liệu, Q&A và ảnh thiết bị](../info/info.md) · [Cài MATLAB](../info/guides/cai-dat-matlab.md) · [Dữ liệu đo tấm PV](../../panel-characteristics/README.md)
 
+## Phiên ngày 18/12/2026
+
+Đọc [bàn giao P10](../pcb/p10/HANDOFF.md#việc-ngày-18122026) trước. Giữ bản giãn MOSFET ngày 17/12 làm nền cho GĐ2. Chưa duyệt gia công.
+
+1. Cân nhắc hai phương án trong [khảo sát mua hàng](../pcb/p10/mua-hang-vn.md), đối chiếu mã và chi phí với BOM. Chưa đặt hàng.
+2. Rà [báo cáo](../../report/final/HANDOFF.md), kiểm tra [lượt quét 4 × 4](../../pvreconfig-sim/HANDOFF.md) và đối chiếu hình, số liệu PCB với cùng mốc thiết kế.
+
 ## Handoff viết báo cáo cuối kỳ
 
-**17/12/2026 · [Báo cáo](../../report/final/report.pdf) 62 trang, đã viết lại theo [quy tắc trình bày](../../report/final/HANDOFF.md#quy-tắc-trình-bày-nhóm-yêu-cầu-1617122026-bắt-buộc), còn 1 chỗ `\dien` ở chương 04**, chờ lần quét đủ 4 × 4 với bộ số đo đang chạy; đọc kết quả theo [handoff mô phỏng](../../pvreconfig-sim/HANDOFF.md). Xem [handoff](../../report/final/HANDOFF.md) và [task 10](undone/10-bao-cao-ket-qua.md). Chưa commit.
+**17/12/2026 · [Báo cáo](../../report/final/report.pdf) còn 1 chỗ `\dien` ở chương 04** chờ lần quét đủ 4 × 4 với bộ số đo. Xem [quy tắc trình bày](../../report/final/HANDOFF.md#quy-tắc-trình-bày-nhóm-yêu-cầu-1617122026-bắt-buộc) và [task 10](undone/10-bao-cao-ket-qua.md).
 
 **16/12/2026 · [Báo cáo](../../report/final/report.pdf) 50 trang, còn 7 chỗ `\dien` ở chương 03, 04, 06 và 07.** [Bàn giao phiên viết tiếp](../../report/final/HANDOFF.md) có bảng đối chiếu KiCad P10 với chương 05–08 và phụ lục C–D. Việc làm được ngay là đưa kết quả [Simulink 4 × 4 theo bộ số đo](../../pvreconfig-sim/results/sl_gain_4x4_do_tonghop.csv) vào chương 04, cập nhật chương 08 và tóm tắt. Bìa và một số ngày truy cập còn chờ xác nhận. Các sửa đổi chưa commit. Theo dõi ở [task 10](undone/10-bao-cao-ket-qua.md).
 
 ## Handoff PCB 4 × 4 — làm tiếp trên nền PhucPhan
 
-[Bàn giao P10](../pcb/p10/HANDOFF.md) ghi kết quả kiểm chín vùng cấm đồng, sáu cảnh báo và những phép đo còn thiếu.
+**Mốc hiện tại 17/12/2026.** [P10 sau khi dời 18 MOSFET](../pcb/p10/README.md#giãn-cách-mosfet-ngày-1712) có 578 đoạn, 121 via, khe thân Q–Q 4,75 mm, D–D 3,60 mm, Q–D 11,50 mm. Đã kiểm lại trên bản sao bằng KiCad 10.0.6. Sơ đồ và BOM giữ nguyên. Số liệu dự toán dưới đây thuộc mốc 16/12.
 
 **Cập nhật 16/12/2026 · [P10 trong kicad/](../../kicad/PV_Reconfig_4x4.kicad_pro) trên nhánh `main` sau merge `42fe31d`, còn sửa đổi local.** Bo 150 × 150 mm, hai lớp đồng 2 oz. [Bố trí, sơ đồ và cách kiểm](../pcb/p10/README.md) · [Mặt trước 1:1](../pcb/p10/pdf/layout-P10.pdf) · [Mặt sau](../pcb/p10/pdf/back-P10.pdf) · [Hai lớp đồng](../pcb/p10/pdf/copper-P10.pdf).
 

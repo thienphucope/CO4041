@@ -6,7 +6,10 @@
 
 ## Phiên tiếp theo
 
-Đọc [bàn giao P10](../../pcb/p10/HANDOFF.md) trước khi sửa KiCad hoặc đặt bo.
+Đọc [bàn giao ngày 18/12](../../pcb/p10/HANDOFF.md#việc-ngày-18122026). Phiên này tập trung vào nguồn mua và đối chiếu báo cáo. Các việc cần mẫu thật chuyển sang GĐ2.
+
+- [x] 17/12/2026 · Giữ [P10 sau khi giãn MOSFET](../../pcb/p10/README.md#giãn-cách-mosfet-ngày-1712) làm nền. Đã kiểm lại 578 đoạn, 121 via, 512/512 mã GPIO và sáu cảnh báo cũ.
+- [ ] 18/12/2026 · Đối chiếu [khảo sát mua hàng](../../pcb/p10/mua-hang-vn.md) với BOM và dự toán. Ghi riêng các mã thay thế, chi phí chưa xác minh và linh kiện HOLD.
 
 - [x] 16/12/2026 · [Đối chiếu 16 diode và 18 MOSFET](../../pcb/p10/doi-chieu-D-Q.pdf). Đã gắn model cho đủ 130 vị trí linh kiện, gồm 9 LED đỏ. [Ảnh mặt trên](../../pcb/p10/P10-3D-top.png) · [Mô hình xoay 3D](../../pcb/p10/P10-3D.glb).
 - [x] Lập [dự toán P10](../../pcb/p10/du-toan-P10.xlsx) cho linh kiện trên bo và hai module rời.
