@@ -1,0 +1,12 @@
+
+	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
+
+Starting parallel pool (parpool) using the 'Threads' profile ...
+Connected to parallel pool with 6 workers.
+
+4 x 4, ngoài trời 30 °C, NOCT 45 °C, che 300 W/m², <= 16 tấm bị che -> exhaustive_4x4_full_noct_do
+Kiểu che gốc: 65535; sau gộp đối xứng: 16558 đại diện; bỏ 17 lớp tầm thường (29 kiểu gốc); 17 đợt
+Tự kiểm tra đối xứng: đạt
+Đợt 1/17: 1000 kiểu che trong 3731 s; còn 15558 kiểu, ước 16.1 h  [17/12 02:26]
+Đợt 2/17: 1000 kiểu che trong 37928 s; còn 14558 kiểu, ước 84.2 h  [17/12 12:59]
+Đợt 3/17: 1000 kiểu che trong 4126 s; còn 13558 kiểu, ước 57.5 h  [17/12 14:07]

@@ -1,0 +1,462 @@
+** Drc report for PV_Reconfig_4x4.kicad_pcb **
+** Created on 2026-12-17T01:39:00 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 148 DRC violations **
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(173.0000 mm, 51.0000 mm): Footprint TP3
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.3000 mm, 98.0000 mm): Footprint J11
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(183.5000 mm, 53.4600 mm): Footprint D13
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(153.0000 mm, 121.2000 mm): Footprint R231
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(92.0000 mm, 118.0000 mm): Footprint U21
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(66.5000 mm, 114.5400 mm): Footprint D41
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(87.0000 mm, 151.2000 mm): Footprint R311
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(159.0000 mm, 125.2000 mm): Footprint D231
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(183.5000 mm, 137.4600 mm): Footprint D33
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(194.7000 mm, 84.0000 mm): Footprint J14
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(117.0600 mm, 80.6000 mm): Footprint CGSA12
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(152.0000 mm, 84.8000 mm): Footprint RGA13
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(93.0000 mm, 155.2000 mm): Footprint D311
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(119.0000 mm, 84.8000 mm): Footprint RGA12
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(160.0000 mm, 56.0000 mm): Footprint TP2
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(125.0000 mm, 88.0000 mm): Footprint U12
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(120.0000 mm, 95.2000 mm): Footprint R122
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(118.0000 mm, 136.0000 mm): Footprint Q321
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(164.0000 mm, 144.8000 mm): Footprint RGB33
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(195.0000 mm, 45.0000 mm): Footprint H2
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(194.7000 mm, 56.0000 mm): Footprint J13
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(194.7000 mm, 126.0000 mm): Footprint J44
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(183.5000 mm, 123.4600 mm): Footprint D44
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(118.0000 mm, 76.0000 mm): Footprint Q121
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(117.0600 mm, 110.6000 mm): Footprint CGSA22
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(132.9400 mm, 140.6000 mm): Footprint CGSB32
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.3000 mm, 140.0000 mm): Footprint J42
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(153.0000 mm, 151.2000 mm): Footprint R331
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(87.0000 mm, 155.2000 mm): Footprint R312
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(99.9400 mm, 140.6000 mm): Footprint CGSB31
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(165.0000 mm, 106.0000 mm): Footprint Q232
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(98.0000 mm, 84.8000 mm): Footprint RGB11
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(164.0000 mm, 84.8000 mm): Footprint RGB13
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(93.0000 mm, 125.2000 mm): Footprint D211
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(122.1900 mm, 50.5000 mm): Footprint J51
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(194.7000 mm, 140.0000 mm): Footprint J33
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(183.5000 mm, 109.4600 mm): Footprint D34
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(152.0000 mm, 186.8600 mm): Footprint J2
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(112.5400 mm, 60.1000 mm): Footprint NT1
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(132.9400 mm, 110.6000 mm): Footprint CGSB22
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(159.0000 mm, 155.2000 mm): Footprint D331
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(150.0600 mm, 110.6000 mm): Footprint CGSA23
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(118.0000 mm, 106.0000 mm): Footprint Q221
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(84.0600 mm, 110.6000 mm): Footprint CGSA21
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(73.0000 mm, 48.0000 mm): Footprint TP1
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(165.9400 mm, 110.6000 mm): Footprint CGSB23
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(86.0000 mm, 84.8000 mm): Footprint RGA11
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(164.0000 mm, 114.8000 mm): Footprint RGB23
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(159.0000 mm, 95.2000 mm): Footprint D131
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(194.7000 mm, 98.0000 mm): Footprint J24
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(120.0000 mm, 155.2000 mm): Footprint R322
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(93.0000 mm, 95.2000 mm): Footprint D111
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(132.9400 mm, 80.6000 mm): Footprint CGSB12
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(183.5000 mm, 67.4600 mm): Footprint D23
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(110.0000 mm, 64.0000 mm): Footprint J3
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(92.0000 mm, 88.0000 mm): Footprint U11
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(132.0000 mm, 76.0000 mm): Footprint Q122
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(85.0000 mm, 76.0000 mm): Footprint Q111
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(158.0000 mm, 118.0000 mm): Footprint U23
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(87.0000 mm, 121.2000 mm): Footprint R211
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(99.0000 mm, 76.0000 mm): Footprint Q112
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(66.5000 mm, 128.5400 mm): Footprint D31
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(126.0000 mm, 125.2000 mm): Footprint D221
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(117.0600 mm, 140.6000 mm): Footprint CGSA32
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.0000 mm, 45.0000 mm): Footprint H1
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(153.0000 mm, 91.2000 mm): Footprint R131
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(66.5000 mm, 58.5400 mm): Footprint D22
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(131.0000 mm, 114.8000 mm): Footprint RGB22
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(120.0000 mm, 91.2000 mm): Footprint R121
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(151.0000 mm, 76.0000 mm): Footprint Q131
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(119.0000 mm, 114.8000 mm): Footprint RGA22
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(153.0000 mm, 95.2000 mm): Footprint R132
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(111.5000 mm, 68.0000 mm): Footprint C1
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(158.0000 mm, 88.0000 mm): Footprint U13
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(66.5000 mm, 156.5400 mm): Footprint D32
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(126.0000 mm, 155.2000 mm): Footprint D321
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(151.0000 mm, 136.0000 mm): Footprint Q331
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(131.0000 mm, 144.8000 mm): Footprint RGB32
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(84.0600 mm, 140.6000 mm): Footprint CGSA31
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(125.0000 mm, 148.0000 mm): Footprint U32
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(161.6200 mm, 50.5000 mm): Footprint D50
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(66.5000 mm, 100.5400 mm): Footprint D11
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(183.5000 mm, 151.4600 mm): Footprint D43
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(194.7000 mm, 112.0000 mm): Footprint J34
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(86.0000 mm, 114.8000 mm): Footprint RGA21
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(125.0000 mm, 118.0000 mm): Footprint U22
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(132.0000 mm, 136.0000 mm): Footprint Q322
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(150.0600 mm, 140.6000 mm): Footprint CGSA33
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(153.0000 mm, 125.2000 mm): Footprint R232
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.3000 mm, 56.0000 mm): Footprint J22
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(165.9400 mm, 80.6000 mm): Footprint CGSB13
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(66.5000 mm, 72.5400 mm): Footprint D12
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(151.0000 mm, 106.0000 mm): Footprint Q231
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(85.0000 mm, 106.0000 mm): Footprint Q211
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(98.0000 mm, 114.8000 mm): Footprint RGB21
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.3000 mm, 70.0000 mm): Footprint J12
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(119.0000 mm, 144.8000 mm): Footprint RGA32
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(165.0000 mm, 136.0000 mm): Footprint Q332
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(132.0000 mm, 106.0000 mm): Footprint Q222
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(158.0000 mm, 148.0000 mm): Footprint U33
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(92.0000 mm, 148.0000 mm): Footprint U31
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(99.0000 mm, 136.0000 mm): Footprint Q312
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(99.9400 mm, 80.6000 mm): Footprint CGSB11
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(195.0000 mm, 185.0000 mm): Footprint H4
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(194.7000 mm, 154.0000 mm): Footprint J43
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(142.1900 mm, 50.5000 mm): Footprint J50
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(87.0000 mm, 95.2000 mm): Footprint R112
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.0000 mm, 185.0000 mm): Footprint H3
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(131.0000 mm, 84.8000 mm): Footprint RGB12
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.3000 mm, 154.0000 mm): Footprint J32
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(84.0600 mm, 80.6000 mm): Footprint CGSA11
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(99.0000 mm, 106.0000 mm): Footprint Q212
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.3000 mm, 112.0000 mm): Footprint J41
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(183.5000 mm, 95.4600 mm): Footprint D24
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.3000 mm, 84.0000 mm): Footprint J21
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(120.0000 mm, 125.2000 mm): Footprint R222
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(55.3000 mm, 126.0000 mm): Footprint J31
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(165.0000 mm, 76.0000 mm): Footprint Q132
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(152.0000 mm, 144.8000 mm): Footprint RGA33
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(152.0000 mm, 164.0000 mm): Footprint J1
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(194.7000 mm, 70.0000 mm): Footprint J23
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(98.0000 mm, 144.8000 mm): Footprint RGB31
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(150.0600 mm, 80.6000 mm): Footprint CGSA13
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(165.9400 mm, 140.6000 mm): Footprint CGSB33
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(86.0000 mm, 144.8000 mm): Footprint RGA31
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(183.5000 mm, 81.4600 mm): Footprint D14
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(93.0000 mm, 50.5000 mm): Footprint F1
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(85.0000 mm, 136.0000 mm): Footprint Q311
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(153.0000 mm, 155.2000 mm): Footprint R332
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(87.0000 mm, 91.2000 mm): Footprint R111
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(66.5000 mm, 142.5400 mm): Footprint D42
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(66.5000 mm, 86.5400 mm): Footprint D21
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(152.0000 mm, 114.8000 mm): Footprint RGA23
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(99.9400 mm, 110.6000 mm): Footprint CGSB21
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(120.0000 mm, 121.2000 mm): Footprint R221
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(87.0000 mm, 125.2000 mm): Footprint R212
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(126.0000 mm, 95.2000 mm): Footprint D121
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(120.0000 mm, 151.2000 mm): Footprint R321
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(116.4400 mm, 170.0000 mm): Footprint TP7
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(149.4600 mm, 170.0000 mm): Footprint TP5
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(133.0000 mm, 170.0000 mm): Footprint TP4
+[lib_footprint_issues]: The footprint library 'PV_Reconfig_4x4' is not enabled in the current configuration
+    Local override; warning
+    @(124.0600 mm, 170.0000 mm): Footprint TP6
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.6000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(112.5400 mm, 57.3000 mm): Track [PV_NEG] on F.Cu, length 1.4500 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(119.0000 mm, 61.5000 mm): Track [PV_PROT_POS] on F.Cu, length 3.7000 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(106.0000 mm, 50.5000 mm): Track [PV_PROT_POS] on F.Cu, length 7.0711 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(113.0000 mm, 55.5000 mm): Track [PV_PROT_POS] on F.Cu, length 8.4853 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(111.0000 mm, 55.5000 mm): Track [PV_PROT_POS] on F.Cu, length 2.0000 mm
+[track_width]: Track width (rule 'NC_PWR_MAIN_Trunk_Width_Audit' min width 6.0000 mm; actual 0.3000 mm)
+    Rule: NC_PWR_MAIN_Trunk_Width_Audit; warning
+    @(122.7000 mm, 61.5000 mm): Track [PV_PROT_POS] on F.Cu, length 2.5000 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

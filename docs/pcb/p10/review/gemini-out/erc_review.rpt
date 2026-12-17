@@ -1,0 +1,450 @@
+ERC report (2026-12-17T01:38:25, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(38.10 mm, 111.76 mm): Symbol J11 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(38.10 mm, 111.76 mm): Symbol J11 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(38.10 mm, 177.80 mm): Symbol J21 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(38.10 mm, 177.80 mm): Symbol J21 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(38.10 mm, 243.84 mm): Symbol J31 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(38.10 mm, 243.84 mm): Symbol J31 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(38.10 mm, 309.88 mm): Symbol J41 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(38.10 mm, 309.88 mm): Symbol J41 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(55.88 mm, 111.76 mm): Symbol D11 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(55.88 mm, 111.76 mm): Symbol D11 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(55.88 mm, 177.80 mm): Symbol D21 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(55.88 mm, 177.80 mm): Symbol D21 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(55.88 mm, 243.84 mm): Symbol D31 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(55.88 mm, 243.84 mm): Symbol D31 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(55.88 mm, 309.88 mm): Symbol D41 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(55.88 mm, 309.88 mm): Symbol D41 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(86.36 mm, 111.76 mm): Symbol J12 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(86.36 mm, 111.76 mm): Symbol J12 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(86.36 mm, 177.80 mm): Symbol J22 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(86.36 mm, 177.80 mm): Symbol J22 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(86.36 mm, 243.84 mm): Symbol J32 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(86.36 mm, 243.84 mm): Symbol J32 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(86.36 mm, 309.88 mm): Symbol J42 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(86.36 mm, 309.88 mm): Symbol J42 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(104.14 mm, 111.76 mm): Symbol D12 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(104.14 mm, 111.76 mm): Symbol D12 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(104.14 mm, 177.80 mm): Symbol D22 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(104.14 mm, 177.80 mm): Symbol D22 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(104.14 mm, 243.84 mm): Symbol D32 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(104.14 mm, 243.84 mm): Symbol D32 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(104.14 mm, 309.88 mm): Symbol D42 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(104.14 mm, 309.88 mm): Symbol D42 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(121.92 mm, 58.42 mm): Symbol #PWR0001 [PV_POS_RAW]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(121.92 mm, 363.22 mm): Symbol #PWR0002 [PV_NEG]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(134.62 mm, 111.76 mm): Symbol J13 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(134.62 mm, 111.76 mm): Symbol J13 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(134.62 mm, 177.80 mm): Symbol J23 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(134.62 mm, 177.80 mm): Symbol J23 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(134.62 mm, 243.84 mm): Symbol J33 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(134.62 mm, 243.84 mm): Symbol J33 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(134.62 mm, 309.88 mm): Symbol J43 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(134.62 mm, 309.88 mm): Symbol J43 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(137.16 mm, 58.42 mm): Symbol #FLG0001 [PWR_FLAG]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(137.16 mm, 363.22 mm): Symbol #FLG0002 [PWR_FLAG]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(152.40 mm, 111.76 mm): Symbol D13 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(152.40 mm, 111.76 mm): Symbol D13 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(152.40 mm, 177.80 mm): Symbol D23 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(152.40 mm, 177.80 mm): Symbol D23 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(152.40 mm, 243.84 mm): Symbol D33 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(152.40 mm, 243.84 mm): Symbol D33 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(152.40 mm, 309.88 mm): Symbol D43 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(152.40 mm, 309.88 mm): Symbol D43 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(182.88 mm, 111.76 mm): Symbol J14 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(182.88 mm, 111.76 mm): Symbol J14 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(182.88 mm, 177.80 mm): Symbol J24 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(182.88 mm, 177.80 mm): Symbol J24 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(182.88 mm, 243.84 mm): Symbol J34 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(182.88 mm, 243.84 mm): Symbol J34 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(182.88 mm, 309.88 mm): Symbol J44 [KF301_2P_5.08]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(182.88 mm, 309.88 mm): Symbol J44 [KF301_2P_5.08]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(200.66 mm, 111.76 mm): Symbol D14 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(200.66 mm, 111.76 mm): Symbol D14 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(200.66 mm, 177.80 mm): Symbol D24 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(200.66 mm, 177.80 mm): Symbol D24 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(200.66 mm, 243.84 mm): Symbol D34 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(200.66 mm, 243.84 mm): Symbol D34 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(200.66 mm, 309.88 mm): Symbol D44 [STPS10L60D]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(200.66 mm, 309.88 mm): Symbol D44 [STPS10L60D]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(251.46 mm, 287.02 mm): Symbol H1 [MountingHole_M3]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(251.46 mm, 287.02 mm): Symbol H1 [MountingHole_M3]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(276.86 mm, 287.02 mm): Symbol H2 [MountingHole_M3]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(276.86 mm, 287.02 mm): Symbol H2 [MountingHole_M3]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(302.26 mm, 287.02 mm): Symbol H3 [MountingHole_M3]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(302.26 mm, 287.02 mm): Symbol H3 [MountingHole_M3]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(327.66 mm, 287.02 mm): Symbol H4 [MountingHole_M3]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(327.66 mm, 287.02 mm): Symbol H4 [MountingHole_M3]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(436.88 mm, 58.42 mm): Symbol #PWR0003 [PV_POS_RAW]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(436.88 mm, 104.14 mm): Symbol #PWR0004 [PV_NEG]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(441.96 mm, 132.08 mm): Symbol #PWR0006 [3V3]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(444.50 mm, 58.42 mm): Symbol TP1 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(444.50 mm, 58.42 mm): Symbol TP1 [TestPoint]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(447.04 mm, 88.90 mm): Symbol TP3 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(447.04 mm, 88.90 mm): Symbol TP3 [TestPoint]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(452.12 mm, 129.54 mm): Symbol TP5 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(452.12 mm, 129.54 mm): Symbol TP5 [TestPoint]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(452.12 mm, 165.10 mm): Symbol TP6 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(452.12 mm, 165.10 mm): Symbol TP6 [TestPoint]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(452.12 mm, 297.18 mm): Symbol J1 [ESP32_S3_V2_J1]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(452.12 mm, 297.18 mm): Symbol J1 [ESP32_S3_V2_J1]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(457.20 mm, 66.04 mm): Symbol F1 [Fuse_15A_6x30]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(457.20 mm, 66.04 mm): Symbol F1 [Fuse_15A_6x30]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(469.90 mm, 58.42 mm): Symbol TP2 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(469.90 mm, 58.42 mm): Symbol TP2 [TestPoint]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(472.44 mm, 114.30 mm): Symbol NT1 [NetTie_2]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(472.44 mm, 114.30 mm): Symbol NT1 [NetTie_2]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(474.98 mm, 261.62 mm): Symbol #PWR0008 [3V3]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(474.98 mm, 330.20 mm): Symbol #PWR0009 [GND_LOGIC]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(482.60 mm, 81.28 mm): Symbol D50 [1.5KE43A]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(482.60 mm, 81.28 mm): Symbol D50 [1.5KE43A]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(485.14 mm, 154.94 mm): Symbol TP7 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(485.14 mm, 154.94 mm): Symbol TP7 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(487.68 mm, 261.62 mm): Symbol #FLG0003 [PWR_FLAG]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(487.68 mm, 330.20 mm): Symbol #FLG0004 [PWR_FLAG]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(490.22 mm, 106.68 mm): Symbol TP4 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(490.22 mm, 106.68 mm): Symbol TP4 [TestPoint]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(497.84 mm, 121.92 mm): Symbol #PWR0005 [GND_LOGIC]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(510.54 mm, 68.58 mm): Symbol J51 [KF7.62_2P]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(510.54 mm, 68.58 mm): Symbol J51 [KF7.62_2P]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(513.08 mm, 154.94 mm): Symbol #PWR0007 [GND_LOGIC]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(523.24 mm, 147.32 mm): Symbol C1 [C_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(523.24 mm, 147.32 mm): Symbol C1 [C_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(530.86 mm, 274.32 mm): Symbol #PWR0010 [GND_LOGIC]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(530.86 mm, 330.20 mm): Symbol #PWR0011 [GND_LOGIC]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(553.72 mm, 91.44 mm): Symbol J50 [KF7.62_2P]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(553.72 mm, 91.44 mm): Symbol J50 [KF7.62_2P]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(553.72 mm, 297.18 mm): Symbol J2 [ESP32_S3_V2_J2]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(553.72 mm, 297.18 mm): Symbol J2 [ESP32_S3_V2_J2]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(556.26 mm, 165.10 mm): Symbol J3 [Conn_01x06_INA228]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(556.26 mm, 165.10 mm): Symbol J3 [Conn_01x06_INA228]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(66.04 mm, 109.22 mm): Symbol R131 [R_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(66.04 mm, 109.22 mm): Symbol R131 [R_1206]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(66.04 mm, 129.54 mm): Symbol R132 [R_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(66.04 mm, 129.54 mm): Symbol R132 [R_1206]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(86.36 mm, 139.70 mm): Symbol D131 [LED_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(86.36 mm, 139.70 mm): Symbol D131 [LED_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(99.06 mm, 157.48 mm): Symbol #PWR0109 [GND_LOGIC]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(114.30 mm, 111.76 mm): Symbol U13 [VOM1271T]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(114.30 mm, 111.76 mm): Symbol U13 [VOM1271T]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(175.26 mm, 111.76 mm): Symbol Q131 [STP55NF06L]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(175.26 mm, 111.76 mm): Symbol Q131 [STP55NF06L]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(187.96 mm, 91.44 mm): Symbol RGA13 [R_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(187.96 mm, 91.44 mm): Symbol RGA13 [R_1206]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(187.96 mm, 124.46 mm): Symbol CGSA13 [C_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(187.96 mm, 124.46 mm): Symbol CGSA13 [C_1206]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(208.28 mm, 91.44 mm): Symbol RGB13 [R_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(208.28 mm, 91.44 mm): Symbol RGB13 [R_1206]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(208.28 mm, 124.46 mm): Symbol CGSB13 [C_1206]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(208.28 mm, 124.46 mm): Symbol CGSB13 [C_1206]
+[footprint_link_issues]: The current configuration does not include the footprint library 'PV_Reconfig_4x4'
+    ; warning
+    @(220.98 mm, 111.76 mm): Symbol Q132 [STP55NF06L]
+[lib_symbol_issues]: The symbol library 'PV_Reconfig_4x4' was not found at 'C:\Users\Admin\AppData\Local\Temp\claude\s\851871342141\scratchpad\gemini-review\kicad/libs/PV_Reconfig_4x4.kicad_sym'
+    ; warning
+    @(220.98 mm, 111.76 mm): Symbol Q132 [STP55NF06L]
+
+***** Sheet /SW_S31/
+
+***** Sheet /SW_S32/
+
+***** Sheet /SW_S33/
+
+***** Sheet /SW_S21/
+
+***** Sheet /SW_S22/
+
+***** Sheet /SW_S23/
+
+***** Sheet /SW_S11/
+
+***** Sheet /SW_S12/
+
+***** Sheet /SW_S13/
+
+ ** ERC messages: 140  Errors 0  Warnings 140
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
