@@ -34,9 +34,6 @@
 \newcommand{\@coursecode}{CO0000}
 \newcommand{\coursecode}[1]{\renewcommand{\@coursecode}{#1}}
 
-\newcommand{\@reporttype}{Assignment Report}
-\newcommand{\reporttype}[1]{\renewcommand{\@reporttype}{#1}}
-
 \newcommand{\@topiccode}{}
 \newcommand{\topiccode}[1]{\renewcommand{\@topiccode}{#1}}
 
@@ -151,9 +148,8 @@
     {\large \parbox{0.9\linewidth}{\centering \@coursename}}\\[4pt]
     {\large \@coursecode}\\[10pt]
     \rule{0.7\linewidth}{0.4pt}\\[10pt]
-    {\Large \@reporttype}\\[12pt]
-    {\normalsize Mã đề tài: \@topiccode}\\[4pt]
-    {\large \parbox{0.9\linewidth}{\centering \MakeUppercase{\@title}}}\\[10pt]
+    {\Large \parbox{\linewidth}{\centering \MakeUppercase{\@title}}}\\[12pt]
+    {\normalsize Mã đề tài: \@topiccode}\\[10pt]
     \rule{0.7\linewidth}{0.4pt}
     \vfill
     \mdseries

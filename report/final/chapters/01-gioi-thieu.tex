@@ -7,81 +7,51 @@
 
 \subsection{Đặt vấn đề}
 
-Công suất của dàn pin mặt trời, gọi tắt là dàn PV, phụ thuộc vào bức xạ và nhiệt độ của từng tấm \cite{yaqoob}. Khi một phần dàn bị che bởi bóng cây, nhà hay mây trôi, các tấm nhận bức xạ khác nhau. Các tấm nối tiếp buộc phải cùng dòng, các tấm nối song song buộc phải cùng áp, nên tấm yếu kéo cả nhóm xuống. Dàn mất công suất do không tương hợp, và đường P--V có thể có nhiều đỉnh \cite{thanh}. Diode bypass cho dòng đi vòng qua tấm bị che nhưng không lấy lại được phần năng lượng đã mất.
+Khi bóng cây hoặc công trình che một phần dàn pin mặt trời (PV), các tấm nhận lượng bức xạ khác nhau. Trong một chuỗi nối tiếp, tấm bị che có thể giới hạn dòng điện của cả chuỗi. Khi đó, công suất dàn phụ thuộc cả vào vị trí bóng che lẫn cách nối các tấm \cite{yaqoob,thanh}.
 
-Cùng một tập tấm có thể nối theo nhiều cách: nối tiếp--song song SP, Total-Cross-Tied TCT, Bridge-Link BL, Honey-Comb HC và các cách khác. Khi bức xạ đều, các cách nối có cùng số tấm nối tiếp cho công suất như nhau; khi bị che, công suất của chúng khác nhau. \emph{Cấu hình lại dàn} là đổi cách nối trong lúc vận hành bằng khóa điện tử, để giảm tổn hao do không tương hợp \cite{thanh}.
+Với cấu hình nối ngang toàn phần (TCT), các tấm cùng hàng mắc song song. Nếu thay các mối nối ngang cố định bằng khóa điện tử, bộ điều khiển có thể thay đổi cách nối khi bóng di chuyển. Mỗi lần thử một cấu hình, bộ điều khiển phải chờ mạch ổn định rồi mới đo công suất. Việc đổi cấu hình chỉ làm tăng điện năng thu được nếu phần điện năng tăng thêm đủ bù cho quá trình thử.
 
-Hệ nhỏ độc lập lưới thường dùng bộ sạc PWM giá rẻ. Bộ sạc này nối thẳng dàn vào ắc quy qua một khóa đóng ngắt, nên khi khóa dẫn, điện áp dàn bị ghim gần điện áp pin, khoảng 12,5--14,3~V với ắc quy axit-chì 12~V. Dàn không chạy ở điểm công suất cực đại như khi có MPPT. Vì vậy chỉ tiêu cần so sánh là công suất \emph{tại cùng điện áp làm việc} \(P(V_{\mathrm{pin}})\), bên cạnh \(P_{\max}\) của đường P--V, như phân tích ở \Cref{sec:pwm}.
-
-Câu hỏi của báo cáo là: \emph{với bộ sạc PWM ghim điện áp dàn gần điện áp ắc quy, chọn cấu hình nối ngang theo bóng che có tăng công suất so với giữ TCT cố định hay không?} Báo cáo phân biệt ba loại kết quả: mức tăng công suất tĩnh trong mô phỏng, điện năng thu được sau khi trừ chi phí quét cấu hình, và kết quả đo thực trên dàn. Hiện mới có loại thứ nhất, ở mức đã khớp một phần với số đo tấm. Hai loại sau thuộc giai đoạn tiếp theo.
+Hệ thống của nhóm dùng bộ sạc PWM và ắc quy 12~V. Khi khóa sạc dẫn, điện áp dàn xấp xỉ điện áp ắc quy, trong khoảng 12,5--14,3~V. Hai cấu hình có cùng công suất cực đại vẫn có thể cho công suất khác nhau trong khoảng này. Vì vậy, nhóm so sánh công suất của từng cấu hình với TCT tại cùng điện áp, lấy 13~V làm mốc chính.
 
 \subsection{Mục tiêu}
 
 \begin{enumerate}
-    \item Đo đặc tính tấm thật và khớp mô hình một diode.
-    \item Mô phỏng toàn bộ kiểu che cho \(3\times3\) và \(4\times4\), chỉ ra điều kiện để đổi cấu hình có lợi dưới PWM.
-    \item Dựng model Simulink \(4\times4\) và kiểm chéo với mô hình tham chiếu.
-    \item Thiết kế PCB \(4\times4\) đến bản qua ERC và DRC.
-    \item Thiết kế thuật toán điều khiển và quy trình thử phần cứng.
+    \item Đo đặc tuyến dòng điện--điện áp (I--V) của tấm PV và xác định tham số của mô hình một diode.
+    \item Xác định các trường hợp đổi cấu hình làm tăng công suất so với TCT trên dàn \(3\times3\) và \(4\times4\).
+    \item Xây dựng mô hình Simulink và đối chiếu với kết quả tính bằng MATLAB.
+    \item Thiết kế mạch in (PCB) cho dàn \(4\times4\) và kiểm tra sơ đồ, bố trí, đường nối.
+    \item Đề xuất thuật toán chọn cấu hình và quy trình thử nghiệm.
 \end{enumerate}
-
-Đóng góp chính là phần phân tích điều kiện: mức lợi của đổi cấu hình phụ thuộc vào vị trí điểm làm việc của mỗi tấm so với \(V_{mp}\), nên phụ thuộc cả số tấm nối tiếp, nhiệt độ và đường cong thật của tấm, chứ không chỉ kiểu bóng che.
 
 \subsection{Phạm vi}
 \label{sec:pham-vi}
 
-Giai đoạn 1 là toàn bộ học phần CO4041; giai đoạn 2 là đồ án tốt nghiệp, nằm ngoài báo cáo này. Phạm vi giai đoạn 1 gồm:
+Trong giai đoạn 1, nhóm tập trung vào khối phát điện của hệ thống microgrid. Nhóm đo một tấm TEKI 6~V/15~W, mô phỏng các dàn gồm những tấm có cùng đặc tính và thiết kế mạch chuyển cấu hình. Phần đo trên dàn và đánh giá điện năng thực thu thuộc giai đoạn 2.
 
-\begin{itemize}
-    \item \textbf{Dàn:} \(4\times4\) gồm 16 tấm TEKI 6~V/15~W theo nhãn, chia thành 4 cột, mỗi cột 4 tấm nối tiếp. Giữa hai cột kề nhau có 9 khóa ngang hai chiều ở \(3\times3\) vị trí, cho \(2^9=512\) trạng thái. Mỗi tấm có một diode bypass ngoài, tổng 16 diode, vì tấm thật không có diode bypass sẵn; nhóm xác nhận điều này ngày 04/12/2026.
-    \item \textbf{Sản phẩm:} PCB chuyển cấu hình \(4\times4\) và mô phỏng MATLAB/Simulink. Dàn \(3\times3\) giữ làm đối chiếu.
-    \item \textbf{Sạc và pin:} bộ sạc Suoer ST-S1230 loại PWM, 12/24~V, 30~A, và ắc quy axit-chì XUPAI 12~V 20~Ah đảm nhận sạc và bảo vệ pin. Nhóm không làm BMS và không cân bằng cell. Tải tĩnh.
-    \item \textbf{Điều khiển:} ESP32-S3 cấp nguồn từ USB 5~V độc lập, đọc công suất phía PV qua module INA228 và xuất 9 tín hiệu khóa.
-\end{itemize}
-
-Báo cáo dùng ba loại bằng chứng và ghi rõ loại của mỗi kết quả:
-\begin{itemize}
-    \item \emph{số đo} trên một tấm ngoài trời;
-    \item \emph{mô phỏng} bằng MATLAB và Simulink;
-    \item \emph{kiểm tra thiết kế}: ERC, DRC, đối chiếu netlist.
-\end{itemize}
-Chưa có kết quả đo tăng công suất trên dàn.
+\newpage
+Dàn được chọn gồm bốn cột song song, mỗi cột có bốn tấm nối tiếp. Mỗi tấm có một diode bypass ngoài. Chín khóa ngang cho phép chọn một trong \(2^9=512\) cấu hình. ESP32-S3 điều khiển các khóa và đọc công suất đầu ra của dàn qua INA228. Bộ sạc Suoer ST-S1230 đảm nhiệm việc sạc ắc quy XUPAI 12~V, 20~Ah.
 
 \subsection{Quá trình thực hiện}
 \label{sec:trinh-tu}
 
-Phạm vi và quy mô dàn đã thay đổi hai lần theo kết quả mô phỏng, góp ý của giảng viên và số đo tấm thật, ở \Cref{tab:qua-trinh}. Thứ tự các chương theo quá trình này, riêng chương đo tấm đặt trước chương mô phỏng vì mô hình tấm được khớp từ số đo.
-
 \begin{table}[htbp]
 \centering
-\caption{Quá trình thực hiện giai đoạn 1, năm 2026.}
+\caption{Các mốc chính trong giai đoạn 1, năm 2026.}
 \label{tab:qua-trinh}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{11.6cm}@{}}
+\begin{tabularx}{0.95\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
 Thời gian & Nội dung \\
 \midrule
-Tháng 9 & Proposal: hệ microgrid năng lượng mặt trời kèm quản lý pin và IoT \\
-05/10 & Thu hẹp phạm vi: tái cấu hình dàn \(3\times3\) với 4 công tắc; bộ sạc Suoer lo sạc và bảo vệ pin, không làm BMS \\
-Tháng 10 & Mô phỏng \(3\times3\): khi tấm nóng, giữ TCT cố định đã gần như tốt nhất, \Cref{sec:mo-phong-3x3} \\
-31/10 & Báo cáo tiến độ: giảng viên nhận xét các cấu hình \(3\times3\) cho công suất ``tầm tầm nhau'', đề xuất thử \(4\times4\) \\
-Tháng 11 & Mô phỏng toàn bộ kiểu che \(4\times4\): có lợi so với TCT cố định \\
-Tháng 12 & Đo tấm thật: \(V_{mp}\) nóng chỉ khoảng 5,2~V, đường cong mềm, \Cref{sec:dac-tinh} \\
-13/12 & Chốt \(4\times4\) với 9 khóa, \Cref{sec:vi-sao-4x4} \\
-13--16/12 & Thiết kế PCB đến bản P10, \Cref{sec:pcb}; kiểm lại mức lợi bằng Simulink, \Cref{sec:sl-4x4} \\
+Tháng 9 & Đề xuất hệ thống microgrid dùng năng lượng mặt trời, có quản lý ắc quy và kết nối IoT. \\
+05/10 & Giới hạn phạm vi ở mạch chuyển cấu hình dàn \(3\times3\) với bốn khóa ngang. \\
+Tháng 10 & Mô phỏng dàn \(3\times3\). Khi các tấm nóng, TCT đạt công suất cao nhất ở 13~V. \\
+31/10 & Theo góp ý của giảng viên, nhóm khảo sát thêm dàn \(4\times4\). \\
+Tháng 11 & So sánh 512 cấu hình trên các kiểu che nhị phân với thông số tấm ghi trên nhãn. \\
+04--13/12 & Đo đặc tuyến tấm PV và đánh giá lại điểm làm việc của hai quy mô dàn. \\
+13/12 & Chọn dàn \(4\times4\) với chín khóa ngang. \\
+13--16/12 & Thiết kế sơ đồ nguyên lý và bố trí mạch in cho bộ chuyển cấu hình dàn \(4\times4\). Đối chiếu công suất dàn giữa hai mô hình MATLAB và Simulink trong chín kịch bản chiếu sáng. \\
+17/12 & Tăng khoảng cách giữa hai MOSFET trong mỗi khóa, điều chỉnh đường đồng và kiểm tra lại mạch in. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
-
-\subsection{Cấu trúc báo cáo}
-
-\begin{itemize}
-    \item \Cref{sec:ly-thuyet}: mô hình tấm PV, che bóng, bộ sạc PWM và các kiểu nối dàn.
-    \item \Cref{sec:dac-tinh}: số đo tấm pin và bộ sạc, mô hình tấm.
-    \item \Cref{sec:mo-phong}: mô phỏng dàn \(3\times3\), lựa chọn quy mô \(4\times4\), mô phỏng và kiểm chứng dàn \(4\times4\).
-    \item \Cref{sec:pcb}: thiết kế PCB P10 và lựa chọn linh kiện.
-    \item \Cref{sec:firmware}: thiết kế điều khiển và thuật toán.
-    \item \Cref{sec:thuc-nghiem}: các kiểm chứng đã làm và kế hoạch thực nghiệm.
-    \item \Cref{sec:ket-luan}: đối chiếu mục tiêu, hạn chế và hướng phát triển.
-    \item Phụ lục: số liệu đo chi tiết, thông số mô phỏng, gán chân, mã trạng thái và danh mục linh kiện.
-\end{itemize}

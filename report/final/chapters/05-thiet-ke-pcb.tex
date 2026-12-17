@@ -1,56 +1,17 @@
 \section{Thiết kế PCB mạch chuyển cấu hình \texorpdfstring{\(4\times4\)}{4x4}}
 \label{sec:pcb}
 
-% Nguồn: docs/pcb/p10/ (README, bom.csv, assembly-map.csv, audit.txt, check.rpt, erc.rpt, trial-125.csv, verify.py),
-% docs/pcb/4x4-plan.md, 4x4-co-so-thiet-ke.md, 4x4-phan-tich-phase-1.md, 4x4-doi-chieu-linh-kien.md,
-% 4x4-linh-kien-thu.md, 4x4-kich-gate.md, 4x4-phase-2.md, 4x4-so-sanh-phucphan.md, 4x4-ca-thu.md,
-% r8/gate/README.md, r9/README.md, kicad/ (KiCad 10). Chỉ dùng số của P10 để kết luận.
+% Nguồn: docs/pcb/p10/ (README, bom.csv, assembly-map.csv, audit.txt, check.rpt, erc.rpt, verify.py),
+% docs/pcb/4x4-co-so-thiet-ke.md, 4x4-doi-chieu-linh-kien.md, 4x4-kich-gate.md, kicad/ (KiCad 10).
 
-Sau khi chốt dàn \(4\times4\), nhóm thiết kế PCB cho ma trận 9 khóa. Chương này trình bày bản \textbf{P10} theo thứ tự: yêu cầu điện, chọn linh kiện từng khối, sơ đồ, layout và kết quả kiểm. Tóm tắt:
-\begin{itemize}
-    \item PCB \(150\times150\)~mm, hai lớp đồng 70~\(\mu\)m tức 2~oz, thiết kế bằng KiCad 10.
-    \item Đã qua ERC, DRC và đối chiếu netlist 512/512 mã.
-    \item Chưa gia công, chưa thử firmware hay bo thật.
-\end{itemize}
-
-\subsection{Quy trình thiết kế}
-
-Thiết kế đi qua sáu phase, mỗi phase kết thúc bằng nhật ký và chờ nhóm xác nhận:
-\begin{enumerate}
-    \item tính toán và mô phỏng điện áp, dòng, nhiệt, dải đo;
-    \item kiến trúc và BOM;
-    \item chân, nút và mã trạng thái: bảng 44 chân ESP32-S3 và 512 mã;
-    \item quy tắc PCB: nhóm đường dòng, khe hở, ranh giới mass;
-    \item sơ đồ nguyên lý;
-    \item bố trí và thử mẫu.
-\end{enumerate}
-
-Bo được thu nhỏ và đổi linh kiện qua năm phiên bản, ở \Cref{tab:phien-ban}. Mọi kết luận ở chương này thuộc về P10.
-
-\begin{table}[htbp]
-\centering
-\caption{Các phiên bản PCB, tháng 12/2026.}
-\label{tab:phien-ban}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{8.2cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
-\toprule
-Bản & Kích thước & Thay đổi chính & Trạng thái \\
-\midrule
-P6 & \(368\times228\)~mm & 18 CSD18533KCS, tầng đệm DMN2056U, 16 chỗ tản rời cho diode, INA228 hàn trực tiếp, nguồn và I\(^2\)C cách ly & đã đi dây \\
-R7 & \(312\times228\)~mm & Bốn thay đổi sau P6: bỏ tản rời, về STP55NF06L, module INA228, USB độc lập & đã đi dây, ERC, DRC \\
-R8 & \(200\times150\)~mm & Thu gọn layout R7 & đã đi dây \\
-R9 & \(264\times180\)~mm & GPIO kích trực tiếp VOM, \(R_g=10~\Omega\) và \(C_{gs}=1\)~nF, module INA228 R005, cọc KF301 & đã đi dây \\
-P10 & \(150\times150\)~mm & Bố trí lại gọn hơn, 9 vùng cấm đồng tại VOM1271T & bản hiện tại \\
-\bottomrule
-\end{tabular}
-\end{table}
+Bo P10 (17/12/2026) dùng chín khóa hai chiều để thay đổi cách nối giữa 16 tấm PV. Cảm biến INA228 đo công suất đầu ra của dàn trước bộ sạc. Nhóm thiết kế bo trên KiCad 10 với kích thước \(150\times150\)~mm và hai lớp đồng dày 70~\(\mu\)m mỗi lớp.
 
 \subsection{Yêu cầu kỹ thuật}
 \label{sec:pcb-yeu-cau}
 
-\Cref{tab:yeu-cau} là các mốc dùng để chọn linh kiện. Đây là mốc \emph{sàng lọc} lấy từ số đo tạm và mô phỏng với \(V_{oc}=8{,}55\)~V, \(I_{sc}=2{,}7\)~A, chưa phải thông số bảo đảm.
+Nhóm ước tính điện áp của bốn tấm nối tiếp từ \(V_{oc}=8{,}55\)~V đo trên một tấm và dòng ngắn mạch của bốn cột từ số đo và thông số nhãn. Với từng khóa và diode, nhóm dùng dòng lớn nhất tìm được trong mô phỏng để chọn linh kiện.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Các mốc điện dùng để chọn linh kiện.}
 \label{tab:yeu-cau}
@@ -60,7 +21,7 @@ P10 & \(150\times150\)~mm & Bố trí lại gọn hơn, 9 vùng cấm đồng t�
 Đại lượng & Mức dùng & Căn cứ \\
 \midrule
 Áp hở mạch 4 tấm nối tiếp & 34,2~V; kịch bản 38,85~V & 34,2~V \(=4\times8{,}55\)~V, ngoại suy từ một tấm, chưa rõ nhiệt độ. 38,85~V là kịch bản \(-10\)~\(^\circ\)C cộng 5\,\%. \\
-Dòng ngắn mạch 4 cột & 10,4~A đo; 10,8~A nhãn & Mô hình cho tới 10,996~A, làm tròn 11~A. Bus, cọc, module xét 13,75~A. \\
+Dòng ngắn mạch 4 cột & 10,4~A ngoại suy từ số đo, 10,8~A theo nhãn & Mô hình cho tới 10,996~A, làm tròn 11~A. Bus, cọc, module xét 13,75~A. \\
 Dòng một khóa ngang & 5,50~A; dự phòng 6,875~A & Cực trị mô phỏng 5,498~A, NOCT, 12,5~V. Một khóa có thể mang dòng lớn hơn \(I_{sc}\) một tấm. \\
 Dòng một diode bypass & 5,42~A; dự phòng 6,775~A & Diode D22 ở mã 233: 5,416~A, 2,82~W. Ca 8 diode cùng dẫn: tổng 9,62~W. \\
 Áp trên khóa mở & 17,10~V & Hở mạch, 25~\(^\circ\)C. \\
@@ -78,7 +39,7 @@ Dòng một diode bypass & 5,42~A; dự phòng 6,775~A & Diode D22 ở mã 233: 
     \item ESP32-S3 điều khiển 9 khóa qua 9 driver quang điện và đọc công suất qua I\(^2\)C.
 \end{itemize}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{adjustbox}{max width=\textwidth}
 \begin{tikzpicture}[node distance=9mm and 16mm, blk/.append style={text width=2.5cm,minimum height=11mm}]
@@ -105,9 +66,7 @@ Dòng một diode bypass & 5,42~A; dự phòng 6,775~A & Diode D22 ở mã 233: 
 \subsection{Lựa chọn linh kiện}
 \label{sec:pcb-chon}
 
-\Cref{tab:chon-tong} tóm tắt. Mỗi khối bên dưới nêu yêu cầu, phương án đã xét, lựa chọn và lý do, phần còn phải kiểm.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Tóm tắt lựa chọn linh kiện trên P10.}
 \label{tab:chon-tong}
@@ -116,7 +75,7 @@ Dòng một diode bypass & 5,42~A; dự phòng 6,775~A & Diode D22 ở mã 233: 
 \toprule
 Khối & Yêu cầu chính & Lựa chọn & Lý do chính \\
 \midrule
-Khóa ngang & Chặn hai chiều, \(V_{DS}\) từ 60~V, dẫn tới 6,875~A & 2 \(\times\) STP55NF06L chung source & 60~V, TO-220 hàn tay, hướng giảm chi phí 18 con \\
+Khóa ngang & Chặn hai chiều, \(V_{DS}\) từ 60~V, dẫn tới 6,875~A & 2 \(\times\) STP55NF06L chung source & 60~V, TO-220 hàn tay, mục tiêu giảm chi phí cho 18 MOSFET \\
 Kích gate & \(V_{GS}\) so với source thả nổi & VOM1271T, GPIO qua 180~\(\Omega\) & Không cần 9 nguồn cách ly; áp hở mạch từ 7,8~V \\
 Diode bypass & Dòng gom tới 5,42~A, 60~V & STPS10L60D, TO-220AC & Schottky 10~A, 60~V; diode 3 và 5~A không đủ \\
 Đo công suất & Bus tới 38,85~V, dòng tới 13,75~A & Module INA228, shunt R005 & Bus tới 85~V; R005 không bão hòa ở 13,75~A \\
@@ -129,21 +88,18 @@ Bảo vệ & Kẹp áp, ngắt sự cố & TVS D50, cầu chì F1 & Chưa chốt
 
 \subsubsection{Khóa hai chiều}
 
-\begin{itemize}
-    \item \textbf{Yêu cầu:} chênh áp giữa hai nút ngang đổi dấu theo vị trí bóng, nên khóa phải chặn được cả hai chiều. MOSFET đơn có diode thân dẫn một chiều, không đủ.
-    \item \textbf{Cấu trúc:} hai MOSFET kênh N chung source, hai diode thân đối hướng. Khi bật, điện trở khóa là điện trở cả cặp.
-    \item \textbf{Tiêu chí MOSFET:} \(V_{DS}\) từ 60~V; điện trở dẫn thấp ở \(V_{GS}\) 4,5--5~V vì driver quang điện chỉ cho khoảng 8~V với dòng cỡ \(\mu\)A; điện tích gate thấp; vỏ TO-220 để hàn tay.
-    \item \textbf{Phương án đã xét:} ba mã ở \Cref{tab:mosfet}. IRLB3034 trong sơ đồ cũ bị loại vì chỉ 40~V và đã cuối vòng đời.
-\end{itemize}
+Khi bóng che dịch chuyển, điện áp giữa hai nút của một khóa có thể đổi dấu. Diode thân của một MOSFET đơn vẫn dẫn theo một chiều dù khóa đã tắt. Nhóm ghép hai MOSFET kênh N chung cực nguồn (source) để hai diode thân ngược chiều nhau. Khi khóa đóng, dòng điện đi qua cả hai MOSFET.
 
-\begin{table}[htbp]
+Nhóm chọn vỏ TO-220 để hàn tay và đặt mức điện áp \(V_{DS}\) tối thiểu là 60~V. Trong ba linh kiện ở \Cref{tab:mosfet}, nhóm ưu tiên điện trở dẫn thấp tại \(V_{GS}=4{,}5\)--5~V và điện tích cổng \(Q_g\) nhỏ để rút ngắn thời gian đóng khóa.
+
+\begin{table}[H]
 \centering
-\caption{So ba MOSFET 60~V, TO-220, cho một khóa hai con ở 5,5~A. Thời gian nạp tính bằng \(2Q_g/15~\mu\)A, chỉ là thang so sánh.}
+\caption{So sánh ba MOSFET 60~V cho một khóa hai chiều ở 5,5~A. Thời gian nạp ước tính theo \(2Q_g/(15~\mu\mathrm{A})\).}
 \label{tab:mosfet}
 \small
 \begin{tabular}{@{}p{3.1cm}>{\centering\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{1.5cm}>{\centering\arraybackslash}p{2.0cm}>{\centering\arraybackslash}p{2.3cm}>{\centering\arraybackslash}p{1.6cm}@{}}
 \toprule
-MOSFET & \(R_{DS(on)}\) một con & \(Q_g\) một con & \(P\) cặp ở \(T_j\) 25~\(^\circ\)C & \(T_j\) khi không khí 55~\(^\circ\)C & Thời gian nạp \\
+MOSFET & \(R_{DS(on)}\) & \(Q_g\) & \(P\) cặp ở \(T_j\) 25~\(^\circ\)C & \(T_j\) khi không khí 55~\(^\circ\)C & Thời gian nạp \\
 \midrule
 TI CSD18533KCS & 9~m\(\Omega\) ở 4,5~V & 14~nC & 0,545~W & 77~\(^\circ\)C & 1,87~ms \\
 ST STP55NF06L & 20~m\(\Omega\) ở 5~V & 27~nC & 1,210~W & 113~\(^\circ\)C & 3,60~ms \\
@@ -152,70 +108,31 @@ Infineon IRLB3036PbF & 2,8~m\(\Omega\) ở 4,5~V & 91~nC & 0,169~W & 61~\(^\circ
 \end{tabular}
 \end{table}
 
-\begin{itemize}
-    \item \textbf{Lựa chọn: STP55NF06L} \cite{stp55}.
-    \begin{itemize}
-        \item IRLB3036PbF ít nóng nhất nhưng \(Q_g\) gấp 3--6 lần, VOM nạp gate quá chậm.
-        \item P6 dùng CSD18533KCS vì tổn hao và \(Q_g\) thấp nhất. Từ R7 nhóm quay về STP55NF06L của kế hoạch gốc: cùng 60~V, TO-220, hướng giảm chi phí cho 18 con.
-        \item Đánh đổi là tổn hao 1,21~W mỗi cặp so với 0,545~W. Mô phỏng cho thấy gain gần như không đổi khi điện trở cặp tới 40~m\(\Omega\), theo \Cref{tab:do-nhay,tab:sl-4x4-tb}; lựa chọn này chủ yếu ảnh hưởng nhiệt.
-    \end{itemize}
-    \item \textbf{Nhiệt}, với \(R_{\theta JA}=62{,}5\)~\(^\circ\)C/W, không khí trong hộp 55~\(^\circ\)C, có tự nung: \(T_j\) khoảng 113~\(^\circ\)C ở 5,5~A và 163~\(^\circ\)C ở 6,875~A, chỉ còn khoảng 12~\(^\circ\)C dưới mức 175~\(^\circ\)C của hãng.
-    \item \textbf{Còn phải kiểm:} tổn hao chuyển mạch, nhiệt từ linh kiện lân cận, vùng làm việc an toàn khi giữ dòng dự phòng.
-\end{itemize}
+IRLB3036PbF có tổn hao dẫn thấp nhất nhưng cần thời gian nạp dài nhất. CSD18533KCS có \(Q_g\) nhỏ nhất \cite{csd18533}. Nhóm chọn STP55NF06L \cite{stp55} để giảm chi phí dự kiến cho 18 MOSFET. Ở 5,5~A và \(T_j=25\,^\circ\mathrm{C}\), tổn hao dẫn của mỗi cặp STP55NF06L là 1,210~W.
+
+Với nhiệt trở \(R_{\theta JA}=62{,}5\)~\(^\circ\)C/W và nhiệt độ không khí trong hộp 55~\(^\circ\)C, nhóm ước tính nhiệt độ mối nối đạt 113~\(^\circ\)C ở 5,5~A và 163~\(^\circ\)C ở 6,875~A. Ở mức dòng thứ hai, nhiệt độ chỉ còn cách giới hạn 175~\(^\circ\)C khoảng 12~\(^\circ\)C. Cần kiểm tra thêm tổn hao chuyển mạch, ảnh hưởng nhiệt của linh kiện lân cận và vùng làm việc an toàn.
 
 \subsubsection{Mạch kích gate}
 
-\begin{itemize}
-    \item \textbf{Yêu cầu:} source chung của mỗi cặp có điện thế riêng, đổi theo vị trí và cấu hình; phải tạo \(V_{GS}\) so với chính source đó.
-    \item \textbf{Phương án đã xét:} 9 nguồn cách ly riêng; hoặc driver quang điện tự tạo áp từ LED bên trong. Hai driver quang điện được so: VOM1271T và Toshiba TLP3906.
-    \item \textbf{Lựa chọn: VOM1271T} \cite{vom1271}.
-    \begin{itemize}
-        \item Ở \(I_F=10\)~mA: áp hở mạch từ 7,8~V, dòng ngắn mạch từ 6~\(\mu\)A; có sẵn mạch xả gate.
-        \item Một VOM kích chung hai gate của một cặp.
-        \item TLP3906 cho dòng ra gấp đôi nhưng dải dòng LED khuyến nghị hẹp: không có điện trở nào vừa đủ dòng tối thiểu ở 4,5~V vừa không vượt dòng tối đa ở 5,5~V.
-    \end{itemize}
-    \item \textbf{Cấp dòng LED:} P6 dùng tầng đệm DMN2056U từ 5~V qua 270~\(\Omega\). Từ R9 kích trực tiếp từ GPIO 3,3~V qua 180~\(\Omega\), bớt 9 tầng đệm; mỗi kênh 9,4--11,7~mA, cả 9 kênh 85--105~mA. Tầng đệm giữ làm dự phòng. Mỗi kênh có LED báo qua 1~k\(\Omega\), chỉ phản ánh lệnh.
-    \item \textbf{\(R_g\) và \(C_{gs}\):} mỗi gate có 10~\(\Omega\) và 1~nF để giảm xung Miller. Kết quả mô phỏng LTspice trên bản R8 ở \Cref{tab:miller}.
-    \item \textbf{Thời gian bật:} \(54~\mathrm{nC}/I\) với \(I\) 6--15~\(\mu\)A cho 3,6--9~ms; firmware phải dùng thời gian ổn định đo được.
-    \item \textbf{Còn phải kiểm:} thời gian chuyển với GPIO 3,3~V qua 180~\(\Omega\), vì mô phỏng dùng nguồn 5~V qua 270~\(\Omega\).
-\end{itemize}
+Điện thế tại cực nguồn chung thay đổi theo vị trí và trạng thái của từng khóa. Để tạo \(V_{GS}\) cho từng cặp MOSFET mà không cần chín nguồn cách ly, nhóm dùng bộ kích quang điện VOM1271T \cite{vom1271}. Ở dòng LED 10~mA, linh kiện có điện áp hở mạch tối thiểu 7,8~V, dòng ngắn mạch tối thiểu 6~\(\mu\)A và mạch xả cổng tích hợp.
 
-\begin{table}[htbp]
-\centering
-\caption{Xung Miller khi khóa đang tắt và drain nhận bước 34,2~V trong 100~ns qua 5~nH, mô phỏng LTspice.}
-\label{tab:miller}
-\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Cấu hình gate & Đỉnh \(V_{GS}\) dương & Thời gian bật tới 5~V \\
-\midrule
-\(R_g=100~\Omega\), không \(C_{gs}\) & 1,068~V & 3,28~ms \\
-\(R_g=10~\Omega\), \(C_{gs}=1\)~nF & 0,443~V & 3,78~ms \\
-\bottomrule
-\end{tabular}
-\end{table}
+Mỗi GPIO 3,3~V cấp dòng trực tiếp cho LED bên trong VOM1271T qua điện trở 180~\(\Omega\). Dòng ước tính là 9,4--11,7~mA mỗi kênh, tương ứng 85--105~mA cho chín kênh. LED báo mắc qua điện trở 1~k\(\Omega\) chỉ thể hiện lệnh điều khiển.
+
+Mỗi cổng có \(R_g=10~\Omega\) và \(C_{gs}=1\)~nF để hạn chế xung Miller. Với tổng điện tích cổng 54~nC và dòng nạp 6--15~\(\mu\)A, thời gian nạp ước tính là 3,6--9~ms. Nhóm cần đo thời gian ổn định của khóa khi điều khiển bằng GPIO 3,3~V.
 
 \subsubsection{Diode bypass}
 
-\begin{itemize}
-    \item \textbf{Yêu cầu:} tấm không có bypass sẵn nên mỗi tấm cần một diode ngoài. Khi khóa ngang đóng, dòng nhiều nhánh có thể gom vào một diode: tới 5,42~A, không chỉ 2,7~A của một tấm.
-    \item \textbf{Phương án đã xét:} 1N5822 3~A của kế hoạch gốc và SB540 5~A, cả hai bị loại vì thấp hơn 5,42~A.
-    \item \textbf{Lựa chọn: STPS10L60D} \cite{stps10}: Schottky 60~V, 10~A trung bình ở vỏ 135~\(^\circ\)C, hệ số dẫn 0,5, TO-220AC. Schottky sụt áp thấp nên tấm bị bypass mất ít áp hơn.
-    \item \textbf{Không tản rời}, từ R7, để thu nhỏ bo. Với \(T_j\le125\)~\(^\circ\)C ở 55~\(^\circ\)C, tổng nhiệt trở cần không quá 24,8~\(^\circ\)C/W khi giữ 2,82~W, hoặc 17,2~\(^\circ\)C/W ở mức dự phòng 4,07~W. \(R_{\theta JC}=1{,}6\)~\(^\circ\)C/W chỉ là một phần.
-    \item \textbf{Còn phải kiểm:} nhiệt thực qua đồng PCB, ca 8 diode cùng dẫn.
-\end{itemize}
+Khi các khóa ngang đóng, dòng từ nhiều nhánh có thể đi qua cùng một diode. Dòng lớn nhất trong mô phỏng là 5,42~A, vượt định mức của cả 1N5822 (3~A) và SB540 (5~A). Nhóm chọn diode Schottky STPS10L60D 60~V, có dòng trung bình định mức 10~A ở nhiệt độ vỏ 135~\(^\circ\)C và hệ số dẫn 0,5 \cite{stps10}.
+
+Bo dùng diode không gắn tản nhiệt rời. Với nhiệt độ môi trường 55~\(^\circ\)C và mục tiêu giữ \(T_j\le125\)~\(^\circ\)C, tổng nhiệt trở cho phép là 24,8~\(^\circ\)C/W ở 2,82~W và 17,2~\(^\circ\)C/W ở 4,07~W. Nhiệt trở từ mối nối đến vỏ chỉ chiếm 1,6~\(^\circ\)C/W. Phần còn lại phụ thuộc vào cách lắp và khả năng tản nhiệt của bo, đặc biệt khi tám diode cùng dẫn.
 
 \subsubsection{Mạch đo công suất}
 
-\begin{itemize}
-    \item \textbf{Yêu cầu:} đo công suất phía PV, vì dòng sạc bình còn chịu ảnh hưởng của bộ sạc và tải. Bus tới 38,85~V, dòng tới 13,75~A.
-    \item \textbf{Lựa chọn: INA228} \cite{ina228}: bus đo tới 85~V, đọc áp, dòng, công suất qua I\(^2\)C. Từ R7 dùng module rời để khỏi hàn vỏ VSSOP-10 và dễ thay.
-    \item \textbf{Shunt:} chọn theo dải ADC \(\pm163{,}84\)~mV, ở \Cref{tab:shunt}. R015 bão hòa ở 13,75~A; R005 nằm trong dải, tổn hao vừa phải.
-    \item \textbf{Vị trí:} shunt trên đường dương sau F1; \(V_{BUS}\) lấy sau F1, trước shunt, so với PV\(-\).
-    \item \textbf{Còn phải kiểm:} pinout module thật, công suất shunt, hệ số hiệu chuẩn.
-\end{itemize}
+Để đánh giá riêng công suất dàn PV, nhóm đặt cảm biến INA228 trước bộ sạc \cite{ina228}. Điện trở shunt nằm trên đường dương sau F1. Chân \(V_{BUS}\) lấy điện áp trước shunt so với PV\(-\). Module rời cho phép thử và thay cảm biến mà không cần hàn trực tiếp vỏ VSSOP-10.
 
-\begin{table}[htbp]
+Với dải đo \(\pm163{,}84\)~mV, shunt R015 vượt dải ở 13,75~A. Nhóm chọn R005 vì sụt áp ở cùng dòng là 68,75~mV, lớn hơn tín hiệu của R002 và vẫn nằm trong dải đo. Trước khi dùng, nhóm cần xác nhận sơ đồ chân, công suất cho phép của shunt và hệ số hiệu chuẩn.
+
+\begin{table}[H]
 \centering
 \caption{Ba shunt đã xét cho INA228.}
 \label{tab:shunt}
@@ -233,35 +150,27 @@ R005, 5~m\(\Omega\) & 54~mV & 0,583~W & 68,75~mV & chọn \\
 
 \subsubsection{Vi điều khiển và nguồn cấp}
 
-\begin{itemize}
-    \item \textbf{ESP32-S3 N16R8, 44 chân:} đủ GPIO cho 9 khóa, I\(^2\)C và chân ngắt; có Wi-Fi cho phần IoT; có sẵn dạng DevKit nên không phải hàn module. Cắm lên hai socket 22 chân, hàng cách nhau 22,86~mm.
-    \item \textbf{Nguồn:} theo \Cref{tab:suoer-mass}, GND USB của Suoer thông BAT\(-\) còn PV\(-\) thì không. Lấy nguồn từ USB Suoer rồi nối mass ESP32 với PV\(-\) có thể tạo đường vòng qua khóa PWM.
-    \begin{itemize}
-        \item P6 dùng nguồn và I\(^2\)C cách ly: ISO1640, B0505S, MCP1702.
-        \item Từ R7 dùng USB 5~V độc lập: I\(^2\)C nối thẳng tới INA228, GND logic nối PV\(-\) tại một điểm là net-tie NT1. Các VOM vẫn cách ly gate từng khóa.
-    \end{itemize}
-    \item \textbf{Còn phải kiểm:} đường mass khi chạy, nạp firmware và đo bằng máy tính, cáp, thiết bị đo. Nếu không loại trừ được đường về BAT\(-\), quay lại phương án cách ly.
-\end{itemize}
+ESP32-S3 N16R8 có đủ chân cho chín khóa, giao tiếp I\(^2\)C và tín hiệu ngắt của INA228. Bo phát triển cắm vào hai hàng đế 22 chân, cách nhau 22,86~mm. Nhóm dự kiến dùng Wi-Fi để truyền dữ liệu đo.
+
+Từ kết quả thông mạch ở \Cref{tab:suoer-mass}, nhóm chọn nguồn USB 5~V độc lập cho ESP32-S3. Bus I\(^2\)C nối trực tiếp với INA228. NT1 là điểm duy nhất trên bo nối mass logic với PV\(-\). Cần kiểm tra đường hồi về BAT\(-\) khi nối cáp nạp hoặc thiết bị đo. Nếu có đường dẫn ngoài dự kiến, nhóm sẽ xem xét cách ly nguồn và bus I\(^2\)C.
 
 \subsubsection{Bảo vệ và đầu nối}
 
-\begin{itemize}
-    \item \textbf{TVS D50} \cite{tvs15ke}: 1.5KE36A bị loại vì điện áp làm việc 30,8~V thấp hơn 34,2~V. Ứng viên 1.5KE43A có 36,8~V, thiếu 2,05~V so với 38,85~V, và áp kẹp tối đa 59,3~V tại 25,3~A vượt 50~V của đầu vào Suoer. Chưa chốt.
-    \item \textbf{Cầu chì F1} 15~A: dòng ngắn mạch dàn khoảng 11~A không buộc F1 ngắt, và dòng ngược giữa các cột có thể không đi qua F1. Chưa chốt.
-    \item \textbf{Cọc:} 16 cọc KF301 bước 5,08~mm dọc hai cạnh để dây tấm đi thẳng vào; J50 tới Suoer và J51 tới INA228 dùng KF7.62. Cần mã hãng để kiểm định mức dòng.
-\end{itemize}
+Nhóm chưa chốt mã TVS D50 và cầu chì F1. Điện áp làm việc của 1.5KE36A là 30,8~V, thấp hơn mức hở mạch dự kiến 34,2~V. Với 1.5KE43A, mức 36,8~V vẫn thấp hơn 2,05~V so với kịch bản lạnh. Điện áp kẹp tối đa 59,3~V tại 25,3~A vượt giới hạn đầu vào 50~V của bộ sạc \cite{tvs15ke}.
+
+Dòng ngắn mạch dự kiến 11~A có thể không làm đứt cầu chì 15~A. Dòng ngược giữa các cột cũng có thể không qua F1.
+
+Bo dùng 16 cọc KF301 bước 5,08~mm cho dàn PV và cọc KF7.62 cho bộ sạc (J50) và INA228 (J51). Định mức dòng phụ thuộc vào mã cọc thực tế.
 
 \subsubsection{Tổng hợp định mức}
 
-\Cref{tab:p10-dinh-muc} đối chiếu mức dùng với định mức của hãng; \Cref{tab:linh-kien} gom bốn thay đổi chính so với P6.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Định mức so với mức dùng trên P10, chưa tính xung PWM, sai số linh kiện hay nhiệt độ trong hộp.}
 \label{tab:p10-dinh-muc}
+\setstretch{1.1}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{1.2cm}@{}}
 \toprule
 Linh kiện & Định mức và điều kiện & Mức dùng & Dự trữ và giới hạn & Nguồn \\
@@ -281,123 +190,148 @@ F1 & 15~A, chưa có mã DC & gần 11~A & Chưa bảo đảm ngắt sự cố. 
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
-\centering
-\caption{Bốn thay đổi linh kiện sau P6.}
-\label{tab:linh-kien}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{6.1cm}>{\raggedright\arraybackslash}p{5.1cm}@{}}
-\toprule
-Thay đổi & Cơ sở & Đánh đổi cần kiểm \\
-\midrule
-Bỏ tản rời diode & Trên P6, tám tản rộng 32~mm và bảy khe 3~mm chiếm 277~mm mỗi cạnh dài; bỏ tản giảm chi tiết lắp và nguy cơ tản mang điện chạm nhau. & Nhiệt chỉ thoát qua vỏ, chân, đồng PCB; cần đo khi giữ mã lâu. \\
-STP55NF06L thay CSD18533KCS & Giữ 60~V, TO-220, hướng giảm chi phí 18 con. & 1,21~W so với 0,545~W mỗi cặp ở 5,5~A. \\
-Module INA228 & Tránh hàn VSSOP-10, dễ thử riêng và thay. & Chân, shunt, điểm lấy áp phụ thuộc module; phải hiệu chuẩn lại. \\
-USB 5~V độc lập & Tách nguồn ESP32 khỏi USB có mass thông BAT\(-\); bỏ khối cách ly. & Cáp nạp, máy đo có thể tạo lại đường nối mass. \\
-\bottomrule
-\end{tabular}
-\end{table}
-
+\clearpage
 \subsection{Sơ đồ nguyên lý}
 
-Sơ đồ gồm 10 trang: một trang chính ở \Cref{fig:sch-chinh} và trang kênh khóa dùng lặp 9 lần ở \Cref{fig:sch-kenh}. Trang chính có bốn khối:
-\begin{enumerate}
-    \item 16 tấm với cọc và diode bypass, hàng 1 ở PV\(+\), hàng 4 ở PV\(-\);
-    \item 9 khóa nổi \(S_{11}\ldots S_{33}\) giữa ba hàng nút \(N_{11}\ldots N_{34}\);
-    \item bảo vệ F1, D50, đường tới INA228 qua J51 và J3, đầu ra J50, điểm nối mass NT1;
-    \item ESP32-S3 và các điểm đo.
-\end{enumerate}
-ERC báo \textbf{0 lỗi, 0 cảnh báo}.
+\subsubsection{Dàn PV và các khóa ngang}
 
-\begin{figure}[htbp]
+Bốn tấm nối tiếp trong mỗi cột tạo ba nút trung gian. Trên mỗi hàng nút, ba khóa nối các cột kề nhau. Chẳng hạn, \(S_{11}\) nối \(N_{11}\) với \(N_{12}\). Khi cả chín khóa mở, dàn ở cấu hình SP. Khi cả chín khóa đóng, dàn chuyển sang TCT.
+
+% Các khối trích từ trang chính và kênh S11 của sơ đồ KiCad, cùng thứ tự nút với bảng C.1.
+\begin{figure}[H]
 \centering
-\includegraphics[angle=90,height=15.5cm]{graphics/sch-p10-chinh.png}
-\caption{Trang chính của sơ đồ P10.}
+\begin{minipage}[t]{0.49\linewidth}
+\centering\small
+\textbf{(a) Đầu vào và diode bypass}\par\smallskip
+\includegraphics[width=\linewidth]{graphics/sch-p10-dan.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering\small
+\textbf{(b) Ma trận chín khóa ngang}\par\smallskip
+\includegraphics[width=\linewidth]{graphics/sch-p10-khoa.png}\par\medskip
+\textbf{(c) Chân điều khiển ESP32-S3}\par\smallskip
+\includegraphics[width=\linewidth]{graphics/sch-p10-esp.png}
+\end{minipage}
+\caption{Các nút trùng ký hiệu ở hình (a) và (b) nối trực tiếp với nhau.}
 \label{fig:sch-chinh}
 \end{figure}
 
-\begin{figure}[htbp]
+GPIO4 điều khiển \(S_{11}\) theo bit 8 của mã cấu hình. GPIO8 và GPIO9 dùng cho I\(^2\)C, còn GPIO15 dự kiến nhận tín hiệu ALERT. \Cref{tab:pl-khoa,tab:pl-mask} trình bày cách gán chân và mặt nạ GPIO.
+
+\clearpage
+\subsubsection{Hoạt động của một kênh khóa}
+
+Khi GPIO4 ở mức cao, dòng qua R111 cấp cho LED bên trong U11. Bộ kích quang điện tạo điện áp giữa cổng và cực nguồn chung của Q111 và Q112. Hai MOSFET cùng dẫn, nối \(N_{11}\) với \(N_{12}\). Khi GPIO4 về mức thấp, U11 xả điện tích trên hai cổng để ngắt khóa.
+
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.9\textwidth]{graphics/sch-p10-kenh.png}
-\caption{Một kênh khóa: VOM1271T kích cặp STP55NF06L chung source, dùng lặp 9 lần cho \(S_{11}\ldots S_{33}\).}
+\includegraphics[width=\linewidth]{graphics/sch-p10-kenh.png}
+\caption{Kênh \(S_{11}\) dùng VOM1271T và hai MOSFET STP55NF06L. LED D111 báo lệnh điều khiển. Tám kênh còn lại dùng cùng sơ đồ.}
 \label{fig:sch-kenh}
 \end{figure}
 
-\subsubsection{Gán chân và mã trạng thái}
+\subsubsection{Đường công suất và mạch đo}
 
-\begin{itemize}
-    \item 9 khóa dùng GPIO 4, 5, 6, 7, 10, 11, 12, 13, 14 theo thứ tự \(S_{11}\ldots S_{33}\), tức bit 8 đến bit 0; mức cao là đóng.
-    \item I\(^2\)C: GPIO8 là SDA, GPIO9 là SCL; ALERT tạm dùng GPIO15.
-    \item Tránh GPIO35--37 của PSRAM và các chân strapping.
-    \item Mặt nạ GPIO của bốn mã chuẩn: SP 0x0000, BL 0x5450, HC 0x28A0, TCT 0x7CF0. Bảng đầy đủ ở \Cref{sec:pl-pinout}.
-    \item Netlist xuất từ sơ đồ được đối chiếu tự động: 142 vị trí, 16 cặp cọc--diode, 9 khóa, INA228, và \textbf{512/512 mặt nạ GPIO khớp}. Phép kiểm này chỉ xác nhận ánh xạ netlist--GPIO.
-\end{itemize}
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.56\linewidth}
+\includegraphics[width=\linewidth]{graphics/sch-p10-do.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\linewidth}
+\small\raggedright
+Dòng từ cực dương của dàn đi qua F1 đến chân 1 của J51, qua shunt trên module INA228 rồi trở về chân 2 của J51. Từ đây, dòng đi tới bộ sạc qua J50.
 
+\medskip
+J3 nối tín hiệu đo và nguồn cho INA228. Chân VBUS lấy điện áp sau F1, trước shunt. NT1 nối mass logic với PV\(-\) tại một điểm.
+
+\medskip
+Nhóm cần kiểm tra thứ tự chân trên module thật. Giá trị F1 và mã D50 trên sơ đồ là các phương án đang xem xét.
+\end{minipage}
+\caption{Khối bảo vệ và đo công suất. J51 nối với hai đầu shunt ngoài bo, J50 nối với bộ sạc.}
+\label{fig:sch-do}
+\end{figure}
+
+\clearpage
 \subsection{Bố trí mạch in}
 
 \subsubsection{Kích thước bo}
 
-Nhóm thử xếp đủ 142 vị trí trên khung 125\(\times\)95~mm và không vừa, ở \Cref{tab:khung-125}:
-\begin{itemize}
-    \item dải giữa hai lỗ M3 trên một cạnh chỉ 78,30~mm, trong khi tám cọc KF301 xếp sát cần 85,28~mm;
-    \item tám diode TO-220AC song song cạnh cần 93,60~mm so với phân vùng 91~mm.
-\end{itemize}
-Khung được mở lên \(150\times150\)~mm, nhỏ hơn 25\,\% so với R8; khoảng cách tâm cọc tăng từ 10,8 lên 14~mm, bước hàng khóa từ 14 lên 30~mm.
+Bo P10 có kích thước \(150\times150\)~mm. Mỗi cạnh dọc bố trí tám cọc KF301 và tám diode bypass. Hai cọc liên tiếp cách nhau 14~mm tính từ tâm. Khoảng cách giữa hai hàng khóa là 30~mm.
 
-\begin{table}[htbp]
+\begin{figure}[H]
 \centering
-\caption{Hai bản thử 125\(\times\)95~mm, số cặp vùng lắp chồng nhau trước khi đi dây.}
-\label{tab:khung-125}
-\begin{tabular}{@{}lcl@{}}
-\toprule
-Bài thử & Cặp chồng nhau & Vị trí điển hình \\
-\midrule
-Diode song song cạnh & 57 & D11/D21, H1/J22, U11/Q211 \\
-Xoay diode 90\(^\circ\) & 43 & H1/J22, H2/J13, H3/J32, H4/J43, U11/Q211 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=0.92\linewidth]{graphics/p10-3d.png}
+\caption{Mô hình 3D của bo mạch. Hai dãy diode nằm dọc hai bên, chín cặp MOSFET nằm ở giữa. Mô hình chỉ thể hiện đế cắm của ESP32-S3 và INA228. Hình dạng cọc và đế cầu chì dùng để minh họa.}
+\label{fig:p10-3d}
+\end{figure}
 
-\subsubsection{Bố cục}
+\clearpage
+\subsubsection{Bố trí linh kiện}
 
-\begin{itemize}
-    \item Tám cọc tấm ở mỗi cạnh dọc, diode ngay cạnh từng cọc.
-    \item Chín kênh khóa ở giữa bo theo lưới \(3\times3\).
-    \item F1, D50, J51 và J50 ở cạnh trên.
-    \item Hai hàng socket ESP32-S3 ở dưới; vùng anten không đồng ở bên phải trên cả hai lớp; USB hướng trái.
-    \item TP1--TP3 mặt trước, TP4--TP7 mặt sau; bốn lỗ M3 cách mép 5~mm.
-\end{itemize}
+Hai dãy cọc đặt dọc cạnh bo để dây từ các tấm đi thẳng vào từng đầu nối. Mỗi diode bypass nằm cạnh cọc tương ứng. Nhóm bố trí chín kênh khóa theo thứ tự hàng và cột trên sơ đồ, từ \(S_{11}\) ở góc trên bên trái đến \(S_{33}\) ở góc dưới bên phải của ma trận.
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  \node[inner sep=0pt,anchor=south west] (bo) at (0,0)
+    {\includegraphics[width=11.1cm]{graphics/p10-mat-truoc.png}};
+  \begin{scope}[x={(bo.south east)},y={(bo.north west)}]
+    \tikzset{goi/.style={draw=black!75,thick,-{Latex[length=1.8mm]}},
+             stt/.style={circle,fill=black!80,text=white,inner sep=2.5pt,font=\small\bfseries}}
+    \node[stt] (m1) at (-.065,.76) {1};
+    \node[stt] (m2) at (1.065,.566) {2};
+    \node[stt] (m3) at (1.065,.84) {3};
+    \node[stt] (m4) at (-.065,.175) {4};
+    \draw[goi] (m1) -- (.107,.76);
+    \draw[goi] (m2) -- (.808,.566);
+    \draw[goi] (m3) -- (.718,.84) -- (.65,.884);
+    \draw[goi] (m4) -- (.31,.175);
+  \end{scope}
+\end{tikzpicture}
+\caption{Bốn khối trên mặt linh kiện của bo mạch ngày 17/12.}
+\label{fig:p10-truoc}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+    \item Mỗi cạnh dọc có tám đầu nối tấm PV và tám diode bypass.
+    \item Mỗi kênh khóa gồm hai MOSFET, một bộ kích quang điện và một LED báo lệnh.
+    \item Cạnh trên có F1, D50, đầu nối shunt J51 và đầu ra J50.
+    \item Hai hàng đế ESP32-S3 nằm ở cạnh dưới. Cổng USB hướng sang trái. Vùng anten bên phải không có đồng trên cả hai lớp.
+\end{enumerate}
+
+Các điểm đo TP1--TP3 nằm ở mặt trước, TP4--TP7 ở mặt sau. Bốn góc bo có bốn lỗ bắt vít M3. Tâm mỗi lỗ cách hai mép bo gần nhất 5~mm.
+
+\clearpage
 \subsubsection{Quy tắc đi dây}
 
-Các thông số chính ở \Cref{tab:layout}; ước tính sụt áp và nhiệt theo IPC-2221 cho lớp ngoài ở \Cref{tab:ipc}, chưa tính via, dây, cọc và F1.
+Nhóm chọn bề rộng đường đồng theo dòng dự kiến của từng nhánh. \Cref{tab:ipc} trình bày ước tính độ tăng nhiệt theo IPC-2221 cho lớp ngoài và hai ví dụ tính sụt áp khi mắc thêm shunt R005. Phép tính chưa gồm via, dây dẫn, cọc và F1.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Thông số layout P10.}
+\caption{Quy tắc đi dây và kích thước trên P10.}
 \label{tab:layout}
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{9.4cm}@{}}
 \toprule
 Hạng mục & Giá trị và lý do \\
 \midrule
-Độ dày đồng & 2~oz; giảm độ dày một nửa thì phải tăng gấp đôi bề rộng để giữ điện trở \\
+Độ dày đồng & 70~\(\mu\)m (2~oz). Nếu giảm độ dày một nửa, cần tăng gấp đôi bề rộng để giữ nguyên điện trở \\
 Đường công suất chính & 6~mm \\
 Nhánh vào drain & từ 2,5~mm \\
 Nút trung gian & 12 nút, mỗi nút 6 via đường kính 1~mm, lỗ 0,5~mm, để chia dòng khi chuyển lớp \\
 Cầu source & 9 cầu rộng 3,2~mm ở lớp dưới \\
 Đường gate & chỉ ở lớp trên, không qua via, để thu nhỏ vòng kích \\
-Vùng cấm tại VOM1271T & \(5{,}00\times4{,}90\)~mm giữa hai hàng pad, cả hai lớp; N33 rộng 4~mm đi vòng dưới U33 \\
-Khe nhỏ nhất & Q--Q và D--D 3,60~mm; Q--D 12,20~mm \\
+Vùng cấm tại VOM1271T & \(5{,}00\times4{,}90\)~mm giữa hai hàng pad trên cả hai lớp. Đường N33 rộng 4~mm đi vòng dưới U33 \\
+Khe nhỏ nhất giữa các thân linh kiện & Hai MOSFET 4,75~mm, hai diode 3,60~mm, MOSFET và diode 11,50~mm \\
 Khoảng cách logic--PV & 1,50~mm \\
-Số lượng & 142 footprint, 349 pad điện, 530 đoạn, 121 via \\
+Số lượng & 142 footprint, 349 pad điện, 578 đoạn đường đồng, 121 via \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Ước tính sàng lọc cho đường đồng 2~oz.}
+\caption{Ước tính độ tăng nhiệt, sụt áp và tổn hao trên đường đồng 2~oz.}
 \label{tab:ipc}
 \small
 \begin{tabular}{@{}lll@{}}
@@ -412,26 +346,41 @@ Hai đoạn 100~mm rộng 6~mm cộng R005 & 13,75~A & 206,25~mV, 2,84~W \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{graphics/p10-mat-truoc.png}
-\caption{Layout P10, mặt linh kiện, bo \(150\times150\)~mm.}
-\label{fig:p10-truoc}
-\end{figure}
+\clearpage
+\subsubsection{Hai lớp đồng và chi tiết một kênh khóa}
 
-\begin{figure}[htbp]
+Đường gate nằm ở lớp trên. Dải đồng rộng 3,2~mm ở lớp dưới nối hai cực nguồn của mỗi cặp MOSFET. Cả hai lớp đều để trống vùng giữa hai hàng chân bộ kích.
+
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.48\textwidth]{graphics/p10-dong-trang1.png}\hfill
-\includegraphics[width=0.48\textwidth]{graphics/p10-dong-trang2.png}
-\caption{Hai lớp đồng P10 nhìn từ trên, đã đổ đồng: lớp trên màu đỏ, lớp dưới màu xanh.}
+\includegraphics[width=0.486\linewidth]{graphics/p10-dong-trang1.png}\hfill
+\includegraphics[width=0.486\linewidth]{graphics/p10-dong-trang2.png}
+\caption{Hai lớp đồng nhìn từ mặt linh kiện. Bên trái là lớp trên, bên phải là lớp dưới.}
 \label{fig:p10-dong}
 \end{figure}
 
+Khe giữa hai thân MOSFET trong mỗi khóa là 4,75~mm ở cột giữa và 5,00~mm ở hai cột ngoài. \Cref{fig:p10-s12} minh họa cặp Q121 và Q122 của khóa \(S_{12}\).
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}ccc@{}}
+\small Bố trí linh kiện & \small Lớp trên & \small Lớp dưới \\
+\includegraphics[width=0.309\linewidth]{graphics/p10-s12.png}&
+\includegraphics[width=0.309\linewidth]{graphics/p10-s12-f.png}&
+\includegraphics[width=0.309\linewidth]{graphics/p10-s12-b.png}\\
+\end{tabular}
+\caption{Kênh \(S_{12}\) ở cùng tỉ lệ và hướng nhìn. Hai chân phía trong của cặp MOSFET nối với nhau trên lớp dưới. Bộ kích U12 nằm giữa hai nhánh điều khiển cổng.}
+\label{fig:p10-s12}
+\end{figure}
+
+Nhóm tính khe hở theo đường bao thân linh kiện trên bản vẽ. Sai số lắp ráp và nhiệt độ cần được kiểm tra trên bo mẫu.
+
+\clearpage
 \subsection{Kiểm tra thiết kế}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Kết quả kiểm tra thiết kế P10 bằng KiCad 10.0.6. Đây là kiểm tra thiết kế, không phải đo.}
+\caption{Kết quả kiểm tra thiết kế P10 bằng KiCad 10.0.6.}
 \label{tab:kiem-tra-p10}
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{9.8cm}@{}}
@@ -441,14 +390,14 @@ Kiểm tra & Kết quả \\
 ERC & 0 lỗi, 0 cảnh báo \\
 Đối chiếu netlist & 142 vị trí, 16 cặp cọc--diode, 9 khóa, INA228; 512/512 mặt nạ GPIO khớp \\
 DRC & 0 lỗi, 0 kết nối hở, 0 sai khác sơ đồ--PCB, 6 cảnh báo bề rộng \\
-Hình học sau đổ đồng & 349 pad, 530 đoạn, 121 via; 9 cầu source; gate không via; 9 vùng cấm trống trên cả hai lớp \\
+Hình học sau đổ đồng & 349 pad điện, 578 đoạn đường đồng, 121 via. Chín cầu source nằm ở lớp dưới. Đường gate không qua via. Cả chín vùng cấm đều trống trên hai lớp. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Sáu cảnh báo DRC đều do luật bề rộng 6~mm của đường công suất, thuộc hai đường đo ở \Cref{tab:canh-bao}. Nhóm giữ cả sáu để kiểm đường hồi ngoài bo.
+KiCad áp dụng quy tắc bề rộng 6~mm của đường công suất cho cả hai đường đo ở \Cref{tab:canh-bao}. Nhóm giữ sáu cảnh báo này để kiểm tra đường hồi dòng điện ngoài bo.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Sáu cảnh báo bề rộng của DRC.}
 \label{tab:canh-bao}
@@ -463,7 +412,7 @@ PV\_PROT\_POS & 5 & 0,3~mm & tổng 23,76~mm, từ sau F1 tới J3.6 để đo \
 \end{tabular}
 \end{table}
 
-Các phép kiểm trên là hình học danh định; chưa gồm nhiệt, quá độ, sự cố, mass ngoài hay cơ khí.
+Kết quả trên chỉ xác nhận hình học và kết nối trên bản thiết kế. Nhiệt độ, quá độ khi đóng cắt và dòng qua các đường nối mass ngoài bo cần được kiểm tra trên mẫu thật.
 
 \subsection{Danh mục linh kiện và chi phí}
 
@@ -473,15 +422,4 @@ Các phép kiểm trên là hình học danh định; chưa gồm nhiệt, quá 
     \item Chưa gồm PCB 2~oz, công hàn, vận chuyển và thuế. F1 và D50 chỉ là dự trù.
 \end{itemize}
 
-\subsection{Các vấn đề còn mở}
-
-\begin{enumerate}[label=\Alph*.]
-    \item Xác minh tấm, bộ sạc và bình: giới hạn PV ở hệ 12~V, dòng và áp nạp cho bình 20~Ah, \(V_{oc}\) lạnh.
-    \item Đường về BAT\(-\) khi dùng USB độc lập lúc chạy, nạp và đo.
-    \item Module INA228: pinout R005, điện trở kéo lên, mức logic.
-    \item Cặp ST và VOM: \(I_F\), \(V_{GS}\), \(V_{DS}\), \(I_D\), boot và reset, Miller, vùng làm việc an toàn, thời gian ổn định hai chiều.
-    \item Đo công suất dưới PWM.
-    \item Bảo vệ: đỉnh áp, dòng sự cố, chọn TVS và F1.
-    \item Nhiệt khi không có tản rời.
-\end{enumerate}
-Ngoài ra cần đặt linh kiện thật lên bản in 1:1 để kiểm tab, vít, đế cầu chì, socket, USB, anten và hai nhánh còn cảnh báo.
+Nhóm chưa duyệt gia công hoặc ghép dàn. Các phép thử cần thực hiện trước khi vận hành được trình bày ở \Cref{tab:thu-bo}.

@@ -5,20 +5,17 @@
 \textbf{Mã đề tài:} & HK261-DAGD1-133 \\[2pt]
 \textbf{Học phần:} & CO4041 -- Đồ án môn học Kỹ thuật Máy tính, HK261 \\[2pt]
 \textbf{GVHD:} & ThS. Phạm Công Thái, TS. Lê Trọng Nhân \\[2pt]
-\textbf{Sinh viên thực hiện:} & Lê Thanh Phú, MSSV 2212581; Phan Trần Nguyên Phúc, MSSV 2212643; Hoàng Ngô Thiên Phúc, MSSV 2212612 \\[2pt]
+\textbf{Sinh viên thực hiện:} & \begin{tabular}[t]{@{}ll@{}}Lê Thanh Phú & MSSV 2212581 \\ Phan Trần Nguyên Phúc & MSSV 2212643 \\ Hoàng Ngô Thiên Phúc & MSSV 2212612\end{tabular} \\[2pt]
 \textbf{Ngày cập nhật:} & 17/12/2026 \\
 \end{tabular}
 
 \section*{Tóm tắt}
 \addcontentsline{toc}{section}{Tóm tắt}
 
-% Viết sau cùng, khi các chương đã xong. Mọi số ở đây phải khớp với chương 03, 04, 05.
-Khi một phần dàn pin mặt trời bị che, các tấm nhận bức xạ khác nhau và dàn mất công suất do không tương hợp. Hệ nhỏ dùng bộ sạc PWM ghim điện áp dàn gần điện áp ắc quy, khoảng 12,5--14,3~V, nên công suất thu được là công suất tại điện áp pin chứ không phải công suất cực đại. Báo cáo hỏi: với bộ sạc PWM, chọn cách nối các tấm theo bóng che có tăng công suất so với giữ cấu hình TCT cố định hay không.
+Khi một phần dàn pin mặt trời bị che, thay đổi cách nối giữa các tấm có thể làm tăng công suất đầu ra. Với bộ sạc điều chế độ rộng xung (PWM), điện áp dàn xấp xỉ điện áp ắc quy trong thời gian khóa sạc dẫn. Vì vậy, nhóm so sánh các cấu hình tại cùng điện áp 13~V và lấy cấu hình nối ngang toàn phần (TCT) làm mốc.
 
-Nhóm bắt đầu với dàn \(3\times3\) và bốn công tắc. Mô phỏng cho thấy khi tấm nóng, giữ TCT cố định đã gần như tốt nhất. Theo góp ý của giảng viên, nhóm thử dàn \(4\times4\), rồi đo đường I--V của một tấm TEKI 6~V/15~W lúc nóng với mặt sau 50--58~\(^\circ\)C: công suất cực đại khoảng 7,5~W so với 15~W ghi trên nhãn, hệ số điền đầy khoảng 0,46, \(V_{mp}\) khoảng 5,2~V. Phân tích điểm làm việc giải thích kết quả: ở 13~V, dàn \(3\times3\) đã giữ mỗi tấm gần \(V_{mp}\), còn dàn \(4\times4\) ép tấm xuống dưới \(V_{mp}\) nên đổi cấu hình có chỗ để lợi. Nhóm vì vậy chốt dàn \(4\times4\) với 9 khóa ngang và 512 trạng thái.
+Ở dàn \(3\times3\), mô phỏng theo thông số trên nhãn cho thấy TCT đã đạt công suất cao nhất khi các tấm nóng. Để tìm hiểu ảnh hưởng của số tấm nối tiếp, nhóm đo đặc tuyến dòng điện--điện áp của một tấm TEKI 6~V/15~W và khảo sát dàn \(4\times4\). Khi một tấm trong cột bị che và diode bypass dẫn, ba tấm còn lại có thể làm việc gần điện áp tại điểm công suất cực đại hơn so với khi nối TCT.
 
-Với đường đo, chọn mã tốt nhất trong 512 mã ở 13~V hơn TCT trung bình khoảng 3,5\,\% trên 9 ca che chuẩn ở mức che 300~W/m\(^2\). Hai cách tính độc lập, nội suy đường đo và model Simulink có đúng 9 khóa như PCB, cho 3,53\,\% và 3,52\,\%. Ca che chéo lợi 13--17\,\%. Mức lợi tăng lên 7--8\,\% khi bóng đặc và giảm còn 1,6--2,2\,\% khi bóng nhạt, gần như không đổi khi điện trở khóa tăng tới 40~m\(\Omega\), và gần như bằng không khi dùng MPPT. Dàn \(3\times3\) gần như không lợi khi tấm nóng, chỉ 0,3--0,8\,\% theo ước nhanh. Các số này chưa trừ năng lượng mất khi quét.
+Với dàn \(4\times4\), nhóm xét 512 cấu hình trên chín kịch bản chiếu sáng. Ở 13~V và mức bức xạ 300~W/m\(^2\) trên vùng che, công suất tăng trung bình 3,53\,\% so với TCT khi nội suy đặc tuyến đo. Mô phỏng Simulink với nhiệt độ tấm tính theo bức xạ cho kết quả 3,52\,\%. Mức tăng lớn nhất trong chín kịch bản này là 14,21\,\% khi bóng che nằm trên đường chéo của dàn.
 
-Thiết kế PCB đã đến bản P10 \(150\times150\)~mm, hai lớp đồng 70~\(\mu\)m, qua ERC không lỗi, DRC không lỗi với 6 cảnh báo bề rộng, và kiểm 512/512 mã GPIO. Mỗi khóa gồm hai STP55NF06L chung source kích bằng driver quang điện VOM1271T; diode bypass là STPS10L60D vì dòng gom qua một diode có thể tới 5,4~A; công suất đo bằng module INA228 với shunt 5~m\(\Omega\).
-
-Kết luận hiện có là kết luận của mô phỏng, dựa vào một tấm đo ở một nhiệt độ; mô hình tấm bị che chưa khớp số đo nắng yếu. Nhóm chưa có firmware, chưa gia công và thử bo, chưa đo công suất trên dàn, nên chưa có mức tăng công suất đo thực. Các việc này thuộc giai đoạn tiếp theo, nêu ở \Cref{sec:ket-luan}.
+Nhóm đã thiết kế mạch chuyển cấu hình với chín khóa hai chiều và kiểm tra cách gán tín hiệu điều khiển cho cả 512 cấu hình. Các mức tăng trên là kết quả mô phỏng ở trạng thái xác lập. Để đánh giá điện năng thực thu, cần đo trên dàn và tính cả năng lượng mất trong thời gian tìm cấu hình.

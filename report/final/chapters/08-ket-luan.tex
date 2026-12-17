@@ -1,59 +1,40 @@
 \section{Kết luận và hướng phát triển}
 \label{sec:ket-luan}
 
-\subsection{Kết quả đạt được}
-
-\Cref{tab:doi-chieu-muc-tieu} đối chiếu từng mục tiêu ở \Cref{sec:gioi-thieu} với kết quả. ``Đạt một phần'' nghĩa là phần việc đã làm có bằng chứng nhưng còn thiếu điều kiện được nêu ở cột cuối.
-
-\begin{table}[htbp]
-\centering
-\caption{Đối chiếu mục tiêu giai đoạn 1.}
-\label{tab:doi-chieu-muc-tieu}
-\small
-\begin{tabular}{@{}p{4.1cm}p{2.1cm}p{7.6cm}@{}}
-\toprule
-Mục tiêu & Mức & Bằng chứng và phần còn thiếu \\
-\midrule
-1. Đo tấm thật, khớp mô hình & Đạt một phần & Đường I--V nóng của tấm 1 và mô hình bốn số khớp 48~mA RMS, ở \Cref{sec:dac-tinh}. Mới một tấm, một nhiệt độ; tấm bị che chưa khớp số đo nắng yếu; chưa có lượt mát. \\
-2. Mô phỏng quét đủ kiểu che \(3\times3\), \(4\times4\) & Đạt một phần & Quét đủ 512 và 65\,536 kiểu che với bộ nhãn; 9 ca \(4\times4\) với đường đo; ước nhanh theo đường đo; ở \Cref{sec:mo-phong}. Chưa chạy lại quét đủ, mức 2, quá độ bằng bộ số đo. \\
-3. Model Simulink \(4\times4\) kiểm chéo & Đạt & Lệch không quá 0,452\,\% với \(3\times3\) và 0,0008\,\% với \(4\times4\) so với mô hình tham chiếu, ngưỡng 0,5\,\%. Đã chạy 9 ca với bộ số đo ở ba mức che, có hình demo, quá độ và ảnh model. \\
-4. Thiết kế PCB \(4\times4\) & Đạt một phần & P10 \(150\times150\)~mm qua ERC với 0 lỗi, 0 cảnh báo; DRC với 0 lỗi, 6 cảnh báo bề rộng; 512/512 mã GPIO, ở \Cref{sec:pcb}. Chưa duyệt gia công; F1 và D50 HOLD; đã dự toán linh kiện nhưng còn thiếu báo giá PCB; chưa thử bo. \\
-5. Firmware và quy trình thử phần cứng & Chưa đạt, mới có thiết kế và kế hoạch & Hàm tích phân công suất theo cửa sổ PWM đã chạy trên tín hiệu giả lập; thuật toán và thử phần cứng mới ở dạng thiết kế, ở \Cref{sec:firmware,sec:thuc-nghiem}. \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \subsection{Kết luận}
 
-Với bộ sạc PWM ghim điện áp dàn gần điện áp pin, mức lợi của việc đổi cấu hình theo bóng so với giữ TCT cố định phụ thuộc vào vị trí điểm làm việc của mỗi tấm so với \(V_{mp}\). Vị trí đó lại phụ thuộc số tấm nối tiếp, nhiệt độ và đường cong của tấm, không chỉ vào kiểu bóng che, như \Cref{sec:pwm}. Theo mô phỏng với tấm 1 đo lúc nóng ở 54~\(^\circ\)C:
-\begin{itemize}
-    \item Dàn \(3\times3\) khi tấm nóng gần như không lợi: 0 với bộ nhãn và 0,3--0,8\,\% theo ước nhanh. Đấu cứng TCT là đủ. Đây là lý do nhóm chuyển sang \(4\times4\).
-    \item Dàn \(4\times4\) ở PWM 13~V, chọn mã tốt nhất trong 512 mã, hơn TCT trung bình \textbf{khoảng 3,5\,\%} trên 9 ca che chuẩn ở mức che 300~W/m\(^2\). Hai cách tính độc lập cho số gần nhau: 3,53\,\% theo đường đo nội suy ở \Cref{tab:4x4-9ca} và 3,52\,\% theo Simulink ở \Cref{tab:sl-4x4-ca}. Ca che chéo lợi \textbf{13--17\,\%}.
-    \item Mức lợi tăng lên 7--8\,\% khi bóng đặc với 50~W/m\(^2\), và giảm còn 1,6--2,2\,\% khi bóng nhạt với 500~W/m\(^2\). Nó cũng giảm khi pin đầy, còn 2,5\,\% ở 14,3~V với mức che 300~W/m\(^2\) và NOCT.
-    \item Mức lợi gần như không đổi khi điện trở khóa tăng tới 40~m\(\Omega\), nên lựa chọn STP55NF06L trên P10 không làm mất mục tiêu chính; nó chủ yếu ảnh hưởng nhiệt.
-    \item Với MPPT, đổi cấu hình hầu như không lợi: 0 ở mức che 300 và 500~W/m\(^2\), 1,7--2,7\,\% ở 50~W/m\(^2\). Mức lợi vì vậy gắn với bộ sạc PWM.
-\end{itemize}
-Các tập ca khác cho độ lớn khác: 6--8\,\% theo ước nhanh và 8,2\,\% theo quét đủ với bộ nhãn. Mọi con số là cận trên theo mô phỏng, chưa trừ năng lượng quét, thời gian chuyển, tổn hao dây, shunt và bộ sạc, và chưa có số đo trên dàn. Đây là kết luận về \emph{mức tăng công suất tĩnh trong mô phỏng}; điện năng thực thu được sau chi phí quét và kết quả đo thực chưa có.
+Ở 13~V, đổi cấu hình có thể tăng công suất của dàn \(4\times4\) khi bóng che phân bố không đều. Trong chín ca chuẩn với mức bức xạ vùng che 300~W/m\(^2\), mức tăng trung bình so với TCT là 3,53\,\% theo đặc tuyến nội suy và 3,52\,\% theo Simulink ở chế độ NOCT. Với dàn \(3\times3\), TCT đã đạt công suất cao nhất trong phép quét theo thông số nhãn ở cùng điện áp và chế độ nhiệt.
 
-\subsection{Hạn chế}
+Vị trí bóng che quyết định có cần đổi cấu hình hay không. Trong cùng mô phỏng Simulink của dàn \(4\times4\), che cả cột trái và che đường chéo đều làm giảm bức xạ trên bốn tấm. Khi che cột trái, đổi cấu hình không làm tăng công suất. Khi che đường chéo, công suất tăng từ 72,63 lên 82,95~W, tương ứng 14,21\,\%. Ở trường hợp thứ hai, tách các cột giúp ba tấm sáng trong mỗi cột làm việc gần điểm công suất cực đại hơn.
 
-\begin{itemize}
-    \item Chỉ đo một tấm ở một nhiệt độ; coi 16 tấm giống nhau; mức nắng chỉ suy từ \(I_{sc}\).
-    \item Mô hình tấm bị che chưa khớp số đo nắng yếu: \(R_{\mathrm{sh}}\approx10~\Omega\) làm tấm bị che yếu quá mức. Che theo tỉ lệ diện tích là lạc quan. Mức che là giả định, dù Simulink đã quét ba mức để bao số đo.
-    \item Quét đủ, mức 2, quá độ và DES vẫn dùng bộ nhãn và diode cũ.
-    \item Chưa thử phần cứng, chưa có firmware. Thời gian chuyển 5~ms và đo 20~ms là giả định. INA228 chưa hiệu chuẩn và chưa đối chiếu dưới PWM.
-    \item PCB P10 chưa duyệt gia công; F1 và D50 chưa chọn; nhiệt diode không tản rời và đường mass khi nạp, đo chưa kiểm; 6 cảnh báo bề rộng còn mở.
-    \item Chưa có kết quả đo tăng công suất và chưa đo sản lượng ngoài trời.
-\end{itemize}
+\subsection{Đối chiếu với mục tiêu}
+
+\begin{table}[H]
+\centering
+\caption{Kết quả và giới hạn của từng phần việc trong giai đoạn 1.}
+\label{tab:doi-chieu-muc-tieu}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Mục tiêu & Kết quả & Giới hạn \\
+\midrule
+Đo và mô hình hóa tấm PV & Xác định tham số từ 10 điểm tải trên một tấm. Sai số dòng hiệu dụng là 48~mA. & Chưa kiểm tra trên lượt đo độc lập ở nhiệt độ khác hoặc khi nắng yếu. \\
+So sánh cấu hình & Quét các kiểu che nhị phân theo thông số nhãn và khảo sát chín ca chuẩn với số đo. & Chưa có kết quả quét đầy đủ cho dàn \(4\times4\) với bộ số đo. \\
+Kiểm tra mô hình Simulink & Sai lệch lớn nhất so với MATLAB là 0,452\,\% ở dàn \(3\times3\) và 0,0008\,\% ở dàn \(4\times4\). & Hai mô hình dùng chung giả thiết về đặc tính tấm và bức xạ. \\
+Thiết kế mạch & Sơ đồ và PCB P10 không có lỗi ERC, DRC. Ánh xạ GPIO khớp cả 512 mã. & Còn sáu cảnh báo bề rộng. Cần kiểm tra đường hồi dòng, chọn F1 và D50, đánh giá nhiệt. \\
+Điều khiển và thử nghiệm & Đề xuất thuật toán, kiểm tra cách tính công suất trên tín hiệu giả lập và xây dựng quy trình thử. & Chưa triển khai firmware hoặc đo điện năng trên dàn. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Hướng phát triển}
 
-Giai đoạn 2, tức đồ án tốt nghiệp, tiếp tục theo thứ tự sau:
+Mức tăng công suất ở trạng thái xác lập chưa cho biết dàn thu thêm bao nhiêu điện năng khi bóng di chuyển. Trong giai đoạn tiếp theo, nhóm dự kiến thực hiện ba phần việc theo thứ tự sau.
+
 \begin{enumerate}
-    \item Đo bổ sung trên tấm 1 lúc nắng yếu, trong bóng đặc, khi che từng cell và lúc mát, để khớp mô hình tấm bị che.
-    \item Chạy lại quét đủ \(3\times3\) và \(4\times4\) với cả hai cận nhãn và số đo, ở 12,5--14,3~V và vài mức che.
-    \item Hoàn tất P1-A đến P1-G, gia công và thử bo, viết firmware.
-    \item Chạy mức 2 cho \(4\times4\) và so thuật toán quét với leo đồi.
-    \item Đo gain thật so với TCT, kể cả năng lượng quét.
-    \item Mở rộng sang MPPT, dàn lớn hơn và kết nối nền tảng IoT.
+    \item Đo lại đặc tuyến khi tấm mát, khi nắng yếu và khi che từng cell. Dùng các lượt đo độc lập để kiểm tra mô hình và chọn lại tập mã cần thử.
+    \item Kiểm tra khối bảo vệ và đường nối mass, sau đó thử từng kênh khóa, hiệu chuẩn INA228 và đo thời gian ổn định. Dùng các giá trị đo được để chọn chu kỳ quét cho firmware.
+    \item So sánh điện năng của thuật toán quét, thuật toán leo đồi và TCT cố định trên cùng kịch bản bóng di chuyển. Tính cả điện năng trong thời gian thử mã và chuyển khóa.
 \end{enumerate}
+
+Sau khi kiểm chứng trên dàn \(4\times4\), nhóm có thể mở rộng khảo sát sang bộ sạc MPPT, dàn lớn hơn và hệ thống giám sát qua IoT.

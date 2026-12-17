@@ -9,7 +9,18 @@
 5. **Trình bày theo dòng làm:** 3×3 → góp ý 31/10 → số đo tấm → lý do chọn 4×4 → kết quả 4×4 → Simulink; PCB nêu lý do chọn từng khối linh kiện.
 6. **Không nhắc lịch đặt làm bo** trong báo cáo; GĐ1 không đo thêm, mô phỏng theo số lý thuyết; ngày truy cập thiếu thì điền ngày viết.
 
-## Tình trạng 17/12/2026 (đọc phần này trước)
+## Bản biên tập ngày 17/12/2026
+
+Trang bìa dùng tên đề tài làm tiêu đề chính, ngay dưới đường kẻ đầu tiên. Mã đề tài nằm dưới tên. Đã bỏ dòng loại báo cáo theo yêu cầu ngày 17/12.
+
+PDF hiện có **59 trang**. Đã dựng ba lượt, kiểm bố cục, tham chiếu và đối chiếu kết quả chín ca. Mục lục hiển thị hai cấp. Nhật ký đo chuyển sang phụ lục A.
+
+- Chương 05 dùng hình và số liệu **P10 ngày 17/12**, 578 đoạn đường đồng, 121 via. Trang 37–38 trình bày sơ đồ theo khối. Trang 39–43 có hình 3D, mặt linh kiện, hai lớp đồng, hình phóng to kênh S12 và kết quả kiểm tra. Khe giữa hai thân MOSFET trong mỗi khóa là 4,75 mm ở cột giữa và 5,00 mm ở hai cột ngoài theo bản vẽ. Giữ nguyên thiết kế KiCad và dự toán ngày 16/12 ở phụ lục D.
+
+- Chương 04, trang 24, còn một `\dien` hiển thị bằng chữ nghiêng về phạm vi dữ liệu. Thay cả câu bằng kết quả khi có đủ CSV của bộ số đo. Đối chiếu bảng tổng hợp trang 29 và các chương 00, 06, 08 theo [bàn giao mô phỏng](../../pvreconfig-sim/HANDOFF.md).
+- Chương 06 tách thời gian mô phỏng 25 ms/mã với ví dụ firmware chờ 10 ms và đo 20 ms ở PWM giả định 1 kHz. Nếu tập có N mã, cập nhật cả thời gian thử N mã và thời gian có thêm hai lần đo TCT. Tính lại chu kỳ quét từ thời gian của cả lượt. Tập 86 mã là kết quả thuật toán tham lam với bộ nhãn, chưa chứng minh là nhỏ nhất.
+
+## Tình trạng trước khi biên tập ngày 17/12/2026
 
 **PDF 62 trang, dựng 3 lượt sạch.** Không có lỗi, không thiếu tham chiếu, không có hộp `Overfull`. Đã viết lại theo các quy tắc trình bày ở trên: bỏ mọi tham chiếu repo trong phần hiển thị, đổi tên ca che sang tiếng Việt, số liệu vào bảng và gạch đầu dòng, đề mục kiểu báo cáo. Chưa commit.
 

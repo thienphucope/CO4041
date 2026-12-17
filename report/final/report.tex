@@ -4,10 +4,7 @@
 %  Dựng từ khung của report/proposal. Biên dịch: pdflatex report.tex (chạy 3 lần
 %  cho mục lục + tham chiếu; không cần bibtex vì chương 09 dùng thebibliography).
 %
-%  Chỗ cần viết đánh dấu bằng \dien{...} (hiện chữ đỏ trong ngoặc vuông).
-%  Tìm hết chỗ còn trống:  grep -rn "dien{" chapters/
-%  Trước khi nộp: xoá định nghĩa \dien (hoặc đổi thành \newcommand{\dien}[1]{})
-%  rồi kiểm tra lại không còn chữ đỏ.
+%  Tìm \dien{...} trong chapters/ và thay bằng kết quả đã kiểm tra trước khi nộp.
 % ============================================================
 \documentclass[oneside,final]{hcmut-report}
 
@@ -50,22 +47,29 @@
 % Cho phép ngắt dòng rộng hơn, tránh tràn lề ở tên file dài
 \setlength{\emergencystretch}{3em}
 
-% Chỗ còn phải viết: chữ đỏ trong ngoặc vuông
-\newcommand{\dien}[1]{{\color{red}[Điền: #1]}}
+% Giữ thông báo về phạm vi dữ liệu trong bản đọc, tìm \dien trong nguồn khi có kết quả.
+\newcommand{\dien}[1]{\emph{#1}}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{hidelinks}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
 
 % ------------------------------------------------------------
 % Cấu hình trang bìa
 % ------------------------------------------------------------
 \coursename{Đồ án môn học Kỹ thuật Máy tính}
 \coursecode{CO4041 - HK261}
-\reporttype{BÁO CÁO CUỐI KỲ}
 \topiccode{HK261-DAGD1-133}
-\title{Thiết kế và phát triển hệ thống microgrid sử dụng năng lượng mặt trời với chi phí tối ưu kết hợp nền tảng IoT}
+\title{Thiết kế và phát triển hệ thống microgrid sử dụng năng lượng mặt~trời với chi phí tối ưu kết~hợp~nền~tảng~IoT}
 \advisor{ThS. Phạm Công Thái, TS. Lê Trọng Nhân}
 \reportplace{Tp. Hồ Chí Minh}
 \reporttime{Tháng 12/2026}
 \footertext{Đồ án môn học Kỹ thuật Máy tính - CO4041 - HK261}
 
+% Mục lục chỉ liệt kê hai cấp. Các tiểu mục vẫn được đánh số trong bài.
+\setcounter{tocdepth}{2}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt}
+\clubpenalty=10000
+\widowpenalty=10000
 \begin{document}
 \coverpage%
 
@@ -82,15 +86,24 @@
 \clearpage
 
 \input{chapters/01-gioi-thieu}
+\clearpage
 \input{chapters/02-co-so-ly-thuyet}
+\clearpage
 \input{chapters/03-dac-tinh-tam-pv}
+\clearpage
 \input{chapters/04-mo-phong-matlab}
+\clearpage
 \input{chapters/05-thiet-ke-pcb}
+\clearpage
 \input{chapters/06-dieu-khien-firmware}
+\clearpage
 \input{chapters/07-thuc-nghiem}
+\clearpage
 \input{chapters/08-ket-luan}
+\clearpage
 \input{chapters/09-tai-lieu-tham-khao}
 
+\clearpage
 \appendix
 \input{chapters/10-phu-luc}
 

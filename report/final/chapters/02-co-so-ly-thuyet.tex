@@ -7,7 +7,7 @@
 
 \subsection{Mô hình tấm PV}
 
-Theo \cite{yaqoob,pvpmc}, một tấm PV gồm \(N_s\) cell nối tiếp được mô tả bằng nguồn dòng quang sinh \(I_{\mathrm{ph}}\), một diode, điện trở nối tiếp \(R_s\) và điện trở song song \(R_{\mathrm{sh}}\), như \Cref{fig:mach-1diode}. Dòng ra \(I\) tại điện áp \(V\) thỏa
+Theo \cite{yaqoob,pvpmc}, một tấm PV gồm \(N_s\) tế bào quang điện (cell) nối tiếp được mô tả bằng nguồn dòng quang sinh \(I_{\mathrm{ph}}\), một diode, điện trở nối tiếp \(R_s\) và điện trở song song \(R_{\mathrm{sh}}\), như \Cref{fig:mach-1diode}. Dòng ra \(I\) tại điện áp \(V\) thỏa
 \begin{equation}
 I=I_{\mathrm{ph}}
 -I_0\left[\exp\!\left(\frac{V+IR_s}{a}\right)-1\right]
@@ -61,56 +61,35 @@ Từ đường I--V, công suất là \(P(V)=V\,I(V)\). Các điểm đặc trư
 \[
 FF=\frac{P_{\max}}{V_{oc}\,I_{sc}}
 \]
-cho biết đường cong ``vuông'' đến mức nào: tấm tốt có \(FF\) cỡ 0,75--0,8, đường cong mềm có \(FF\) thấp.
+là tỉ số giữa công suất cực đại và tích \(V_{oc}I_{sc}\). Với cùng \(V_{oc}\) và \(I_{sc}\), tấm có \(FF\) cao hơn cho công suất cực đại lớn hơn.
 
 \subsubsection{Ảnh hưởng của bức xạ và nhiệt độ}
 
-Ở nhiệt độ cố định, \(I_{\mathrm{ph}}\) và do đó \(I_{sc}\) tăng gần tỉ lệ với bức xạ \(G\); \(V_{oc}\) chỉ thay đổi theo logarit của \(G\). Khi nhiệt độ tăng, \(I_{sc}\) tăng rất ít còn \(V_{oc}\) giảm khoảng 0,34\,\%/\(^\circ\)C, nên \(V_{mp}\) và \(P_{\max}\) giảm \cite{yaqoob}. Nhiệt độ cell không bằng nhiệt độ không khí. Mô phỏng dùng \(T_{cell}=T_{kk}+\tfrac{G}{800}(45-20)\) với NOCT 45~\(^\circ\)C; khi trời 30~\(^\circ\)C, tấm nắng đầy khoảng 61~\(^\circ\)C và tấm bị che khoảng 39~\(^\circ\)C.
+Ở nhiệt độ cố định, \(I_{sc}\) tăng gần tỉ lệ với bức xạ \(G\), còn \(V_{oc}\) thay đổi theo logarit của \(G\). Khi nhiệt độ tăng, \(I_{sc}\) tăng ít nhưng \(V_{oc}\) giảm khoảng 0,34\,\%/\(^\circ\)C. Do đó, \(V_{mp}\) và \(P_{\max}\) cũng giảm \cite{yaqoob}.
 
-\subsubsection{Trích tham số từ bốn điểm}
+Nhóm ước tính nhiệt độ cell từ nhiệt độ không khí \(T_{kk}\) với nhiệt độ làm việc danh định (NOCT) 45~\(^\circ\)C. Với \(G\) tính bằng W/m\(^2\), công thức theo đơn vị \(^\circ\)C là
+\[
+T_{\mathrm{cell}}=T_{kk}+\frac{G}{800}(45-20).
+\]
+Ở \(T_{kk}=30\)~\(^\circ\)C, hai mức bức xạ 1000 và 300~W/m\(^2\) tương ứng với nhiệt độ cell khoảng 61 và 39~\(^\circ\)C.
 
-Với \(n\) chọn trước, nhóm dùng \(n=1{,}3\), và \(N_s=12\), bốn tham số \(I_{\mathrm{ph}}, I_0, R_s, R_{\mathrm{sh}}\) được giải từ bốn điều kiện: đường cong đi qua \((0,I_{sc})\), \((V_{oc},0)\), \((V_{mp},I_{mp})\) và có \(dP/dV=0\) tại \((V_{mp},I_{mp})\). Cách này cần bốn số nhãn hoặc bốn số đo; kết quả với số đo của nhóm ở \Cref{sec:khop-mo-hinh}.
+\subsubsection{Xác định tham số mô hình}
+
+Nhóm chọn \(n=1{,}3\) và \(N_s=12\), sau đó xác định \(I_{\mathrm{ph}}, I_0, R_s, R_{\mathrm{sh}}\) từ bốn điều kiện. Đặc tuyến I--V phải đi qua ba điểm \((0,I_{sc})\), \((V_{oc},0)\), \((V_{mp},I_{mp})\). Tại điểm thứ ba, đạo hàm \(dP/dV\) bằng 0. Nhóm áp dụng cùng cách tính cho thông số trên nhãn và số đo ngoài trời.
 
 \subsection{Che bóng và diode bypass}
 
-Các tấm nối tiếp có cùng dòng, các tấm song song có cùng áp. Khi một tấm trong chuỗi nối tiếp bị che, dòng quang sinh của nó giảm; nếu không có đường vòng, cả chuỗi bị giới hạn bởi dòng thấp đó. Diode bypass mắc ngược song song với tấm cho dòng đi vòng khi tấm bị phân cực ngược. Nhờ đó chuỗi vẫn dẫn dòng của các tấm sáng, nhưng tấm bị che đóng góp áp gần bằng \(-V_{bp}\), là sụt áp thuận của diode, ước 0,5~V. Phần năng lượng bị che không lấy lại được \cite{thanh}. Khi nhiều tấm bị che ở mức khác nhau, đường P--V có nhiều đỉnh.
+Khi một tấm trong chuỗi nối tiếp bị che, dòng quang sinh của tấm giảm. Nếu các tấm còn lại duy trì dòng lớn hơn dòng mà tấm bị che có thể cấp, tấm này có thể bị phân cực ngược. Diode bypass mắc song song ngược với tấm tạo đường dẫn cho dòng điện. Khi diode dẫn, điện áp hai đầu tấm xấp xỉ \(-V_{bp}\), với \(V_{bp}\) là sụt áp thuận trên diode \cite{thanh}.
 
-Tấm TEKI của nhóm có 12 cell nối tiếp theo ảnh mặt trước và \emph{không có diode bypass sẵn}; che một cell sẽ kéo dòng cả tấm xuống. Vì vậy dàn \(4\times4\) lắp 16 diode bypass ngoài STPS10L60D, mỗi diode song song với một tấm, như \Cref{sec:pcb}. Trong mô phỏng, diode bypass có đường V--F của STPS10L60D và tấm bị che được quy về bức xạ tương đương theo tỉ lệ diện tích. Cách quy này lạc quan hơn thực tế, như thảo luận ở \Cref{sec:mo-phong}.
-
-\subsection{Bộ sạc PWM và điểm làm việc}
-\label{sec:pwm}
-
-Bộ điều khiển sạc MPPT điều chỉnh điện áp dàn về điểm công suất cực đại, nên chỉ tiêu là \(P_{\max}\), hay \(P_{GMPP}\) khi có nhiều đỉnh \cite{thanh}. Bộ điều khiển sạc PWM nối dàn với pin qua khóa đóng ngắt. Khi khóa dẫn, điện áp dàn xấp xỉ điện áp pin, nên công suất thu được là
-\[
-P_{\mathrm{PWM}}=P(V_{\mathrm{pin}}),
-\]
-không phải \(P_{\max}\). Với ắc quy axit-chì 12~V và ngưỡng sạc 14,3~V, \(V_{\mathrm{pin}}\) đi từ khoảng 12,5~V lên 14,3~V trong một chu kỳ sạc. Nhóm so sánh ở 12,5, 13 và 14,3~V; mô phỏng thêm 13,7~V.
-
-Nếu dàn có \(N\) tấm nối tiếp trên đường dòng và đang chia đều, mỗi tấm làm việc ở \(V_{\mathrm{pin}}/N\). Khi \(k\) tấm trong cột bị bypass, mỗi tấm sáng phải gánh \((V_{\mathrm{pin}}+kV_{bp})/(N-k)\). \Cref{tab:diem-lam-viec} cho các con số ở \(V_{\mathrm{pin}}=13\)~V với \(V_{bp}=0{,}52\)~V, là giá trị giả định dùng trong phân tích ban đầu.
-
-\begin{table}[htbp]
-\centering
-\caption{Điện áp mỗi tấm sáng ở \(V_{\mathrm{pin}}=13\)~V, \(V_{bp}=0{,}52\)~V. So với \(V_{mp}\approx5{,}2\)~V của tấm đo được lúc nóng ở \Cref{sec:dac-tinh}.}
-\label{tab:diem-lam-viec}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Tình huống & \(3\times3\), \(N=3\) & \(4\times4\), \(N=4\) \\
-\midrule
-Không che, TCT, mỗi tấm chia đều & 4,33~V & 3,25~V \\
-Một tấm trong cột bị bypass, cột đó tách riêng, \(k=1\) & 6,76~V & 4,51~V \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Ý nghĩa của bảng là như sau. Với \(3\times3\), TCT giữ các tấm ở 4,33~V, gần \(V_{mp}\); muốn đổi cấu hình có lợi thì phải dồn tấm sáng lên 6,76~V, vượt \(V_{mp}\) nhiều. Với \(4\times4\), TCT đẩy tấm xuống 3,25~V, dưới \(V_{mp}\); tách cột có tấm bị che đưa các tấm còn lại lên 4,51~V, gần \(V_{mp}\). Mức lợi vì vậy do vị trí điểm làm việc so với \(V_{mp}\) và dáng đường cong quyết định. Đó là lý do báo cáo so sánh tại điện áp pin thay vì chỉ so \(P_{\max}\), và cũng là cơ sở của việc chuyển sang \(4\times4\) ở \Cref{sec:vi-sao-4x4}.
+Khi các diode bắt đầu dẫn ở những mức dòng khác nhau, đường công suất--điện áp (P--V) của dàn có thể có nhiều đỉnh. Vị trí các đỉnh còn phụ thuộc vào cách nối các tấm trong dàn.
 
 \subsection{Cấu hình dàn và tái cấu hình}
 
 Dàn \(N\times N\) gồm \(N\) cột, mỗi cột \(N\) tấm nối tiếp; hàng 1 ở PV\(+\), hàng \(N\) ở PV\(-\). Giữa hai cột kề nhau có \(N-1\) điểm nối chéo, nên có \((N-1)^2\) khóa ngang. Khóa \(S_{lc}\) nối nút \(N_{l,c}\), nằm giữa hàng \(l\) và \(l+1\) của cột \(c\), với nút \(N_{l,c+1}\) \cite{thanh}.
 \begin{itemize}
-    \item \textbf{SP}, nối tiếp--song song: mọi khóa mở, \(N\) cột nối tiếp độc lập và song song với nhau.
-    \item \textbf{TCT}: mọi khóa đóng, các tấm cùng hàng được nối song song, các hàng nối tiếp.
-    \item \textbf{BL} và \textbf{HC}: đóng xen kẽ theo quy tắc \(l+c\) chẵn với BL hoặc lẻ với HC, cho các cấu hình trung gian.
+    \item \textbf{SP} (Series-Parallel) mở tất cả các khóa. Các chuỗi nối tiếp mắc song song ở hai đầu dàn.
+    \item \textbf{TCT} (Total-Cross-Tied) đóng tất cả các khóa. Các tấm cùng hàng mắc song song và các hàng mắc nối tiếp.
+    \item \textbf{BL} (Bridge-Link) và \textbf{HC} (Honey-Comb) đóng các khóa xen kẽ. BL đóng \(S_{lc}\) khi \(l+c\) chẵn, còn HC đóng khi \(l+c\) lẻ.
 \end{itemize}
 
 Với \(4\times4\) có 9 khóa, mã 9 bit theo thứ tự \(S_{11}S_{12}S_{13}\,|\,S_{21}S_{22}S_{23}\,|\,S_{31}S_{32}S_{33}\); \(S_{11}\) là bit 8, \(S_{33}\) là bit 0, bit 1 là đóng. Bốn cấu hình chuẩn ở \Cref{tab:ma-chuan}. Mô phỏng, KiCad, firmware và phiếu đo dùng chung quy ước này.
@@ -131,4 +110,39 @@ HC  & 010101010 & 170 & S12, S21, S23, S32 \\
 \end{tabular}
 \end{table}
 
-\emph{Cấu hình tĩnh} giữ một mã cố định. \emph{Cấu hình lại} đổi mã theo bóng che: bộ điều khiển thử một tập mã, đo công suất và chọn mã cho \(P(V_{\mathrm{pin}})\) lớn nhất. Cách này khác với phương pháp DES trong \cite{thanh}, vốn đổi nhóm từng tấm giữa các hàng, dùng chỉ số cân bằng bức xạ EI \(=\max_i G_i-\min_i G_i\) của các hàng và cần ma trận chuyển mạch lớn hơn nhiều: 54 công tắc cho \(3\times3\). DES đã được mô phỏng cho \(3\times3\) như hướng mở rộng; phần cứng của nhóm chỉ có 9 khóa ngang. Các nghiên cứu khác cho thấy đánh đổi giữa số cảm biến, số khóa và tổn hao do đo \cite{vicente,etarhouni,ngertugrul}; chỉ tiêu cuối vẫn là công suất thực thu được sau khi tính tổn hao chuyển mạch và thời gian đo. Hướng chuyển giữa SP và TCT bằng công tắc trên dàn \(3\times3\) cũng được dùng trong thực nghiệm của \cite{pachauri}.
+Bộ điều khiển có thể giữ nguyên một mã hoặc thử nhiều mã rồi chọn cấu hình có công suất cao nhất. Pachauri và cộng sự đã thử chuyển giữa SP và TCT trên dàn \(3\times3\) \cite{pachauri}. Số khóa và cảm biến quyết định chi phí phần cứng, còn thời gian thử mỗi mã ảnh hưởng đến điện năng thu được \cite{vicente,etarhouni,ngertugrul}.
+
+Một phương án khác là chuyển từng tấm giữa các hàng theo phương pháp DES \cite{thanh}. Phương pháp này dùng chỉ số \(EI=\max_i G_i-\min_i G_i\) để đánh giá chênh lệch bức xạ giữa các hàng. Với dàn \(3\times3\), DES cần 54 công tắc. Nhóm chỉ khảo sát DES trong mô phỏng để đối chiếu với phương án dùng bốn khóa ngang.
+
+\clearpage
+\subsection{Bộ sạc PWM và điểm làm việc}
+\label{sec:pwm}
+
+Bộ sạc có chức năng dò điểm công suất cực đại (MPPT) điều chỉnh điện áp dàn để khai thác \(P_{\max}\). Khi đặc tuyến P--V có nhiều đỉnh, giá trị cần tìm là công suất tại đỉnh cao nhất \cite{thanh}.
+
+Với bộ sạc PWM, khóa sạc nối dàn với ắc quy trong khoảng dẫn. Nếu bỏ qua sụt áp trên dây và khóa sạc, công suất dàn trong khoảng này xấp xỉ
+\[
+P_{\mathrm{PWM}}=P(V_{\mathrm{pin}}),
+\]
+trong đó \(V_{\mathrm{pin}}\) là điện áp ắc quy. Đây là cơ sở để so sánh các cấu hình tại cùng điện áp.
+
+Xét một cột gồm \(N\) tấm nối tiếp giống nhau. Khi các tấm nhận cùng bức xạ, mỗi tấm chịu điện áp \(V_{\mathrm{pin}}/N\). Nếu tách cột khỏi các liên kết ngang và có \(k<N\) diode bypass dẫn, điện áp trên mỗi tấm sáng còn lại xấp xỉ
+\[
+V_{\text{sáng}}=\frac{V_{\mathrm{pin}}+kV_{bp}}{N-k}.
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Điện áp mỗi tấm sáng ở \(V_{\mathrm{pin}}=13\)~V, \(V_{bp}=0{,}52\)~V. Giả sử các tấm sáng chia đều điện áp.}
+\label{tab:diem-lam-viec}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Tình huống & \(3\times3\), \(N=3\) & \(4\times4\), \(N=4\) \\
+\midrule
+Không che, TCT, mỗi tấm chia đều & 4,33~V & 3,25~V \\
+Một tấm trong cột bị bypass, cột đó tách riêng, \(k=1\) & 6,76~V & 4,51~V \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi một diode dẫn, điện áp trên mỗi tấm sáng tăng nhiều hơn ở cột ba tấm so với cột bốn tấm. Để biết thay đổi này làm công suất tăng hay giảm, cần đối chiếu từng điện áp trong \Cref{tab:diem-lam-viec} với đặc tuyến P--V của tấm.
