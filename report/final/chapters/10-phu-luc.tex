@@ -85,7 +85,7 @@ Hàng 4 & 450 & 910 & 760 & 780 \\
 \label{sec:pl-pinout}
 
 % docs/pcb/phase3/pinout.csv, switches.csv, states.csv (Phase 3), kiểm lại theo netlist P10 (docs/pcb/p10/verify.py).
-\Cref{tab:pl-khoa} liệt kê các chân ESP32-S3 mà P10 dùng; các chân còn lại không nối.
+\Cref{tab:pl-khoa} liệt kê các chân ESP32-S3 được sử dụng trên bo mạch; các chân còn lại không nối.
 \begin{itemize}
     \item Hai đế J1 và J2 đều có 22 chân. Chân 1 của J1 ở phía anten, chân 22 ở phía USB-C.
     \item Tránh GPIO35--37 của PSRAM và các chân strapping.
@@ -94,7 +94,7 @@ Hàng 4 & 450 & 910 & 760 & 780 \\
 
 \begin{table}[H]
 \centering
-\caption{Chín khóa ngang và chân GPIO của bo P10. Mã 9 bit: \(S_{11}\) là bit 8, \(S_{33}\) là bit 0; mức cao đóng khóa.}
+\caption{Chín khóa ngang và chân GPIO trên bo mạch. Mã 9 bit: \(S_{11}\) là bit 8, \(S_{33}\) là bit 0; mức cao đóng khóa.}
 \label{tab:pl-khoa}
 \small
 \begin{tabular}{@{}lcccl@{}}
@@ -140,35 +140,35 @@ TCT & 511 & 111111111 & 0x00007CF0 \\
 \label{sec:pl-bom}
 
 % docs/pcb/p10/bom.csv (142 vị trí), du-toan-P10.xlsx. Dự toán ngày 16/12/2026.
-\Cref{tab:pl-bom} là danh mục rút gọn của P10, 142 vị trí. Nhóm đang rà soát các linh kiện và chưa chọn mã cuối cùng cho F1 và D50. Chi phí tạm tính ở \Cref{tab:p10-gia}.
+\Cref{tab:pl-bom} là danh mục linh kiện rút gọn của bo mạch, gồm 142 vị trí. Các linh kiện đã được chọn theo phân tích ở \Cref{sec:pcb-chon}; cọc và đế cắm chưa có mã hãng, F1 và D50 là lựa chọn tạm. Chi phí dự toán ở \Cref{tab:p10-gia}.
 
 \begin{table}[H]
 \centering
-\caption{Danh mục linh kiện P10, rút gọn theo giá trị và footprint.}
+\caption{Danh mục linh kiện bo mạch, rút gọn theo giá trị và footprint.}
 \label{tab:pl-bom}
 \footnotesize
 \begin{tabular}{@{}p{4.6cm}rp{4.4cm}p{2.7cm}@{}}
 \toprule
 Ký hiệu & SL & Giá trị / mã & Trạng thái \\
 \midrule
-Q111\ldots Q332 & 18 & STP55NF06L, TO-220 & Đang rà soát \\
-U11\ldots U33 & 9 & VOM1271T, SOP-4 & Đang rà soát \\
-D11\ldots D44 & 16 & STPS10L60D, TO-220AC & Đang rà soát \\
-J11\ldots J44 & 16 & KF301-2, cọc 5,08~mm & Đang rà soát \\
-RGA*, RGB* & 18 & 10~\(\Omega\), 1206 & Đang rà soát \\
-CGSA*, CGSB* & 18 & 1~nF, 1206 & Đang rà soát \\
-R111\ldots R331 & 9 & 180~\(\Omega\) 1\,\%, 1206 & Đang rà soát \\
-R112\ldots R332 & 9 & 1~k\(\Omega\) 1\,\%, 1206 & Đang rà soát \\
-D111\ldots D331 & 9 & LED đỏ 1206 & Đang rà soát \\
-C1 & 1 & 100~nF, 1206 & Đang rà soát \\
-J1, J2 & 2 & socket 1\(\times\)22 cho ESP32-S3, bước 2,54~mm & Đang rà soát \\
-J3 & 1 & socket 1\(\times\)6 cho INA228 & Đang rà soát \\
-J50, J51 & 2 & KF7.62-2, tới Suoer và INA228 & Đang rà soát \\
-NT1 & 1 & net-tie GND logic \(\leftrightarrow\) PV\(-\) & Đang rà soát \\
-TP1\ldots TP7 & 7 & điểm đo 1,5~mm & Đang rà soát \\
-H1\ldots H4 & 4 & lỗ M3 & Đang rà soát \\
-F1 & 1 & cầu chì 15~A, 6\(\times\)30~mm sứ & Chưa chọn mã \\
-D50 & 1 & TVS 1.5KE43A, DO-201AD & Chưa chọn mã \\
+Q111\ldots Q332 & 18 & STP55NF06L, TO-220 & Đã chọn \\
+U11\ldots U33 & 9 & VOM1271T, SOP-4 & Đã chọn \\
+D11\ldots D44 & 16 & STPS10L60D, TO-220AC & Đã chọn \\
+J11\ldots J44 & 16 & KF301-2, cọc 5,08~mm & Chưa có mã hãng \\
+RGA*, RGB* & 18 & 10~\(\Omega\), 1206 & Đã chọn \\
+CGSA*, CGSB* & 18 & 1~nF, 1206 & Đã chọn \\
+R111\ldots R331 & 9 & 180~\(\Omega\) 1\,\%, 1206 & Đã chọn \\
+R112\ldots R332 & 9 & 1~k\(\Omega\) 1\,\%, 1206 & Đã chọn \\
+D111\ldots D331 & 9 & LED đỏ 1206 & Đã chọn \\
+C1 & 1 & 100~nF, 1206 & Đã chọn \\
+J1, J2 & 2 & socket 1\(\times\)22 cho ESP32-S3, bước 2,54~mm & Chưa có mã hãng \\
+J3 & 1 & socket 1\(\times\)6 cho INA228 & Chưa có mã hãng \\
+J50, J51 & 2 & KF7.62-2, tới Suoer và INA228 & Chưa có mã hãng \\
+NT1 & 1 & net-tie GND logic \(\leftrightarrow\) PV\(-\) & Trên PCB \\
+TP1\ldots TP7 & 7 & điểm đo 1,5~mm & Trên PCB \\
+H1\ldots H4 & 4 & lỗ M3 & Trên PCB \\
+F1 & 1 & cầu chì 15~A, 6\(\times\)30~mm sứ & Chọn tạm \\
+D50 & 1 & TVS 1.5KE43A, DO-201AD & Chọn tạm \\
 \bottomrule
 \end{tabular}
 \end{table}

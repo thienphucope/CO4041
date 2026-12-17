@@ -9,6 +9,8 @@
 
 Bộ điều khiển cần xác định khi nào nên đổi cấu hình và giữ cấu hình đó trong bao lâu. Theo thiết kế, ESP32-S3 đọc công suất từ INA228 qua I\(^2\)C, thử các mã ứng viên rồi so sánh với TCT. Sau mỗi lần đổi mã, bộ điều khiển chờ mạch ổn định trước khi lấy mẫu mới.
 
+Công suất được đọc thường xuyên để gửi lên nền tảng IoT. Cứ mỗi 15~phút, bộ điều khiển so công suất hiện tại với giá trị ở lần kiểm tra trước và chỉ quét lại khi công suất giảm.
+
 Nhóm đã thử cách tính công suất trên tín hiệu giả lập bằng MATLAB. Thuật toán dưới đây là thiết kế cho firmware, chưa chạy trên ESP32-S3.
 
 \subsection{Đo công suất dưới bộ sạc PWM}
@@ -80,29 +82,33 @@ Nhóm dùng hai lần đo TCT ở đầu và cuối lượt quét để ước t
 \centering
 \fbox{\begin{minipage}{0.92\textwidth}
 \small
-\textbf{Vào:} tập mã ứng viên \(C\); thời gian chờ \(t_{on}\); ngưỡng quyết định \(\delta\); chu kỳ quét \(T_q\); ngưỡng thay đổi công suất 5\,\%.
+\textbf{Vào:} tập mã ứng viên \(C\); thời gian chờ \(t_{on}\); ngưỡng quyết định \(\delta\); chu kỳ kiểm tra \(T_q=15\)~phút.\\
+\textbf{Hàm:} \textsf{set\_code}\((c)\) đóng ngắt chín khóa theo mã 9 bit \(c\), với 0 là SP và 511 là TCT; \textsf{measure\_window}() trả về công suất trung bình đo trên một cửa sổ.
 \begin{enumerate}[leftmargin=2.2em,itemsep=1pt]
-    \item \textsf{dat\_ma}(0) để về SP; khởi tạo INA228; chờ cờ CNVRF báo có mẫu mới.
-    \item \textsf{dat\_ma}(511); chờ \(t_{on}\); \(P_{\mathrm{TCT}}\leftarrow\) \textsf{do\_cua\_so}(); \(s^*\leftarrow511\); \(P^*\leftarrow P_{\mathrm{TCT}}\).
+    \item \textsf{set\_code}(0) để về SP; khởi tạo INA228; chờ cờ CNVRF báo có mẫu mới.
+    \item \textsf{set\_code}(511); chờ \(t_{on}\); \(P_{\mathrm{TCT}}\leftarrow\) \textsf{measure\_window}(); \(s^*\leftarrow511\); \(P^*\leftarrow P_{\mathrm{TCT}}\).
     \item Với mỗi mã \(c\in C\):
     \begin{enumerate}[label=\alph*.,itemsep=0pt]
-        \item \textsf{dat\_ma}\((c)\); chờ \(t_{on}\); \(P_c\leftarrow\) \textsf{do\_cua\_so}();
+        \item \textsf{set\_code}\((c)\); chờ \(t_{on}\); \(P_c\leftarrow\) \textsf{measure\_window}();
         \item nếu đo lỗi thì ghi nhật ký và bỏ qua \(c\);
         \item nếu \(P_c>P^*\) thì \(s^*\leftarrow c\), \(P^*\leftarrow P_c\).
     \end{enumerate}
-    \item \textsf{dat\_ma}(511); chờ \(t_{on}\) rồi đo lại TCT; \(P_{\mathrm{ref}}\leftarrow\) TCT nội suy theo thời điểm đo \(P^*\).
-    \item Nếu \(P^*-P_{\mathrm{ref}}>\delta\) thì \textsf{dat\_ma}\((s^*)\), ngược lại giữ 511.
-    \item Lặp đo \(P\) theo từng cửa sổ. Nếu \(P\) lệch quá 5\,\% so với lúc chọn, hoặc đã qua \(T_q\), quay lại bước 2.
-    \item Bất kỳ lúc nào mất I\(^2\)C, đo lỗi liên tiếp, hoặc dòng, áp vượt ngưỡng: \textsf{dat\_ma}(0), ghi nhật ký, dừng quét.
+    \item \textsf{set\_code}(511); chờ \(t_{on}\) rồi đo lại TCT; \(P_{\mathrm{ref}}\leftarrow\) TCT nội suy theo thời điểm đo \(P^*\).
+    \item Nếu \(P^*-P_{\mathrm{ref}}>\delta\) thì \textsf{set\_code}\((s^*)\), ngược lại giữ 511.
+    \item Đo \(P\) theo từng cửa sổ và gửi lên IoT; lưu \(P_{\text{trước}}\leftarrow P\) ngay sau khi chọn mã.
+    \item Mỗi khi đủ \(T_q\): nếu \(P<P_{\text{trước}}\) thì quay lại bước 2; ngược lại giữ mã và cập nhật \(P_{\text{trước}}\leftarrow P\).
+    \item Bất kỳ lúc nào mất I\(^2\)C, đo lỗi liên tiếp, hoặc dòng, áp vượt ngưỡng: \textsf{set\_code}(0), ghi nhật ký, dừng quét.
 \end{enumerate}
 \end{minipage}}
 \caption{Giả mã thuật toán chọn cấu hình cho dàn \(4\times4\), mức cơ bản.}
 \label{fig:gia-ma}
 \end{figure}
 
-Nhóm chưa chốt số mã ứng viên. Để rút ngắn lượt quét, nhóm ưu tiên các mã cho công suất gần cực đại ở nhiều dạng bóng che. Nếu muốn dành dưới 5\,\% thời gian cho việc quét định kỳ, cần chọn \(T_q>20\,T_{\text{quét}}\).
+Nhóm chọn quét đủ 512 mã. Tập mã có thể thu gọn theo phân bố mã tối ưu khi quét toàn bộ kiểu bóng che, ưu tiên các mã cho công suất gần cực đại ở nhiều dạng bóng che. Với \(T_q=15\)~phút, kể cả khi lượt nào cũng thử đủ 512 mã, thời gian quét chiếm tối đa khoảng 1,7\,\%.
 
-Trên bo P10, nhóm sẽ đo thời gian ổn định của khóa và so sánh độ lặp của hai cửa sổ đo dài 20 và 40 chu kỳ PWM. Ngưỡng \(\delta\) phải tính đến độ không đảm bảo của phép đo và độ trôi giữa hai lần đo TCT.
+Công suất tăng thường do bức xạ tăng nên bộ điều khiển giữ mã đang dùng. Buổi chiều, bức xạ giảm dần nên điều kiện quét lại có thể thỏa ở hầu hết các mốc 15~phút. Ngược lại, buổi sáng một bóng che mới có thể không làm công suất giảm vì bức xạ vẫn đang tăng, khi đó cấu hình chỉ được xét lại khi công suất bắt đầu giảm.
+
+Trên bo mạch thực tế, nhóm sẽ đo thời gian ổn định của khóa và so sánh độ lặp của hai cửa sổ đo dài 20 và 40 chu kỳ PWM. Ngưỡng \(\delta\) phải tính đến độ không đảm bảo của phép đo và độ trôi giữa hai lần đo TCT.
 
 \clearpage
 \subsection{Bảo vệ và ghi dữ liệu}
@@ -118,7 +124,7 @@ Trên bo P10, nhóm sẽ đo thời gian ổn định của khóa và so sánh �
 
 \subsubsection{Ngưỡng bảo vệ}
 
-INA228 chỉ đo dòng tổng và điện áp bus. P10 không có cảm biến nhiệt.
+INA228 chỉ đo dòng tổng và điện áp bus. Bo mạch hiện chưa bố trí cảm biến nhiệt.
 \begin{itemize}
     \item Ngưỡng dòng dự kiến 13,75~A, theo mốc thiết kế của bus; ngưỡng áp 38,85~V, theo kịch bản lạnh. Đây là hai mốc để thử thuật toán. Nhóm chưa xác nhận ngưỡng bảo vệ trên phần cứng.
     \item Dòng từng khóa, từng diode và nhiệt độ không giám sát được; giới hạn của chúng dựa vào thiết kế ở \Cref{sec:pcb-chon} và phải kiểm bằng đo.
@@ -129,7 +135,7 @@ INA228 chỉ đo dòng tổng và điện áp bus. P10 không có cảm biến n
 
 \begin{itemize}
     \item Mỗi lần đo ghi: thời điểm, mã đang dùng, \(V_{BUS}\), \(I\), \(P\), cờ lỗi.
-    \item Nhóm dự kiến truyền dữ liệu qua Wi-Fi đến nền tảng IoT.
+    \item Dữ liệu được gửi thường xuyên qua Wi-Fi lên nền tảng IoT; giá trị công suất mới nhất dùng luôn cho lần kiểm tra mỗi 15~phút.
 \end{itemize}
 
 Các nguyên tắc trên cần kiểm trên phần cứng khi khởi động, đặt lại, mất nguồn và khi Wi-Fi phát trong lúc cả chín khóa đóng.

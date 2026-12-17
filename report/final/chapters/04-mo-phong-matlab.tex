@@ -5,13 +5,13 @@
 % sl_hinh_bao_cao_log.txt, simulink/sl_run_4x4_do.m, grid/pv_grid_cases.m.
 \subsection{Mô hình và cách so sánh}
 
-Nhóm so sánh công suất của các cách nối dàn tại cùng điện áp sạc. Mỗi tấm dùng đặc tuyến đã xác định ở \Cref{tab:mo-hinh-do} và có một diode bypass STPS10L60D. Nhóm giữ nguyên bức xạ và nhiệt độ của từng tấm trong lúc so sánh các cấu hình.
+Nhóm so sánh công suất các cấu hình dàn tại cùng điện áp sạc, giữ nguyên bức xạ và nhiệt độ từng tấm; mỗi tấm dùng đặc tuyến ở \Cref{tab:mo-hinh-do} cùng một diode bypass STPS10L60D. Theo ước tính sơ bộ từ đường đo nóng ở 13~V, đổi cấu hình trên dàn \(3\times3\) chỉ tăng khoảng 0,3--0,8\,\% so với TCT, phù hợp với phân tích thiếu áp ở \Cref{tab:diem-pwm}, nên phần dưới đây tập trung mô phỏng chi tiết cho dàn \(4\times4\).
 
-Trong MATLAB, nhóm lập phương trình cân bằng dòng điện tại các nút và giải bằng phương pháp Newton. Với dàn \(4\times4\), nhóm xét cả 512 mã để chọn mã có công suất cao nhất ở 13~V. Nếu TCT cách mức cao nhất không quá 0,01\,\%, nhóm giữ TCT.
+Trong MATLAB, nhóm lập phương trình cân bằng dòng tại các nút và giải bằng phương pháp Newton trên cả 512 mã ở 13~V; nếu TCT cách mức cao nhất không quá 0,01\,\%, nhóm giữ TCT.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{graphics/sl-model-pv4x4.png}
+\includegraphics[width=0.92\textwidth]{graphics/sl-model-pv4x4.png}
 \caption{Dàn \(4\times4\) trong Simulink. Mỗi khối PV nhận bức xạ riêng. Chín khóa ngang xác định cách nối giữa các cột. Nguồn áp điều khiển quét điện áp ở hai đầu dàn.}
 \label{fig:sl-model}
 \end{figure}
@@ -21,9 +21,7 @@ Nhóm dùng Simulink để tính lại công suất của mã đã chọn và c�
 g(V)=\frac{P_{\text{chọn}}(V)-P_{\mathrm{TCT}}(V)}{P_{\mathrm{TCT}}(V)}\,100\,\%.
 \]
 
-\subsubsection{Đối chiếu hai mô hình}
-
-Khi đặt điện trở khóa đóng ở 0,1~m\(\Omega\) để gần với khóa lý tưởng trong MATLAB, sai lệch lớn nhất giữa hai mô hình là 0,452\,\% trên 82 trường hợp của dàn \(3\times3\) và 0,0008\,\% trên 92 trường hợp của dàn \(4\times4\). Cả hai đều dưới ngưỡng 0,5\,\%. Phép đối chiếu này kiểm tra cách tính, còn độ chính xác so với dàn thật cần được xác nhận bằng thực nghiệm.
+Để kiểm tra sự thống nhất giữa hai mô hình, nhóm đặt điện trở khóa đóng ở 0,1~m\(\Omega\) cho gần với khóa lý tưởng trong MATLAB; sai lệch lớn nhất giữa hai mô hình là 0,452\,\% trên 82 trường hợp của dàn \(3\times3\) và 0,0008\,\% trên 92 trường hợp của dàn \(4\times4\), đều dưới ngưỡng 0,5\,\%. Phép đối chiếu này xác nhận cách tính, còn độ chính xác so với dàn thật cần được kiểm chứng bằng thực nghiệm.
 
 \clearpage
 \subsection{Ảnh hưởng của vị trí bóng che ở 13~V}
@@ -33,7 +31,7 @@ Trong chín kịch bản, đổi cấu hình làm tăng công suất ở năm k�
 
 % Mỗi hàng của biểu tượng ứng với một hàng tấm, hàng đầu ở PV+.
 \newcommand{\bongche}[1]{%
-  \begin{tikzpicture}[x=2.65mm,y=-2.65mm,baseline=-6.1mm]
+  \begin{tikzpicture}[x=2.4mm,y=-2.4mm,baseline=-5.5mm]
   \foreach \g [count=\i from 0] in {#1}{
     \pgfmathtruncatemacro{\cot}{mod(\i,4)}
     \pgfmathtruncatemacro{\hang}{int(\i/4)}
@@ -43,37 +41,39 @@ Trong chín kịch bản, đổi cấu hình làm tăng công suất ở năm k�
   \end{tikzpicture}}
 \begin{table}[H]
 \centering
-\caption{Công suất dàn \(4\times4\) ở 13~V. Mỗi ô là một tấm. Ô càng đậm, bức xạ càng thấp. Hàng trên cùng nối với PV\(+\).}
+\caption{Công suất dàn \(4\times4\) ở 13~V theo bốn cấu hình chuẩn và mã chọn tốt nhất, đơn vị W. Ô càng đậm bức xạ càng thấp, hàng trên nối PV\(+\); mã 9 bit ghi theo ba hàng khóa.}
 \label{tab:ca-che}
 \label{tab:sl-4x4-ca}
-\small
-\setlength{\tabcolsep}{7pt}
-\begin{tabular}{@{}clrrrr@{}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clrrrrrcr@{}}
 \toprule
-Bóng che & Kịch bản & Mã chọn & TCT (W) & Sau khi chọn (W) & Mức tăng \\
+ & & \multicolumn{4}{c}{Cấu hình chuẩn (W)} & \multicolumn{3}{c}{Sau khi chọn} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}
+Bóng che & Kịch bản & SP & BL & HC & TCT & Công suất & Mã 9 bit & Gain \\
 \midrule
-\bongche{1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Sáng đều & 511 & 91,37 & 91,37 & 0,00\,\% \\ \addlinespace[5pt]
-\bongche{1000,1000,1000,1000,1000,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Một tấm & 8 & 85,68 & 89,26 & 4,18\,\% \\ \addlinespace[5pt]
-\bongche{300,1000,1000,1000,1000,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Hai tấm & 0 & 79,92 & 87,16 & 9,06\,\% \\ \addlinespace[5pt]
-\bongche{300,300,300,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Hàng trên & 511 & 82,95 & 82,95 & 0,00\,\% \\ \addlinespace[5pt]
-\bongche{300,1000,1000,1000,300,1000,1000,1000,300,1000,1000,1000,300,1000,1000,1000} & Cột trái & 511 & 72,63 & 72,63 & 0,00\,\% \\ \addlinespace[5pt]
-\bongche{300,300,1000,1000,300,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Góc \(2\times2\) & 224 & 65,31 & 66,90 & 2,43\,\% \\ \addlinespace[5pt]
-\bongche{300,1000,1000,1000,1000,300,1000,1000,1000,1000,300,1000,1000,1000,1000,300} & Chéo & 8 & 72,63 & 82,95 & 14,21\,\% \\ \addlinespace[5pt]
-\bongche{300,600,1000,1000,300,600,1000,1000,300,600,1000,1000,300,600,1000,1000} & Bóng dài & 511 & 61,91 & 61,91 & 0,00\,\% \\ \addlinespace[5pt]
-\bongche{390,960,400,890,710,560,490,800,700,840,420,580,450,910,760,780} & Ngẫu nhiên & 39 & 55,32 & 56,32 & 1,82\,\% \\
+\bongche{1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Sáng đều & 91,37 & 91,37 & 91,37 & 91,37 & 91,37 & \texttt{111\,111\,111} & 0,00\,\% \\ \addlinespace[2.5pt]
+\bongche{1000,1000,1000,1000,1000,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Một tấm & 89,26 & 87,33 & 87,62 & 85,68 & 89,26 & \texttt{000\,001\,000} & 4,18\,\% \\ \addlinespace[2.5pt]
+\bongche{300,1000,1000,1000,1000,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Hai tấm & 87,16 & 79,11 & 86,40 & 79,92 & 87,16 & \texttt{000\,000\,000} & 9,06\,\% \\ \addlinespace[2.5pt]
+\bongche{300,300,300,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Hàng trên & 82,95 & 82,95 & 82,95 & 82,95 & 82,95 & \texttt{111\,111\,111} & 0,00\,\% \\ \addlinespace[2.5pt]
+\bongche{300,1000,1000,1000,300,1000,1000,1000,300,1000,1000,1000,300,1000,1000,1000} & Cột trái & 72,63 & 72,63 & 72,63 & 72,63 & 72,63 & \texttt{111\,111\,111} & 0,00\,\% \\ \addlinespace[2.5pt]
+\bongche{300,300,1000,1000,300,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Góc \(2\times2\) & 64,06 & 64,67 & 64,94 & 65,31 & 66,90 & \texttt{011\,100\,000} & 2,43\,\% \\ \addlinespace[2.5pt]
+\bongche{300,1000,1000,1000,1000,300,1000,1000,1000,1000,300,1000,1000,1000,1000,300} & Chéo & 82,95 & 72,63 & 82,95 & 72,63 & 82,95 & \texttt{000\,001\,000} & 14,21\,\% \\ \addlinespace[2.5pt]
+\bongche{300,600,1000,1000,300,600,1000,1000,300,600,1000,1000,300,600,1000,1000} & Bóng dài & 61,91 & 61,91 & 61,91 & 61,91 & 61,91 & \texttt{111\,111\,111} & 0,00\,\% \\ \addlinespace[2.5pt]
+\bongche{390,960,400,890,710,560,490,800,700,840,420,580,450,910,760,780} & Ngẫu nhiên & 53,99 & 54,62 & 54,72 & 55,32 & 56,32 & \texttt{000\,100\,111} & 1,82\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Nhóm mô phỏng các dạng bóng che thường gặp \cite{etarhouni,alwar}. Tấm sáng nhận 1000~W/m\(^2\), tấm bị che nhận 300~W/m\(^2\). Riêng kịch bản Bóng dài có thêm một cột ở 600~W/m\(^2\), còn kịch bản Ngẫu nhiên dùng một phân bố bức xạ cố định. Nhiệt độ từng tấm được tính theo NOCT với nhiệt độ không khí 30~\(^\circ\)C.
+Kết quả cho thấy không có cấu hình cố định nào mạnh nhất trong mọi kiểu che: SP đạt công suất cao nhất khi bóng rải sang nhiều cột như Một tấm, Hai tấm và Chéo, nhưng thấp hơn cả BL, HC lẫn TCT ở Góc \(2\times2\) và Ngẫu nhiên. Ở hai kịch bản cuối này, chỉ các mã trung gian như \texttt{011\,100\,000} và \texttt{000\,100\,111} mới vượt cả bốn cấu hình chuẩn.
 
-Mã 511 là TCT, mã 0 là SP. Nhóm tính trung bình cộng của chín tỉ lệ trước khi làm tròn. Kết quả này chỉ mô tả chín kịch bản đã xét, chưa tính thời gian thử mã hay tần suất xuất hiện của từng dạng bóng ngoài trời.
+Nhóm mô phỏng các dạng bóng che thường gặp \cite{etarhouni,alwar} với tấm sáng 1000~W/m\(^2\), tấm che 300~W/m\(^2\), nhiệt độ theo NOCT ở không khí 30~\(^\circ\)C; riêng Bóng dài có thêm một cột 600~W/m\(^2\) và Ngẫu nhiên dùng phân bố cố định ở \Cref{tab:pl-buc-xa}. Hai cột BL và HC lấy từ lần chạy đối chiếu khóa 0,1~m\(\Omega\) với sai khác không quá 0,03~W so với khóa 20~m\(\Omega\). Mức tăng trung bình 3,52\,\% là trung bình cộng chín tỉ lệ trước khi làm tròn và chưa tính thời gian thử mã.
 
 \clearpage
 \subsection{Điểm làm việc khi che bốn tấm}
 \label{sec:demo-4x4}
 
-Khi che đường chéo, mỗi cột có một tấm bị che. Mở cả chín khóa cho phép dòng đi qua diode bypass của tấm đó. Ba tấm sáng trong mỗi cột có thể làm việc gần điểm công suất cực đại. Ở 13~V, mã 0 (SP) và mã 8 cùng cho 82,95~W.
+Khi che đường chéo, mỗi cột có một tấm bị che. Mở cả chín khóa cho phép dòng đi qua diode bypass của tấm đó. Ba tấm sáng trong mỗi cột có thể làm việc gần điểm công suất cực đại. Ở 13~V, cấu hình SP với mã \texttt{000\,000\,000} và mã \texttt{000\,001\,000} cùng cho 82,95~W.
 
 \begin{figure}[H]
 \centering
@@ -82,7 +82,7 @@ Khi che đường chéo, mỗi cột có một tấm bị che. Mở cả chín k
 \label{fig:sl-demo-cheo}
 \end{figure}
 
-Khi che góc trên bên trái, mỗi cột trong hai cột đầu có hai tấm bị che. Mã 224 đóng ba khóa \(S_{12}\), \(S_{13}\) và \(S_{21}\), giúp dàn tăng thêm 1,59~W ở 13~V.
+Khi che góc trên bên trái, mỗi cột trong hai cột đầu có hai tấm bị che. Mã \texttt{011\,100\,000} đóng ba khóa \(S_{12}\), \(S_{13}\) và \(S_{21}\), giúp dàn tăng thêm 1,59~W ở 13~V.
 
 \begin{figure}[H]
 \centering
