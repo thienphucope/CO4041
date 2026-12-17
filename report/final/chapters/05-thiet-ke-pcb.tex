@@ -1,39 +1,269 @@
 \section{Thiết kế PCB mạch chuyển cấu hình \texorpdfstring{\(4\times4\)}{4x4}}
 \label{sec:pcb}
 
-% Nguồn: docs/pcb/4x4-plan.md, 4x4-phan-tich-phase-1.md, 4x4-phase-2.md .. 4x4-phase-6.md,
-% 4x4-stress.md, 4x4-ca-thu.md, 4x4-kich-gate.md, 4x4-nguon-do.md, esp32-s3-n16r8.md,
-% 4x4-project-log.md; docs/pcb/phase3..phase6 (pinout, netlist, BOM, schematic.pdf, layout-review.pdf);
-% docs/progress/done/11..15, undone/05, undone/12; PV_Reconfig_4x4/ (KiCad 10).
+% Nguồn chính: kicad/project_log.md, docs/pcb/p10/README.md (bản rà soát P10 ngày 15/12/2026),
+% docs/pcb/4x4-co-so-thiet-ke.md, docs/pcb/4x4-ca-thu.md, docs/pcb/4x4-linh-kien-thu.md,
+% docs/pcb/r8/gate/README.md, docs/pcb/phase3/, kicad/PV_Reconfig_4x4.kicad_dru.
+% Hình layout/đồng xuất từ output/pdf/{layout,copper,back}-P10.pdf (đã sao lưu trong graphics/).
 
-\subsection{Quy trình thiết kế sáu phase}
+\subsection{Tính toán chung}
+\label{sec:pcb-tinh-toan}
 
-\dien{Phase 1 tính toán và mô phỏng; Phase 2 kiến trúc và BOM; Phase 3 pinout và netlist; Phase 4 quy tắc thiết kế; Phase 5 schematic; Phase 6 layout. Mỗi phase kết thúc bằng một mục nhật ký và chờ nhóm xác nhận. Bản P6 chỉ dùng để rà soát}
 
-\subsection{Yêu cầu điện và ứng suất}
+\begin{table}[H]
+    \centering
+    \label{tab:pcb-thong-so-dau-vao}
+    \begin{tabularx}{\textwidth}{|X|L{6.0cm}|}
+        \hline
+        \textbf{Thông số}                     & \textbf{Giá trị } \\
+        \hline
+        Công suất tối đa của  (\(P_{mp}\))    & 15\,W             \\
+        \hline
+        Điện áp làm việc cực đại (\(V_{mp}\)) & 6\,V              \\
+        \hline
+        Dòng làm việc cực đại  (\(I_{mp}\))   & 2,5\,A            \\
+        \hline
+        Điện áp hở mạch cực đại (\(V_{oc}\))  & 7,2\,V            \\
+        \hline
+        Dòng ngắn mạch cực đại (\(I_{sc}\))   & 2,7\,A            \\
+        \hline
+    \end{tabularx}
+    \caption{Thông số trên nhãn của 1 tấm pin TEKI 6\,V/15\,W }
 
-\dien{Voc 4 tấm nối tiếp khi lạnh khoảng 34,2 V, Isc 4 cột khoảng 10,4 A; mốc trước dự phòng 5,5 A/khóa, 11 A/bus, 5,42 A/diode, 17,10 V trên khóa mở khi hở mạch; nhiệt diode (cực đại 9,62 W khi 8 diode cùng dẫn); loại TVS 1.5KE36A; F1 không bảo đảm cắt dòng ngắn mạch riêng của PV}
+\end{table}
 
-\subsection{Kiến trúc và chọn linh kiện}
+Dòng ngắn mạch và điện áp hở mạch cực đại dựa trên nhãn tấm pin trên toàn dàn 4x4:
+\begin{equation*}
+    \begin{aligned}
+        V_{oc,4S,\max} & = 4 \cdot V_{oc} = 4 \cdot 7{,}2 = 28{,}8\text{ V} \\
+        I_{sc,4P,\max} & = 4 \cdot I_{sc} = 4 \cdot 2{,}7 = 10{,}8\text{ A}
+    \end{aligned}
+\end{equation*}
 
-\dien{sơ đồ khối; khóa hai chiều 2 \(\times\) CSD18533KCS chung source, kích bằng VOM1271T (LED đóng qua DMN2056U từ 5 V); 16 diode bypass STPS10L60D với tản; đo INA228 tham chiếu PV\(-\), shunt R005 5 m\(\Omega\) 3 W đo Kelvin; nguồn cách ly B0505S-1WR3 + MCP1702 3,3 V, I\(^2\)C qua ISO1640; ESP32-S3 N16R8 44 chân cấp từ USB 5 V của Suoer; F1, TVS; phương án thay thế đã xét}
+Dòng ngắn mạch và điện áp hở mạch cực đại dựa trên dữ liệu đo thực tế của tấm pin trên toàn dàn 4x4:
+\begin{equation*}
+    \begin{aligned}
+        V_{oc,4S,\max} & = 4 \cdot V_{oc} = 4 \cdot 8{,}55 = 34{,}2\text{ V} \\
+        I_{sc,4P,\max} & = 4 \cdot I_{sc} = 4 \cdot 2{,}7 = 10{,}8\text{ A}
+    \end{aligned}
+\end{equation*}
 
-\subsection{Pinout, netlist và kiểm mã trạng thái}
+\subsection{Tính toán chọn mosfet}
+Điện áp đánh thủng \(V_{dss}\) của MOSFET phải lớn hơn điện áp tối đa có thể chạy qua mosfet \(V_{ds,max}\), nên ta sẽ áp dụng hệ số an toàn là 2 thường được dùng để đảm bảo an toàn:
+\begin{equation*}
+    \begin{aligned}
+        V_{ds} & \cdot 2 = 34{,}2 \cdot 2 = 68{,}4\text{ V}
+    \end{aligned}
+\end{equation*}
 
-\dien{44 chân ESP32-S3 (GPIO4--7, 10--14 cho khóa; GPIO8/9 cho I\(^2\)C; tránh GPIO35--37); 108 net; bảng 9 khóa và mặt nạ GPIO; MATLAB kiểm 512/512 mã từ netlist KiCad}
+Tuy nhiên, ở Việt Nam mosfet có điện áp đánh thủng ở mức 70\,V, và là mosfet logic để có thể điều khiển trực tiếp bằng mosfet driver VOM1271 là rất hiếm và phải đặt từ nước ngoài. Do đó, ta chọn mosfet STP55NF06L có \(V_{dss} = 60\text{ V}\) và \(I_{d} = 55\text{ A}\) có sẵn trên sàn Shoppe. Lúc này hệ số an toàn áp dụng là 1,75.
 
-\subsection{Schematic}
+\subsection{Bài toán điện áp nổi (Floating Voltage) ở nút chuyển mạch}
+\label{sec:pcb-dien-ap-noi}
 
-\dien{10 trang: ma trận khóa, kích gate, bypass, đo, nguồn cách ly, vi điều khiển, bảo vệ, đầu nối; ERC không lỗi, không cảnh báo; KiCad khớp 108 net, 423 đầu nối, 508 pad điện; hình trích các khối chính}
+\subsubsection{Vấn đề}
+Trong ma trận 4S4P, 9 khóa ngang \(S_{k,j}\) nối các nút trung gian \(N_{k,j}\) và \(N_{k,j+1}\) giữa các cột nối tiếp, dẫn đến hai bài toán phần cứng bắt buộc phải xử lý:
+\begin{itemize}
+    \item \textbf{Điện thế nút nổi so với mass:} các nút \(N_{1,c}, N_{2,c}, N_{3,c}\) không nối đất mà có điện thế thay đổi từ \(0\text{ V}\) đến \(25{,}65\text{ V}\) so với \texttt{PV-} tùy mức chiếu sáng và trạng thái diode bypass. Nếu kích cực Gate bằng tín hiệu \(3{,}3\text{ V}\) tham chiếu mass, hiệu điện thế \(V_{GS} = V_G - V_S\) bị âm khiến MOSFET không thể mở, thậm chí có thể đánh thủng lớp oxit Gate.
+    \item \textbf{Đảo chiều điện áp hai phía:} khi che bóng bất đối xứng, hiệu điện thế \(\Delta V = V(N_{k,j}) - V(N_{k,j+1})\) đổi dấu cả chiều dương lẫn chiều âm. Nếu chỉ dùng một MOSFET đơn lẻ, diode ký sinh nội (\textit{body diode}) từ Source sang Drain sẽ phân cực thuận khi áp đảo chiều, làm dòng điện rò ngược qua khóa ngay cả khi đang có lệnh ngắt.
+\end{itemize}
 
-\subsection{Quy tắc thiết kế và layout}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{graphics/chapter5/sglmosfet.png}
+    \caption{Mô phỏng khóa mosfet đơn trong LTspice}
+\end{figure}
 
-\dien{đồng 2 oz (kiểm phương án 1 oz); 10 nhóm net, 22 quy tắc (bề rộng, khe hở theo áp, đường dòng lớn); bo 368 \(\times\) 228 mm; bố trí khối công suất, diode và tản, vùng cách ly, đầu USB và anten; DRC sạch sau đổ đồng, 0 kết nối bỏ ngỏ, 0 sai khác schematic--PCB; hình layout và 3D}
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/sglana1.png}}
+    \caption{Nữa đầu Waveform mô phỏng khóa mosfet đơn}
+\end{figure}
 
-\subsection{BOM và chi phí}
+Từ 0ms -> 20ms:
+\begin{itemize}
+    \item Khi này dòng 3.3V chưa áp vào driver VOM1271 nên Mosfet chưa dẫn
+    \item Áp N1 > N2 nhưng vì lúc này body diode của Mosfet phân cực ngược nên vẫn chặn dòng
+\end{itemize}
 
-\dien{BOM KiCad; phần có giá khoảng 3,13 triệu đồng; dự trù Phase 1 là 3,80--5,15 triệu đồng chưa gồm đặt bo; linh kiện HOLD, DNP và khả năng mua}
+Từ 20ms -> 40ms:
+\begin{itemize}
+    \item Khi này dòng 3.3V chưa áp vào driver VOM1271 nên Mosfet chưa dẫn
+    \item Áp N2 > N1 và lúc này body diode của Mosfet phân cực thuận nên dẫn dòng
+\end{itemize}
 
-\subsection{Việc còn mở trước khi đặt bo}
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/sglana2.png}}
+    \caption{Nữa sau Waveform mô phỏng khóa mosfet đơn}
+\end{figure}
 
-\dien{bảy mục P1-A đến P1-G (xác minh tấm, sạc, bình, thử phần cứng một kênh); dựng 3D và rà linh kiện cùng nhóm; xác nhận cơ khí, bảo vệ và xưởng; chưa duyệt ghép dàn với ắc quy}
+Từ 40ms -> 80ms:
+\begin{itemize}
+    \item Khi này dòng 3.3V  áp vào driver VOM1271 nên Mosfet bắt đầu dẫn 2 chiều
+\end{itemize}
+
+\subsubsection{Giải pháp}
+Sử dụng\textbf{ Back-to-Back Mosfet chung cực Source kết hợp cách ly quang điện:} mỗi khóa \(S_{k,j}\) sử dụng hai MOSFET kênh N \texttt{STP55NF06L} đấu ngược lưng chung cực Source (\(S_1 \equiv S_2\), \(G_1 \equiv G_2\)), kích bằng một opto quang điện \textbf{\texttt{VOM1271T}}:
+
+\begin{itemize}
+    \item \textbf{Chặn dòng hai chiều khi ngắt (\(V_{GS} = 0\text{ V}\)):} hai diode nội mắc đối nghịch nhau nên luôn có một diode phân cực ngược, chặn hoàn toàn dòng điện theo cả hai chiều.
+    \item \textbf{Dẫn đối xứng khi mở (\(V_{GS} \approx +8{,}4\text{ V}\)):} cả hai kênh dẫn đều mở bão hòa, cho phép dòng chuyển hướng qua lại hai chiều với sụt áp thấp.
+    \item \textbf{Bám theo điện áp nổi với số linh kiện tối thiểu:} chân âm đầu ra của \texttt{VOM1271T} nối trực tiếp vào điểm Source chung, tạo điện áp kích nổi \(V_{GS}\) ổn định bất kể điện thế nút thay đổi; nhờ dùng chung điểm Source, mỗi khóa chỉ cần 1 bộ kích cách ly.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/b2b.png}}
+    \caption{Các loại khóa van bán dẫn 2 chiều}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/b2bmosfet.png}}
+    \caption{Mô phỏng khóa Back-to-Back Mosfet trong LTspice}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/b2bana1.png}}
+    \caption{Nửa đầu Waveform mô phỏng khóa Back-to-Back Mosfet}
+\end{figure}
+Từ 0ms -> 40ms:
+\begin{itemize}
+    \item Khi này dòng 3.3V chưa áp vào driver VOM1271 nên Mosfet chưa dẫn
+    \item Bất kể áp N1 > N2 hay N2 > N1 thì vẫn luôn không có dòng rò do luôn có một diode phân cực ngược
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/b2bana2.png}}
+    \caption{Nửa sau Waveform mô phỏng khóa Back-to-Back Mosfet}
+\end{figure}
+
+Từ 40ms -> 80ms:
+\begin{itemize}
+    \item Khi này dòng 3.3V  áp vào driver VOM1271 nên Mosfet bắt đầu dẫn 2 chiều
+\end{itemize}
+
+
+\subsection{Bài toán điện áp gai trên đường tổng}
+
+
+\subsection{asdfasdfasdf}
+
+
+\subsubsection{Quản lý Mass đơn điểm (\texttt{NT1}) và cấp nguồn USB cách ly}
+
+Phép đo thông mạch trên bộ sạc Suoer ST-S1230 (\Cref{sec:dac-tinh}) cho thấy \texttt{PV+}, \texttt{BAT+} và \texttt{LOAD+} thông nhau; chân âm cổng USB sạc trên Suoer (\texttt{GND\_USB}) thông với \texttt{BAT-} (\(0\,\Omega\)), còn \texttt{PV-} tách rời khỏi cả hai do khóa băm xung PWM đóng cắt ở phía âm. Khi khóa sạc ngắt, điện thế \texttt{PV-} tụt xuống \(13{,}5 - 34{,}2 = -20{,}7\text{ V}\) so với \texttt{BAT-}.
+
+Vì \texttt{INA228} đo điện áp \texttt{VBUS} so với chân \texttt{GND} của chính IC, bản P10 nối đơn điểm (\textit{Star Ground}) giữa \texttt{GND\_LOGIC} và \texttt{PV\_NEG} thông qua \texttt{Net-Tie NT1} đặt cách chân \texttt{J3.2} khoảng \(3{,}90\text{ mm}\), bảo đảm dòng công suất \(10{,}8\text{ A}\) không chạy ngang qua vùng tham chiếu logic. Hệ quả bắt buộc là \textbf{ESP32-S3 phải được cấp nguồn USB 5\,V độc lập và cách ly hoàn toàn} (ví dụ pin dự phòng chạy riêng), tuyệt đối không lấy nguồn từ cổng USB của sạc Suoer hoặc nối đất chung với \texttt{BAT-} qua máy tính hay đầu đo dao động ký nếu chưa loại trừ hoàn toàn đường hồi ngoài ý muốn.
+
+\subsubsection{Bảo vệ đầu ra (\texttt{F1} và \texttt{D50})}
+
+Trên nhánh dương tổng từ đỉnh 4 cột PV (\texttt{PV\_POS\_RAW}) đi qua cầu chì ống sứ \texttt{F1} (15\,A, \(6\times 30\text{ mm}\), đặt trước shunt tại \texttt{J51}) tạo thành lưới \texttt{PV\_PROT\_POS}, sau đó mắc diode TVS \textbf{\texttt{D50}} (\texttt{1.5KE43A}, \(V_{RWM} = 36{,}8\text{ V}\), \(V_{C,\max} = 59{,}3\text{ V}\)) xuống \texttt{PV\_NEG}. Trong mô phỏng LTspice, khi dòng \(10\text{ A}\) bị ngắt đột ngột trên cảm kháng dây \(4\,\mu\text{H}\), \texttt{1.5KE43A} ghim xung quá áp từ \(79{,}5\text{ V}\) xuống \(48{,}0\text{ V}\). Tuy nhiên, do dòng ngắn mạch PV có thể gần với dòng làm việc và chưa có số liệu đo xung PWM cũng như điện áp lạnh thực tế của tấm pin, cả \textbf{\texttt{F1} và \texttt{D50} hiện vẫn được giữ ở trạng thái \texttt{HOLD}} trong BOM để rà soát khả năng cắt DC và bảo vệ quá áp trước khi đặt gia công.
+
+
+
+\subsubsection{Sơ đồ nguyên lý phân cấp và danh mục linh kiện}
+
+Toàn bộ sơ đồ nguyên lý được vẽ trên KiCad 10 theo cấu trúc phân cấp gồm sơ đồ chính \texttt{PV\_Reconfig\_4x4.kicad\_sch} và một trang con tái sử dụng 9 lần \texttt{Switch\_Channel.\allowbreak kicad\_sch} (giao tiếp qua 3 chân phân cấp \texttt{CTRL\_IN}, \texttt{NODE\_L}, \texttt{NODE\_R} và dùng nhãn nội bộ riêng cho từng kênh để tránh chập các mạch Gate/Source nổi). Dự án dùng thư viện symbol và footprint nội bộ tự chứa (\texttt{\$\{KIPRJMOD\}/libs/}). Kết quả kiểm tra quy tắc điện (ERC) bằng \texttt{kicad-cli} đạt \textbf{0 lỗi, 0 cảnh báo}.
+
+Danh mục linh kiện trên bo PCB P10 gồm tổng cộng \textbf{142 vị trí}: 18 MOSFET \texttt{STP55NF06L}, 16 diode \texttt{STPS10L60D}, 9 opto \texttt{VOM1271T}, 18 điện trở \(R_g = 10\,\Omega\), 18 tụ \(C_{gs} = 1\text{ nF}\), 9 điện trở \(180\,\Omega\), 9 điện trở \(1{,}0\text{ k}\Omega\), 9 LED 1206, 16 cọc domino \texttt{KF301-2}, 2 cọc công suất \texttt{KF7.62-2} (\texttt{J50, J51}), 3 header cắm (\texttt{J1, J2, J3}), cầu chì \texttt{F1} (\texttt{HOLD}), TVS \texttt{D50} (\texttt{HOLD}), tụ lọc \texttt{C1} (\(100\text{ nF}\)), \texttt{NT1}, 7 điểm đo (\texttt{TP1..TP7}) và 4 lỗ bắt vít M3 (\texttt{H1..H4}). Bảng pinout và BOM đầy đủ được đính kèm ở \Cref{sec:pl-pinout,sec:pl-bom}.
+
+\subsection{Luật thiết kế, bố trí mạch in và kết quả kiểm định}
+\label{sec:pcb-layout-kiem-dinh}
+
+\subsubsection{Luật thiết kế PCB (\texttt{PV\_Reconfig\_4x4.kicad\_dru})}
+
+Bộ luật thiết kế cho bo mạch 2 lớp đồng \(70\,\mu\text{m}\) (2\,oz) áp đặt biên chế tạo an toàn tối thiểu \(0{,}20\text{ mm}\) cho bề rộng đường mạch và khe hở đồng, khe hở tới mép bo \(0{,}50\text{ mm}\), khe hở in lụa \(0{,}15\text{ mm}\), và vùng sạch đồng quanh 4 lỗ bắt vít M3 tối thiểu \(1{,}50\text{ mm}\) (đường kính vùng trống \(\varnothing 6{,}20\text{ mm}\)). Các lưới dây được phân thành 10 Net Classes (\Cref{tab:pcb-netclasses}) kết hợp các ràng buộc cách ly và thoát nhiệt:
+\begin{itemize}
+    \item \textbf{Chống nhiễu vòng Gate:} luật \texttt{GATE\_FLOAT\_F\_Cu\_Only\_Disallow\_B\_Cu} cấm hoàn toàn đường mạch và via của nhóm \texttt{GATE\_FLOAT} ở lớp đáy \texttt{B.Cu}; mọi đường hồi \texttt{SRC\_FLOAT} chạy ở lớp \texttt{B.Cu} ngay bên dưới đường Gate lớp \texttt{F.Cu} để triệt tiêu diện tích vòng lặp.
+    \item \textbf{Cách ly giữa các miền và nhiệt hàn tay:} khe hở giữa hai miền PV tối thiểu \(0{,}50\text{ mm}\); giữa miền Logic và miền PV tối thiểu \(1{,}50\text{ mm}\) (chỉ đặt ngoại lệ tại \texttt{NT1} và chân \texttt{J3.6} với mức \(0{,}60\text{ mm}\) cho khe pad \(0{,}84\text{ mm}\)). Pad công suất dùng kết nối thoát nhiệt 4 nan rộng \(0{,}80\text{--}1{,}00\text{ mm}\) cho \texttt{PWR\_MAIN} và \(0{,}60\text{--}0{,}80\text{ mm}\) cho \texttt{PWR\_MID} / \texttt{PWR\_BRANCH} để bảo đảm dòng mà vẫn dễ hàn tay trên đồng 2\,oz.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Tóm tắt 10 Net Classes trong bộ luật \texttt{PV\_Reconfig\_4x4.kicad\_dru} (đồng 2\,oz).}
+    \label{tab:pcb-netclasses}
+    \begin{tabularx}{\textwidth}{|L{2.5cm}|X|L{3.2cm}|L{2.9cm}|}
+        \hline
+        \textbf{Net Class}                     & \textbf{Phạm vi lưới}                                                                  & \textbf{Bề rộng chuẩn (mm)}                                         & \textbf{Via (mm)}                       \\
+        \hline
+        \texttt{PWR\_MAIN}                     & \texttt{PV\_POS\_RAW}, \texttt{PV\_PROT\_POS}, \texttt{PV\_OUT\_POS}, \texttt{PV\_NEG} & \(\ge 6{,}00\) (vùng đồng 6--10)                                    & \(1{,}00 / 0{,}50\)                     \\
+        \hline
+        \texttt{PWR\_MID}                      & 6 nút trung gian giữa (\(N_{1,2}, N_{1,3}, N_{2,2}, N_{2,3}, N_{3,2}, N_{3,3}\))       & \(2{,}50\text{--}3{,}00\)                                           & \(1{,}00 / 0{,}50\) (6 via/nút)         \\
+        \hline
+        \texttt{PWR\_BRANCH}                   & 6 nút biên (\(N_{1,1}, N_{1,4}, N_{2,1}, N_{2,4}, N_{3,1}, N_{3,4}\))                  & \(2{,}50\text{--}3{,}00\)                                           & \(1{,}00 / 0{,}50\) (6 via/nút)         \\
+        \hline
+        \texttt{GATE\_FLOAT}                   & 9 lưới Gate từ \texttt{VOM1271T} qua \(R_g\) tới MOSFET                                & \(0{,}35\text{--}0{,}50\) (\texttt{F.Cu} only)                      & Cấm via                                 \\
+        \hline
+        \texttt{SRC\_FLOAT}                    & 9 cầu Source công suất                                                                 & Cầu \(\ge 2{,}50\) (thực \(3{,}2\)) / Hồi \(0{,}40\text{--}0{,}50\) & \(0{,}75 / 0{,}35\) (hồi \texttt{B.Cu}) \\
+        \hline
+        \texttt{PWR\_3V3}, \texttt{GND\_LOGIC} & Nguồn và mass logic phía ESP32-S3                                                      & \(0{,}40\text{--}0{,}60\) / Zone                                    & \(0{,}75 / 0{,}35\)                     \\
+        \hline
+        \texttt{I2C\_BUS}                      & \texttt{I2C\_SDA}, \texttt{I2C\_SCL}                                                   & \(0{,}25\text{--}0{,}30\) (cách \(0{,}40\))                         & \(0{,}75 / 0{,}35\)                     \\
+        \hline
+        \texttt{CTRL\_3V3}                     & 9 đường \texttt{SW\_CTRL} và \texttt{INA\_ALERT}                                       & \(0{,}25\text{--}0{,}30\)                                           & \(0{,}75 / 0{,}35\)                     \\
+        \hline
+        \texttt{Default}                       & Dự phòng                                                                               & mặc định KiCad                                                      & mặc định KiCad                          \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Bố trí mạch in trên kích thước \texorpdfstring{\(150\times150\text{ mm}\)}{150x150 mm}}
+
+Bố cục mặt mạch P10 được phân vùng đối xứng nhằm rút ngắn tối đa đường công suất và tách biệt vùng điều khiển (\Cref{fig:pcb-layout-p10,fig:pcb-copper-p10}):
+\begin{itemize}
+    \item \textbf{Hai cạnh trái/phải:} bố trí 16 cọc domino \texttt{KF301-2} (cạnh trái gồm \texttt{J22}, \texttt{J12}, \texttt{J21}, \texttt{J11}, \texttt{J41}, \texttt{J31}, \texttt{J42}, \texttt{J32}; cạnh phải gồm \texttt{J13}, \texttt{J23}, \texttt{J14}, \texttt{J24}, \texttt{J34}, \texttt{J44}, \texttt{J33}, \texttt{J43}; mọi cọc quy ước chân 1 âm, chân 2 dương) kề sát dãy 16 diode \texttt{STPS10L60D}.
+    \item \textbf{Vùng trung tâm:} ma trận 9 khóa \(S_{1,1}\dots S_{3,3}\), mỗi khóa có hai MOSFET, \(R_g = 10\,\Omega\), \(C_{gs} = 1\text{ nF}\), opto \texttt{VOM1271T} và LED báo. Đường Gate đi hoàn toàn trên \texttt{F.Cu} (0 via), nằm chồng khít phía trên cầu đồng Source rộng \(3{,}2\text{ mm}\) ở lớp \texttt{B.Cu}.
+    \item \textbf{Cạnh trên và cạnh dưới:} hai cọc công suất \texttt{J51} (ra/vào shunt ngoài) và \texttt{J50} (ra sạc Suoer) hướng lên cạnh trên cùng khối \texttt{F1}, \texttt{D50}, \texttt{J3} và \texttt{NT1}; module ESP32-S3 đặt dọc cạnh dưới với cổng USB hướng trái và vùng cấm đồng cả hai lớp dưới đầu ăng-ten ở phía phải. Ba điểm đo \texttt{TP1--TP3} (\texttt{PV\_POS\_RAW}, \texttt{PV\_PROT\_POS}, \texttt{PV\_NEG}) đặt mặt trước, còn \texttt{TP4--TP7} (\texttt{GND\_LOGIC}, \texttt{3V3}, \texttt{SDA}, \texttt{SCL}) chuyển xuống mặt sau để tránh bị DevKit che khuất.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{graphics/layout-P10.pdf}
+    \caption{Bản vẽ lắp ráp mặt trước (lớp in lụa và đường bao) của mạch P10 (\(150 \times 150\text{ mm}\)).}
+    \label{fig:pcb-layout-p10}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[page=1,width=0.48\textwidth]{graphics/copper-P10.pdf}\hfill
+    \includegraphics[page=2,width=0.48\textwidth]{graphics/copper-P10.pdf}
+    \caption{Phân bố đồng hai lớp của bản P10 sau khi đổ đồng: lớp trên \texttt{F.Cu} (trái) và lớp dưới \texttt{B.Cu} (phải).}
+    \label{fig:pcb-copper-p10}
+\end{figure}
+
+\subsubsection{Kết quả kiểm định tự động và các hạng mục còn mở}
+
+Sau khi đổ đồng và đồng bộ lại toàn bộ dự án trên KiCad 10.0.6, kết quả chạy các công cụ kiểm tra tự động được tổng hợp trong \Cref{tab:pcb-kiem-dinh}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Kết quả kiểm tra bản thiết kế P10 trước khi đặt mạch.}
+    \label{tab:pcb-kiem-dinh}
+    \begin{tabularx}{\textwidth}{|L{4.1cm}|L{4.3cm}|X|}
+        \hline
+        \textbf{Hạng mục kiểm tra}             & \textbf{Kết quả}                 & \textbf{Ghi chú chi tiết}                                                                                                                                \\
+        \hline
+        ERC sơ đồ (\texttt{erc.rpt})           & \textbf{0 lỗi, 0 cảnh báo}       & Đã kiểm toàn bộ trang chính và 9 trang con                                                                                                               \\
+        \hline
+        DRC mạch in (\texttt{check.rpt})       & \textbf{0 lỗi, 0 hở, 0 sai khác} & 6 cảnh báo bề rộng giữ lại có chủ đích để rà soát                                                                                                        \\
+        \hline
+        Đối chiếu netlist (\texttt{verify.py}) & \textbf{Đạt 100\%}               & 142 vị trí, 16 cặp cọc--diode, 9 khóa, 512/512 mặt nạ GPIO                                                                                               \\
+        \hline
+        Kiểm hình học (\texttt{audit.txt})     & \textbf{Đạt thông số danh định}  & 349 pad điện, 525 đoạn mạch, 121 via; kiểm 1.368 điểm đồng \texttt{B.Cu}; khe thân Q--Q và D--D đạt \(3{,}60\text{ mm}\), Q--D đạt \(12{,}20\text{ mm}\) \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Trong báo cáo DRC (\texttt{check.rpt}), 6 cảnh báo bề rộng dưới \(6\text{ mm}\) thuộc đúng hai nhánh tham chiếu và đo lường không mang dòng chính (được giữ lại không loại trừ để tiện đối chiếu khi nghiệm thu):
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item Một đoạn lưới \texttt{PV\_NEG} rộng \(0{,}60\text{ mm}\), dài \(1{,}45\text{ mm}\) từ via tới điểm nối đơn điểm \texttt{NT1}.
+    \item Năm đoạn lưới \texttt{PV\_PROT\_POS} rộng \(0{,}30\text{ mm}\) (tổng chiều dài \(23{,}76\text{ mm}\)) từ phía sau cầu chì \texttt{F1} tới chân \texttt{J3.6} dùng riêng cho đo áp \texttt{VBUS}.
+\end{enumerate}
+
+Hiện tại, bản thiết kế P10 đã hoàn chỉnh về mặt sơ đồ nguyên lý, luật thiết kế và đi dây trên KiCad, nhưng \textbf{chưa duyệt đặt gia công hoặc ghép dàn thực tế}. Trước khi xuất bộ hồ sơ đặt mạch, cần hoàn tất kiểm tra mẫu thật trên bản in giấy 1:1 (độ khớp chân linh kiện, khoảng hở cọc vít, USB, anten trong hộp), xác minh các đường hồi về \texttt{BAT-} khi chạy/nạp/đo, chốt hai linh kiện đang giữ \texttt{HOLD} (\texttt{F1} và \texttt{D50}), và đo kiểm thực nghiệm từng kênh khóa trên bàn trước khi thử cả dàn.

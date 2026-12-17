@@ -16,6 +16,11 @@
 \usepackage{array,longtable,multirow,tabularx}
 \usepackage{enumitem}
 
+% Căn trái mặc định cho cột X (tabularx), định nghĩa cột L{...} và giảm cảnh báo Underfull
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{2em}
+
 % Sơ đồ khối (block diagram)
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
@@ -25,7 +30,7 @@
   fl/.style={-{Latex[length=2mm]}, thick},
   fl2/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, thick},
 }
-
+\setlength{\emergencystretch}{2em}
 % Hình ảnh
 \usepackage{caption,float}
 \usepackage[export]{adjustbox}

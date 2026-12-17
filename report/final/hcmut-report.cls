@@ -23,7 +23,7 @@
 
 
 \newcommand{\@upperuniname}{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}
-\newcommand{\@uniname}{TRƯỜNG ĐẠI HỌC BÁCH KHOA - ĐHQG-HCM}
+\newcommand{\@uniname}{TRƯỜNG ĐẠI HỌC BÁCH KHOA -  ĐẠI HỌC QUỐC GIA TP.HCM}
 
 \newcommand{\@deptname}{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 \newcommand{\deptname}[1]{\renewcommand{\@deptname}{#1}}
@@ -111,7 +111,7 @@
       \put(0,-8pt){\includegraphics[width=20pt]{graphics/hcmut.png}}
     \end{picture}
     \begin{tabular}{l}
-      \ttfamily\@uniname \\
+      \ttfamily\@uniname  \\
       \ttfamily\@deptname \\
     \end{tabular}
   \end{tabular}
@@ -120,10 +120,10 @@
 
 
 \fancyhead[R]{
-    \begin{tabular}{l}
-        \tiny \bf \\
-        \tiny \bf
-    \end{tabular}
+  \begin{tabular}{l}
+    \tiny \bf \\
+    \tiny \bf
+  \end{tabular}
 }
 \fancyfoot{}
 \fancyfoot[L]{\scriptsize \ttfamily \@footertext}
@@ -157,23 +157,23 @@
     \rule{0.7\linewidth}{0.4pt}
     \vfill
     \mdseries
-      \textbf{Giảng viên hướng dẫn: \@advisor} \\
+    \textbf{Giảng viên hướng dẫn: \@advisor} \\
     \vfill
     \begin{minipage}{\linewidth}
-    \centering
-    \renewcommand{\arraystretch}{1.8}
-    \begin{tabular}{|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{7cm}|>{\centering\arraybackslash}m{3cm}|}
-    \hline
-    \textbf{STT} & \textbf{Họ tên SV} & \textbf{MSSV}  \\ \hline
-    1 & Lê Thanh Phú & 2212581  \\ \hline
-    2 & Phan Trần Nguyên Phúc & 2212643  \\ \hline
-    3 & Hoàng Ngô Thiên Phúc & 2212612  \\ \hline
-    \end{tabular}
+      \centering
+      \renewcommand{\arraystretch}{1.8}
+      \begin{tabular}{|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{7cm}|>{\centering\arraybackslash}m{3cm}|}
+        \hline
+        \textbf{STT} & \textbf{Họ tên SV}    & \textbf{MSSV} \\ \hline
+        1            & Lê Thanh Phú          & 2212581       \\ \hline
+        2            & Phan Trần Nguyên Phúc & 2212643       \\ \hline
+        3            & Hoàng Ngô Thiên Phúc  & 2212612       \\ \hline
+      \end{tabular}
     \end{minipage}
     \vfill
     \MakeUppercase{\@reportplace, \@reporttime}
   \end{center}
 
-   \clearpage
+  \clearpage
   \pagestyle{fancy}
 }
