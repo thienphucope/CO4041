@@ -1,25 +1,7 @@
 \section{Số liệu đo chi tiết}
 \label{sec:pl-so-lieu}
 
-% Bảng đầy đủ từng lượt đo (panel-characteristics/tam-1/<ngày>/diem.csv).
-\begin{table}[H]
-\centering
-\caption{Các lượt đo trên tấm 1.}
-\label{tab:nhat-ky-do}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
-\toprule
-Ngày & Nội dung & Trạng thái \\
-\midrule
-04/12 & \(V_{oc}\) ở hai thời điểm; I--V nóng 8 điểm từ 15 xuống 3,2~\(\Omega\); \(I_{sc}\) trong bóng râm & V kẹp ở đầu tải; \(I_{sc}\) chỉ đo đầu lượt \\
-07/12 & 3 lượt ngắn, 7 điểm 2,78--3,8~\(\Omega\) & thiếu giờ, nhiệt độ \\
-09/12 & I--V nóng 10 điểm, vuông góc & đạt; dùng để khớp mô hình \\
-10/12 & che bằng vật đục, kín và một phần & thiếu giờ, diện tích che \\
-13/12 & quét \(V_{oc}\)--\(I_{sc}\) theo góc, hai lượt & chưa đủ; trời nhiều mây \\
-\bottomrule
-\end{tabular}
-\end{table}
-
+% panel-characteristics/tam-1/2026-12-09/diem.csv
 Trong lượt đo ngày 09/12, nhóm đặt tấm vuông góc với tia nắng và đo điện áp ngay tại cực tấm. Nhiệt độ mặt sau nằm trong khoảng 50--58~\(^\circ\)C.
 \begin{itemize}
     \item \(I_{sc}^{tb}\) là trung bình \(I_{sc}\) đo ngay trước và ngay sau điểm; \(I_{quy}=I\cdot2{,}05/I_{sc}^{tb}\).
@@ -55,50 +37,45 @@ STT & \(R\) (\(\Omega\)) & \(V_{oc}\) (V) & \(I_{sc}^{tb}\) (A) & \(V\) (V) & \(
 \section{Thông số mô phỏng}
 \label{sec:pl-tham-so}
 
-% pvreconfig-sim/common/pv_module_params.m, simulink/sl_config.m, README.md.
-Nhóm dùng cùng bốn điều kiện trong mô hình một diode để tính tham số cho hai bộ dữ liệu ở \Cref{tab:pl-tam}.
+% pvreconfig-sim/common/pv_module_params.m, simulink/sl_config.m, grid/pv_grid_cases.m, simulink/sl_check_grid.m.
+\subsection{Điều kiện mô phỏng}
+
+Các tham số điện của tấm TEKI lấy theo \Cref{tab:mo-hinh-do}. Nhóm quy ước mức nắng khi đo tấm 1 tương ứng với 1000~W/m\(^2\) trong mô hình. Bức xạ thực tế tại thời điểm đo chưa được xác định.
 
 \begin{table}[H]
 \centering
-\caption{Hai bộ thông số tấm. Chung cho cả hai: \(N_s=12\), \(n=1{,}3\), \(k_i=0{,}0005\)/K, \(E_g=1{,}12\)~eV.}
-\label{tab:pl-tam}
+\caption{Thông số dùng để tính đặc tuyến và công suất dàn.}
+\label{tab:pl-khac}
 \small
-\begin{tabular}{@{}lcc@{}}
+\begin{tabularx}{\linewidth}{@{}p{4.1cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
- & Bộ số đo & Bộ nhãn \\
+Đại lượng & Giá trị dùng trong mô hình \\
 \midrule
-\(V_{oc}\), V & 8,1 & 7,2 \\
-\(I_{sc}\), A & 2,05 & 2,7 \\
-\(V_{mp}\), V & 5,2 & 6,0 \\
-\(I_{mp}\), A & 1,45 & 2,5 \\
-Nhiệt độ cell, \(^\circ\)C & 54 & 25 \\
-\midrule
-\(R_s\), \(\Omega\) & 1,30 & 0,037 \\
-\(R_{\mathrm{sh}}\), \(\Omega\) & 9,8 & 184 \\
-\(I_0\), A & \(1{,}5\cdot10^{-8}\) & \(4{,}2\cdot10^{-8}\) \\
-\(I_{\mathrm{ph}}\), A & 2,32 & 2,70 \\
+Nhiệt độ tấm & \(T=30+25G/800\) theo \(^\circ\)C, với \(G\) tính bằng W/m\(^2\). Khi kiểm tra ảnh hưởng của nhiệt độ, nhóm đặt mọi tấm ở 25~\(^\circ\)C. \\
+Diode STPS10L60D & \(I_s=5{,}34\cdot10^{-4}\)~A, \(n=2{,}17\), theo đường đặc tính thuận ở 25~\(^\circ\)C \cite{stps10}. \\
+Khóa ngang & Điện trở khi đóng 20~m\(\Omega\), độ dẫn khi mở \(10^{-8}\)~S. Khi đối chiếu với khóa lý tưởng trong MATLAB, điện trở đóng là 0,1~m\(\Omega\). \\
+Điện áp & Bước tính 0,05~V. Các điểm so sánh là 12,5~V, 13~V, 13,7~V và 14,3~V. \\
+Quá độ & Điện dung mỗi tấm 5~\(\mu\)F. Dây đến ắc quy 13~V có điện trở 50~m\(\Omega\) và điện cảm 1~\(\mu\)H. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
+\subsection{Phân bố bức xạ trong kịch bản Ngẫu nhiên}
+
+Mỗi ô trong \Cref{tab:pl-buc-xa} ứng với một tấm ở cùng vị trí trên dàn. Nhóm giữ nguyên các giá trị này khi đổi cấu hình và điện áp để các phép so sánh có cùng điều kiện chiếu sáng.
+
 \begin{table}[H]
 \centering
-\caption{Các thông số mô phỏng khác.}
-\label{tab:pl-khac}
-\footnotesize
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\caption{Bức xạ trên từng tấm, đơn vị W/m\(^2\). Hàng 1 nối với PV\(+\).}
+\label{tab:pl-buc-xa}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Thông số & Giá trị \\
+ & Cột 1 & Cột 2 & Cột 3 & Cột 4 \\
 \midrule
-Diode STPS10L60D & \(I_s=5{,}34\cdot10^{-4}\)~A, \(n=2{,}17\). Dùng đường \(V_F\) ở 25~\(^\circ\)C trong mô hình một diode. \\
-Diode Schottky điển hình & \(I_s=10^{-6}\)~A, \(n=1{,}5\), theo nhiệt độ tấm trong phép quét với bộ nhãn. \\
-Điện trở khóa & 0,1~m\(\Omega\) khi kiểm chéo, 1~m\(\Omega\) với DES, 20 và 40~m\(\Omega\) trong Simulink, 18 và 24~m\(\Omega\) với đặc tuyến nội suy. \\
-Điện áp ắc quy & 12,5--14,3~V cho hệ 12~V. Phép quét nhị phân \(4\times4\) xét 13, 26 và 28,8~V. \\
-Nhiệt độ tấm & 25~\(^\circ\)C hoặc \(T=30+G/800\cdot(45-20)\)~\(^\circ\)C. \\
-Bức xạ & Tấm sáng 1000~W/m\(^2\). Vùng che 300~W/m\(^2\), thêm 50 và 500~W/m\(^2\) khi khảo sát độ nhạy. \\
-Quá độ & \(C_{pv}=5\)~\(\mu\)F, quét 1--10~\(\mu\)F; dây ra bộ sạc 50~m\(\Omega\) và 1~\(\mu\)H; ắc quy 13~V \\
-Thời gian mỗi trạng thái khi bóng di chuyển & MOSFET: chuyển 5~ms và đo 20~ms; relay: 20~ms và 100~ms; đều là giả định \\
+Hàng 1 & 390 & 960 & 400 & 890 \\
+Hàng 2 & 710 & 560 & 490 & 800 \\
+Hàng 3 & 700 & 840 & 420 & 580 \\
+Hàng 4 & 450 & 910 & 760 & 780 \\
 \bottomrule
 \end{tabular}
 \end{table}

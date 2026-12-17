@@ -1,0 +1,58 @@
+% Nguồn: docs/info/guides/core-pv-reconfig.md, docs/pcb/4x4-plan.md (quy ước mã 9 bit).
+
+\subsection{Cấu hình dàn và quy ước mã khóa ngang}
+
+\subsubsection{Các cấu hình dàn cơ bản}
+
+Các kiểu đấu nối dàn PV phổ biến được tóm tắt ở \Cref{tab:cau-hinh} \cite{thanh,pachauri}. Hai cấu hình S và P chỉ thay đổi điện áp hoặc dòng nên thường không khớp dải làm việc của bộ sạc; bốn cấu hình còn lại tổ chức dàn thành lưới gồm nhiều cột nối tiếp mắc song song.
+
+\begin{table}[H]
+\centering
+\caption{Các cấu hình dàn PV cơ bản.}
+\label{tab:cau-hinh}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Ký hiệu & Tên tiếng Anh & Cách nối và đặc điểm chính \\
+\midrule
+S & Series & Mọi tấm nối tiếp thành một chuỗi; điện áp cao, suy giảm mạnh khi che một tấm. \\
+P & Parallel & Mọi tấm mắc song song; dòng lớn, điện áp chỉ bằng một tấm. \\
+SP & Series-Parallel & Các chuỗi nối tiếp mắc song song ở hai đầu dàn, không có nối ngang; mỗi cột chịu riêng bóng che của mình. \\
+TCT & Total-Cross-Tied & Có nối ngang tại mọi nút giữa hai hàng kề nhau; các tấm cùng hàng song song, các hàng nối tiếp. \\
+BL & Bridge-Link & Giữ một nửa số nối ngang, xếp xen kẽ dạng cầu nối giữa các chuỗi kề nhau. \\
+HC & Honey-Comb & Nối ngang xen kẽ dạng tổ ong, là cấu hình trung gian giữa SP và TCT. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Trong cấu hình TCT, dòng của mỗi hàng tỉ lệ gần đúng với tổng bức xạ trên hàng đó. Vì các hàng mắc nối tiếp, hàng có tổng bức xạ nhỏ nhất sẽ giới hạn dòng cả dàn; do đó TCT hoạt động tốt nhất khi tổng bức xạ giữa các hàng cân bằng nhau \cite{thanh}. Hai cấu hình BL và HC giảm số nối ngang nên cần ít dây và khóa hơn.
+
+\subsubsection{Mô hình khóa ngang và quy ước mã}
+\label{sec:quy-uoc-ma}
+
+Xét dàn vuông \(N\times N\) gồm \(N\) cột nối tiếp, hàng 1 ở cực dương PV\(+\) và hàng \(N\) ở cực âm PV\(-\). Giữa mỗi cặp cột kề nhau có \(N-1\) cặp nút trung gian, tạo thành \((N-1)^2\) khóa ngang ký hiệu \(S_{lc}\) nối hai nút cùng hàng giữa cột \(c\) và cột \(c+1\). Quy tắc tạo bốn cấu hình chuẩn từ trạng thái khóa như sau:
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
+    \item Cấu hình SP: mở toàn bộ khóa ngang.
+    \item Cấu hình TCT: đóng toàn bộ khóa ngang.
+    \item Cấu hình BL và HC: đóng các khóa có tổng chỉ số \(l+c\) chẵn cho BL, hoặc lẻ cho HC.
+\end{itemize}
+
+Với dàn \(4\times4\), hệ có 9 khóa ngang ứng với 512 trạng thái. Mỗi trạng thái biểu diễn bằng mã nhị phân 9 bit theo thứ tự từ trái sang phải, từ trên xuống dưới, trong đó \(S_{11}\) là bit 8, \(S_{33}\) là bit 0 và bit 1 là khóa đóng. Toàn bộ phần mô phỏng, thiết kế mạch và điều khiển dùng chung quy ước minh họa ở \Cref{fig:cau-hinh-4x4} và \Cref{tab:ma-chuan}.
+
+\input{chapters/02-co-so-ly-thuyet/figs/hinh-cau-hinh}
+
+\begin{table}[H]
+\centering
+\caption{Bốn cấu hình chuẩn của dàn \(4\times4\) và mã 9 bit tương ứng.}
+\label{tab:ma-chuan}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Tên & Mã 9 bit & Mã thập phân & Khóa đóng \\
+\midrule
+SP  & 000000000 & 0   & không có \\
+TCT & 111111111 & 511 & cả 9 khóa \\
+BL  & 101010101 & 341 & S11, S13, S22, S31, S33 \\
+HC  & 010101010 & 170 & S12, S21, S23, S32 \\
+\bottomrule
+\end{tabular}
+\end{table}

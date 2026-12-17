@@ -102,7 +102,7 @@ Mức che được ước tính từ \(r=I_{sc}^{\text{bóng}}/I_{sc}^{\text{n�
 
 Ngày 09/12, \(I_{sc}\) trước và sau mỗi điểm lệch không quá 2\,\%. Tỉ số \(V/I\) vượt điện trở danh định 0,04--0,22~\(\Omega\), riêng tải 15~\(\Omega\) lệch 0,52~\(\Omega\). Nhóm chưa hiệu chuẩn đồng hồ và chưa đo riêng sai số điện trở.
 
-Trong hai lượt ngày 04/12 và 07/12, nhóm đo điện áp ở đầu tải nên số đo có thể bao gồm sụt áp trên dây. Nhóm chỉ dùng lượt 09/12 để khớp mô hình.
+Nhóm chỉ dùng các điểm có điện áp đo ngay tại cực tấm để khớp mô hình, nhằm loại ảnh hưởng của sụt áp trên dây.
 
 \subsection{Kết quả đo}
 
@@ -153,13 +153,13 @@ Góc lệch & \(V_{oc}\), V & \(I_{sc}\), A & \(r\) & \(V_{oc}\), V & \(I_{sc}\)
 \caption{Số đo khi che tấm 1.}
 \label{tab:che}
 \small
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-Cách che & Ngày & \(I_{sc}\) & \(V_{oc}\) \\
+Điều kiện & Dòng ngắn mạch & Điện áp hở mạch \\
 \midrule
-Vật đục, che kín & 10/12 & dưới 0,01~A & khoảng 5~V \\
-Vật đục, che một phần & 10/12 & 0,08~A & 7,08~V \\
-Bóng râm & 04/12 & 0,81~A, tức \(r\approx37\,\%\) & -- \\
+Che kín bằng vật đục & dưới 0,01~A & khoảng 5~V \\
+Che một phần bằng vật đục & 0,08~A & 7,08~V \\
+Bóng râm & 0,81~A & chưa đo \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -187,72 +187,54 @@ PV\(+\), BAT\(+\), LOAD\(+\) & thông nhau \\
 \end{tabular}
 \end{table}
 
-Các cực dương thông nhau. Mass cổng USB thông với BAT\(-\) nhưng không thông với PV\(-\). Nếu bộ sạc đóng ngắt ở nhánh âm, việc dùng chính cổng USB này để cấp nguồn cho ESP32-S3 có thể tạo đường dẫn vòng qua khóa PWM. Vì vậy, nhóm chọn nguồn USB độc lập. Phép đo thông mạch khi ngắt nguồn chưa đủ để kết luận về cách ly điện khi bộ sạc hoạt động.
+Nếu bộ sạc đóng ngắt ở nhánh âm, cấp nguồn cho ESP32-S3 từ cổng USB của bộ sạc có thể tạo đường dẫn vòng qua khóa PWM. Vì vậy, nhóm dùng nguồn USB độc lập. Phép đo khi ngắt nguồn chưa đủ để kết luận về cách ly điện khi bộ sạc hoạt động.
 
 \subsection{Mô hình tấm}
 \label{sec:khop-mo-hinh}
 
-\subsubsection{Khớp trực tiếp với đặc tuyến đo}
+Nhóm dùng bốn thông số của đặc tuyến I--V ở \Cref{tab:mo-hinh-do} để xác định mô hình một diode với 12 cell nối tiếp và hệ số lý tưởng \(n=1{,}3\).
 
-Khi khớp phương trình~\eqref{eq:1diode} với 10 điểm tải, nhóm thu được hai nghiệm trong \Cref{tab:khop-ab}. Nghiệm A giới hạn \(n\le2\) nhưng cho \(R_{\mathrm{sh}}\) thấp. Nghiệm B giảm sai số dòng hiệu dụng xuống 22~mA nhưng cho \(n=7{,}5\), khó giải thích với cell silicon.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Hai nghiệm khớp một diode trên lượt 09/12, 54~\(^\circ\)C, \(I_{sc}\) quy về 2,05~A.}
-\label{tab:khop-ab}
-\small
-\begin{tabular}{@{}lccccccc@{}}
-\toprule
- & \(I_{\mathrm{ph}}\), A & \(I_0\), A & \(n\) & \(R_s\), \(\Omega\) & \(R_{\mathrm{sh}}\), \(\Omega\) & RMS, mA & max, mA \\
-\midrule
-A, \(n\le2\) & 2,239 & \(9{,}6\cdot10^{-6}\) & 2,0 & 1,04 & 11,7 & 31 & 47 \\
-B, \(n\) tự do & 2,053 & 0,088 & 7,5 & \(\approx0\) & rất lớn & 22 & 57 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsubsection{Mô hình dùng trong mô phỏng}
-
-Để so sánh với thông số trên nhãn theo cùng một phương pháp, nhóm cố định \(n=1{,}3\) và xác định tham số từ \(V_{oc}\), \(I_{sc}\), \(V_{mp}\) và \(I_{mp}\). Nhóm gọi tập giá trị trong \Cref{tab:mo-hinh-do} là \emph{bộ số đo}. Cách này khác với nội suy trực tiếp giữa các điểm đo.
-
-\begin{table}[htbp]
-\centering
-\caption{Tham số mô hình một diode của tấm 1 từ lượt đo ngày 09/12.}
+\caption{Tham số mô hình một diode của tấm 1 ở 54~\(^\circ\)C.}
 \label{tab:mo-hinh-do}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}lrlr@{}}
 \toprule
-Hạng mục & Giá trị \\
-\midrule
-Bốn số đầu vào & \(V_{oc}=8{,}1\)~V, \(I_{sc}=2{,}05\)~A, \(V_{mp}=5{,}2\)~V, \(I_{mp}=1{,}45\)~A ở 54~\(^\circ\)C \\
-Chọn trước & \(N_s=12\), \(n=1{,}3\) \\
-Tham số giải ra & \(R_s\approx1{,}30~\Omega\), \(R_{\mathrm{sh}}\approx9{,}8~\Omega\), \(I_0\approx1{,}5\cdot10^{-8}\)~A, \(I_{\mathrm{ph}}\approx2{,}32\)~A \\
-Sai số dòng so với 10 điểm & 48~mA RMS; lớn nhất 82~mA tại 7,05~V \\
-\(V_{oc}\) dự báo ở 25~\(^\circ\)C & 8,66~V, giá trị đo 8,55~V chưa rõ nhiệt độ \\
+\multicolumn{2}{c}{Đặc tuyến đầu vào} & \multicolumn{2}{c}{Tham số tính được} \\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}
+Điện áp hở mạch \(V_{oc}\) & 8,1~V & Điện trở nối tiếp \(R_s\) & 1,30~\(\Omega\) \\
+Dòng ngắn mạch \(I_{sc}\) & 2,05~A & Điện trở song song \(R_{\mathrm{sh}}\) & 9,8~\(\Omega\) \\
+Điện áp tại MPP \(V_{mp}\) & 5,2~V & Dòng bão hòa \(I_0\) & \(1{,}5\cdot10^{-8}\)~A \\
+Dòng tại MPP \(I_{mp}\) & 1,45~A & Dòng quang sinh \(I_{\mathrm{ph}}\) & 2,32~A \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Sai số dòng hiệu dụng 48~mA tính trên chính lượt đo dùng để xác định tham số. Khi che kín, nhóm vẫn đo được \(V_{oc}\) khoảng 5~V dù \(I_{sc}\) dưới 0,01~A. Giá trị \(R_{\mathrm{sh}}\approx9{,}8~\Omega\) trong mô hình có thể khiến công suất dự báo ở mức bức xạ thấp nhỏ hơn thực tế. Nhóm cần một lượt đo độc lập trong điều kiện nắng yếu để kiểm tra sai lệch này.
+Trên 10 điểm dùng để xác định tham số, sai số dòng hiệu dụng là 48~mA, lớn nhất là 82~mA tại 7,05~V. Điện trở song song 9,8~\(\Omega\) có thể khiến mô hình dự báo thấp công suất khi nắng yếu. Nhóm cần kiểm tra bằng một lượt đo độc lập.
 
-\subsection{Ảnh hưởng của đặc tuyến tấm đến công suất dàn}
+\clearpage
+\subsection{Lựa chọn dàn \texorpdfstring{\(4\times4\)}{4x4} cho bộ sạc PWM}
 
-Hệ số điền đầy tính từ số đo là 0,46, thấp hơn giá trị 0,77 tính từ nhãn. Hai bộ thông số ứng với nhiệt độ và bức xạ khác nhau. Để đánh giá riêng ảnh hưởng của cách nối, nhóm dùng cùng đặc tuyến lúc nóng cho cả hai dàn và tính công suất từng tấm theo tỉ lệ so với \(P_{\max}\).
+Nếu một diode bypass dẫn, các tấm sáng còn lại trong cột chia nhau điện áp ắc quy cộng với sụt áp trên diode. Để so sánh hai cách mắc, nhóm lấy điện áp ắc quy 13~V và xấp xỉ sụt áp diode bằng 0,52~V như trong \Cref{tab:diem-lam-viec}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Công suất một tấm tại các điện áp làm việc ở 13~V, tỉ lệ so với \(P_{\max}\), 54~\(^\circ\)C.}
+\caption{Điểm làm việc của mỗi tấm sáng ở 54~\(^\circ\)C theo mô hình một diode. Công suất tính theo tỉ lệ với \(P_{\max}\) của một tấm.}
 \label{tab:diem-pwm}
-\begin{tabular}{@{}lccc@{}}
+\small
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Điểm làm việc & \(V\) mỗi tấm & Theo mô hình & Theo đường đo \\
+& \multicolumn{2}{c}{Cả cột đủ sáng} & \multicolumn{2}{c}{Một diode bypass dẫn} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Số tấm nối tiếp & Điện áp & Công suất & Điện áp & Công suất \\
 \midrule
-\(4\times4\), TCT không che & 3,25~V & 75,5\,\% & 76\,\% \\
-\(3\times3\), TCT không che & 4,33~V & 93,5\,\% & 94--95\,\% \\
-\(4\times4\), tách cột có 1 tấm che & 4,51~V & 95,7\,\% & -- \\
-\(3\times3\), cột SP có 1 tấm che & 6,76~V & 71,0\,\% & 74--77\,\% \\
+3 tấm & 4,33~V & 93,5\,\% & 6,76~V & 71,0\,\% \\
+4 tấm & 3,25~V & 75,5\,\% & 4,51~V & 95,7\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Khi một diode bypass dẫn trong cột đã tách, mô hình dự báo công suất của mỗi tấm sáng giảm từ 93,5\,\% xuống 71,0\,\% \(P_{\max}\) ở cột ba tấm. Với cột bốn tấm, tỉ lệ này tăng từ 75,5\,\% lên 95,7\,\%. Để biết công suất của cả dàn thay đổi bao nhiêu, cần tính thêm dòng ở các cột còn lại và tổn hao trên diode, khóa ngang.
+Với cột ba tấm, hai tấm sáng phải chịu khoảng 6,76~V mỗi tấm. Điện áp này vượt vùng công suất cực đại 4,7--5,4~V. Dòng điện giảm mạnh và công suất mỗi tấm sáng chỉ còn 71,0\,\% \(P_{\max}\).
+
+Với cột bốn tấm, mỗi tấm sáng làm việc ở 4,51~V và đạt 95,7\,\% \(P_{\max}\). Đây là lý do nhóm chọn dàn \(4\times4\) để khảo sát việc tách các cột khi có bóng che. Mức tăng của từng tấm chưa cho biết mức tăng của cả dàn vì dòng điện còn phân bố qua các cột khác.

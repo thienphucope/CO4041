@@ -6,19 +6,20 @@
 2. **Đề mục kiểu báo cáo thông thường**, không "Bước 1/2/3/4", không rải tiêu đề in đậm đầu đoạn; cần chia nhỏ thì dùng tiểu mục.
 3. **Số liệu và danh sách để ở bảng hoặc gạch đầu dòng**; đoạn văn chỉ cho lập luận ngắn.
 4. **Hạn chế ngoặc đơn** trong văn xuôi.
-5. **Trình bày theo dòng làm:** 3×3 → góp ý 31/10 → số đo tấm → lý do chọn 4×4 → kết quả 4×4 → Simulink; PCB nêu lý do chọn từng khối linh kiện.
+5. **Chỉ dùng kết quả cuối cho từng phép so sánh.** Trình bày theo câu hỏi kỹ thuật, bỏ các bảng liệt kê phiên bản PCB, lịch sử chạy mô phỏng và ước tính sơ bộ. Giữ điều kiện đo và giả thiết cần thiết để hiểu kết quả.
 6. **Không nhắc lịch đặt làm bo** trong báo cáo; GĐ1 không đo thêm, mô phỏng theo số lý thuyết; ngày truy cập thiếu thì điền ngày viết.
 
 ## Bản biên tập ngày 17/12/2026
 
 Trang bìa dùng tên đề tài làm tiêu đề chính, ngay dưới đường kẻ đầu tiên. Mã đề tài nằm dưới tên. Đã bỏ dòng loại báo cáo theo yêu cầu ngày 17/12.
 
-PDF hiện có **59 trang**. Đã dựng ba lượt, kiểm bố cục, tham chiếu và đối chiếu kết quả chín ca. Mục lục hiển thị hai cấp. Nhật ký đo chuyển sang phụ lục A.
+PDF hiện có **45 trang**. Chương 3 đặt hình ở từng mục thiết bị. Phụ lục A giữ 10 điểm đo dùng để xác định đặc tuyến.
 
-- Chương 05 dùng hình và số liệu **P10 ngày 17/12**, 578 đoạn đường đồng, 121 via. Trang 37–38 trình bày sơ đồ theo khối. Trang 39–43 có hình 3D, mặt linh kiện, hai lớp đồng, hình phóng to kênh S12 và kết quả kiểm tra. Khe giữa hai thân MOSFET trong mỗi khóa là 4,75 mm ở cột giữa và 5,00 mm ở hai cột ngoài theo bản vẽ. Giữ nguyên thiết kế KiCad và dự toán ngày 16/12 ở phụ lục D.
-
-- Chương 04, trang 24, còn một `\dien` hiển thị bằng chữ nghiêng về phạm vi dữ liệu. Thay cả câu bằng kết quả khi có đủ CSV của bộ số đo. Đối chiếu bảng tổng hợp trang 29 và các chương 00, 06, 08 theo [bàn giao mô phỏng](../../pvreconfig-sim/HANDOFF.md).
-- Chương 06 tách thời gian mô phỏng 25 ms/mã với ví dụ firmware chờ 10 ms và đo 20 ms ở PWM giả định 1 kHz. Nếu tập có N mã, cập nhật cả thời gian thử N mã và thời gian có thêm hai lần đo TCT. Tính lại chu kỳ quét từ thời gian của cả lượt. Tập 86 mã là kết quả thuật toán tham lam với bộ nhãn, chưa chứng minh là nhỏ nhất.
+- Chương 4, trang 16–19, dùng [kết quả Simulink](../../pvreconfig-sim/results/sl_gain_4x4_do_tonghop.csv) với đặc tuyến tấm đo được và diode STPS10L60D. Bảng 4.1 đặt hình bóng che cạnh công suất của từng kịch bản. Bảng 4.2 so sánh bốn điện áp tại ba mức bức xạ. Mức tăng trung bình ở 13 V, NOCT, 300 W/m² là 3,52% trên chín kịch bản.
+- Phép quét toàn bộ kiểu che với thông số tấm đo được chưa hoàn tất. Khi có kết quả đầy đủ, đối chiếu [bàn giao mô phỏng](../../pvreconfig-sim/HANDOFF.md). Báo cáo hiện không còn chỗ trống `\dien` ở chương 4. Không dùng kết quả dựa trên nhãn tấm để suy ra tập mã cho mô hình hiện tại.
+- **17/12 tối: viết lại chương 2** theo trình tự tấm → che bóng → cấu hình → tái cấu hình → bộ sạc. Thêm hình đặc tuyến định tính `fig:iv-pv`, hình bốn cấu hình `fig:cau-hinh-4x4`, bảng `tab:cau-hinh`, bảng so sánh nghiên cứu `tab:nghien-cuu`. Thêm tài liệu Villalva 2009 và Masters 2013 vào ch.09. Bỏ câu "DES cần 54 công tắc" vì không tìm thấy trong bài gốc. PDF 52 trang.
+- **NHẮC USER (17/12, user dặn "nhắc tôi sau"):** chương 4 chưa có câu lý do chọn 4×4 ("3×3 không tăng công suất ở NOCT"). Bằng chứng duy nhất theo số đo là ước nhanh Python 09/12, tấm nóng 50–58 °C, +0,3–0,8 % ở 13 V, chưa phải sim chính thức. Hai cách: thêm câu dùng số ước nhanh và ghi rõ là ước tính, hoặc chạy sim 3×3 bộ số đo ở NOCT sau khi quét 4×4 xong, sao lưu `results/` trước. Mục 1.2 đã bỏ 3×3/4×4 theo yêu cầu, lý do chọn 4×4 chỉ nêu ở phần kết quả.
+- Chương 5 chỉ trình bày P10, sơ đồ nguyên lý ở trang 25–26. Chương 6 dùng số mã ứng viên N và cộng hai lần đo TCT vào thời gian quét.
 
 ## Tình trạng trước khi biên tập ngày 17/12/2026
 

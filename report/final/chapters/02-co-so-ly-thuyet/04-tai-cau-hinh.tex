@@ -1,0 +1,84 @@
+% Nguồn: docs/info/guides/core-pv-reconfig.md, docs/references/references.md và bản trích R0–R5.
+
+\subsection{Tái cấu hình dàn}
+
+\subsubsection{Phân loại và nguyên lý cân bằng bức xạ}
+\label{sec:can-bang}
+
+Tái cấu hình là việc thay đổi kết nối giữa các tấm nhằm tăng công suất ra khi dàn bị che không đều \cite{thanh}. Tùy theo thời điểm thay đổi kết nối, các nghiên cứu chia thành hai hướng là tái cấu hình tĩnh và tái cấu hình động.
+
+Tái cấu hình tĩnh sắp xếp lại vị trí điện các tấm một lần trước khi vận hành rồi giữ cố định, tiêu biểu là phương pháp Magic Square phân tán các tấm cùng hàng ra nhiều vị trí vật lý \cite{etarhouni}. Cách này không cần khóa chuyển mạch nhưng hiệu quả phụ thuộc vào dạng bóng giả định.
+
+Tái cấu hình động dùng khóa điện tử hoặc rơ-le để đổi nối theo bóng che thực tế, bằng cách đổi nhóm từng tấm giữa các hàng \cite{thanh,vicente,alwar} hoặc chuyển giữa một số cấu hình định sẵn \cite{pachauri,ngertugrul}. Cách này thích ứng với bóng di chuyển nhưng cần thêm khóa, cảm biến và thuật toán điều khiển.
+
+Trên nền cấu hình TCT, hướng cân bằng bức xạ đánh giá độ lệch giữa hàng sáng nhất và hàng tối nhất qua chỉ số cân bằng \cite{thanh}:
+\begin{equation}
+G_i=\sum_{j=1}^{n_i}G_{ij},
+\qquad
+EI=\max_i G_i-\min_i G_i,
+\label{eq:ei}
+\end{equation}
+trong đó:
+\begin{description}[font=\normalfont,labelindent=1.5em,leftmargin=2.8em,itemsep=1pt,topsep=3pt]
+    \item[\(G_{ij}\):] bức xạ ước lượng từ dòng và áp đo trên tấm ở hàng \(i\), cột \(j\).
+    \item[\(G_i\):] tổng bức xạ của hàng \(i\) gồm \(n_i\) tấm.
+    \item[\(EI\):] chỉ số chênh lệch bức xạ giữa các hàng, càng nhỏ thì các hàng càng cân bằng.
+\end{description}
+
+Ngô Ngọc Thành và Nguyễn Phùng Quang giải bài toán tối thiểu hóa chỉ số cân bằng bằng thuật toán quy hoạch động kết hợp ma trận chuyển mạch DES, trong đó mỗi tấm nối tới cả ba hàng để chuyển nhóm; kết quả mô phỏng chín tấm tăng công suất cực đại từ 791,1~W lên 1079~W \cite{thanh}. Tuy vậy, chỉ số cân bằng chưa xét đến điện áp làm việc của bộ sạc, tổn hao dẫn trên khóa và thời gian chuyển mạch, nên vẫn cần kiểm chứng trực tiếp trên đường P--V.
+
+\subsubsection{Nhận biết bóng che, chi phí chuyển mạch và khóa điện tử}
+
+Các phương pháp nhận biết tình trạng chiếu sáng trong tài liệu gồm năm hướng:
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
+    \item Đo dòng và áp từng tấm: ước lượng trực tiếp bức xạ của từng tấm \cite{thanh}.
+    \item Đo dòng ngắn mạch định kỳ: mở khóa tách từng tấm để đo, khiến dàn tạm ngừng phát \cite{vicente}.
+    \item Chụp ảnh nhiệt: nhận diện tấm bị che hoặc lỗi bằng camera nhiệt \cite{alwar}.
+    \item Đo áp từng tấm kèm một cảm biến dòng: giảm số cảm biến dòng cần lắp \cite{ngertugrul}.
+    \item Thử lần lượt cấu hình: chỉ dùng một cảm biến công suất ở đầu ra để chọn cấu hình tốt nhất.
+\end{itemize}
+
+Không gian tìm kiếm có thể thu gọn nhờ loại các trạng thái tương đương về điện; trên dàn \(2\times2\), Vicente và cộng sự cho thấy chỉ có 3 cấu hình khác nhau trong 24 cách xếp \cite{vicente}. Dù dùng cách đo nào, mỗi lần chuyển trạng thái đều mất thời gian chờ mạch ổn định, nên tái cấu hình chỉ có lợi về điện năng khi phần công suất tăng thêm bù được phần năng lượng mất trong lúc đo và chuyển mạch \cite{vicente,ngertugrul}.
+
+Về phần cứng chuyển mạch, \Cref{tab:loai-khoa} so sánh hai loại khóa thường dùng. Do điện áp giữa hai đầu một khóa ngang có thể đổi dấu khi bóng dịch chuyển, một MOSFET đơn không chặn được dòng ngược vì có diode thân, nên cần ghép hai MOSFET ngược chiều nhau \cite{ngertugrul}. Thiết kế mạch khóa của đề tài trình bày ở phần thiết kế PCB.
+
+\begin{table}[H]
+\centering
+\caption{So sánh hai loại khóa đóng cắt trong các hệ tái cấu hình dàn PV.}
+\label{tab:loai-khoa}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+Loại khóa & Ưu điểm & Hạn chế & Nguồn \\
+\midrule
+Rơ-le cơ khí và rơ-le reed & Cách ly tốt giữa điều khiển và công suất, điện trở tiếp điểm nhỏ & Đóng cắt chậm, có nảy tiếp điểm và giới hạn tuổi thọ cơ khí & \cite{vicente,pachauri} \\
+Cặp MOSFET ghép ngược chiều & Chuyển mạch nhanh, không mòn cơ khí, chặn dòng hai chiều & Có tổn hao dẫn và cần mạch kích cổng nổi & \cite{alwar,ngertugrul} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Tổng quan các nghiên cứu liên quan}
+
+\Cref{tab:nghien-cuu} đối chiếu sáu nghiên cứu tiêu biểu theo quy mô dàn, phương án đổi nối, cảm biến và khóa chuyển mạch.
+
+\begin{table}[H]
+\centering
+\caption{So sánh các nghiên cứu tái cấu hình dàn PV.}
+\label{tab:nghien-cuu}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+Nghiên cứu & Dàn và loại kết quả & Cách đổi nối & Nhận biết bóng che & Khóa chuyển mạch \\
+\midrule
+Ngô và Nguyễn, 2018 \cite{thanh} & 9 tấm TCT ba hàng, mô phỏng & Đổi tấm giữa các hàng để cân bằng bức xạ & Đo dòng và áp từng tấm & Ma trận DES \\
+Vicente, 2015 \cite{vicente} & \(2\times2\), thực nghiệm & Chọn một trong ba cấu hình không tương đương theo tập luật & Đo dòng ngắn mạch từng tấm theo chu kỳ & Rơ-le reed \\
+Etarhouni, 2019 \cite{etarhouni} & \(3\times3\), mô phỏng & Sắp xếp Magic Square trước khi vận hành rồi giữ cố định & Không cần & Không có \\
+Pachauri, 2019 \cite{pachauri} & \(3\times3\), mô phỏng và thực nghiệm & Chuyển giữa SP và TCT & Người vận hành quan sát áp và dòng & Bốn rơ-le \\
+Alwar, 2022 \cite{alwar} & \(4\times5\) TCT 5~kW, thực nghiệm & Ghép đôi tấm giữa hai phần của dàn & Ảnh nhiệt & 32 khóa MOSFET \\
+Ng, 2025 \cite{ngertugrul} & 4 tấm mô phỏng, 3 tấm thực nghiệm & Chuyển giữa nối tiếp và song song & Áp từng tấm và một cảm biến dòng & MOSFET và diode \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Trên cơ sở đối chiếu đó, đề tài chọn hướng tái cấu hình động dùng chín khóa ngang giữa các cột kề nhau và một cảm biến công suất chung ở đầu ra. Kiến trúc này không chuyển từng tấm sang hàng bất kỳ như ma trận đầy đủ, nhưng giảm đáng kể số khóa và cảm biến trong khi vẫn bao phủ cả SP, TCT, BL, HC cùng các trạng thái trung gian.

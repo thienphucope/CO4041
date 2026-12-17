@@ -1,456 +1,125 @@
 \section{Mô phỏng trên MATLAB và Simulink}
 \label{sec:mo-phong}
 
-% Nguồn: pvreconfig-sim/ (README, common/, reference/, grid/, algo/, simulink/, results/),
-% docs/progress/undone/11-phan-hoa-cau-hinh.md, 01-hoan-thien-simulink.md, docs/pcb/4x4-ca-thu.md, 4x4-plan.md.
-% Bảng 3x3: arr_summary*.csv, exhaustive_summary*.csv, arr05_summary*.csv. 9 ca 4x4: candidate_4x4_gain.csv.
-% Độ nhạy Rsw: gain_4x4_ron.csv. Quét đủ 4x4: exhaustive_4x4_summary_full*.csv. Kiểm chéo: sl_check_*.csv.
-% Simulink 16/12: sl_gain_4x4_do_tonghop.csv (sl_run_4x4_do.m). Hình demo: simulink/sl_hinh_bao_cao.m.
+% Nguồn: pvreconfig-sim/results/sl_gain_4x4_do{,_tonghop}.csv, sl_check_{3x3,4x4}.csv,
+% sl_hinh_bao_cao_log.txt, simulink/sl_run_4x4_do.m, grid/pv_grid_cases.m.
+\subsection{Mô hình và cách so sánh}
 
-\subsection{Phương pháp mô phỏng}
+Nhóm so sánh công suất của các cách nối dàn tại cùng điện áp sạc. Mỗi tấm dùng đặc tuyến đã xác định ở \Cref{tab:mo-hinh-do} và có một diode bypass STPS10L60D. Nhóm giữ nguyên bức xạ và nhiệt độ của từng tấm trong lúc so sánh các cấu hình.
 
-Nhóm dùng MATLAB để tính đặc tuyến của dàn cho từng cấu hình. Tại mỗi nút trung gian, nhóm lập phương trình cân bằng dòng điện theo định luật Kirchhoff rồi giải hệ bằng phương pháp Newton. Mỗi nhánh gồm một tấm PV và một diode bypass.
-
-Để kiểm tra kết quả, nhóm dựng lại mạch trong Simulink/Simscape. Mô hình \(4\times4\) có 16 tấm với nhiệt độ riêng và chín khóa \(S_{11}\ldots S_{33}\). Nhóm dùng cùng quy ước mã ở \Cref{tab:ma-chuan} cho mô phỏng và mạch điều khiển.
+Trong MATLAB, nhóm lập phương trình cân bằng dòng điện tại các nút và giải bằng phương pháp Newton. Với dàn \(4\times4\), nhóm xét cả 512 mã để chọn mã có công suất cao nhất ở 13~V. Nếu TCT cách mức cao nhất không quá 0,01\,\%, nhóm giữ TCT.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{graphics/sl-model-pv4x4.png}
-\caption{Mô hình Simulink của dàn \(4\times4\): 16 khối tấm PV11--PV44 nhận bức xạ \(G(r,c)\), 9 khóa S11--S33 điều khiển bởi vectơ \(S\), và nguồn áp điều khiển CVS quét điện áp dàn.}
+\caption{Dàn \(4\times4\) trong Simulink. Mỗi khối PV nhận bức xạ riêng. Chín khóa ngang xác định cách nối giữa các cột. Nguồn áp điều khiển quét điện áp ở hai đầu dàn.}
 \label{fig:sl-model}
 \end{figure}
 
-\clearpage
-\subsection{Thông số và kịch bản mô phỏng}
-
-Nhóm xác định tham số mô hình một diode từ nhãn hoặc số đo. Để đối chiếu, nhóm cũng nội suy trực tiếp đặc tuyến đo. \Cref{tab:mp-tham-so,tab:nhom-kq} phân biệt các giả thiết dùng cho từng phép so sánh.
-
-\begin{table}[H]
-\centering
-\caption{Thông số mô phỏng chính.}
-\label{tab:mp-tham-so}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{11.0cm}@{}}
-\toprule
-Hạng mục & Giá trị \\
-\midrule
-Tấm, bộ nhãn & \(V_{oc}=7{,}2\)~V, \(I_{sc}=2{,}7\)~A, \(V_{mp}=6\)~V, \(I_{mp}=2{,}5\)~A ở 25~\(^\circ\)C \\
-Tấm, bộ số đo & Mô hình một diode theo \Cref{tab:mo-hinh-do} \\
-Tấm, đường đo & Nội suy trực tiếp 10 điểm đo ngày 09/12 \\
-Nhiệt độ & 25~\(^\circ\)C cho mọi tấm; hoặc NOCT với không khí 30~\(^\circ\)C: tấm nắng khoảng 61~\(^\circ\)C, tấm che khoảng 39~\(^\circ\)C \\
-Diode bypass & STPS10L60D \cite{stps10}, \(I_s=5{,}34\cdot10^{-4}\)~A, \(n=2{,}17\), khớp \(V_F\) tối đa ở 25~\(^\circ\)C trong 0,5--6~A, lệch không quá 11~mV \\
-Khóa đóng & 20~m\(\Omega\) trong Simulink; cặp 18 hoặc 24~m\(\Omega\) trong 9 ca ngày 13/12 \\
-Điện áp ắc quy & 12,5, 13, 13,7 và 14,3~V; chỉ tiêu chính ở 13~V \\
-Mức che & 300~W/m\(^2\); Simulink thêm 50 và 500~W/m\(^2\) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Các nhóm kết quả mô phỏng.}
-\label{tab:nhom-kq}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.2cm}l@{}}
-\toprule
-Kết quả & Tấm & Diode bypass & Ngày \\
-\midrule
-Dàn \(3\times3\) & bộ nhãn & Schottky điển hình & 30--31/10 \\
-Quét toàn bộ kiểu che \(4\times4\) & bộ nhãn & Schottky điển hình & 18/11 \\
-Ước tính sơ bộ \(3\times3\), \(4\times4\) & đường đo & sụt 0,52~V cố định & 09/12 \\
-9 ca chuẩn \(4\times4\) & đường đo & STPS10L60D & 13/12 \\
-Kiểm chéo Simulink & bộ số đo & STPS10L60D & 14/12 \\
-Simulink 9 ca, ba mức che & bộ số đo & STPS10L60D & 16/12 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Nhóm chọn chín kịch bản chiếu sáng dựa trên các dạng bóng che thường gặp \cite{etarhouni,alwar}. Trong \Cref{tab:ca-che}, tấm sáng nhận 1000~W/m\(^2\), tấm bị che nhận 300~W/m\(^2\), trừ hai ca Bóng dài và Ngẫu nhiên.
-
-\begin{table}[H]
-\centering
-\caption{Chín ca che chuẩn. P\(rc\) là tấm ở hàng \(r\), cột \(c\); hàng 1 ở PV\(+\).}
-\label{tab:ca-che}
-\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-Ca & Tấm bị che \\
-\midrule
-Sáng đều & không có \\
-Một tấm & P22 \\
-Hai tấm & P11, P22 \\
-Hàng trên & cả hàng 1 \\
-Cột trái & cả cột 1 \\
-Chéo & P11, P22, P33 và thêm P44 với dàn \(4\times4\) \\
-Góc 2\(\times\)2 & P11, P12, P21, P22 \\
-Bóng dài & cột 1 ở 300~W/m\(^2\), cột 2 ở 600~W/m\(^2\) \\
-Ngẫu nhiên & 300--1000~W/m\(^2\) theo dãy ngẫu nhiên cố định \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Khi xét toàn bộ kiểu che nhị phân, mỗi tấm chỉ có hai mức bức xạ. Dàn \(3\times3\) có 512 kiểu che và 16 cấu hình. Dàn \(4\times4\) có 65\,536 kiểu che và 512 cấu hình. Với dàn \(4\times4\), nhóm loại trường hợp sáng đều và 29 kiểu có các hàng hoặc các cột giống nhau. Sau khi gộp các kiểu đối xứng, nhóm tính 16\,558 trường hợp đại diện và lấy trung bình theo số kiểu gốc trong từng nhóm đối xứng.
-
-\subsubsection{Chỉ tiêu so sánh}
-
-Với mỗi kiểu che, nhóm tính mức tăng công suất \(g\) của cấu hình đã chọn so với TCT tại cùng điện áp \(V\):
+Nhóm dùng Simulink để tính lại công suất của mã đã chọn và của TCT với điện trở mỗi khóa đóng là 20~m\(\Omega\). Tại cùng điện áp \(V\), mức tăng công suất là
 \[
 g(V)=\frac{P_{\text{chọn}}(V)-P_{\mathrm{TCT}}(V)}{P_{\mathrm{TCT}}(V)}\,100\,\%.
 \]
-Nhóm tính riêng mức tăng theo \(P_{\max}\) để đánh giá trường hợp có MPPT. Khi chọn mã tốt nhất cho từng kiểu che, mức tăng tính được là giới hạn trên trong mô hình tĩnh, chưa trừ năng lượng quét.
 
-Để rút ngắn thời gian quét, ở mỗi vòng nhóm chọn mã đáp ứng được nhiều kiểu che nhất trong số các kiểu chưa có mã phù hợp. Một mã đáp ứng một kiểu che nếu công suất đạt ít nhất 99,5\,\% giá trị tốt nhất của kiểu đó. Thuật toán dừng khi mỗi kiểu che có ít nhất một mã phù hợp. Số mã tìm được bằng cách này có thể lớn hơn số tối thiểu.
+\subsubsection{Đối chiếu hai mô hình}
 
-\clearpage
-\subsection{Kết quả dàn \texorpdfstring{\(3\times3\)}{3x3}}
-\label{sec:mo-phong-3x3}
-
-
-
-\subsubsection{Chín ca chuẩn}
-
-Với bộ nhãn ở 25~\(^\circ\)C, chỉ ca Một tấm cho mức tăng đáng kể khi chuyển từ TCT sang SP, với công suất tăng từ 82,22 lên 91,06~W. Khi tính nhiệt độ theo NOCT, TCT đạt công suất cao nhất ở cả chín ca.
-
-\begin{table}[H]
-\centering
-\caption{\(P\) tại 13~V tính bằng W, dàn \(3\times3\), bộ nhãn.}
-\label{tab:3x3-13v}
-\small
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
- & \multicolumn{3}{c}{25~\(^\circ\)C} & \multicolumn{3}{c}{NOCT} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Ca & SP & TCT & Tốt nhất & SP & TCT & Tốt nhất \\
-\midrule
-Sáng đều   & 104,71 & 104,71 & 104,71 & 105,12 & 105,12 & 105,12 \\
-Một tấm    & 91,06  & 82,22  & 91,06  & 80,74  & 82,53  & 82,53 \\
-Hai tấm    & 77,41  & 80,40  & 80,40  & 56,35  & 81,22  & 81,22 \\
-Hàng trên  & 63,76  & 63,76  & 63,76  & 31,97  & 31,97  & 31,97 \\
-Cột trái   & 79,69  & 79,69  & 79,69  & 79,98  & 79,98  & 79,98 \\
-Chéo       & 63,76  & 79,69  & 79,69  & 31,97  & 79,98  & 79,98 \\
-Góc 2\(\times\)2 & 55,23  & 55,47  & 55,47  & 55,33  & 55,89  & 55,89 \\
-Bóng dài   & 65,40  & 65,40  & 65,40  & 65,62  & 65,62  & 65,62 \\
-Ngẫu nhiên & 42,95  & 61,21  & 61,21  & 38,72  & 61,17  & 61,17 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsubsection{Toàn bộ kiểu che}
-
-Trong phép so sánh này, nhóm dùng cấu hình cố định có công suất trung bình cao nhất làm mốc. Ở 25~\(^\circ\)C, mức tăng trung bình giảm từ 11,7\,\% tại 12,5~V xuống 0\,\% từ 14~V. Với nhiệt độ tính theo NOCT, TCT đạt công suất cao nhất ở mọi điện áp khảo sát.
-
-\begin{table}[H]
-\centering
-\caption{Đổi cấu hình so với cấu hình cố định tốt nhất, dàn \(3\times3\), 512 kiểu che, bộ nhãn.}
-\label{tab:3x3-quet}
-\small
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Điện áp ắc quy & 12,5~V & 13~V & 13,5~V & 14~V & 14,3~V \\
-\midrule
-25~\(^\circ\)C: cố định tốt nhất & SP & TCT & TCT & TCT & TCT \\
-25~\(^\circ\)C: mức tăng trung bình & 11,7\,\% & 9,8\,\% & 1,6\,\% & 0 & 0 \\
-NOCT: cố định tốt nhất & TCT & TCT & TCT & TCT & TCT \\
-NOCT: mức tăng trung bình & 0 & 0 & 0 & 0 & 0 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsubsection{Bóng di chuyển}
-\label{sec:mo-phong-muc2}
-
-Nhóm mô phỏng hai dạng bóng di chuyển trong 60~s ở 13~V. Bức xạ trên mỗi tấm thay đổi theo phần diện tích bị che. Mỗi lần thử mã gồm 5~ms chuyển trạng thái và 20~ms đo. Để đánh giá ảnh hưởng của thời gian quét, nhóm so sánh với trường hợp lý tưởng luôn chọn đúng mã tốt nhất mà không mất thời gian thử.
-
-\begin{table}[H]
-\centering
-\caption{Điện năng so với SP cố định, tính bằng \%, dàn \(3\times3\), PWM 13~V, bộ nhãn, 60~s.}
-\label{tab:muc2}
-\small
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & \multicolumn{2}{c}{Cạnh chéo} & \multicolumn{2}{c}{Đám mây} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Thuật toán & 25~\(^\circ\)C & NOCT & 25~\(^\circ\)C & NOCT \\
-\midrule
-TCT cố định                       & \(-4{,}67\) & \(+1{,}19\) & \(-0{,}66\) & \(+0{,}93\) \\
-Chọn lý tưởng trong 16 mã              & \(+1{,}02\) & \(+1{,}19\) & \(+0{,}44\) & \(+0{,}93\) \\
-Quét 16 trạng thái mỗi 2~s        & \(+0{,}02\) & \(+1{,}02\) & \(+0{,}06\) & \(+0{,}81\) \\
-Quét 16 trạng thái mỗi 10~s       & \(-2{,}32\) & \(+1{,}06\) & \(-0{,}43\) & \(+0{,}68\) \\
-Leo đồi, mỗi 5~s                  & \(+0{,}09\) & \(+0{,}24\) & \(-0{,}01\) & \(+0{,}23\) \\
-DES chọn theo EI, 2~s             & \(+9{,}80\) & \(+17{,}64\) & \(+5{,}95\) & \(+7{,}68\) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Trong cả hai kịch bản NOCT, giữ TCT cho điện năng bằng phương án chọn lý tưởng. Quét 16 mã mỗi 2~s làm giảm điện năng so với TCT vì bộ điều khiển phải dành khoảng một phần năm thời gian để thử mã. DES tăng điện năng 6--18\,\% so với SP nhưng cần 54 công tắc.
-
-\newpage
-\subsubsection{Quá độ khi đóng cắt}
-
-Nhóm mô phỏng quá trình chuyển từ SP sang TCT khi đóng đồng thời bốn khóa. Mô hình giả định khóa chuyển tức thời và bỏ qua điện cảm vòng chuyển mạch. Vì vậy, các dòng đỉnh trong \Cref{tab:qua-do-3x3} chỉ dùng để nhận diện hiện tượng cần kiểm tra trên mạch thật.
-
-\begin{table}[H]
-\centering
-\caption{Quá độ khi chuyển từ SP sang TCT, dàn \(3\times3\).}
-\label{tab:qua-do-3x3}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
-\toprule
-Hạng mục & Giá trị \\
-\midrule
-Mạch & điện dung mỗi tấm 5~\(\mu\)F, quét 1--10~\(\mu\)F; dây 50~m\(\Omega\) và 1~\(\mu\)H; ắc quy 13~V; khóa 20~m\(\Omega\) \\
-Dòng đỉnh qua khóa & 123~A ở ca Một tấm đến 368~A ở ca Chéo \\
-Thời gian và năng lượng & cỡ 1~\(\mu\)s; 0,17--1,75~mJ \\
-Khi đổi \(C_{pv}\) hoặc đóng lần lượt cách 1~ms & đỉnh không đổi \\
-Xác lập & khớp mô hình tĩnh \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Lựa chọn quy mô \texorpdfstring{\(4\times4\)}{4x4}}
-\label{sec:vi-sao-4x4}
-
-Với dàn \(3\times3\), bốn khóa ngang không làm tăng công suất so với TCT ở 13~V trong kịch bản NOCT dùng thông số nhãn. Theo góp ý của giảng viên ngày 31/10, nhóm khảo sát thêm một tấm nối tiếp trong mỗi cột và tăng số cột lên bốn.
-
-Kết quả đo giúp giải thích sự khác biệt giữa hai dàn. Khi tách cột có một diode bypass đang dẫn, điện áp mỗi tấm sáng đạt 6,76~V ở cột ba tấm nhưng chỉ 4,51~V ở cột bốn tấm. Giá trị thứ hai gần vùng công suất cực đại của tấm lúc nóng hơn, như \Cref{tab:diem-pwm} cho thấy.
-
-Khi nội suy đặc tuyến đo và dùng sụt áp diode cố định, nhóm ước tính mức tăng 0,3--0,8\,\% cho dàn \(3\times3\) và 6--8\,\% cho dàn \(4\times4\). Nhóm chọn dàn \(4\times4\) để khảo sát đủ 512 cấu hình. Mọi mức tăng dưới đây đều lấy TCT trên cùng dàn 16 tấm làm mốc, nên việc tăng số tấm không trực tiếp làm tăng tỉ lệ này.
+Khi đặt điện trở khóa đóng ở 0,1~m\(\Omega\) để gần với khóa lý tưởng trong MATLAB, sai lệch lớn nhất giữa hai mô hình là 0,452\,\% trên 82 trường hợp của dàn \(3\times3\) và 0,0008\,\% trên 92 trường hợp của dàn \(4\times4\). Cả hai đều dưới ngưỡng 0,5\,\%. Phép đối chiếu này kiểm tra cách tính, còn độ chính xác so với dàn thật cần được xác nhận bằng thực nghiệm.
 
 \clearpage
-\subsection{Kết quả dàn \texorpdfstring{\(4\times4\)}{4x4}}
+\subsection{Ảnh hưởng của vị trí bóng che ở 13~V}
 \label{sec:ket-qua-4x4}
 
-\subsubsection{Chín ca chuẩn}
+Trong chín kịch bản, đổi cấu hình làm tăng công suất ở năm kịch bản. Mức tăng trung bình là \textbf{3,52\,\%}. Khi cùng bốn tấm bị che, mức tăng bằng 0 nếu chúng nằm trên một cột, đạt 2,43\,\% nếu tập trung ở một góc và đạt 14,21\,\% nếu nằm trên đường chéo.
 
-Nhóm nội suy đặc tuyến I--V của tấm 1 từ 10 điểm đo, giả sử dòng của tấm bị che tỉ lệ với bức xạ và thử cả 512 mã ở 13~V. \Cref{tab:4x4-9ca} so sánh hai trường hợp nhiệt độ diode và điện trở khóa khác nhau.
-
+% Mỗi hàng của biểu tượng ứng với một hàng tấm, hàng đầu ở PV+.
+\newcommand{\bongche}[1]{%
+  \begin{tikzpicture}[x=2.65mm,y=-2.65mm,baseline=-6.1mm]
+  \foreach \g [count=\i from 0] in {#1}{
+    \pgfmathtruncatemacro{\cot}{mod(\i,4)}
+    \pgfmathtruncatemacro{\hang}{int(\i/4)}
+    \pgfmathtruncatemacro{\muc}{round((1000-\g)/8)}
+    \path[draw=black!50,line width=0.22pt,fill=blue!45!black!\muc] (\cot,\hang) rectangle ++(.89,.89);
+  }
+  \end{tikzpicture}}
 \begin{table}[H]
 \centering
-\caption{Công suất ở 13~V theo đặc tuyến đo. Dấu \(=\) chỉ trường hợp TCT đã đạt công suất cao nhất.}
-\label{tab:4x4-9ca}
-\small
-\begin{tabular}{@{}lccccrc@{}}
-\toprule
- & \multicolumn{4}{c}{25~\(^\circ\)C, 18~m\(\Omega\)} & \multicolumn{2}{c}{125~\(^\circ\)C, 24~m\(\Omega\)} \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-7}
-Ca & TCT, W & Tốt nhất, W & Mã & \(g\) & Mã & \(g\) \\
-\midrule
-Sáng đều   & 92,46 & 92,46 & =   & 0       & =   & 0 \\
-Một tấm    & 87,25 & 90,85 & 0   & 4,13\,\% & 0   & 4,21\,\% \\
-Hai tấm    & 81,85 & 89,24 & 0   & 9,02\,\% & 0   & 9,20\,\% \\
-Hàng trên  & 86,02 & 86,02 & =   & 0       & =   & 0 \\
-Cột trái   & 76,28 & 76,28 & =   & 0       & =   & 0 \\
-Chéo       & 76,27 & 86,02 & 200 & 12,79\,\% & 206 & 13,17\,\% \\
-Góc 2\(\times\)2 & 66,85 & 69,17 & 201 & 3,48\,\% & 201 & 5,11\,\% \\
-Bóng dài   & 67,03 & 67,03 & =   & 0       & =   & 0 \\
-Ngẫu nhiên & 60,98 & 62,39 & 231 & 2,31\,\% & 231 & 2,76\,\% \\
-\midrule
-Trung bình 9 ca &   &       &     & 3,53\,\% &     & 3,83\,\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Trong ca Một tấm, chuyển sang SP làm công suất tăng khoảng 4\,\%. Ba tấm sáng trong cột có bóng che làm việc gần điểm công suất cực đại hơn. Mức tăng cao nhất xuất hiện ở ca Chéo. Với bốn ca Sáng đều, Hàng trên, Cột trái và Bóng dài, các nút cùng hàng có điện thế bằng nhau nên đóng khóa ngang không làm thay đổi công suất.
-
-\subsubsection{Độ nhạy theo thông số}
-
-\begin{table}[H]
-\centering
-\caption{Mức tăng công suất trung bình trên chín ca khi thay đổi từng thông số, dàn \(4\times4\), đường đo nóng.}
-\label{tab:do-nhay}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
-\toprule
-Thay đổi & Mức tăng trung bình \\
-\midrule
-Điện trở cặp khóa 0, 4 và 40~m\(\Omega\), 13~V & 3,24\,\% ở cả ba mức \\
-Điện áp ắc quy 12,5, 13 và 14,3~V & 3,9\,\%, 3,5\,\% và 1,9\,\% \\
-Mô hình giả định \(V_{oc}=8{,}55\)~V, \(V_{mp}=7{,}125\)~V & 4,5--7,1\,\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Trong \Cref{tab:do-nhay}, thay đổi điện trở cặp khóa từ 0 đến 40~m\(\Omega\) không làm thay đổi mức tăng trung bình ở độ chính xác đã nêu. Khi điện áp ắc quy tăng từ 12,5 lên 14,3~V, mức tăng giảm từ 3,9\,\% xuống 1,9\,\%.
-
-\subsubsection{Toàn bộ kiểu che}
-
-Với bộ nhãn, nhóm tính trung bình trên 65\,506 kiểu che nhị phân. Kết quả này khác cả về đặc tuyến tấm lẫn cách lấy trung bình so với chín ca ở \Cref{tab:4x4-9ca}.
-
-\begin{table}[H]
-\centering
-\caption{Dàn \(4\times4\), toàn bộ 65\,506 kiểu che nhị phân, 512 trạng thái, bộ nhãn.}
-\label{tab:4x4-quet}
-\small
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Chỉ tiêu & \(g\) trung bình & Số kiểu có \(g>5\,\%\) & \(g\) lớn nhất & Số mã rút gọn \\
-\midrule
-13~V, NOCT & 8,20\,\% & 17\,523, tức 26,8\,\% & 49,5\,\% & 86 \\
-13~V, 25~\(^\circ\)C & 10,16\,\% & 24\,038, tức 36,7\,\% & 52,1\,\% & 201 \\
-\(P_{\max}\), NOCT & 0,95\,\% & 3\,364, tức 5,1\,\% & 18,5\,\% & 72 \\
-\(P_{\max}\), 25~\(^\circ\)C & 1,71\,\% & 4\,620, tức 7,1\,\% & 23,1\,\% & 181 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Ở 13~V và nhiệt độ tính theo NOCT, công suất tăng trung bình 8,20\,\%. Tập rút gọn gồm 86 mã đủ để đạt ít nhất 99,5\,\% công suất tốt nhất cho mỗi kiểu che. Nếu tối ưu theo \(P_{\max}\), mức tăng trung bình còn 0,95\,\%.
-
-Khi dùng đặc tuyến đo và chỉ xét 92 trong 512 cấu hình, nhóm ước tính mức tăng 6,1--8,4\,\%. Phép tính này chưa bao quát tất cả các mã.
-
-\dien{Với bộ số đo, nhóm chưa hoàn tất phép quét 512 cấu hình trên toàn bộ kiểu che.}
-
-\clearpage
-\subsection{Kiểm chứng bằng Simulink}
-\label{sec:sl-4x4}
-
-\subsubsection{Kiểm chéo với mô hình tham chiếu}
-
-Với mỗi ca và mỗi chế độ nhiệt, nhóm chạy Simulink cho SP, TCT, BL, HC và các mã tốt nhất theo mô hình tham chiếu. Nhóm tính sai lệch tương đối của \(P_{\max}\) và công suất tại 12,5~V, 13~V, 13,7~V và 14,3~V. Mỗi trường hợp đạt yêu cầu nếu sai lệch lớn nhất trong năm giá trị không vượt quá 0,5\,\%.
-
-\begin{table}[H]
-\centering
-\caption{Kiểm chéo Simulink so với mô hình tham chiếu, bộ số đo.}
-\label{tab:kiem-cheo}
-\begin{tabular}{@{}lcccl@{}}
-\toprule
-Dàn & Số trường hợp & Lệch lớn nhất & Ngưỡng & Ca lệch lớn nhất \\
-\midrule
-\(3\times3\) & 82 & 0,452\,\% & 0,5\,\% & Hàng trên, NOCT, TCT \\
-\(4\times4\) & 92 & 0,0008\,\% & 0,5\,\% & Góc 2\(\times\)2, NOCT, SP \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Cả hai dàn đều đạt yêu cầu. Với dàn \(3\times3\), sai lệch lớn nhất xảy ra khi tấm sáng làm việc gần \(V_{oc}\). Trong vùng này, thay đổi nhỏ về điện áp cũng có thể làm dòng điện thay đổi đáng kể.
-
-\subsubsection{Kết quả với bộ số đo}
-
-Mô hình tham chiếu chọn riêng mã cho công suất cao nhất ở 13~V và mã cho \(P_{\max}\) lớn nhất. Nhóm dùng Simulink để đối chiếu từng mã với TCT. Khi xét các điện áp ắc quy khác, nhóm giữ mã đã chọn ở 13~V.
-
-Trong sáu ca che theo vùng, nhóm thay đổi bức xạ \(G_{sh}\) trên phần bị che và giữ nguyên ba ca Sáng đều, Bóng dài và Ngẫu nhiên. Mỗi giá trị trong \Cref{tab:sl-4x4-tb} là trung bình cộng của chín mức tăng. Điện trở mỗi khóa là 20~m\(\Omega\).
-
-\begin{table}[H]
-\centering
-\caption{Mức tăng trung bình so với TCT trên chín ca mô phỏng. Đơn vị của \(G_{sh}\) là W/m\(^2\).}
-\label{tab:sl-4x4-tb}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Chỉ tiêu & \(G_{sh}=50\) & \(G_{sh}=300\) & \(G_{sh}=500\) \\
-\midrule
-13~V, 25~\(^\circ\)C   & 8,40\,\% & 4,38\,\% & 2,21\,\% \\
-13~V, NOCT             & 7,25\,\% & 3,52\,\% & 1,64\,\% \\
-12,5~V, NOCT           & 7,89\,\% & 3,79\,\% & 1,90\,\% \\
-14,3~V, NOCT           & 5,08\,\% & 2,53\,\% & 0,73\,\% \\
-\(P_{\max}\), 25~\(^\circ\)C & 2,71\,\% & 0 & 0 \\
-\(P_{\max}\), NOCT     & 1,71\,\% & 0 & 0 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Mức tăng công suất từng ca ở \(G_{sh}=300\)~W/m\(^2\) và 13~V, Simulink, bộ số đo.}
+\caption{Công suất dàn \(4\times4\) ở 13~V. Mỗi ô là một tấm. Ô càng đậm, bức xạ càng thấp. Hàng trên cùng nối với PV\(+\).}
+\label{tab:ca-che}
 \label{tab:sl-4x4-ca}
 \small
-\begin{tabular}{@{}lcccccccc@{}}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}clrrrr@{}}
 \toprule
- & \multicolumn{4}{c}{25~\(^\circ\)C} & \multicolumn{4}{c}{NOCT} \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}
-Ca & TCT, W & Chọn, W & Mã & \(g\) & TCT, W & Chọn, W & Mã & \(g\) \\
+Bóng che & Kịch bản & Mã chọn & TCT (W) & Sau khi chọn (W) & Mức tăng \\
 \midrule
-Sáng đều   & 89,72 & 89,72 & 511 & 0        & 91,37 & 91,37 & 511 & 0 \\
-Một tấm    & 85,00 & 88,21 & 0   & 3,77\,\% & 85,68 & 89,26 & 8   & 4,18\,\% \\
-Hai tấm    & 79,94 & 86,69 & 64  & 8,44\,\% & 79,92 & 87,16 & 0   & 9,06\,\% \\
-Hàng trên  & 83,66 & 83,66 & 511 & 0        & 82,95 & 82,95 & 511 & 0 \\
-Cột trái   & 71,34 & 71,34 & 511 & 0        & 72,63 & 72,63 & 511 & 0 \\
-Chéo       & 71,34 & 83,66 & 0   & 17,26\,\% & 72,63 & 82,95 & 8  & 14,21\,\% \\
-Góc 2\(\times\)2 & 66,86 & 71,64 & 192 & 7,14\,\% & 65,31 & 66,90 & 224 & 2,43\,\% \\
-Bóng dài   & 60,84 & 60,84 & 511 & 0        & 61,91 & 61,91 & 511 & 0 \\
-Ngẫu nhiên & 54,52 & 56,05 & 39  & 2,80\,\% & 55,32 & 56,32 & 39  & 1,82\,\% \\
-\midrule
-Trung bình 9 ca &  &       &     & 4,38\,\% &       &       &     & 3,52\,\% \\
+\bongche{1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Sáng đều & 511 & 91,37 & 91,37 & 0,00\,\% \\ \addlinespace[5pt]
+\bongche{1000,1000,1000,1000,1000,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Một tấm & 8 & 85,68 & 89,26 & 4,18\,\% \\ \addlinespace[5pt]
+\bongche{300,1000,1000,1000,1000,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Hai tấm & 0 & 79,92 & 87,16 & 9,06\,\% \\ \addlinespace[5pt]
+\bongche{300,300,300,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Hàng trên & 511 & 82,95 & 82,95 & 0,00\,\% \\ \addlinespace[5pt]
+\bongche{300,1000,1000,1000,300,1000,1000,1000,300,1000,1000,1000,300,1000,1000,1000} & Cột trái & 511 & 72,63 & 72,63 & 0,00\,\% \\ \addlinespace[5pt]
+\bongche{300,300,1000,1000,300,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} & Góc \(2\times2\) & 224 & 65,31 & 66,90 & 2,43\,\% \\ \addlinespace[5pt]
+\bongche{300,1000,1000,1000,1000,300,1000,1000,1000,1000,300,1000,1000,1000,1000,300} & Chéo & 8 & 72,63 & 82,95 & 14,21\,\% \\ \addlinespace[5pt]
+\bongche{300,600,1000,1000,300,600,1000,1000,300,600,1000,1000,300,600,1000,1000} & Bóng dài & 511 & 61,91 & 61,91 & 0,00\,\% \\ \addlinespace[5pt]
+\bongche{390,960,400,890,710,560,490,800,700,840,420,580,450,910,760,780} & Ngẫu nhiên & 39 & 55,32 & 56,32 & 1,82\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Ở \(G_{sh}=300\)~W/m\(^2\) và nhiệt độ tính theo NOCT, mức tăng trung bình là 3,52\,\%, gần với 3,53\,\% khi nội suy đặc tuyến đo. Hai cách tính vẫn cho kết quả khác nhau ở từng ca. Chẳng hạn, với ca Chéo, mức tăng lần lượt là 14,21\,\% và 12,79\,\%. Khi tăng điện trở khóa lên 40~m\(\Omega\), mức tăng trung bình ở 13~V vẫn là 3,52\,\% theo NOCT và 4,38\,\% ở 25~\(^\circ\)C sau khi làm tròn.
+Nhóm mô phỏng các dạng bóng che thường gặp \cite{etarhouni,alwar}. Tấm sáng nhận 1000~W/m\(^2\), tấm bị che nhận 300~W/m\(^2\). Riêng kịch bản Bóng dài có thêm một cột ở 600~W/m\(^2\), còn kịch bản Ngẫu nhiên dùng một phân bố bức xạ cố định. Nhiệt độ từng tấm được tính theo NOCT với nhiệt độ không khí 30~\(^\circ\)C.
 
-\subsubsection{Điểm làm việc trong hai trường hợp che bóng}
+Mã 511 là TCT, mã 0 là SP. Nhóm tính trung bình cộng của chín tỉ lệ trước khi làm tròn. Kết quả này chỉ mô tả chín kịch bản đã xét, chưa tính thời gian thử mã hay tần suất xuất hiện của từng dạng bóng ngoài trời.
+
+\clearpage
+\subsection{Điểm làm việc khi che bốn tấm}
 \label{sec:demo-4x4}
 
-Trong hai ví dụ dưới đây, nếu nhiều mã cho công suất cách giá trị cao nhất dưới 0,5\,\%, nhóm ưu tiên mã đóng ít khóa hơn. Vì vậy, ca Chéo dùng mã 0 thay cho mã 8 trong \Cref{tab:sl-4x4-ca}. Cả hai đều cho 82,95~W ở 13~V sau khi làm tròn.
-
-\begin{table}[H]
-\centering
-\caption{Kết quả mô phỏng minh họa, NOCT, bộ số đo, khóa 20~m\(\Omega\).}
-\label{tab:demo}
-\small
-\begin{tabular}{@{}lcccccccc@{}}
-\toprule
- & & & \multicolumn{2}{c}{\(P\) tại 13~V} & \multicolumn{4}{c}{Mức tăng so với TCT} \\
-\cmidrule(lr){4-5}\cmidrule(lr){6-9}
-Ca & Mã & Khóa đóng & TCT & Chọn & 12,5~V & 13~V & 14,3~V & \(P_{\max}\) \\
-\midrule
-Chéo & 0 & không có & 72,63~W & 82,95~W & 15,3\,\% & 14,2\,\% & 10,0\,\% & \(-5{,}9\,\%\) \\
-Góc 2\(\times\)2 & 224 & S12, S13, S21 & 65,31~W & 66,90~W & 3,0\,\% & 2,4\,\% & 0,9\,\% & \(-5{,}3\,\%\) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Ở ca Chéo, SP cho công suất cao hơn TCT 14,2\,\% tại 13~V, dù \(P_{\max}\) thấp hơn 5,9\,\%. Nếu chỉ xét đỉnh đường P--V, nhóm sẽ bỏ qua lợi thế của SP trong dải điện áp sạc. Với ca Góc 2\(\times\)2, mã 224 chỉ đóng ba khóa và tăng công suất 2,4\,\% ở 13~V.
-
-Khi chuyển từ TCT sang SP ở ca Chéo, dòng dàn tăng từ 5,56 lên 6,30~A sau một xung ngắn. Do mô hình chưa xét điện cảm vòng chuyển mạch, \Cref{fig:sl-qua-do} chỉ minh họa xu hướng thay đổi dòng.
+Khi che đường chéo, mỗi cột có một tấm bị che. Mở cả chín khóa cho phép dòng đi qua diode bypass của tấm đó. Ba tấm sáng trong mỗi cột có thể làm việc gần điểm công suất cực đại. Ở 13~V, mã 0 (SP) và mã 8 cùng cho 82,95~W.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{graphics/sl-demo-cheo.png}
-\caption{Ca Chéo với cả chín khóa mở. Dải vàng trên đường P--V biểu thị khoảng điện áp ắc quy 12,5--14,3~V.}
+\includegraphics[width=0.91\textwidth]{graphics/sl-demo-cheo.png}
+\caption{Che đường chéo. Trong dải sạc 12,5--14,3~V tô vàng, SP cho công suất cao hơn TCT dù đỉnh đường P--V của SP thấp hơn.}
 \label{fig:sl-demo-cheo}
 \end{figure}
 
+Khi che góc trên bên trái, mỗi cột trong hai cột đầu có hai tấm bị che. Mã 224 đóng ba khóa \(S_{12}\), \(S_{13}\) và \(S_{21}\), giúp dàn tăng thêm 1,59~W ở 13~V.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{graphics/sl-demo-goc2x2.png}
-\caption{Ca Góc 2\(\times\)2. Mã 224 đóng ba khóa S12, S13, S21, vẽ bằng vạch xanh ở nút giữa hai hàng.}
+\includegraphics[width=0.91\textwidth]{graphics/sl-demo-goc2x2.png}
+\caption{Che góc \(2\times2\). Ba vạch xanh biểu thị các khóa đóng. Mức tăng ở 13~V là 2,43\,\%.}
 \label{fig:sl-demo-goc}
 \end{figure}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.74\textwidth]{graphics/sl-qua-do-cheo.png}
-\caption{Chuyển từ TCT sang mã 0 tại 10~ms, ca Chéo. Đồ thị trên biểu diễn dòng qua chín khóa, đồ thị dưới biểu diễn dòng vào ắc quy.}
-\label{fig:sl-qua-do}
-\end{figure}
-
 \clearpage
-\subsection{Thảo luận}
+\subsection{Ảnh hưởng của điện áp sạc và mức bức xạ}
 
-Chín ca chuẩn giúp phân biệt ảnh hưởng của vị trí bóng che. Phép quét nhị phân gán cùng trọng số cho mọi kiểu che, dù tần suất xuất hiện ngoài trời có thể khác nhau.
+Nhóm thay đổi bức xạ vùng che trong sáu kịch bản có ranh giới bóng rõ ràng và giữ nguyên ba kịch bản Sáng đều, Bóng dài và Ngẫu nhiên. Ở mỗi mức bức xạ, nhóm chọn mã tại 13~V cho từng kịch bản rồi giữ mã đó khi thay đổi điện áp ắc quy.
 
 \begin{table}[H]
 \centering
-\caption{Mức tăng công suất so với TCT trên cùng dàn ở 13~V.}
-\label{tab:tra-loi}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\caption{Mức tăng công suất trung bình so với TCT trên chín kịch bản, nhiệt độ tính theo NOCT.}
+\label{tab:sl-4x4-tb}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Trường hợp & Mức tăng & Kết quả chi tiết \\
+Bức xạ vùng che & 12,5~V & 13,0~V & 13,7~V & 14,3~V \\
 \midrule
-\(4\times4\), 9 ca, nội suy, khóa 18~m\(\Omega\) & 3,53\,\% & \Cref{tab:4x4-9ca} \\
-\(4\times4\), 9 ca, NOCT, 300~W/m\(^2\) & 3,52\,\% & \Cref{tab:sl-4x4-ca} \\
-\(4\times4\), ca Chéo, 300~W/m\(^2\) & 12,79--17,26\,\% & \Cref{tab:4x4-9ca,tab:sl-4x4-ca} \\
-\(4\times4\), bóng đặc 50~W/m\(^2\) & 7,25--8,40\,\% & \Cref{tab:sl-4x4-tb} \\
-\(4\times4\), bóng nhạt 500~W/m\(^2\) & 1,64--2,21\,\% & \Cref{tab:sl-4x4-tb} \\
-\(4\times4\), quét nhị phân, bộ nhãn, NOCT & 8,2\,\% & \Cref{tab:4x4-quet} \\
-\(4\times4\), ước tính với 92 mã & 6,1--8,4\,\% & \Cref{sec:ket-qua-4x4} \\
-\(3\times3\), tấm nóng & 0--0,8\,\% & \Cref{sec:mo-phong-3x3,sec:vi-sao-4x4} \\
+50~W/m\(^2\)  & 7,89\,\% & 7,25\,\% & 6,18\,\% & 5,08\,\% \\
+300~W/m\(^2\) & 3,79\,\% & 3,52\,\% & 3,05\,\% & 2,53\,\% \\
+500~W/m\(^2\) & 1,90\,\% & 1,64\,\% & 1,19\,\% & 0,73\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Với cùng chín ca ở chế độ NOCT, mức tăng trung bình tại 13~V giảm từ 7,25\,\% xuống 1,64\,\% khi bức xạ vùng che tăng từ 50 lên 500~W/m\(^2\). Ở mức 300~W/m\(^2\), nếu giữ mã đã chọn tại 13~V và tăng điện áp lên 14,3~V, mức tăng còn 2,53\,\%.
+Bóng càng nhạt hoặc điện áp sạc càng cao, lợi ích trung bình càng nhỏ. Với bóng ở góc \(2\times2\) và bức xạ 500~W/m\(^2\), mã chọn tại 13~V còn cho công suất thấp hơn TCT 0,42\,\% khi điện áp lên 14,3~V. Vì vậy, bộ điều khiển cần so sánh lại với TCT khi điểm làm việc thay đổi.
 
-Khi tối ưu theo \(P_{\max}\), TCT đạt kết quả tốt nhất ở cả hai mức 300 và 500~W/m\(^2\) trong chín ca Simulink. Lợi ích của việc đổi cấu hình ở 13~V vì thế còn phụ thuộc vào cách bộ sạc đặt điểm làm việc của dàn.
+\subsection{Dòng điện khi chuyển cấu hình}
 
-Các phép tính tĩnh giả sử bóng che không đổi trong lúc thử mã. Khi bóng di chuyển, cần so sánh điện năng trong cả thời gian quét và giữ mã.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{graphics/sl-qua-do-cheo.png}
+\caption{Dòng điện khi chuyển từ TCT sang SP tại 10~ms với bóng che đường chéo.}
+\label{fig:sl-qua-do}
+\end{figure}
+
+Dòng vào ắc quy tăng từ 5,56 lên 6,30~A. Mô hình chưa xét điện cảm của từng vòng đóng cắt nên cần đo xung dòng trên bo thật.

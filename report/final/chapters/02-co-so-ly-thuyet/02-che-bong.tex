@@ -1,0 +1,22 @@
+% Nguồn: docs/info/guides/core-partial-shading.md, tài liệu thanh, etarhouni, pachauri.
+
+\subsection{Che bóng một phần và diode bypass}
+
+\subsubsection{Cơ chế tổn hao và vai trò của diode bypass}
+
+Trong dàn PV, các tấm mắc nối tiếp có chung dòng điện còn các nhánh song song có chung điện áp. Khi bức xạ đồng đều, mọi tấm cùng làm việc ở điểm công suất cực đại riêng. Khi một phần dàn bị che, tấm yếu nhất kéo giảm dòng của cả chuỗi nối tiếp, tạo ra hai phần tổn hao: phần do bức xạ chiếu tới thực sự giảm không thể thu hồi, và phần do các tấm lệch khỏi điểm công suất cực đại có thể giảm bớt bằng cách đổi cách nối \cite{thanh}.
+
+Nếu các tấm sáng trong chuỗi đẩy dòng lớn hơn dòng quang sinh của tấm bị che, tấm bị che sẽ bị phân cực ngược, tiêu thụ công suất và nóng lên cục bộ; hiện tượng điểm nóng này có thể làm hỏng cell \cite{thanh}. Để bảo vệ, một diode bypass được mắc song song ngược chiều với tấm. Khi điện áp tấm đổi dấu, diode dẫn vòng dòng chuỗi qua nó và giữ áp hai đầu tấm khoảng \(-V_{bp}\), tránh điểm nóng nhưng bỏ qua công suất tấm bị che và sinh thêm tổn hao dẫn trên diode \cite{thanh}.
+
+Khi các diode bypass bắt đầu dẫn ở những mức dòng khác nhau, đường I--V có dạng bậc thang và đường P--V xuất hiện nhiều đỉnh cục bộ như \Cref{fig:iv-pv}b. Thuật toán dò MPP thông thường có thể dừng ở đỉnh cục bộ, còn vị trí và độ cao các đỉnh phụ thuộc vào cả bóng che lẫn cách nối dàn \cite{thanh,etarhouni,pachauri}.
+
+\subsubsection{Các hướng giảm tổn hao do che bóng}
+
+Theo Ngô Ngọc Thành và Nguyễn Phùng Quang \cite{thanh}, các kỹ thuật thu hồi tổn hao lệch điểm làm việc gồm ba nhóm chính:
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
+    \item Dò MPP phân tán: gắn bộ biến đổi và bộ dò cực đại riêng cho từng tấm hoặc nhóm tấm.
+    \item Bộ nghịch lưu đa mức: nối từng nhóm tấm vào các tầng điện áp riêng của bộ nghịch lưu.
+    \item Tái cấu hình dàn: thay đổi cách nối giữa các tấm để giảm chênh lệch giữa các nhánh.
+\end{itemize}
+
+Hai nhóm đầu cần bổ sung bộ biến đổi công suất. Hướng tái cấu hình giữ nguyên một bộ điều khiển sạc sẵn có và chỉ thêm khóa chuyển mạch, nên phù hợp với yêu cầu tối ưu chi phí của đề tài.

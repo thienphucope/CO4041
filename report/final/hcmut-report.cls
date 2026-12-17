@@ -148,7 +148,7 @@
     {\large \parbox{0.9\linewidth}{\centering \@coursename}}\\[4pt]
     {\large \@coursecode}\\[10pt]
     \rule{0.7\linewidth}{0.4pt}\\[10pt]
-    {\Large \parbox{\linewidth}{\centering \MakeUppercase{\@title}}}\\[12pt]
+    {\large \parbox{\linewidth}{\centering \MakeUppercase{\@title}}}\\[12pt]
     {\normalsize Mã đề tài: \@topiccode}\\[10pt]
     \rule{0.7\linewidth}{0.4pt}
     \vfill

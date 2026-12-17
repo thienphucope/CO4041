@@ -1,0 +1,60 @@
+% Nguồn: docs/info/guides/core-pv-reconfig.md, tài liệu masters, thanh.
+
+\subsection{Bộ điều khiển sạc và điểm làm việc}
+\label{sec:pwm}
+
+\subsubsection{So sánh bộ sạc MPPT và PWM}
+
+Bộ điều khiển sạc quyết định điện áp làm việc của dàn, từ đó quyết định tiêu chí so sánh các cấu hình. \Cref{tab:mppt-pwm} đối chiếu hai loại bộ sạc phổ biến cho hệ ắc quy độc lập \cite{masters,thanh}.
+
+\begin{table}[H]
+\centering
+\caption{So sánh bộ sạc MPPT và PWM theo nguyên lý và tiêu chí chọn cấu hình.}
+\label{tab:mppt-pwm}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Tiêu chí & Bộ sạc MPPT & Bộ sạc PWM \\
+\midrule
+Mạch công suất & Có bộ biến đổi DC--DC giữa dàn PV và ắc quy & Khóa nối thẳng dàn với ắc quy, điều rộng xung để hạn dòng khi gần đầy \\
+Điện áp dàn & Tự điều chỉnh để giữ dàn tại điểm công suất cực đại & Bị ghim xấp xỉ điện áp ắc quy trong khoảng khóa dẫn \\
+Tiêu chí so cấu hình & Công suất tại đỉnh toàn cục trên đường P--V & Công suất trực tiếp tại cùng điện áp ắc quy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Với bộ sạc PWM, hai cấu hình có cùng công suất cực đại vẫn có thể phát công suất rất khác nhau tại điện áp ắc quy, thậm chí cấu hình có đỉnh thấp hơn lại mạnh hơn ở điện áp sạc. Vì vậy mọi phép so sánh trong hệ PWM phải thực hiện tại cùng điện áp ắc quy thay vì chỉ so công suất cực đại.
+
+\subsubsection{Điểm làm việc và phân bố điện áp theo cột}
+
+Bỏ qua sụt áp dây và khóa sạc, công suất dàn khi khóa PWM dẫn và điện áp trên mỗi tấm sáng trong một cột không có nối ngang khi có diode bypass dẫn thỏa
+\begin{gather}
+P_{\mathrm{PWM}}=P(V_{\mathrm{pin}}),
+\label{eq:p-pwm}
+\\[4pt]
+V_{\text{sáng}}=\frac{V_{\mathrm{pin}}+kV_{bp}}{N-k},
+\label{eq:v-sang}
+\end{gather}
+trong đó:
+\begin{description}[font=\normalfont,labelindent=1.5em,leftmargin=2.8em,itemsep=1pt,topsep=3pt]
+    \item[\(P(V), V_{\mathrm{pin}}\):] đường công suất của dàn và điện áp ắc quy.
+    \item[\(V_{\text{sáng}}\):] điện áp chia đều trên mỗi tấm còn đủ sáng trong cột.
+    \item[\(N, k\):] số tấm nối tiếp trong cột và số diode bypass đang dẫn, với \(k<N\).
+    \item[\(V_{bp}\):] sụt áp thuận của một diode bypass.
+\end{description}
+
+\begin{table}[H]
+\centering
+\caption{Điện áp mỗi tấm sáng ở điện áp ắc quy 13~V và sụt áp diode 0,52~V.}
+\label{tab:diem-lam-viec}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Tình huống & Cột 3 tấm & Cột 4 tấm \\
+\midrule
+Không che, các tấm chia đều áp & 4,33~V & 3,25~V \\
+Một diode dẫn trong cột không nối ngang & 6,76~V & 4,51~V \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Từ \Cref{tab:diem-lam-viec}, khi một diode bypass dẫn, điện áp trên mỗi tấm sáng của cột ba tấm tăng mạnh hơn nhiều so với cột bốn tấm. Nếu điện áp này vượt quá vùng công suất cực đại, tấm đi sâu vào đoạn nguồn áp và công suất giảm nhanh. Do đó cần đối chiếu các mức điện áp này với đặc tuyến đo thực tế của tấm ở \Cref{tab:diem-pwm} để chọn quy mô dàn phù hợp.

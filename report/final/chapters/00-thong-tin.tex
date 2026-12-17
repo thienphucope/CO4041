@@ -12,10 +12,9 @@
 \section*{Tóm tắt}
 \addcontentsline{toc}{section}{Tóm tắt}
 
-Khi một phần dàn pin mặt trời bị che, thay đổi cách nối giữa các tấm có thể làm tăng công suất đầu ra. Với bộ sạc điều chế độ rộng xung (PWM), điện áp dàn xấp xỉ điện áp ắc quy trong thời gian khóa sạc dẫn. Vì vậy, nhóm so sánh các cấu hình tại cùng điện áp 13~V và lấy cấu hình nối ngang toàn phần (TCT) làm mốc.
+% Tóm tắt viết ở mức ý tưởng và hướng làm: không thuật ngữ chuyên biệt, tên thiết bị, công cụ hay số liệu (yêu cầu 17/12/2026).
+Khi một phần dàn pin mặt trời bị che bóng, các tấm bị che kéo giảm công suất của cả dàn. Đề tài nghiên cứu việc thay đổi cách nối giữa các tấm theo tình trạng che bóng, nhằm thu được nhiều công suất hơn so với giữ một cách nối cố định.
 
-Ở dàn \(3\times3\), mô phỏng theo thông số trên nhãn cho thấy TCT đã đạt công suất cao nhất khi các tấm nóng. Để tìm hiểu ảnh hưởng của số tấm nối tiếp, nhóm đo đặc tuyến dòng điện--điện áp của một tấm TEKI 6~V/15~W và khảo sát dàn \(4\times4\). Khi một tấm trong cột bị che và diode bypass dẫn, ba tấm còn lại có thể làm việc gần điện áp tại điểm công suất cực đại hơn so với khi nối TCT.
+Nhóm đo đặc tính của tấm pin thực tế để xây dựng mô hình tấm và mô hình dàn. Trên mô hình này, nhóm mô phỏng nhiều kiểu che bóng, tìm cách nối phù hợp cho từng kiểu và so sánh với cách nối cố định trong điều kiện dàn nạp cho ắc quy. Song song, nhóm thiết kế mạch đóng cắt để chuyển cách nối và thuật toán điều khiển để chọn cách nối khi vận hành.
 
-Với dàn \(4\times4\), nhóm xét 512 cấu hình trên chín kịch bản chiếu sáng. Ở 13~V và mức bức xạ 300~W/m\(^2\) trên vùng che, công suất tăng trung bình 3,53\,\% so với TCT khi nội suy đặc tuyến đo. Mô phỏng Simulink với nhiệt độ tấm tính theo bức xạ cho kết quả 3,52\,\%. Mức tăng lớn nhất trong chín kịch bản này là 14,21\,\% khi bóng che nằm trên đường chéo của dàn.
-
-Nhóm đã thiết kế mạch chuyển cấu hình với chín khóa hai chiều và kiểm tra cách gán tín hiệu điều khiển cho cả 512 cấu hình. Các mức tăng trên là kết quả mô phỏng ở trạng thái xác lập. Để đánh giá điện năng thực thu, cần đo trên dàn và tính cả năng lượng mất trong thời gian tìm cấu hình.
+Kết quả mô phỏng cho thấy lợi ích của việc chuyển cách nối phụ thuộc vào vị trí vùng bị che nhiều hơn là diện tích bị che. Để đánh giá điện năng thu được trong thực tế, cần thử nghiệm trên dàn thật và tính cả phần năng lượng mất trong quá trình tìm cách nối.

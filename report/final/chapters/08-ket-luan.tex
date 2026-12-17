@@ -3,29 +3,13 @@
 
 \subsection{Kết luận}
 
-Ở 13~V, đổi cấu hình có thể tăng công suất của dàn \(4\times4\) khi bóng che phân bố không đều. Trong chín ca chuẩn với mức bức xạ vùng che 300~W/m\(^2\), mức tăng trung bình so với TCT là 3,53\,\% theo đặc tuyến nội suy và 3,52\,\% theo Simulink ở chế độ NOCT. Với dàn \(3\times3\), TCT đã đạt công suất cao nhất trong phép quét theo thông số nhãn ở cùng điện áp và chế độ nhiệt.
+Ở 13~V, công suất dàn \(4\times4\) tăng trung bình 3,52\,\% so với TCT trong chín kịch bản mô phỏng. Nhóm tính nhiệt độ từng tấm theo NOCT và đặt bức xạ vùng che ở 300~W/m\(^2\). Đổi cấu hình có lợi trong năm kịch bản. Ở bốn kịch bản còn lại, bộ điều khiển có thể giữ TCT.
 
-Vị trí bóng che quyết định có cần đổi cấu hình hay không. Trong cùng mô phỏng Simulink của dàn \(4\times4\), che cả cột trái và che đường chéo đều làm giảm bức xạ trên bốn tấm. Khi che cột trái, đổi cấu hình không làm tăng công suất. Khi che đường chéo, công suất tăng từ 72,63 lên 82,95~W, tương ứng 14,21\,\%. Ở trường hợp thứ hai, tách các cột giúp ba tấm sáng trong mỗi cột làm việc gần điểm công suất cực đại hơn.
+Che cả cột trái và che đường chéo đều làm giảm bức xạ trên bốn tấm. Khi che cột trái, đổi cấu hình không làm tăng công suất. Khi che đường chéo, công suất tăng từ 72,63 lên 82,95~W, tương ứng 14,21\,\%. Ở trường hợp thứ hai, tách các cột giúp ba tấm sáng trong mỗi cột làm việc gần điểm công suất cực đại hơn.
 
-\subsection{Đối chiếu với mục tiêu}
+Kết quả MATLAB và Simulink chênh lệch dưới 0,5\,\% trong các trường hợp kiểm tra. Hai mô hình cùng dựa trên số đo của một tấm nên vẫn cần đối chiếu với dàn thật, nhất là khi nắng yếu.
 
-\begin{table}[H]
-\centering
-\caption{Kết quả và giới hạn của từng phần việc trong giai đoạn 1.}
-\label{tab:doi-chieu-muc-tieu}
-\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Mục tiêu & Kết quả & Giới hạn \\
-\midrule
-Đo và mô hình hóa tấm PV & Xác định tham số từ 10 điểm tải trên một tấm. Sai số dòng hiệu dụng là 48~mA. & Chưa kiểm tra trên lượt đo độc lập ở nhiệt độ khác hoặc khi nắng yếu. \\
-So sánh cấu hình & Quét các kiểu che nhị phân theo thông số nhãn và khảo sát chín ca chuẩn với số đo. & Chưa có kết quả quét đầy đủ cho dàn \(4\times4\) với bộ số đo. \\
-Kiểm tra mô hình Simulink & Sai lệch lớn nhất so với MATLAB là 0,452\,\% ở dàn \(3\times3\) và 0,0008\,\% ở dàn \(4\times4\). & Hai mô hình dùng chung giả thiết về đặc tính tấm và bức xạ. \\
-Thiết kế mạch & Sơ đồ và PCB P10 không có lỗi ERC, DRC. Ánh xạ GPIO khớp cả 512 mã. & Còn sáu cảnh báo bề rộng. Cần kiểm tra đường hồi dòng, chọn F1 và D50, đánh giá nhiệt. \\
-Điều khiển và thử nghiệm & Đề xuất thuật toán, kiểm tra cách tính công suất trên tín hiệu giả lập và xây dựng quy trình thử. & Chưa triển khai firmware hoặc đo điện năng trên dàn. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Trên thiết kế PCB, cả 512 mã đều khớp với cách gán chân GPIO. KiCad không phát hiện lỗi kết nối nhưng còn sáu cảnh báo về bề rộng đường đồng. Nhóm cần kiểm tra đường hồi dòng, chọn cầu chì F1 và diode bảo vệ D50 trước khi thử mạch.
 
 \subsection{Hướng phát triển}
 

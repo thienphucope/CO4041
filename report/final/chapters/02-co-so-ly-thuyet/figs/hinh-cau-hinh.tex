@@ -1,0 +1,35 @@
+% Bốn cấu hình chuẩn của dàn 4x4 (SP, TCT, BL, HC)
+\begin{figure}[H]
+\centering
+\newcommand{\pvluoi}[2]{%
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\scriptsize]
+  % thanh cái hai đầu
+  \draw[thick] (1,-0.3) -- (4,-0.3);
+  \draw[thick] (1,-4.7) -- (4,-4.7);
+  \node[left] at (1,-0.3) {PV\(+\)};
+  \node[left] at (1,-4.7) {PV\(-\)};
+  \foreach \c in {1,...,4} {
+    \draw (\c,-0.3) -- (\c,-4.7);
+    \foreach \r in {1,...,4} {
+      \filldraw[fill=gray!20,draw=black] (\c-0.22,-\r-0.0) rectangle (\c+0.22,-\r+0.55);
+    }
+  }
+  \foreach \b [count=\k] in {#1} {
+    \pgfmathtruncatemacro{\l}{int((\k-1)/3)+1}
+    \pgfmathtruncatemacro{\cc}{mod(\k-1,3)+1}
+    \ifnum\b=1
+      \draw[very thick,red!70!black] (\cc,-\l-0.22) -- (\cc+1,-\l-0.22);
+      \fill[red!70!black] (\cc,-\l-0.22) circle (0.07) (\cc+1,-\l-0.22) circle (0.07);
+    \else
+      \draw[densely dotted,gray] (\cc,-\l-0.22) -- (\cc+1,-\l-0.22);
+    \fi
+  }
+  \node at (2.5,-5.3) {#2};
+\end{tikzpicture}}%
+\pvluoi{0,0,0,0,0,0,0,0,0}{a) SP}\hfill
+\pvluoi{1,1,1,1,1,1,1,1,1}{b) TCT}\hfill
+\pvluoi{1,0,1,0,1,0,1,0,1}{c) BL}\hfill
+\pvluoi{0,1,0,1,0,1,0,1,0}{d) HC}
+\caption{Bốn cấu hình chuẩn của dàn \(4\times4\). Ô xám là tấm PV, mỗi cột là một chuỗi bốn tấm nối tiếp. Đoạn đậm là khóa ngang đóng, đoạn chấm là khóa mở. Hàng khóa trên cùng là \(S_{11}\), \(S_{12}\), \(S_{13}\).}
+\label{fig:cau-hinh-4x4}
+\end{figure}

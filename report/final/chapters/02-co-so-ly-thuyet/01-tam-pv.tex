@@ -1,0 +1,82 @@
+% Nguồn: docs/info/guides/core-pv-model.md, pvreconfig-sim/common/pv_module_params.m,
+% tài liệu villalva, yaqoob, pvpmc, thanh, masters.
+
+\subsection{Tấm pin quang điện}
+
+\subsubsection{Mô hình một diode và hệ phương trình đặc trưng}
+
+Một tấm pin quang điện, gọi tắt là tấm PV, gồm nhiều cell silicon mắc nối tiếp. Mô hình một diode mô tả tấm bằng một nguồn dòng quang sinh mắc song song với diode và điện trở rò, nối tiếp với điện trở trong như \Cref{fig:mach-1diode} \cite{villalva,yaqoob,pvpmc}.
+
+\input{chapters/02-co-so-ly-thuyet/figs/hinh-1diode}
+
+Toàn bộ quan hệ điện, ảnh hưởng của bức xạ cùng nhiệt độ cell và điều kiện trích tham số của mô hình được tổng hợp trong hệ phương trình sau \cite{villalva,masters}:
+\begin{gather}
+I=I_{\mathrm{ph}}
+-I_0\left[\exp\!\left(\frac{V+IR_s}{a}\right)-1\right]
+-\frac{V+IR_s}{R_{\mathrm{sh}}},
+\qquad
+a=\frac{nN_skT_K}{q},
+\label{eq:1diode}
+\\[4pt]
+I_{\mathrm{ph}}=\left(I_{sc}+K_I\,\Delta T\right)\frac{G}{G_{\mathrm{STC}}},
+\qquad
+I_0=\frac{I_{sc}+K_I\,\Delta T}{\exp\!\left(\dfrac{V_{oc}+K_V\,\Delta T}{a}\right)-1},
+\label{eq:iph-i0}
+\\[4pt]
+T_{\mathrm{cell}}=T_{kk}+\frac{G}{800}\left(\mathrm{NOCT}-20\right),
+\qquad
+FF=\frac{P_{\max}}{V_{oc}\,I_{sc}},
+\label{eq:noct}
+\\[4pt]
+I(0)=I_{sc},\quad
+I(V_{oc})=0,\quad
+I(V_{mp})=I_{mp},\quad
+\left.\frac{dP}{dV}\right|_{V_{mp}}=0,
+\label{eq:bon-dieu-kien}
+\end{gather}
+trong đó các ký hiệu chính được quy ước như sau:
+\begin{description}[font=\normalfont,labelindent=1.5em,leftmargin=2.8em,itemsep=1pt,topsep=3pt]
+    \item[\(I, V\):] dòng điện và điện áp tại hai cực của tấm.
+    \item[\(I_{\mathrm{ph}}, I_0\):] dòng quang sinh và dòng bão hòa ngược của diode.
+    \item[\(R_s, R_{\mathrm{sh}}\):] điện trở nối tiếp và điện trở song song quy về cả tấm.
+    \item[\(n, N_s\):] hệ số lý tưởng của diode và số cell nối tiếp trong tấm.
+    \item[\(G, T_{\mathrm{cell}}, T_{kk}\):] bức xạ chiếu tới, nhiệt độ cell và nhiệt độ không khí; \(\Delta T\) là độ chênh nhiệt độ cell so với điều kiện thử chuẩn STC ở 1000~W/m\(^2\) và 25~\(^\circ\)C.
+    \item[\(K_I, K_V\):] hệ số nhiệt của dòng ngắn mạch và điện áp hở mạch.
+    \item[NOCT:] nhiệt độ cell danh định đo ở 800~W/m\(^2\), không khí 20~\(^\circ\)C và gió 1~m/s.
+    \item[\(FF\):] hệ số điền đầy đánh giá mức độ vuông góc của đường đặc tuyến.
+\end{description}
+
+Trong hệ trên, điện trở nối tiếp và điện trở song song đã tính cho cả tấm nên không nhân thêm số cell, còn hệ số nhiệt điện áp \(a\) đã chứa số cell một lần \cite{pvpmc}. Do nhãn kỹ thuật chỉ cho bốn giá trị đặc trưng ở điều kiện chuẩn trong khi mô hình có năm ẩn, cách làm phổ biến là chọn trước hệ số lý tưởng cùng số cell rồi giải lặp điều kiện biên cuối để tìm các tham số còn lại \cite{villalva,yaqoob}. Khi có số đo thực tế, bốn giá trị nhãn được thay bằng số đo để dựng mô hình tấm ở phần sau.
+
+\subsubsection{Đặc tuyến I--V, P--V và ảnh hưởng của môi trường}
+
+\input{chapters/02-co-so-ly-thuyet/figs/hinh-iv-pv}
+
+Giải quan hệ dòng--áp của mô hình một diode cho đường đặc tuyến I--V và đường công suất P--V như minh họa ở \Cref{fig:iv-pv}a, với ba điểm đặc trưng:
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=3pt]
+    \item Dòng ngắn mạch: dòng lớn nhất ở điện áp bằng không.
+    \item Điện áp hở mạch: điện áp lớn nhất khi không có tải.
+    \item Điểm công suất cực đại MPP: điểm làm việc cho công suất ra lớn nhất \(P_{\max}=V_{mp}I_{mp}\).
+\end{itemize}
+
+Ở bên trái MPP, tấm làm việc như một nguồn dòng ổn định; ở bên phải MPP, dòng giảm nhanh và tấm làm việc như một nguồn áp. Với cùng dòng ngắn mạch và điện áp hở mạch, tấm có hệ số điền đầy càng gần 1 thì công suất cực đại càng cao. \Cref{tab:anh-huong-tam} tóm tắt chiều tác động của tham số mô hình và điều kiện môi trường lên đặc tuyến \cite{yaqoob,thanh}.
+
+\begin{table}[H]
+\centering
+\caption{Ảnh hưởng khi tăng từng tham số mô hình hoặc điều kiện môi trường lên đặc tuyến tấm PV.}
+\label{tab:anh-huong-tam}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+Yếu tố tăng & Tác động chính lên đặc tuyến & Ghi chú \\
+\midrule
+Điện trở nối tiếp & Tăng độ dốc đoạn nguồn áp, giảm công suất cực đại & Rõ hơn khi dòng lớn \\
+Điện trở song song & Giảm độ dốc đoạn nguồn dòng, giảm dòng rò & Rõ hơn khi bức xạ thấp \\
+Hệ số lý tưởng & Thay đổi độ cong đoạn chuyển tiếp quanh MPP & Ảnh hưởng rõ khi nóng \\
+Bức xạ chiếu tới & Dòng ngắn mạch tăng gần tuyến tính, áp hở mạch tăng chậm & Áp biến thiên theo logarit \\
+Nhiệt độ cell & Dòng tăng nhẹ, áp hở mạch và công suất đều giảm & Áp giảm khoảng 0,35--0,37\,\%/\(^\circ\)C \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Khi bức xạ giảm, dòng của tấm giảm mạnh trong khi điện áp chỉ giảm nhẹ theo hàm logarit. Ngược lại, khi nhiệt độ cell tăng, mức giảm điện áp lớn hơn mức tăng dòng nên công suất cực đại luôn giảm; trong khảo sát của Yaqoob và cộng sự trên hai tấm mẫu có điện áp hở mạch 32,9~V và 21,7~V, hệ số nhiệt điện áp tương ứng là \(-0{,}123\) và \(-0{,}077\)~V/\(^\circ\)C \cite{yaqoob}. Ngoài trời, với NOCT bằng 45~\(^\circ\)C và không khí 30~\(^\circ\)C, tấm nhận 1000~W/m\(^2\) nóng tới khoảng 61~\(^\circ\)C còn tấm nhận 300~W/m\(^2\) chỉ khoảng 39~\(^\circ\)C. Vì vậy trong cùng một dàn, tấm bị che vừa nhận ít ánh sáng hơn vừa mát hơn tấm đủ sáng.

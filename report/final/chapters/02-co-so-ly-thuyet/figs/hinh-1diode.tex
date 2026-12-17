@@ -1,0 +1,39 @@
+% Sơ đồ mạch tương đương một diode của tấm PV
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,thick,font=\footnotesize]
+  % thanh dẫn
+  \draw (0.3,2.4) -- (5.5,2.4);
+  \draw (6.5,2.4) -- (8,2.4);
+  \draw (0.3,0) -- (8,0);
+  % nguồn dòng Iph
+  \draw (1.2,0) -- (1.2,0.8);
+  \draw (1.2,2.4) -- (1.2,1.8);
+  \draw (1.2,1.3) circle (0.5);
+  \draw[->] (1.2,1.0) -- (1.2,1.6);
+  \node[left] at (0.65,1.3) {\(I_{\mathrm{ph}}\)};
+  % diode (dòng chảy xuống)
+  \draw (3.0,0) -- (3.0,0.9);
+  \draw (3.0,2.4) -- (3.0,1.9);
+  \draw (2.75,1.9) -- (3.25,1.9) -- (3.0,1.4) -- cycle;
+  \draw (2.75,1.4) -- (3.25,1.4);
+  \draw (3.0,1.4) -- (3.0,0.9);
+  \node[right] at (3.3,1.45) {\(I_0,\,n\)};
+  % Rsh
+  \draw (4.6,0) -- (4.6,0.7);
+  \draw (4.6,2.4) -- (4.6,1.9);
+  \draw (4.45,0.7) rectangle (4.75,1.9);
+  \node[right] at (4.8,1.3) {\(R_{\mathrm{sh}}\)};
+  % Rs nối tiếp
+  \draw (5.5,2.28) rectangle (6.5,2.52);
+  \node[above] at (6.0,2.55) {\(R_s\)};
+  % cực ra
+  \fill (8,2.4) circle (0.06);
+  \fill (8,0) circle (0.06);
+  \draw[->] (7.0,2.65) -- (7.6,2.65) node[midway,above] {\(I\)};
+  \draw[<->] (8.35,0.1) -- (8.35,2.3);
+  \node[right] at (8.4,1.2) {\(V\)};
+\end{tikzpicture}
+\caption{Sơ đồ tương đương một diode của tấm PV, ứng với phương trình~\eqref{eq:1diode}.}
+\label{fig:mach-1diode}
+\end{figure}

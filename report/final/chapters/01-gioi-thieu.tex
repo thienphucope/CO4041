@@ -7,51 +7,24 @@
 
 \subsection{Đặt vấn đề}
 
-Khi bóng cây hoặc công trình che một phần dàn pin mặt trời (PV), các tấm nhận lượng bức xạ khác nhau. Trong một chuỗi nối tiếp, tấm bị che có thể giới hạn dòng điện của cả chuỗi. Khi đó, công suất dàn phụ thuộc cả vào vị trí bóng che lẫn cách nối các tấm \cite{yaqoob,thanh}.
+% 17/12/2026: viết bằng lời tự nhiên, không viết tắt, không ngoặc, không số liệu.
+Khi bóng cây hoặc công trình che một phần dàn pin mặt trời, các tấm trong dàn nhận lượng ánh sáng khác nhau. Trong một chuỗi nối tiếp, chỉ một tấm bị che cũng có thể kéo giảm dòng điện của cả chuỗi. Vì thế công suất của dàn phụ thuộc vào cả vị trí bóng che lẫn cách nối các tấm \cite{yaqoob,thanh}.
 
-Với cấu hình nối ngang toàn phần (TCT), các tấm cùng hàng mắc song song. Nếu thay các mối nối ngang cố định bằng khóa điện tử, bộ điều khiển có thể thay đổi cách nối khi bóng di chuyển. Mỗi lần thử một cấu hình, bộ điều khiển phải chờ mạch ổn định rồi mới đo công suất. Việc đổi cấu hình chỉ làm tăng điện năng thu được nếu phần điện năng tăng thêm đủ bù cho quá trình thử.
+Một cách nối thường dùng là nối ngang toàn phần, trong đó các tấm cùng hàng được mắc song song với nhau. Nếu thay các mối nối ngang cố định bằng khóa điện tử, bộ điều khiển có thể đổi cách nối mỗi khi bóng che thay đổi để dàn cho nhiều công suất hơn. Tuy vậy, mỗi lần thử một cách nối, bộ điều khiển phải chờ mạch ổn định rồi mới đo được công suất. Việc đổi cách nối chỉ có lợi khi phần điện năng tăng thêm đủ bù cho thời gian thử.
 
-Hệ thống của nhóm dùng bộ sạc PWM và ắc quy 12~V. Khi khóa sạc dẫn, điện áp dàn xấp xỉ điện áp ắc quy, trong khoảng 12,5--14,3~V. Hai cấu hình có cùng công suất cực đại vẫn có thể cho công suất khác nhau trong khoảng này. Vì vậy, nhóm so sánh công suất của từng cấu hình với TCT tại cùng điện áp, lấy 13~V làm mốc chính.
+Khi dàn nạp cho ắc quy qua loại bộ sạc nối thẳng dàn với ắc quy, điện áp của dàn gần như bằng điện áp ắc quy. Hai cách nối có cùng công suất lớn nhất vẫn có thể cho công suất khác nhau tại điện áp này. Vì vậy, nhóm so sánh các cách nối tại cùng điện áp làm việc thay vì chỉ so công suất lớn nhất.
 
 \subsection{Mục tiêu}
 
 \begin{enumerate}
-    \item Đo đặc tuyến dòng điện--điện áp (I--V) của tấm PV và xác định tham số của mô hình một diode.
-    \item Xác định các trường hợp đổi cấu hình làm tăng công suất so với TCT trên dàn \(3\times3\) và \(4\times4\).
-    \item Xây dựng mô hình Simulink và đối chiếu với kết quả tính bằng MATLAB.
-    \item Thiết kế mạch in (PCB) cho dàn \(4\times4\) và kiểm tra sơ đồ, bố trí, đường nối.
-    \item Đề xuất thuật toán chọn cấu hình và quy trình thử nghiệm.
+    \item Đo đặc tuyến I--V của tấm pin và xác định tham số của mô hình một diode.
+    \item Dùng số liệu đo để mô phỏng dàn trong MATLAB và Simulink, xác định khi nào đổi cấu hình giúp tăng công suất so với cách nối ngang toàn phần.
+    \item Thiết kế PCB mạch chuyển cấu hình và kiểm tra sơ đồ, bố trí, đường nối.
 \end{enumerate}
 
 \subsection{Phạm vi}
 \label{sec:pham-vi}
 
-Trong giai đoạn 1, nhóm tập trung vào khối phát điện của hệ thống microgrid. Nhóm đo một tấm TEKI 6~V/15~W, mô phỏng các dàn gồm những tấm có cùng đặc tính và thiết kế mạch chuyển cấu hình. Phần đo trên dàn và đánh giá điện năng thực thu thuộc giai đoạn 2.
-
-\newpage
-Dàn được chọn gồm bốn cột song song, mỗi cột có bốn tấm nối tiếp. Mỗi tấm có một diode bypass ngoài. Chín khóa ngang cho phép chọn một trong \(2^9=512\) cấu hình. ESP32-S3 điều khiển các khóa và đọc công suất đầu ra của dàn qua INA228. Bộ sạc Suoer ST-S1230 đảm nhiệm việc sạc ắc quy XUPAI 12~V, 20~Ah.
-
-\subsection{Quá trình thực hiện}
-\label{sec:trinh-tu}
-
-\begin{table}[htbp]
-\centering
-\caption{Các mốc chính trong giai đoạn 1, năm 2026.}
-\label{tab:qua-trinh}
-\small
-\begin{tabularx}{0.95\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
-\toprule
-Thời gian & Nội dung \\
-\midrule
-Tháng 9 & Đề xuất hệ thống microgrid dùng năng lượng mặt trời, có quản lý ắc quy và kết nối IoT. \\
-05/10 & Giới hạn phạm vi ở mạch chuyển cấu hình dàn \(3\times3\) với bốn khóa ngang. \\
-Tháng 10 & Mô phỏng dàn \(3\times3\). Khi các tấm nóng, TCT đạt công suất cao nhất ở 13~V. \\
-31/10 & Theo góp ý của giảng viên, nhóm khảo sát thêm dàn \(4\times4\). \\
-Tháng 11 & So sánh 512 cấu hình trên các kiểu che nhị phân với thông số tấm ghi trên nhãn. \\
-04--13/12 & Đo đặc tuyến tấm PV và đánh giá lại điểm làm việc của hai quy mô dàn. \\
-13/12 & Chọn dàn \(4\times4\) với chín khóa ngang. \\
-13--16/12 & Thiết kế sơ đồ nguyên lý và bố trí mạch in cho bộ chuyển cấu hình dàn \(4\times4\). Đối chiếu công suất dàn giữa hai mô hình MATLAB và Simulink trong chín kịch bản chiếu sáng. \\
-17/12 & Tăng khoảng cách giữa hai MOSFET trong mỗi khóa, điều chỉnh đường đồng và kiểm tra lại mạch in. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+% Nguồn phạm vi: docs/info/qa2.md (họp 23/09 và chốt 05/10/2026), docs/info/qa3.md (góp ý 31/10/2026),
+% docs/pcb/4x4-plan.md (chốt 4x4 ngày 13/12/2026), docs/progress/README.md (chốt 16–17/12/2026).
+Trong hệ thống microgrid của đề tài, nhóm thực hiện phần tái cấu hình dàn pin mặt trời. Giai đoạn 1 được giới hạn ở dàn \(4\times4\) gồm 16 tấm silicon đơn tinh thể TEKI 6~V/15~W. Dàn cấp điện cho ắc quy axit-chì 12~V thông qua bộ điều khiển sạc Suoer ST-S1230. Chức năng sạc và bảo vệ ắc quy do bộ điều khiển này đảm nhận, do đó không thuộc phạm vi thiết kế của đề tài.

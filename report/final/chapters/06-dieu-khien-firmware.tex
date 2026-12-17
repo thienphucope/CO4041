@@ -66,23 +66,11 @@ E_{\text{mất}}=\int_{t_1}^{t_2}\bigl(P_{\mathrm{TCT}}(t)-P_{\text{quét}}(t)\b
 \]
 Nếu công suất tăng thêm \(\Delta P>0\) và bóng che không đổi, thời gian giữ mã để bù phần điện năng này là \(\max(0,E_{\text{mất}})/\Delta P\). Với cùng chi phí quét, mã tăng 10~W chỉ cần giữ bằng một phần năm thời gian của mã tăng 2~W.
 
-\Cref{tab:cach-quet} so sánh thời gian thử mã theo giả thiết của mô phỏng bóng di chuyển. Mỗi mã cần 5~ms chuyển trạng thái và 20~ms đo.
-
-\begin{table}[H]
-\centering
-\caption{Ba cách quét mã cho dàn \(4\times4\).}
-\label{tab:cach-quet}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
-\toprule
-Cách & Số mã & Thời gian & Ghi chú \\
-\midrule
-Quét đủ & 512 & khoảng 12,8~s & quá lâu khi bóng di chuyển \\
-Quét tập rút gọn & 86 & khoảng 2,2~s & Đạt ít nhất 99,5\,\% công suất tốt nhất ở 13~V theo bộ nhãn, NOCT. \\
-Leo đồi & 9 lân cận & khoảng 0,23~s & Thử chín mã khác mã hiện tại đúng một bit. Thời gian tính cho một vòng. \\
-\bottomrule
-\end{tabular}
-\end{table}
+Nhóm dự kiến chờ 10~ms sau khi đổi mã rồi đo trong 20 chu kỳ PWM. Nếu tần số PWM là 1~kHz, mỗi lần thử mất 30~ms. Với \(N\) mã ứng viên và hai lần đo TCT ở đầu và cuối lượt, thời gian quét là
+\[
+T_{\text{quét}}=(N+2)\times30~\text{ms}.
+\]
+Chẳng hạn, thử cả 512 mã mất 15,42~s kể cả hai lần đo TCT. Thử chín mã khác mã hiện tại đúng một bit chỉ mất 0,33~s theo cùng cách tính, nhưng có thể bỏ qua mã tốt hơn. Khi bóng di chuyển, thời gian quét dài làm tăng nguy cơ so sánh các mã ở những điều kiện chiếu sáng khác nhau.
 
 \subsubsection{Quy tắc chọn mã}
 
@@ -112,27 +100,9 @@ Nhóm dùng hai lần đo TCT ở đầu và cuối lượt quét để ước t
 \label{fig:gia-ma}
 \end{figure}
 
-\begin{table}[H]
-\centering
-\caption{Giá trị khởi đầu của các tham số thuật toán, chưa kiểm trên phần cứng.}
-\label{tab:tham-so-fw}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
-\toprule
-Tham số & Giá trị khởi đầu & Căn cứ \\
-\midrule
-Tập ứng viên \(C\) & 86 mã theo mô phỏng & Tập rút gọn ở 13~V theo bộ nhãn và NOCT trong \Cref{tab:4x4-quet}. \\
-Thời gian chờ \(t_{on}\) & 10~ms & Lớn hơn cận 9~ms ước từ 54~nC và 6~\(\mu\)A, và lớn hơn 3,78~ms của LTspice \\
-Cửa sổ đo & 20 rồi 40 chu kỳ PWM & Kiểm độ lặp \\
-Thử 86 mã & 2,58~s & Giả sử chờ 10~ms và đo 20~ms mỗi mã, chưa tính hai lần đo TCT. \\
-Ngưỡng \(\delta\) & Tổng độ không đảm bảo đo & Mục tiêu sai lệch INA228 dưới 1\,\% \\
-Ngưỡng thay đổi công suất & 5\,\% & Đã dùng ở mô phỏng bóng di chuyển \(3\times3\) \\
-Chu kỳ \(T_q\) & chưa chọn & Nếu mỗi lượt có 86 lần thử và hai lần đo TCT, tổng thời gian là 2,64~s. Để thời gian quét dưới 5\,\%, cần \(T_q>52{,}8\)~s. \\
-\bottomrule
-\end{tabular}
-\end{table}
+Nhóm chưa chốt số mã ứng viên. Để rút ngắn lượt quét, nhóm ưu tiên các mã cho công suất gần cực đại ở nhiều dạng bóng che. Nếu muốn dành dưới 5\,\% thời gian cho việc quét định kỳ, cần chọn \(T_q>20\,T_{\text{quét}}\).
 
-Thời gian chờ ban đầu cho bo P10 là 10~ms, dài hơn giả định 5~ms ở \Cref{tab:cach-quet}. Cửa sổ 20 chu kỳ chỉ dài 20~ms nếu tần số PWM là 1~kHz. Nhóm sẽ tính lại chu kỳ quét sau khi đo tần số PWM và thời gian ổn định của khóa.
+Trên bo P10, nhóm sẽ đo thời gian ổn định của khóa và so sánh độ lặp của hai cửa sổ đo dài 20 và 40 chu kỳ PWM. Ngưỡng \(\delta\) phải tính đến độ không đảm bảo của phép đo và độ trôi giữa hai lần đo TCT.
 
 \clearpage
 \subsection{Bảo vệ và ghi dữ liệu}
@@ -152,7 +122,7 @@ INA228 chỉ đo dòng tổng và điện áp bus. P10 không có cảm biến n
 \begin{itemize}
     \item Ngưỡng dòng dự kiến 13,75~A, theo mốc thiết kế của bus; ngưỡng áp 38,85~V, theo kịch bản lạnh. Đây là hai mốc để thử thuật toán. Nhóm chưa xác nhận ngưỡng bảo vệ trên phần cứng.
     \item Dòng từng khóa, từng diode và nhiệt độ không giám sát được; giới hạn của chúng dựa vào thiết kế ở \Cref{sec:pcb-chon} và phải kiểm bằng đo.
-    \item Thứ tự đóng cắt chưa chọn: mô phỏng quá độ cho thấy đóng lần lượt cách 1~ms không giảm đỉnh dòng, nên cần đo dạng sóng trên một kênh.
+    \item Đo dạng sóng trên một kênh trước khi quyết định thứ tự đóng cắt nhiều khóa.
 \end{itemize}
 
 \subsubsection{Ghi dữ liệu}
