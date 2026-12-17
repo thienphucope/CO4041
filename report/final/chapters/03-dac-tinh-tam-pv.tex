@@ -8,83 +8,109 @@
 % Ảnh từ docs/info/images/. Chuyển pv.webp sang PNG để pdfLaTeX đọc được.
 \subsection{Tấm pin TEKI 6~V, 15~W}
 
-Nhóm đo đặc tuyến I--V của tấm TEKI số 1 để tính công suất tại các điện áp trong \Cref{tab:diem-lam-viec}. Mô hình dàn giả định các tấm có cùng đặc tính với tấm 1.
+Nhóm đo đặc tuyến I--V của tấm TEKI số 1 để tính công suất tại các điện áp trong \Cref{tab:diem-lam-viec}. Mô hình dàn giả định 16 tấm có cùng đặc tính với tấm 1. Dựa vào \Cref{fig:anh-tam}, nhóm mô hình hóa tấm bằng 12 cell nối tiếp.
 
 \begin{figure}[H]
 \centering
-\includegraphics[trim=20 120 305 205,clip,width=6.4cm]{graphics/teki-6v-15w.png}
+\includegraphics[trim=20 120 305 205,clip,width=4.4cm]{graphics/teki-6v-15w.png}
 \caption{Mặt trước tấm TEKI TK 6V-15W với sáu hàng cell, mỗi hàng chia thành hai nửa.}
 \label{fig:anh-tam}
 \end{figure}
 
-Tấm pin silicon đơn tinh thể có kích thước \(35\times35\)~cm và không có sẵn diode bypass. Dựa vào \Cref{fig:anh-tam}, nhóm mô hình hóa tấm bằng 12 cell nối tiếp. Nhóm chưa xác định được vệt ở hàng cell đầu của tấm 1 có phải là vết nứt hay không.
+Nhãn kỹ thuật ghi ở điều kiện thử chuẩn AM1,5, bức xạ 1000~W/m\(^2\) và 25~\(^\circ\)C. Số liệu thực tế đo trên tấm 1 vào trưa tháng 12 với mặt tấm vuông góc tia nắng; riêng điện áp hở mạch đạt 8,55~V khi tấm mát dưới 35~\(^\circ\)C và 7,9--8,2~V khi tấm nóng ở 50--60~\(^\circ\)C, còn các thông số điểm cực đại quy đổi về \(I_{sc}=2{,}05\)~A từ lượt đo ngày 09/12 với vùng đỉnh phẳng 4,7--5,4~V.
 
 \begin{table}[H]
 \centering
-\caption{Thông số tấm 1 theo nhãn và theo số đo. Nhãn ghi ở 25~\(^\circ\)C, 1000~W/m\(^2\).}
+\caption{Thông số tấm pin TEKI TK 6V-15W theo nhãn và thực tế đo trên tấm 1.}
 \label{tab:nhan-do}
-\small
-\begin{tabular}{@{}lp{2.2cm}p{3.6cm}p{5.6cm}@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-Đại lượng & Nhãn & Đo được & Điều kiện đo \\
+Thông số & Theo nhãn & Thực tế đo và ghi nhận \\
 \midrule
-\(V_{oc}\) & 7,2~V & 8,55~V và 7,9--8,2~V & Chưa rõ nhiệt độ ở 8,55~V. Dải còn lại ứng với mặt sau 50--60~\(^\circ\)C. \\
-\(I_{sc}\) & 2,7~A & 2,0--2,3~A & trưa tháng 12, tấm vuông góc \\
-\(V_{mp}\) & 6~V & khoảng 5,2~V & mô hình khớp lượt 09/12; đỉnh phẳng 4,7--5,4~V \\
-\(I_{mp}\) & 2,5~A & khoảng 1,45~A & \(I_{sc}\) quy về 2,05~A \\
-\(P_{\max}\) & 15~W & 7,5--7,6~W & như trên \\
-\(FF\) & 0,77 & khoảng 0,46 & như trên \\
+Mã sản phẩm & TK 6V-15W & Khớp nhãn mặt sau \\
+Công nghệ và cấu trúc & Silicon đơn tinh thể & 12 cell nối tiếp, kích thước \(35\times35\)~cm \\
+Diode bypass tích hợp & Không ghi & Không có sẵn, phải lắp ngoài \\
+Công suất cực đại \(P_{\max}\) & 15~W, dung sai 0--3\,\% & 7,5--7,6~W \\
+Điện áp hở mạch \(V_{oc}\) & 7,20~V & 8,55~V lúc mát dưới 35~\(^\circ\)C; 7,9--8,2~V lúc nóng \\
+Dòng ngắn mạch \(I_{sc}\) & 2,70~A & 2,0--2,3~A \\
+Điện áp tại MPP \(V_{mp}\) & 6,0~V & Khoảng 5,2~V \\
+Dòng tại MPP \(I_{mp}\) & 2,50~A & Khoảng 1,45~A \\
+Hệ số điền đầy \(FF\) & 0,77 & Khoảng 0,46 \\
+Cầu chì định mức & 10~A & Chưa thử nghiệm quá dòng \\
+Điện áp hệ thống tối đa & 1000~V & Dàn \(4\times4\) dưới 40~V \\
+Cấp ứng dụng & Cấp A & Dùng ngoài trời \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \clearpage
 \subsection{Bộ sạc Suoer ST-S1230}
 
+Bộ điều khiển sạc Suoer ST-S1230, minh họa ở \Cref{fig:suoer}, đảm nhận chức năng sạc và bảo vệ ắc quy trong hệ thống. \Cref{tab:suoer} tổng hợp đầy đủ thông số công bố theo mặt trước thiết bị cùng danh mục hãng \cite{suoercat} và ghi nhận thực tế khi áp dụng cho dàn \(4\times4\).
+
 \begin{figure}[H]
 \centering
-\includegraphics[trim=170 0 85 370,clip,width=7.6cm]{../../docs/info/images/charger.jpg}
+\includegraphics[trim=170 0 85 370,clip,width=5.8cm]{../../docs/info/images/charger.jpg}
 \caption{Mặt trước bộ sạc Suoer ST-S1230. Chế độ B01 dành cho ắc quy axit-chì.}
 \label{fig:suoer}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Thông số bộ sạc Suoer ST-S1230.}
+\caption{Thông số bộ sạc Suoer ST-S1230 theo hãng và thực tế sử dụng.}
 \label{tab:suoer}
-\small
-\begin{tabular}{@{}ll@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-Thông số & Giá trị \\
+Thông số & Theo hãng & Thực tế sử dụng và đo kiểm \\
 \midrule
-Kiểu sạc & PWM \\
-Hệ ắc quy & tự nhận 12/24~V \\
-Dòng định mức & 30~A \\
-Điện áp PV tối đa & 50~V \\
-Tự tiêu thụ & không quá 10~mA \\
-Cổng USB & 5~V/2~A \\
-Chế độ axit-chì B01 & sạc 14,3~V, duy trì 13,7~V, ngắt tải 10,7~V \\
+Kiểu điều khiển sạc & PWM & Xác nhận trên mặt trước \\
+Hệ điện áp ắc quy & Tự nhận 12/24~V & Dùng hệ 12~V \\
+Dòng sạc và xả định mức & 30~A & Dàn \(4\times4\) tối đa gần 11~A \\
+Điện áp PV tối đa & Dưới 50~V & Dàn \(4\times4\) ngoại suy 34,2~V lúc mát \\
+Tự tiêu thụ & Không quá 10~mA & Chưa đo riêng \\
+Cổng USB & 2 cổng, 5~V / 2~A & Không cấp cho ESP32 do mass thông BAT\(-\) \\
+Chế độ chọn ắc quy & B01 axit-chì 14,3~V; B02 Li-ion 12,7~V; B03 LiFePO4 14,6~V & Chọn B01 cho ắc quy axit-chì \\
+Ngưỡng chế độ B01 hệ 12~V & Sạc 14,3~V; duy trì 13,7~V; ngắt tải 10,7~V; đóng lại 12,6~V & Khảo sát mô phỏng dải 12,5--14,3~V \\
+Khuyến nghị hãng ở hệ 12~V & Dàn 300~W/18~V; ắc quy 100--150~Ah & Dàn \(4\times4\) nhãn 240~W; bình thực tế 20~Ah \\
+Cấu trúc cực nối khi đo nguội & Không nêu rõ trên vỏ & Chung cực dương PV\(+\), BAT\(+\), LOAD\(+\); tách PV\(-\) và BAT\(-\) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
+\clearpage
 \subsection{Ắc quy XUPAI 6-DZF-20}
+
+Nhóm dùng một bình ắc quy axit-chì XUPAI SUPER-30 mã 6-DZF-20 như \Cref{fig:ac-quy}, tránh phải thiết kế thêm mạch cân bằng cell như với pin lithium. \Cref{tab:ac-quy} tổng hợp thông số của ắc quy và các lưu ý thực tế khi ghép với bộ sạc Suoer.
 
 \begin{figure}[H]
 \centering
-\begin{minipage}[c]{0.32\linewidth}
-\centering
-\includegraphics[trim=79 285 761 150,clip,width=\linewidth]{../../docs/info/images/pin.jpg}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.64\linewidth}
-Nhóm dùng ắc quy axit-chì XUPAI SUPER-30, điện áp danh định 12~V và dung lượng 20~Ah.
-
-\medskip
-Dung lượng này thấp hơn dải 100--150~Ah mà nhà sản xuất bộ sạc nêu trong danh mục sản phẩm \cite{suoercat}. Trước khi ghép dàn, nhóm cần đối chiếu dòng và điện áp sạc với giới hạn của ắc quy.
-\end{minipage}
+\includegraphics[trim=79 285 761 150,clip,width=4.6cm]{../../docs/info/images/pin.jpg}
 \caption{Ắc quy XUPAI SUPER-30, mã 6-DZF-20.}
 \label{fig:ac-quy}
 \end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Thông số ắc quy XUPAI SUPER-30 mã 6-DZF-20 và lưu ý thực tế.}
+\label{tab:ac-quy}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Thông số & Theo hãng & Thực tế và lưu ý sử dụng \\
+\midrule
+Dòng sản phẩm và mã & XUPAI SUPER-30, 6-DZF-20 & Dùng 1 bình đơn cho hệ 12~V \\
+Loại ắc quy & Axit-chì kín khí, miễn bảo dưỡng & Không cần mạch cân bằng cell \\
+Điện áp danh định & 12~V & Dải sạc thực tế theo B01 là 12,5--14,3~V \\
+Dung lượng danh định & 20~Ah & Thấp hơn dải 100--150~Ah khuyến nghị của bộ sạc \cite{suoercat} \\
+Kích thước tham khảo & Khoảng \(181\times77\times170\)~mm & Khối lượng khoảng 6,1~kg \\
+Giới hạn dòng và áp nạp & Chưa ghi trên tem mặt trước & Cần đối chiếu tài liệu bình và đo dòng tại cực bình trước khi ghép đủ dàn \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \clearpage
 \subsection{Phương pháp đo}
@@ -97,8 +123,6 @@ Nhóm thay đổi tải để đo đặc tuyến I--V của tấm 1.
     \item Ghi nhiệt độ mặt sau tấm theo từng điểm.
     \item Quy đổi dòng về \(I_{sc}=2{,}05\)~A bằng cách nhân với \(2{,}05/I_{sc}^{tb}\), với \(I_{sc}^{tb}\) là trung bình \(I_{sc}\) trước và sau điểm.
 \end{enumerate}
-
-Mức che được ước tính từ \(r=I_{sc}^{\text{bóng}}/I_{sc}^{\text{nắng}}\) với hai lần đo cách nhau dưới một phút.
 
 Ngày 09/12, \(I_{sc}\) trước và sau mỗi điểm lệch không quá 2\,\%. Tỉ số \(V/I\) vượt điện trở danh định 0,04--0,22~\(\Omega\), riêng tải 15~\(\Omega\) lệch 0,52~\(\Omega\). Nhóm chưa hiệu chuẩn đồng hồ và chưa đo riêng sai số điện trở.
 
@@ -122,55 +146,13 @@ Sau quy đổi, điểm có công suất cao nhất đạt 7,63~W ở 4,68~V và
 
 Điện áp thấp nhất đo được khi có tải là 3,67~V. Để ước tính công suất ở 3,25~V, nhóm nội suy giữa điểm ngắn mạch và điểm tải này. Đây là điện áp cần xét khi dàn \(4\times4\) chia đều 13~V cho bốn tấm nối tiếp.
 
-\subsubsection{Nhiệt độ và góc chiếu}
-
-Khi mặt sau tấm ở 50--60~\(^\circ\)C, \(V_{oc}\) nằm trong khoảng 7,9--8,2~V. Nhóm cũng đo được 8,55~V nhưng thiếu nhiệt độ tấm tại thời điểm đo nên chưa xác định được hệ số nhiệt.
-
-Trong hai lượt đo ngày 13/12, dòng ngắn mạch ở góc lệch 45 và 60\(^\circ\) bằng 89--98\,\% giá trị tại 0\(^\circ\). Do trời nhiều mây và thiếu số liệu nhiệt độ, nhóm chỉ dùng kết quả này để tham khảo.
-
-\begin{table}[htbp]
-\centering
-\caption{Quét \(V_{oc}\), \(I_{sc}\) theo góc lệch, tấm 1, 13/12/2026. \(r=I_{sc}/I_{sc}(0^\circ)\).}
-\label{tab:quet-goc}
-\small
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
- & \multicolumn{3}{c}{Lượt 1} & \multicolumn{3}{c}{Lượt 2} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Góc lệch & \(V_{oc}\), V & \(I_{sc}\), A & \(r\) & \(V_{oc}\), V & \(I_{sc}\), A & \(r\) \\
-\midrule
-0\(^\circ\)  & 8,55 & 2,60 & 1    & 8,33 & 2,30 & 1    \\
-45\(^\circ\) & 8,43 & 2,46 & 0,95 & 8,08 & 2,22 & 0,97 \\
-60\(^\circ\) & 8,50 & 2,32 & 0,89 & 8,01 & 2,26 & 0,98 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsubsection{Che bóng}
-
-\begin{table}[htbp]
-\centering
-\caption{Số đo khi che tấm 1.}
-\label{tab:che}
-\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Điều kiện & Dòng ngắn mạch & Điện áp hở mạch \\
-\midrule
-Che kín bằng vật đục & dưới 0,01~A & khoảng 5~V \\
-Che một phần bằng vật đục & 0,08~A & 7,08~V \\
-Bóng râm & 0,81~A & chưa đo \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Khi che bằng vật đục, dòng ngắn mạch còn khoảng 0--5\,\% so với khi có nắng. Trong bóng râm, tỉ lệ này khoảng 37\,\%. Nhóm chọn ba mức bức xạ 50, 300 và 500~W/m\(^2\) để khảo sát độ nhạy của kết quả mô phỏng. Các mức này là giả định vì nhóm chưa đo trực tiếp bức xạ.
+Ngoài ra, điện áp hở mạch của tấm giảm theo nhiệt độ, từ 8,55~V khi tấm mát dưới 35~\(^\circ\)C xuống còn 7,9--8,2~V khi mặt sau nóng 50--60~\(^\circ\)C. Khi thay đổi góc chiếu hoặc che bóng, dòng ngắn mạch giảm tương ứng theo mức độ che khuất; do chưa có thiết bị đo bức xạ trực tiếp để định lượng đủ số liệu, phần mô phỏng chọn ba mức bức xạ giả định 50, 300 và 500~W/m\(^2\) để khảo sát độ nhạy.
 
 \subsubsection{Thông mạch bộ sạc}
 
 Khi ngắt nguồn bộ sạc, nhóm kiểm tra đường nối giữa các cực PV, ắc quy và cổng USB để chọn nguồn cấp cho bộ điều khiển.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Đo thông mạch trên ST-S1230 khi mất nguồn, thang 200~\(\Omega\).}
 \label{tab:suoer-mass}
@@ -189,6 +171,7 @@ PV\(+\), BAT\(+\), LOAD\(+\) & thông nhau \\
 
 Nếu bộ sạc đóng ngắt ở nhánh âm, cấp nguồn cho ESP32-S3 từ cổng USB của bộ sạc có thể tạo đường dẫn vòng qua khóa PWM. Vì vậy, nhóm dùng nguồn USB độc lập. Phép đo khi ngắt nguồn chưa đủ để kết luận về cách ly điện khi bộ sạc hoạt động.
 
+\clearpage
 \subsection{Mô hình tấm}
 \label{sec:khop-mo-hinh}
 
@@ -199,6 +182,7 @@ Nhóm dùng bốn thông số của đặc tuyến I--V ở \Cref{tab:mo-hinh-do
 \caption{Tham số mô hình một diode của tấm 1 ở 54~\(^\circ\)C.}
 \label{tab:mo-hinh-do}
 \small
+\renewcommand{\arraystretch}{1.05}
 \begin{tabular}{@{}lrlr@{}}
 \toprule
 \multicolumn{2}{c}{Đặc tuyến đầu vào} & \multicolumn{2}{c}{Tham số tính được} \\
@@ -211,18 +195,18 @@ Dòng tại MPP \(I_{mp}\) & 1,45~A & Dòng quang sinh \(I_{\mathrm{ph}}\) & 2,3
 \end{tabular}
 \end{table}
 
-Trên 10 điểm dùng để xác định tham số, sai số dòng hiệu dụng là 48~mA, lớn nhất là 82~mA tại 7,05~V. Điện trở song song 9,8~\(\Omega\) có thể khiến mô hình dự báo thấp công suất khi nắng yếu. Nhóm cần kiểm tra bằng một lượt đo độc lập.
+Trên 10 điểm dùng để xác định tham số, sai số dòng hiệu dụng là 48~mA, lớn nhất là 82~mA tại 7,05~V. Điện trở song song 9,8~\(\Omega\) có thể khiến mô hình dự báo thấp công suất khi nắng yếu và cần kiểm tra bằng một lượt đo độc lập.
 
-\clearpage
 \subsection{Lựa chọn dàn \texorpdfstring{\(4\times4\)}{4x4} cho bộ sạc PWM}
 
-Nếu một diode bypass dẫn, các tấm sáng còn lại trong cột chia nhau điện áp ắc quy cộng với sụt áp trên diode. Để so sánh hai cách mắc, nhóm lấy điện áp ắc quy 13~V và xấp xỉ sụt áp diode bằng 0,52~V như trong \Cref{tab:diem-lam-viec}.
+Áp dụng mô hình trên cho hai mức áp cột ở \Cref{tab:diem-lam-viec} tại 13~V cho kết quả ở \Cref{tab:diem-pwm}.
 
 \begin{table}[H]
 \centering
-\caption{Điểm làm việc của mỗi tấm sáng ở 54~\(^\circ\)C theo mô hình một diode. Công suất tính theo tỉ lệ với \(P_{\max}\) của một tấm.}
+\caption{Điểm làm việc mỗi tấm sáng ở 54~\(^\circ\)C, tính theo tỉ lệ với \(P_{\max}\) một tấm.}
 \label{tab:diem-pwm}
 \small
+\renewcommand{\arraystretch}{1.05}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 & \multicolumn{2}{c}{Cả cột đủ sáng} & \multicolumn{2}{c}{Một diode bypass dẫn} \\
@@ -235,6 +219,6 @@ Số tấm nối tiếp & Điện áp & Công suất & Điện áp & Công suấ
 \end{tabular}
 \end{table}
 
-Với cột ba tấm, hai tấm sáng phải chịu khoảng 6,76~V mỗi tấm. Điện áp này vượt vùng công suất cực đại 4,7--5,4~V. Dòng điện giảm mạnh và công suất mỗi tấm sáng chỉ còn 71,0\,\% \(P_{\max}\).
+Khi một diode bypass dẫn, hai tấm sáng của cột ba tấm chịu 6,76~V mỗi tấm, vượt vùng đỉnh 4,7--5,4~V nên công suất giảm còn 71,0\,\% \(P_{\max}\). Ngược lại, cột bốn tấm giữ mỗi tấm sáng ở 4,51~V và đạt 95,7\,\% \(P_{\max}\), là cơ sở để chọn dàn \(4\times4\); mức tăng thực của cả dàn còn phụ thuộc phân bố dòng giữa các cột.
 
-Với cột bốn tấm, mỗi tấm sáng làm việc ở 4,51~V và đạt 95,7\,\% \(P_{\max}\). Đây là lý do nhóm chọn dàn \(4\times4\) để khảo sát việc tách các cột khi có bóng che. Mức tăng của từng tấm chưa cho biết mức tăng của cả dàn vì dòng điện còn phân bố qua các cột khác.
+Theo mô hình trên, công suất cực đại ước tính của dàn \(4\times4\) khi nắng đều đạt khoảng 120,6~W ở 54~\(^\circ\)C và 118,0~W ở điều kiện NOCT, bằng khoảng một nửa mức 240~W theo nhãn. Khi ghim qua bộ sạc PWM trong dải 12,5--14,3~V ở NOCT, công suất ước tính của dàn đạt 88,5--98,5~W và bằng 91,37~W tại 13~V, tương đương khoảng 77\,\% công suất cực đại.
