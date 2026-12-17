@@ -1,10 +1,21 @@
-\section{Thiết kế PCB mạch chuyển cấu hình \texorpdfstring{\(4\times4\)}{4x4}}
+\section{Thiết kế mạch chuyển cấu hình \texorpdfstring{\(4\times4\)}{4x4}}
 \label{sec:pcb}
 
 % Nguồn chính: kicad/project_log.md, docs/pcb/p10/README.md (bản rà soát P10 ngày 15/12/2026),
 % docs/pcb/4x4-co-so-thiet-ke.md, docs/pcb/4x4-ca-thu.md, docs/pcb/4x4-linh-kien-thu.md,
 % docs/pcb/r8/gate/README.md, docs/pcb/phase3/, kicad/PV_Reconfig_4x4.kicad_dru.
 % Hình layout/đồng xuất từ output/pdf/{layout,copper,back}-P10.pdf (đã sao lưu trong graphics/).
+
+\subsection{Tổng quan hệ thống}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/system.png}}
+    \caption{Sơ đồ khối tổng quan hệ thống mạch chuyển cấu hình}
+\end{figure}
+
+
+
 
 \subsection{Tính toán chung}
 \label{sec:pcb-tinh-toan}
@@ -147,7 +158,56 @@ Từ 40ms -> 80ms:
 \end{itemize}
 
 
-\subsection{Bài toán điện áp gai trên đường tổng}
+\subsection{Tổng quan thiết kế trên Kicad 10}
+
+\subsubsection{Khối PV}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/pv.png}}
+    \caption{Khối PV gồm 4 cột pin nối tiếp và 4 nhánh song song, mỗi nhánh có 1 diode bypass}
+\end{figure}
+
+
+\subsubsection{Khối nút chuyển}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/swblock.png}}
+    \caption{Khối nút chuyển}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/sw.png}}
+    \caption{Cấu trúc 1 nút chuyển, tương tự cho 9 nút}
+\end{figure}
+
+\subsubsection{Khối điều khiển}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/esp32.png}}
+    \caption{Khối điều khiển}
+\end{figure}
+
+\subsubsection{Khối đo đạc}
+
+\begin{figure}[H]
+    \centering
+    \noindent\makebox[\textwidth][l]{\hspace*{-2.5cm}\includegraphics[width=20cm]{graphics/chapter5/sensor.png}}
+    \caption{Khối nút chuyển}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
 
 
 \subsection{asdfasdfasdf}
@@ -176,41 +236,13 @@ Danh mục linh kiện trên bo PCB P10 gồm tổng cộng \textbf{142 vị tr�
 
 \subsubsection{Luật thiết kế PCB (\texttt{PV\_Reconfig\_4x4.kicad\_dru})}
 
-Bộ luật thiết kế cho bo mạch 2 lớp đồng \(70\,\mu\text{m}\) (2\,oz) áp đặt biên chế tạo an toàn tối thiểu \(0{,}20\text{ mm}\) cho bề rộng đường mạch và khe hở đồng, khe hở tới mép bo \(0{,}50\text{ mm}\), khe hở in lụa \(0{,}15\text{ mm}\), và vùng sạch đồng quanh 4 lỗ bắt vít M3 tối thiểu \(1{,}50\text{ mm}\) (đường kính vùng trống \(\varnothing 6{,}20\text{ mm}\)). Các lưới dây được phân thành 10 Net Classes (\Cref{tab:pcb-netclasses}) kết hợp các ràng buộc cách ly và thoát nhiệt:
+Bộ luật thiết kế cho bo mạch 2 lớp đồng \(70\,\mu\text{m}\) (2\,oz) áp đặt biên chế tạo an toàn tối thiểu \(0{,}20\text{ mm}\) cho bề rộng đường mạch và khe hở đồng, khe hở tới mép bo \(0{,}50\text{ mm}\), khe hở in lụa \(0{,}15\text{ mm}\), và vùng sạch đồng quanh 4 lỗ bắt vít M3 tối thiểu \(1{,}50\text{ mm}\) (đường kính vùng trống \(\varnothing 6{,}20\text{ mm}\)).  kết hợp các ràng buộc cách ly và thoát nhiệt:
 \begin{itemize}
     \item \textbf{Chống nhiễu vòng Gate:} luật \texttt{GATE\_FLOAT\_F\_Cu\_Only\_Disallow\_B\_Cu} cấm hoàn toàn đường mạch và via của nhóm \texttt{GATE\_FLOAT} ở lớp đáy \texttt{B.Cu}; mọi đường hồi \texttt{SRC\_FLOAT} chạy ở lớp \texttt{B.Cu} ngay bên dưới đường Gate lớp \texttt{F.Cu} để triệt tiêu diện tích vòng lặp.
     \item \textbf{Cách ly giữa các miền và nhiệt hàn tay:} khe hở giữa hai miền PV tối thiểu \(0{,}50\text{ mm}\); giữa miền Logic và miền PV tối thiểu \(1{,}50\text{ mm}\) (chỉ đặt ngoại lệ tại \texttt{NT1} và chân \texttt{J3.6} với mức \(0{,}60\text{ mm}\) cho khe pad \(0{,}84\text{ mm}\)). Pad công suất dùng kết nối thoát nhiệt 4 nan rộng \(0{,}80\text{--}1{,}00\text{ mm}\) cho \texttt{PWR\_MAIN} và \(0{,}60\text{--}0{,}80\text{ mm}\) cho \texttt{PWR\_MID} / \texttt{PWR\_BRANCH} để bảo đảm dòng mà vẫn dễ hàn tay trên đồng 2\,oz.
 \end{itemize}
 
-\begin{table}[H]
-    \centering
-    \small
-    \caption{Tóm tắt 10 Net Classes trong bộ luật \texttt{PV\_Reconfig\_4x4.kicad\_dru} (đồng 2\,oz).}
-    \label{tab:pcb-netclasses}
-    \begin{tabularx}{\textwidth}{|L{2.5cm}|X|L{3.2cm}|L{2.9cm}|}
-        \hline
-        \textbf{Net Class}                     & \textbf{Phạm vi lưới}                                                                  & \textbf{Bề rộng chuẩn (mm)}                                         & \textbf{Via (mm)}                       \\
-        \hline
-        \texttt{PWR\_MAIN}                     & \texttt{PV\_POS\_RAW}, \texttt{PV\_PROT\_POS}, \texttt{PV\_OUT\_POS}, \texttt{PV\_NEG} & \(\ge 6{,}00\) (vùng đồng 6--10)                                    & \(1{,}00 / 0{,}50\)                     \\
-        \hline
-        \texttt{PWR\_MID}                      & 6 nút trung gian giữa (\(N_{1,2}, N_{1,3}, N_{2,2}, N_{2,3}, N_{3,2}, N_{3,3}\))       & \(2{,}50\text{--}3{,}00\)                                           & \(1{,}00 / 0{,}50\) (6 via/nút)         \\
-        \hline
-        \texttt{PWR\_BRANCH}                   & 6 nút biên (\(N_{1,1}, N_{1,4}, N_{2,1}, N_{2,4}, N_{3,1}, N_{3,4}\))                  & \(2{,}50\text{--}3{,}00\)                                           & \(1{,}00 / 0{,}50\) (6 via/nút)         \\
-        \hline
-        \texttt{GATE\_FLOAT}                   & 9 lưới Gate từ \texttt{VOM1271T} qua \(R_g\) tới MOSFET                                & \(0{,}35\text{--}0{,}50\) (\texttt{F.Cu} only)                      & Cấm via                                 \\
-        \hline
-        \texttt{SRC\_FLOAT}                    & 9 cầu Source công suất                                                                 & Cầu \(\ge 2{,}50\) (thực \(3{,}2\)) / Hồi \(0{,}40\text{--}0{,}50\) & \(0{,}75 / 0{,}35\) (hồi \texttt{B.Cu}) \\
-        \hline
-        \texttt{PWR\_3V3}, \texttt{GND\_LOGIC} & Nguồn và mass logic phía ESP32-S3                                                      & \(0{,}40\text{--}0{,}60\) / Zone                                    & \(0{,}75 / 0{,}35\)                     \\
-        \hline
-        \texttt{I2C\_BUS}                      & \texttt{I2C\_SDA}, \texttt{I2C\_SCL}                                                   & \(0{,}25\text{--}0{,}30\) (cách \(0{,}40\))                         & \(0{,}75 / 0{,}35\)                     \\
-        \hline
-        \texttt{CTRL\_3V3}                     & 9 đường \texttt{SW\_CTRL} và \texttt{INA\_ALERT}                                       & \(0{,}25\text{--}0{,}30\)                                           & \(0{,}75 / 0{,}35\)                     \\
-        \hline
-        \texttt{Default}                       & Dự phòng                                                                               & mặc định KiCad                                                      & mặc định KiCad                          \\
-        \hline
-    \end{tabularx}
-\end{table}
+
 
 \subsubsection{Bố trí mạch in trên kích thước \texorpdfstring{\(150\times150\text{ mm}\)}{150x150 mm}}
 
@@ -236,34 +268,4 @@ Bố cục mặt mạch P10 được phân vùng đối xứng nhằm rút ngắ
     \label{fig:pcb-copper-p10}
 \end{figure}
 
-\subsubsection{Kết quả kiểm định tự động và các hạng mục còn mở}
 
-Sau khi đổ đồng và đồng bộ lại toàn bộ dự án trên KiCad 10.0.6, kết quả chạy các công cụ kiểm tra tự động được tổng hợp trong \Cref{tab:pcb-kiem-dinh}.
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption{Kết quả kiểm tra bản thiết kế P10 trước khi đặt mạch.}
-    \label{tab:pcb-kiem-dinh}
-    \begin{tabularx}{\textwidth}{|L{4.1cm}|L{4.3cm}|X|}
-        \hline
-        \textbf{Hạng mục kiểm tra}             & \textbf{Kết quả}                 & \textbf{Ghi chú chi tiết}                                                                                                                                \\
-        \hline
-        ERC sơ đồ (\texttt{erc.rpt})           & \textbf{0 lỗi, 0 cảnh báo}       & Đã kiểm toàn bộ trang chính và 9 trang con                                                                                                               \\
-        \hline
-        DRC mạch in (\texttt{check.rpt})       & \textbf{0 lỗi, 0 hở, 0 sai khác} & 6 cảnh báo bề rộng giữ lại có chủ đích để rà soát                                                                                                        \\
-        \hline
-        Đối chiếu netlist (\texttt{verify.py}) & \textbf{Đạt 100\%}               & 142 vị trí, 16 cặp cọc--diode, 9 khóa, 512/512 mặt nạ GPIO                                                                                               \\
-        \hline
-        Kiểm hình học (\texttt{audit.txt})     & \textbf{Đạt thông số danh định}  & 349 pad điện, 525 đoạn mạch, 121 via; kiểm 1.368 điểm đồng \texttt{B.Cu}; khe thân Q--Q và D--D đạt \(3{,}60\text{ mm}\), Q--D đạt \(12{,}20\text{ mm}\) \\
-        \hline
-    \end{tabularx}
-\end{table}
-
-Trong báo cáo DRC (\texttt{check.rpt}), 6 cảnh báo bề rộng dưới \(6\text{ mm}\) thuộc đúng hai nhánh tham chiếu và đo lường không mang dòng chính (được giữ lại không loại trừ để tiện đối chiếu khi nghiệm thu):
-\begin{enumerate}[leftmargin=*, itemsep=2pt]
-    \item Một đoạn lưới \texttt{PV\_NEG} rộng \(0{,}60\text{ mm}\), dài \(1{,}45\text{ mm}\) từ via tới điểm nối đơn điểm \texttt{NT1}.
-    \item Năm đoạn lưới \texttt{PV\_PROT\_POS} rộng \(0{,}30\text{ mm}\) (tổng chiều dài \(23{,}76\text{ mm}\)) từ phía sau cầu chì \texttt{F1} tới chân \texttt{J3.6} dùng riêng cho đo áp \texttt{VBUS}.
-\end{enumerate}
-
-Hiện tại, bản thiết kế P10 đã hoàn chỉnh về mặt sơ đồ nguyên lý, luật thiết kế và đi dây trên KiCad, nhưng \textbf{chưa duyệt đặt gia công hoặc ghép dàn thực tế}. Trước khi xuất bộ hồ sơ đặt mạch, cần hoàn tất kiểm tra mẫu thật trên bản in giấy 1:1 (độ khớp chân linh kiện, khoảng hở cọc vít, USB, anten trong hộp), xác minh các đường hồi về \texttt{BAT-} khi chạy/nạp/đo, chốt hai linh kiện đang giữ \texttt{HOLD} (\texttt{F1} và \texttt{D50}), và đo kiểm thực nghiệm từng kênh khóa trên bàn trước khi thử cả dàn.
