@@ -1,5 +1,7 @@
 # Đưa kết quả vào báo cáo
 
+**18/12/2026 · Số NOCT bộ số đo đã có, chưa đưa vào báo cáo.** Quét toàn bộ 4 × 4 ở NOCT xong 07:43. Ở 13 V: lợi TB +8,38 %, max +27,0 %; ở Pmax: +3,95 %, max +21,7 %. Đủ để điền phần NOCT cho chỗ `\dien` ở ch.04. Phần 25 °C chờ lượt đang chạy. Bảng và cách điền ở [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md#kết-quả-noct-18122026). Ch.06 đã chốt quét đủ 512 mã nên không đổi theo cột `need`.
+
 **17/12/2026 · Báo cáo 64 trang, dựng sạch.** Đã đưa kết quả Simulink 16/12 vào ch.04, thêm bốn hình Simulink gồm demo che chéo, góc 2 × 2, quá độ và ảnh model, rồi đồng bộ ch.00 và ch.08. Mọi chương đã viết lại theo trình tự làm việc, giảm ngoặc đơn. Ch.04 có mục riêng giải thích vì sao chuyển từ 3 × 3 sang 4 × 4; ch.05 nêu lý do chọn từng khối linh kiện. Ngày truy cập hai tài liệu đã điền 17/12. Ch.03 bỏ `\dien` đo tấm vì GĐ1 không đo thêm; ch.06 thay hai `\dien` bằng giả mã và bảng tham số; ch.07 bỏ hai `\dien` thử dàn vì GĐ1 không có bo thật. Còn 1 chỗ `\dien` ở ch.04, chờ quét đủ 4 × 4 với bộ số đo đang chạy từ 17/12. Chi tiết ở [handoff](../../../report/final/HANDOFF.md). Chưa commit.
 
 **16/12/2026 · Báo cáo 50 trang, còn 7 chỗ `\dien` ở chương 03, 04, 06 và 07.** PDF đã dựng 3 lượt, không còn tham chiếu thiếu hay hộp tràn. Đọc [bàn giao phiên viết tiếp](../../../report/final/HANDOFF.md) trước khi sửa. Thay đổi chưa commit.

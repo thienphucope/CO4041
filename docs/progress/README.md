@@ -15,6 +15,8 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 ## Handoff viết báo cáo cuối kỳ
 
+**18/12/2026 · Quét toàn bộ 4 × 4 bộ số đo: NOCT xong, 25 °C đang chạy.** Ở 13 V, đổi cấu hình hơn TCT trung bình +8,38 %, tối đa +27,0 %; ở Pmax +3,95 %. Số chưa đưa vào báo cáo. Xem [handoff mô phỏng](../../pvreconfig-sim/HANDOFF.md#kết-quả-noct-18122026).
+
 **17/12/2026 · [Báo cáo](../../report/final/report.pdf) còn 1 chỗ `\dien` ở chương 04** chờ lần quét đủ 4 × 4 với bộ số đo. Xem [quy tắc trình bày](../../report/final/HANDOFF.md#quy-tắc-trình-bày-nhóm-yêu-cầu-1617122026-bắt-buộc) và [task 10](undone/10-bao-cao-ket-qua.md).
 
 **16/12/2026 · [Báo cáo](../../report/final/report.pdf) 50 trang, còn 7 chỗ `\dien` ở chương 03, 04, 06 và 07.** [Bàn giao phiên viết tiếp](../../report/final/HANDOFF.md) có bảng đối chiếu KiCad P10 với chương 05–08 và phụ lục C–D. Việc làm được ngay là đưa kết quả [Simulink 4 × 4 theo bộ số đo](../../pvreconfig-sim/results/sl_gain_4x4_do_tonghop.csv) vào chương 04, cập nhật chương 08 và tóm tắt. Bìa và một số ngày truy cập còn chờ xác nhận. Các sửa đổi chưa commit. Theo dõi ở [task 10](undone/10-bao-cao-ket-qua.md).

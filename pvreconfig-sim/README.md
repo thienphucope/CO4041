@@ -1,5 +1,7 @@
 # pvreconfig-sim — mô phỏng dàn PV 3 × 3 và 4 × 4 chuyển cấu hình
 
+> **Lệnh chạy cho dàn 4 × 4 và các kịch bản che có sẵn: xem [GUIDE.md](GUIDE.md).**
+
 Thư mục làm việc của toàn bộ phần mô phỏng. Trong MATLAB, `cd` vào đây rồi:
 
 ```matlab

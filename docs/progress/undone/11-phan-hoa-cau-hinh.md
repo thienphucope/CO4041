@@ -2,6 +2,8 @@
 
 **Ưu tiên:** cao (trả lời góp ý của thầy) · **Phụ trách:** mô phỏng · **Ngày:** 31/10/2026 · **Chờ:** báo lại thầy
 
+> **Cập nhật 18/12/2026, quét toàn bộ 2^16 kiểu che 4 × 4, bộ số đo, NOCT** — So với TCT cố định: ở 13 V, lợi TB +8,38 %, 66,5 % kiểu che lợi > 5 %, max +27,0 %, cần 240 trạng thái. Ở Pmax, lợi TB +3,95 %, 34,9 % kiểu che lợi > 5 %, max +21,7 %. Ở 26 V và 28,8 V không lợi. Bộ nhãn cùng điều kiện: 13 V +8,20 %, Pmax +0,95 %. Đây là mức trần, trung bình đều theo kiểu che gốc. 25 °C đang chạy, dự kiến xong khoảng 0 h ngày 19/12. Bảng đầy đủ ở [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md#kết-quả-noct-18122026).
+
 > **Cập nhật 16–17/12/2026** — Simulink 4 × 4 với bộ số đo, trung bình 9 ca ở 13 V: NOCT 7,25 / 3,52 / 1,64 % và 25 °C 8,40 / 4,38 / 2,21 % ở G_sh 50 / 300 / 500 W/m²; che chéo 14,2–17,3 %; MPPT 0 trừ G_sh 50. Báo cáo ch.04 đã trình bày đủ dòng lập luận 3 × 3 → 4 × 4. Quét toàn bộ 2^16 kiểu che với bộ số đo đang chạy từ 17/12 theo số lý thuyết, không chờ số đo nắng yếu; đọc kết quả theo [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md). Mục "Độ nhạy theo mức che" đã có bằng Simulink ba mức G_sh.
 
 > **Cập nhật MATLAB 13/12/2026** — [Quét 512 mã 4 × 4 với linh kiện dự kiến](../../pcb/4x4-ca-thu.md) ở 13 V theo đường nóng tấm 1 cho gain trung bình 3,53–3,83% trên 9 ca chuẩn so với TCT, che chéo 12,79–13,17%. Chưa trừ quét. Hai bộ thông số thay cả điện trở khóa và đặc tuyến diode. Tập ca khác ước tính 09/12. [Thực nghiệm](07-thuc-nghiem.md) còn chờ phần cứng.
