@@ -1,6 +1,12 @@
 # Đưa kết quả vào báo cáo
 
-**18/12/2026 · Số NOCT bộ số đo đã có, chưa đưa vào báo cáo.** Quét toàn bộ 4 × 4 ở NOCT xong 07:43. Ở 13 V: lợi TB +8,38 %, max +27,0 %; ở Pmax: +3,95 %, max +21,7 %. Đủ để điền phần NOCT cho chỗ `\dien` ở ch.04. Phần 25 °C chờ lượt đang chạy. Bảng và cách điền ở [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md#kết-quả-noct-18122026). Ch.06 đã chốt quét đủ 512 mã nên không đổi theo cột `need`.
+**19/12/2026 · Đã đưa [phân phối mức tăng ở 13 V](../../info/ket-qua-mo-phong-4x4.md#phân-phối-mức-tăng-ở-13-v) vào [báo cáo](../../../report/final/report.pdf#page=27).**
+
+- [x] Đối chiếu MAT, CSV và log. Ở 13 V, mức tăng trung bình so với TCT là 8,38 % theo NOCT và 10,06 % ở 25 °C. Theo Pmax, hai mức tăng là 3,95 % và 5,12 %.
+- [x] Thêm mục 4.6 trang 27, hình 4.5 và bảng 4.3. Đã phân biệt tập quét đủ MATLAB với chín kịch bản Simulink, cập nhật kết luận ở mục 7.1, giữ nguyên tóm tắt và thiết kế quét 512 mã. Ước tính chi phí quét và điện nuôi chỉ lưu trong docs.
+- [x] Dựng ba lượt và kiểm [PDF 56 trang](../../../report/final/report.pdf). Không có tham chiếu thiếu, nhãn trùng hoặc hộp tràn.
+
+## Lịch sử biên tập
 
 **17/12/2026 · Báo cáo 64 trang, dựng sạch.** Đã đưa kết quả Simulink 16/12 vào ch.04, thêm bốn hình Simulink gồm demo che chéo, góc 2 × 2, quá độ và ảnh model, rồi đồng bộ ch.00 và ch.08. Mọi chương đã viết lại theo trình tự làm việc, giảm ngoặc đơn. Ch.04 có mục riêng giải thích vì sao chuyển từ 3 × 3 sang 4 × 4; ch.05 nêu lý do chọn từng khối linh kiện. Ngày truy cập hai tài liệu đã điền 17/12. Ch.03 bỏ `\dien` đo tấm vì GĐ1 không đo thêm; ch.06 thay hai `\dien` bằng giả mã và bảng tham số; ch.07 bỏ hai `\dien` thử dàn vì GĐ1 không có bo thật. Còn 1 chỗ `\dien` ở ch.04, chờ quét đủ 4 × 4 với bộ số đo đang chạy từ 17/12. Chi tiết ở [handoff](../../../report/final/HANDOFF.md). Chưa commit.
 

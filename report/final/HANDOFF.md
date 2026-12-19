@@ -9,6 +9,12 @@
 5. **Chỉ dùng kết quả cuối cho từng phép so sánh.** Trình bày theo câu hỏi kỹ thuật, bỏ các bảng liệt kê phiên bản PCB, lịch sử chạy mô phỏng và ước tính sơ bộ. Giữ điều kiện đo và giả thiết cần thiết để hiểu kết quả.
 6. **Không nhắc lịch đặt làm bo** trong báo cáo; GĐ1 không đo thêm, mô phỏng theo số lý thuyết; ngày truy cập thiếu thì điền ngày viết.
 
+## Cập nhật ngày 19/12/2026
+
+**Đã cập nhật [báo cáo 56 trang](report.pdf#page=27).** Mục 4.6 trên trang 27 trình bày [phân phối mức tăng so với TCT ở 13 V](../../docs/info/ket-qua-mo-phong-4x4.md#phân-phối-mức-tăng-ở-13-v) trên 65 506 kiểu che. Hình 4.5 chia thành năm khoảng. Bảng 4.3 ghi trung vị, trung bình, cực đại và số kiểu vượt 5 %. Mục 7.1 trang 46 đã phân biệt số MATLAB với chín kịch bản Simulink. Giữ nguyên tóm tắt và lựa chọn quét 512 mã. Ước tính điện nuôi và chi phí quét lưu riêng trong docs.
+
+Dựng ba lượt, không thiếu tham chiếu, không trùng nhãn, không có hộp tràn. Các mốc bên dưới ghi lại lịch sử biên tập.
+
 ## Bản biên tập ngày 17/12/2026
 
 Trang bìa dùng tên đề tài làm tiêu đề chính, ngay dưới đường kẻ đầu tiên. Mã đề tài nằm dưới tên. Đã bỏ dòng loại báo cáo theo yêu cầu ngày 17/12.
@@ -16,7 +22,7 @@ Trang bìa dùng tên đề tài làm tiêu đề chính, ngay dưới đường
 PDF hiện có **45 trang**. Chương 3 đặt hình ở từng mục thiết bị. Phụ lục A giữ 10 điểm đo dùng để xác định đặc tuyến.
 
 - Chương 4, trang 16–19, dùng [kết quả Simulink](../../pvreconfig-sim/results/sl_gain_4x4_do_tonghop.csv) với đặc tuyến tấm đo được và diode STPS10L60D. Bảng 4.1 đặt hình bóng che cạnh công suất của từng kịch bản. Bảng 4.2 so sánh bốn điện áp tại ba mức bức xạ. Mức tăng trung bình ở 13 V, NOCT, 300 W/m² là 3,52% trên chín kịch bản.
-- Phép quét toàn bộ kiểu che với thông số tấm đo được chưa hoàn tất. Khi có kết quả đầy đủ, đối chiếu [bàn giao mô phỏng](../../pvreconfig-sim/HANDOFF.md). Báo cáo hiện không còn chỗ trống `\dien` ở chương 4. Không dùng kết quả dựa trên nhãn tấm để suy ra tập mã cho mô hình hiện tại.
+- Kết quả quét toàn bộ kiểu che có trong cập nhật ngày 19/12. Không dùng kết quả dựa trên nhãn tấm để suy ra tập mã cho mô hình hiện tại.
 - **17/12 tối: viết lại chương 2** theo trình tự tấm → che bóng → cấu hình → tái cấu hình → bộ sạc. Thêm hình đặc tuyến định tính `fig:iv-pv`, hình bốn cấu hình `fig:cau-hinh-4x4`, bảng `tab:cau-hinh`, bảng so sánh nghiên cứu `tab:nghien-cuu`. Thêm tài liệu Villalva 2009 và Masters 2013 vào ch.09. Bỏ câu "DES cần 54 công tắc" vì không tìm thấy trong bài gốc. PDF 52 trang.
 - **Đã xử lý 18/12:** lý do chọn 4×4 đã có ở ch.04 (mục Mô hình và cách so sánh, dùng số ước nhanh 0,3–0,8 %, ghi là ước tính sơ bộ) và ở mục Kết luận ch.08.
 - Chương 5 chỉ trình bày P10, sơ đồ nguyên lý ở trang 25–26. Chương 6 dùng số mã ứng viên N và cộng hai lần đo TCT vào thời gian quét.

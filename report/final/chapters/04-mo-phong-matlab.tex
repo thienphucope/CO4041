@@ -7,7 +7,7 @@
 
 Nhóm so sánh công suất các cấu hình dàn tại cùng điện áp sạc, giữ nguyên bức xạ và nhiệt độ từng tấm; mỗi tấm dùng đặc tuyến ở \Cref{tab:mo-hinh-do} cùng một diode bypass STPS10L60D. Theo ước tính sơ bộ từ đường đo nóng ở 13~V, đổi cấu hình trên dàn \(3\times3\) chỉ tăng khoảng 0,3--0,8\,\% so với TCT, phù hợp với phân tích thiếu áp ở \Cref{tab:diem-pwm}, nên phần dưới đây tập trung mô phỏng chi tiết cho dàn \(4\times4\).
 
-Trong MATLAB, nhóm lập phương trình cân bằng dòng tại các nút và giải bằng phương pháp Newton trên cả 512 mã ở 13~V; nếu TCT cách mức cao nhất không quá 0,01\,\%, nhóm giữ TCT.
+Trong MATLAB, nhóm lập phương trình cân bằng dòng tại các nút và giải bằng phương pháp Newton cho cả 512 mã ở 13~V. Khi chọn mã để kiểm tra lại trong Simulink, nhóm giữ TCT nếu công suất của TCT cách mức cao nhất không quá 0,01\,\%.
 
 \begin{figure}[H]
 \centering
@@ -123,3 +123,70 @@ Bóng càng nhạt hoặc điện áp sạc càng cao, lợi ích trung bình c�
 \end{figure}
 
 Dòng vào ắc quy tăng từ 5,56 lên 6,30~A. Mô hình chưa xét điện cảm của từng vòng đóng cắt nên cần đo xung dòng trên bo thật.
+
+\clearpage
+\subsection{Phân phối mức tăng công suất ở 13~V}
+\label{sec:phan-phoi-gain}
+% Nguồn: pvreconfig-sim/results/exhaustive_4x4_full{_noct,}_do.mat, P(:,:,1).
+% g = 100*(max(double(P),[],2)./double(P(:,512))-1), trọng số w.
+% Số kiểu trong từng khoảng và cách tính: docs/info/ket-qua-mo-phong-4x4.md.
+
+Ở 13~V, công suất tăng trên 5\,\% so với TCT ở \textbf{66,5\,\% số kiểu che} khi tính nhiệt độ theo NOCT và \textbf{80,8\,\%} khi giữ mọi tấm ở 25~\(^\circ\)C (\Cref{tab:phan-phoi-gain}).
+
+Nhóm xét \(2^{16}\) cách phân bố hai mức bức xạ 1\,000 và 300~W/m\(^2\) trên 16 tấm. Sau khi loại trường hợp sáng đều và 29 kiểu che trọn hàng hoặc trọn cột cho công suất như nhau ở mọi mã, còn 65\,506 kiểu che. MATLAB tính mức tăng \(g\) của mã tốt nhất trong 512 mã với khóa lý tưởng. Nhóm tính trực tiếp 16\,558 kiểu đại diện và đếm cả các ảnh đối xứng để mỗi kiểu gốc có cùng trọng số.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.65cm,y=0.125cm,font=\small]
+  \definecolor{mauNOCT}{RGB}{26,72,115}
+  \definecolor{mauMat}{RGB}{32,145,136}
+  \node[anchor=west] at (-0.5,45) {Tỉ lệ kiểu che (\%)};
+  \fill[mauNOCT] (2.20,43.7) rectangle (2.34,46.3);
+  \node[anchor=west] at (2.37,45) {Theo NOCT};
+  \fill[mauMat] (3.55,43.7) rectangle (3.69,46.3);
+  \node[anchor=west] at (3.72,45) {25~\(^\circ\)C};
+  \foreach \tick in {0,10,20,30,40}{
+    \draw[black!18] (-0.5,\tick) -- (4.5,\tick);
+    \node[anchor=east] at (-0.52,\tick) {\tick};
+  }
+  \foreach \i/\a/\b/\na/\nb in {
+    0/33.51/19.20/{33,5}/{19,2},
+    1/30.36/32.92/{30,4}/{32,9},
+    2/20.11/30.60/{20,1}/{30,6},
+    3/13.86/14.44/{13,9}/{14,4},
+    4/2.16/2.85/{2,2}/{2,8}}{
+    \fill[mauNOCT] (\i-0.35,0) rectangle (\i-0.025,\a);
+    \fill[mauMat]  (\i+0.025,0) rectangle (\i+0.35,\b);
+    \node[above,font=\footnotesize] at (\i-0.1875,\a) {\na};
+    \node[above,font=\footnotesize] at (\i+0.1875,\b) {\nb};
+  }
+  \draw[black!60] (-0.5,0) -- (4.5,0);
+  \node[below] at (0,0) {\(0\le g\le 5\)};
+  \node[below] at (1,0) {\(5<g\le 10\)};
+  \node[below] at (2,0) {\(10<g\le 15\)};
+  \node[below] at (3,0) {\(15<g\le 20\)};
+  \node[below] at (4,0) {\(g>20\)};
+  \node[below] at (2,-5) {Mức tăng công suất \(g\) so với TCT (\%)};
+\end{tikzpicture}
+\caption{Phân phối mức tăng công suất ở 13~V. Mô hình NOCT dùng nhiệt độ không khí 30~\(^\circ\)C và nhiệt độ làm việc danh định của tấm 45~\(^\circ\)C.}
+\label{fig:phan-phoi-gain}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Mức tăng công suất so với TCT ở 13~V theo chế độ nhiệt.}
+\label{tab:phan-phoi-gain}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Nhiệt độ tấm & Trung vị & Trung bình & Lớn nhất & Số kiểu \(g>5\,\%\) & Tỉ lệ \\
+\midrule
+Theo NOCT & 6,68\,\% & 8,38\,\% & 27,02\,\% & 43\,555 & 66,5\,\% \\
+25~\(^\circ\)C & 9,59\,\% & 10,06\,\% & 25,12\,\% & 52\,931 & 80,8\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theo NOCT, chỉ 2,2\,\% số kiểu che cho mức tăng trên 20\,\% (\Cref{fig:phan-phoi-gain}), còn trung vị đạt 6,68\,\%. Như vậy, mức tăng trên 5\,\% xuất hiện ở phần lớn các kiểu che.
+
+Trong tập này, 79,0\,\% số kiểu che có từ 6 đến 10 tấm bị che. Mức tăng trung bình 8,38\,\% theo NOCT vì thế cần phân biệt với mức 3,52\,\% của chín kịch bản Simulink ở \Cref{tab:ca-che}. Để ước tính điện năng thu thêm, cần xét thời gian che thực tế và chi phí quét.

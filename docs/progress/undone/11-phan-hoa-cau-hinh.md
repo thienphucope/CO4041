@@ -2,9 +2,9 @@
 
 **Ưu tiên:** cao (trả lời góp ý của thầy) · **Phụ trách:** mô phỏng · **Ngày:** 31/10/2026 · **Chờ:** báo lại thầy
 
-> **Cập nhật 18/12/2026, quét toàn bộ 2^16 kiểu che 4 × 4, bộ số đo, NOCT** — So với TCT cố định: ở 13 V, lợi TB +8,38 %, 66,5 % kiểu che lợi > 5 %, max +27,0 %, cần 240 trạng thái. Ở Pmax, lợi TB +3,95 %, 34,9 % kiểu che lợi > 5 %, max +21,7 %. Ở 26 V và 28,8 V không lợi. Bộ nhãn cùng điều kiện: 13 V +8,20 %, Pmax +0,95 %. Đây là mức trần, trung bình đều theo kiểu che gốc. 25 °C đang chạy, dự kiến xong khoảng 0 h ngày 19/12. Bảng đầy đủ ở [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md#kết-quả-noct-18122026).
+> **19/12/2026 · [Đã quét đủ 4 × 4 với bộ số đo](../../info/ket-qua-mo-phong-4x4.md).** Ở 13 V, so với TCT, mức tăng trung bình đạt 8,38 % theo NOCT và 10,06 % ở 25 °C. Tỉ lệ kiểu che tăng trên 5 % lần lượt là 66,5 % và 80,8 %. Theo Pmax, mức tăng trung bình đạt 3,95 % và 5,12 %. Mỗi kiểu che gốc có trọng số như nhau, chưa tính chi phí quét. Dùng kết quả này khi trình bày với thầy. Các ước tính cũ dưới đây lưu để đối chiếu.
 
-> **Cập nhật 16–17/12/2026** — Simulink 4 × 4 với bộ số đo, trung bình 9 ca ở 13 V: NOCT 7,25 / 3,52 / 1,64 % và 25 °C 8,40 / 4,38 / 2,21 % ở G_sh 50 / 300 / 500 W/m²; che chéo 14,2–17,3 %; MPPT 0 trừ G_sh 50. Báo cáo ch.04 đã trình bày đủ dòng lập luận 3 × 3 → 4 × 4. Quét toàn bộ 2^16 kiểu che với bộ số đo đang chạy từ 17/12 theo số lý thuyết, không chờ số đo nắng yếu; đọc kết quả theo [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md). Mục "Độ nhạy theo mức che" đã có bằng Simulink ba mức G_sh.
+> **Cập nhật 16–17/12/2026** — Simulink 4 × 4 với bộ số đo, trung bình 9 ca ở 13 V: NOCT 7,25 / 3,52 / 1,64 % và 25 °C 8,40 / 4,38 / 2,21 % ở G_sh 50 / 300 / 500 W/m²; che chéo 14,2–17,3 %; MPPT 0 trừ G_sh 50. Báo cáo ch.04 đã trình bày đủ dòng lập luận 3 × 3 → 4 × 4.
 
 > **Cập nhật MATLAB 13/12/2026** — [Quét 512 mã 4 × 4 với linh kiện dự kiến](../../pcb/4x4-ca-thu.md) ở 13 V theo đường nóng tấm 1 cho gain trung bình 3,53–3,83% trên 9 ca chuẩn so với TCT, che chéo 12,79–13,17%. Chưa trừ quét. Hai bộ thông số thay cả điện trở khóa và đặc tuyến diode. Tập ca khác ước tính 09/12. [Thực nghiệm](07-thuc-nghiem.md) còn chờ phần cứng.
 
@@ -219,12 +219,17 @@ Lợi TB theo số tấm che k (13 V):
 ## Việc cần làm
 
 - [x] Báo lại thầy theo mục "Nói với thầy"; ghi ý kiến thầy vào file này (thầy trả lời 08/11, xem mục trên).
-- [ ] Quét đủ 2^16 kiểu che 4 × 4 xong thì dựng bảng trình bày và gửi thầy (chi tiết ở qa3).
+- [x] Quét đủ 4 × 4 và lập [bảng kết quả MATLAB và Simulink](../../info/ket-qua-mo-phong-4x4.md) ngày 19/12/2026.
+- [ ] Trình bày với thầy kết quả ở 13 V và Pmax, nêu khác biệt giữa chín kịch bản và toàn bộ kiểu che.
 - [ ] (Tuỳ ý kiến thầy) quét 3 mức che (1000 / 600 / 300 W/m², 3⁹ = 19 683 kiểu), hoặc trọng số kiểu che theo bóng thực tế.
 - [ ] Đưa bảng "Kết quả 2" vào slide / báo cáo ([undone/10](10-bao-cao-ket-qua.md)).
-- [ ] Sau khi đo Voc và nhiệt độ tấm: chạy lại `run_exhaustive` để biết thực tế tấm "mát" hay "nóng" bao nhiêu thời gian.
-- [ ] Khi có mô hình khớp số đo ([03](03-xac-nhan-thong-so.md)): chạy lại quét 3 × 3 (512 kiểu che) và 4 × 4 (2^16) ở 13 V và dải 12,5–14,3 V, với hai cận (nhãn, khớp số đo). Bàn với nhóm trước khi chạy.
-- [ ] Sửa mục "Nói với thầy" theo phần đính chính 07/12 trước khi báo lại thầy. Thêm kết quả ước nhanh 09/12: 3x3 nóng TCT cố định là đủ; 4x4 lợi khoảng 8 %, kể cả khi che ít.
+- [ ] Rà mục "Nói với thầy" theo kết quả 19/12 trước khi báo lại thầy.
+
+### Mở rộng khi có số đo ở GĐ2
+
+Lượt quét đủ 4 × 4 đã có 13 V, 26 V, 28,8 V và Pmax. Chỉ chín kịch bản Simulink có đủ các mốc 12,5 / 13 / 13,7 / 14,3 V. Các đề xuất dưới đây dành cho lần hiệu chỉnh tiếp theo.
+
+- [ ] Khi đo được Voc và nhiệt độ tấm, xác định thời gian tấm hoạt động ở từng chế độ nhiệt và xem lại trọng số kiểu che.
 - [ ] Khi có số đo bóng và che từng cell (12/12; thêm L9 nếu làm) và L1 (hệ số nhiệt): đưa mô hình khớp vào MATLAB, chạy quét đủ 3x3 (512 × 16) và 4x4 (2^16 × 512) ở 12,5–14,3 V với hai cận (nhãn, khớp số đo), để thay số ước nhanh 09/12. Sao lưu `results/` trước khi chạy; bàn với nhóm trước.
 - [ ] **Độ nhạy theo mức che (lập 12/12/2026).** Sim đang giả định tấm che nhận 300 W/m². Khi có tỉ lệ r = Isc trong bóng / Isc ngoài nắng đo từ bóng thật ([03](03-xac-nhan-thong-so.md), mục "Cập nhật 12/12/2026"), chạy 3x3 và 4x4 ở vài mức G_sh = r × 1000 W/m² (dự kiến khoảng 5 %, 30 %, 50 % hoặc theo khoảng r đo được) với hai cận, để xem mức lợi của đổi cấu hình phụ thuộc G_sh bao nhiêu (mức che gần 0 nghĩa là tấm chết, đi qua bypass). `run_exhaustive_4x4(th, Gsh, kmax, ...)` đã có tham số `Gsh`, tên file kết quả thêm hậu tố `_G<giá trị>`. Kiểm lại cách quy che một phần (hiện theo tỉ lệ diện tích, lạc quan) bằng số che từng cell. Bàn với nhóm trước khi chạy; sao lưu `results/` trước.
   - **14/12/2026, chuẩn bị cho lượt chạy hai cận:** `pv_module_params()` mặc định là bộ số đo (tấm 1 lượt 09/12, ở 54 °C), cận nhãn là `pv_module_params([], 'nhan')`; cả hai dùng diode STPS10L60D. `run_exhaustive_4x4` và cache mức 2 thêm hậu tố `p.tag` (`_do`, `_nhan`) nên không ghi đè kết quả cũ. Bộ số đo khớp 4 số cho Rsh khoảng 10 Ω, tấm bị che yếu quá mức so với số đo che 10/12, nên chờ số đo nắng yếu rồi mới chạy. Thử nhanh một kiểu che bằng `pv_grid_states(G, T, p, Vbat)` (duyệt 512 mã, khoảng 15–30 s) hoặc `sl_demo_4x4`.

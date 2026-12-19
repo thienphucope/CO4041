@@ -1,8 +1,8 @@
 # Bàn giao: quét toàn bộ kiểu che 4 × 4 với bộ số đo
 
-**17/12/2026.** Phiên sau đọc kết quả lần quét này, điền vào báo cáo cuối kỳ chỗ `\dien` duy nhất còn lại ở ch.04, rồi đồng bộ các chương liên quan. Nhóm đã chốt: giai đoạn 1 không đo thêm, mô phỏng chạy theo số lý thuyết hiện có.
+**19/12/2026 · Hoàn tất cả hai chế độ nhiệt.** [Nhật ký](results/exhaustive_4x4_full_do_log.txt) ghi đợt 17/17 của NOCT kết thúc lúc 07:43 ngày 18/12 và của 25 °C lúc 04:16 ngày 19/12. Đã đưa [bảng kết quả và đối chiếu chín kịch bản Simulink](../docs/info/ket-qua-mo-phong-4x4.md) vào docs. [Mục 4.6 của báo cáo](../report/final/report.pdf#page=27) đã có phân phối mức tăng ở 13 V.
 
-**18/12/2026 · NOCT xong, 25 °C đang chạy.** NOCT xong 07:43, số ở mục [Kết quả NOCT](#kết-quả-noct-18122026). 25 °C bắt đầu ngay sau đó, đợt 2/17 xong 09:41, khoảng 1 giờ mỗi đợt, MATLAB ước xong khoảng 0 h ngày 19/12. Chưa đưa số nào vào báo cáo.
+Nhóm chốt GĐ1 không đo thêm. Lượt quét dùng mô hình tham chiếu MATLAB với bộ số đo tấm 1 và khóa lý tưởng.
 
 ## Lần chạy
 
@@ -12,7 +12,7 @@
 | Bắt đầu | 17/12/2026 khoảng 01:25 |
 | Thông số | Bộ số đo `'do'`, mặc định của `pv_module_params`; diode STPS10L60D; tấm che 300 W/m²; `kmax` 16; đợt 1000 kiểu che |
 | Pool | **6 worker dạng luồng** (`parpool('Threads', 6)` tạo trước, script dùng lại pool có sẵn). Dùng chung bộ nhớ: cả MATLAB khoảng 1,6 GB, so với khoảng 5,4 GB khi chạy 5 worker dạng tiến trình. Chạy đủ 6 lõi. |
-| Thứ tự | NOCT trước, rồi 25 °C; mỗi chế độ 17 đợt, khoảng 13 giờ theo lần chạy bộ nhãn 18/11 |
+| Thứ tự | NOCT trước (109 143 s), rồi 25 °C (73 973 s). Mỗi chế độ chạy 17 đợt. |
 | Chỉ tiêu lưu | P tại 13, 26, 28,8 V và Pmax. Không có 12,5 hay 14,3 V vì `Vbat` trong `run_exhaustive_4x4.m` cố định `[13 26 28.8]` |
 | Không ghi đè | Tên file có hậu tố `_do`; bản bộ nhãn `exhaustive_4x4_full*.mat` giữ nguyên, đang ở chế độ chỉ đọc |
 | Sao lưu trước khi chạy | `D:\Documents\261\backup_sim\truoc_quet_du_4x4_do_20261217`, chỉ đọc |
@@ -21,20 +21,16 @@
 - 00:30: dừng ngay sau khi parpool kết nối 5 worker dạng tiến trình, chưa lưu đợt nào, không có crash dump hay lỗi trong Event Log; máy còn khoảng 0,4 GB RAM trống. Log `results/exhaustive_4x4_full_do_log_run1.txt`.
 - 01:18: 5 worker dạng tiến trình, nhóm dừng sau vài phút để đổi sang pool luồng cho nhanh và nhẹ RAM hơn. Log `results/exhaustive_4x4_full_do_log_run2.txt`.
 
-**Muốn nhanh hơn.** Profile "Threads" giới hạn 6 worker, bằng số lõi P; không đổi được bằng lệnh. Nếu user mở MATLAB desktop: Home → Parallel → Create and Manage Clusters → chọn `Threads` → Edit → `NumWorkers` = 14 → Done. Sau đó dừng lần chạy hiện tại và chạy lại lệnh trên với `parpool('Threads', 14)`; các đợt đã có trong cache không tính lại.
+## Kiểm tra lần chạy đã lưu
 
-## Kiểm tiến độ
+Mỗi chế độ nhiệt có 17 đợt và đã qua kiểm tra đối xứng. Hai tệp MAT đều có ma trận công suất kích thước 16 558 × 512 × 4. Đã tính lại mức tăng trung bình, cực đại, số kiểu tăng trên 5 % và số kiểu TCT đạt ít nhất 99,5 % tối ưu từ MAT, khớp tám dòng CSV.
 
-- Đọc cuối `results/exhaustive_4x4_full_do_log.txt`. Mỗi đợt xong in `Đợt k/17` kèm ước lượng thời gian còn lại.
 - Cache từng đợt ở `results/cache/exhaustive_4x4_full_noct_do/` và `results/cache/exhaustive_4x4_full_do/`, đã gitignore.
-- Kiểm tiến trình: `Get-Process MATLAB`. Không tự `Stop-Process` MATLAB; nếu cần dừng, nhờ user chạy `! taskkill /F /IM MATLAB.exe`.
-- **Bị ngắt thì chạy lại đúng lệnh ở bảng trên**; các đợt đã có trong cache được nạp lại, không tính lại. Đổi tên log cũ trước để không mất. Pool luồng chạy được vì vòng `parfor` chỉ dùng `pv_grid_iv`, `interp1` và hàm ẩn danh.
+- Nếu cần chạy lại, bảo toàn log và các kết quả hiện có trước. Xem [hướng dẫn](GUIDE.md#5-quét-toàn-bộ-kiểu-che).
 
-Khởi chạy tách session ở mức ưu tiên thấp, không dùng `run_in_background` của Bash vì harness có thể dừng MATLAB khi thiếu RAM.
+## Tệp kết quả
 
-## Kết quả sẽ có
-
-`run_exhaustive_4x4` tự gọi `exhaustive_4x4_summary` sau mỗi chế độ nhiệt, nên khi xong có:
+`run_exhaustive_4x4` tự gọi `exhaustive_4x4_summary` sau mỗi chế độ nhiệt để ghi bảng CSV.
 
 | Chế độ | MAT | CSV tổng hợp |
 |---|---|---|
@@ -43,17 +39,30 @@ Khởi chạy tách session ở mức ưu tiên thấp, không dùng `run_in_bac
 
 Bản tóm tắt dạng chữ, gồm các trạng thái thắng nhiều nhất và 10 kiểu che lợi nhất, nằm trong log. Muốn tính lại CSV: `S = exhaustive_4x4_summary(load('results/exhaustive_4x4_full_noct_do.mat'))`.
 
-**Cách đọc CSV.** Mỗi dòng là một chỉ tiêu `13 V`, `26 V`, `28.8 V`, `Pmax`. Cột dùng cho báo cáo, cùng cách đã dùng cho bảng bộ nhãn `tab:4x4-quet`:
+**Cách đọc CSV.** Mỗi dòng ứng với một chỉ tiêu trong bốn chỉ tiêu `13 V`, `26 V`, `28.8 V` và `Pmax`.
 
 | Cột báo cáo | Cột CSV |
 |---|---|
 | Lợi TB so với TCT | `switch_vs_TCT_mean_pct` |
 | Kiểu lợi > 5 % | `switch_vs_TCT_n_over5`, phần trăm chia cho `n_patterns` |
 | Lợi lớn nhất | `switch_vs_TCT_max_pct` |
-| Số trạng thái cần | `need` |
+| Số mã trong tập phủ tìm bằng thuật toán tham lam | `need` |
 | TCT đạt trong 0,5 % | `tct_within_0p5` |
 
-Mốc để so là bộ nhãn: 13 V NOCT 8,203 %, 17 523 kiểu, max 49,49 %, cần 86; 13 V 25 °C 10,16 %, cần 201; Pmax NOCT 0,952 %; Pmax 25 °C 1,71 %. Kỳ vọng định tính: bộ số đo có `Rsh ≈ 9,8 Ω` làm tấm che yếu, nên mức lợi có thể khác bộ nhãn; 9 ca chuẩn với bộ số đo cho 3,52 % ở NOCT, G_sh 300.
+Đọc cột `switch_vs_TCT_mean_pct` khi so với TCT. Cột `switch_vs_fixed_mean_pct` so với mã cố định có công suất trung bình lớn nhất. Hai mốc khác nhau ở 13 V, 25 °C.
+
+## Kết quả 25 °C (19/12/2026)
+
+[CSV 25 °C](results/exhaustive_4x4_summary_full_do.csv) · [MAT 25 °C](results/exhaustive_4x4_full_do.mat) · Thời gian quét 73 973 s. Cùng 65 506 kiểu che gốc và mức che 300 W/m² như NOCT.
+
+| Chỉ tiêu | Tăng TB so với TCT | Kiểu tăng > 5 % | Tăng lớn nhất | Số mã phủ | TCT trong 0,5 % tốt nhất |
+|---|---:|---:|---:|---:|---:|
+| 13 V | 10,061 % | 52 931 (80,8 %) | 25,12 % | 287 | 562 (0,9 %) |
+| Pmax | 5,115 % | 28 676 (43,8 %) | 23,28 % | 258 | 18 582 (28,4 %) |
+| 26 V | 0,028 % | 0 | 0,85 % | 4 | 65 018 (99,3 %) |
+| 28,8 V | Không xác định | 0 | 0,00 % | 1 | 65 506 (100 %) |
+
+Ở 13 V, SP là mã cố định có công suất trung bình cao nhất. Chọn mã theo bóng che tăng trung bình 8,898 % so với SP và 10,061 % so với TCT. Ở 28,8 V, có 152 kiểu mà mọi mã đều cho 0 W sau khi quy công suất âm về 0. Tỉ lệ 0/0 làm trung bình thành `NaN`.
 
 ## Kết quả NOCT (18/12/2026)
 
@@ -63,14 +72,14 @@ Sao lưu: `D:\Documents\261\backup_sim\exhaustive_4x4_full_noct_do_20261218\` g�
 
 **Bảng chính, so với TCT cố định.** TCT cũng là cấu hình cố định tốt nhất ở cả bốn chỉ tiêu.
 
-| Chỉ tiêu | Lợi TB | Kiểu lợi > 5 % | Lợi lớn nhất | Trạng thái cần | TCT trong 0,5 % tốt nhất |
+| Chỉ tiêu | Lợi TB | Kiểu lợi > 5 % | Lợi lớn nhất | Số mã phủ | TCT trong 0,5 % tốt nhất |
 |---|---|---|---|---|---|
 | 13 V | +8,38 % | 43 555 (66,5 %) | +27,0 % | 240 | 3 065 (4,7 %) |
 | Pmax | +3,95 % | 22 846 (34,9 %) | +21,7 % | 252 | 24 464 (37,3 %) |
 | 26 V | 0 | 0 | 0 | 1 | 100 % |
-| 28,8 V | 0 | 0 | 0 | 1 | 100 % |
+| 28,8 V | Không xác định | 0 | 0 | 1 | 100 % |
 
-Ở 28,8 V, cột lợi trung bình trong CSV là `NaN` vì có 1 608 kiểu che mà mọi trạng thái cho cùng công suất. Ở mọi kiểu che, TCT vẫn trong 0,5 % tốt nhất.
+Ở 28,8 V, có 1 608 kiểu che mà mọi mã đều cho 0 W sau khi quy công suất âm về 0. Tỉ lệ 0/0 làm trung bình thành `NaN`. Mức tăng lớn nhất ở các kiểu có tỉ lệ xác định là 0 %.
 
 **So với bộ nhãn, cùng NOCT.** Bộ nhãn chạy ngày 18/11.
 
@@ -127,20 +136,8 @@ TCT chỉ thắng 166 kiểu che ở 13 V. Ở Pmax, TCT thắng nhiều nhất 
 - Ở Pmax, lợi trung bình gấp khoảng 4 lần bộ nhãn. Với bộ số đo, tấm bị che yếu hơn, nên MPPT trên TCT không còn bù được như với bộ nhãn.
 - 9 ca chuẩn Simulink, cùng bộ số đo, NOCT, G_sh 300, cho +3,52 % ở 13 V. Quét toàn bộ ra +8,38 % vì trung bình chia đều theo kiểu che gốc: k = 6–10 chiếm khoảng 79 % số kiểu, tức nghiêng về che nặng.
 - Đây là mức trần: chọn trạng thái tốt nhất trong 512 cho từng kiểu che, chưa trừ thời gian quét và chưa xét tần suất che thật.
-- Số trạng thái cần để phủ mọi kiểu che trong 0,5 % là 240 ở 13 V, cao hơn nhiều so với 86 của bộ nhãn. Ch.06 đã chốt quét đủ 512 mã, xem mục 4 bên dưới.
+- Ở 13 V, thuật toán tham lam tìm được tập phủ gồm 240 mã theo NOCT và 287 mã ở 25 °C. Mỗi kiểu che có ít nhất một mã đạt 99,5 % mức tốt nhất. Chưa chứng minh số mã này nhỏ nhất.
 
 ## Điền vào báo cáo
 
-Đọc trước **mục "Quy tắc trình bày" ở đầu [report/final/HANDOFF.md](../report/final/HANDOFF.md)**: báo cáo standalone, không ghi tên file, CSV hay script; số liệu vào bảng; đề mục kiểu báo cáo; ít ngoặc đơn.
-
-1. **Ch.04, tiểu mục "Toàn bộ kiểu che" của mục Kết quả dàn 4 × 4.** Thay `\dien{...}` bằng bảng mới cùng cột với `tab:4x4-quet`, nhãn đề xuất `tab:4x4-quet-do`, ghi "bộ số đo". Thêm 2–3 gạch đầu dòng so với bộ nhãn và với 9 ca chuẩn. Nếu muốn gộp, có thể đổi `tab:4x4-quet` thành bảng hai nhóm dòng bộ nhãn và bộ số đo.
-2. **Ch.04 `tab:nhom-kq`**: thêm dòng "Quét toàn bộ kiểu che 4 × 4, bộ số đo, STPS10L60D, 17–18/12".
-3. **Ch.04 `tab:tra-loi`**: thêm dòng "4 × 4, toàn bộ kiểu che, bộ số đo".
-4. **Ch.06**: từ 18/12, mục quy tắc chọn mã ghi nhóm quét đủ 512 mã, tập mã có thể thu gọn theo phân bố mã tối ưu khi quét toàn bộ kiểu che. Không thay bằng số `need` 240, vì con số này phủ 100 % kiểu che trong 0,5 % nên gần một nửa 512 mã. Muốn thu gọn thì tính đường "số mã quét" theo "mất bao nhiêu % so với tốt nhất" từ MAT NOCT, có trọng số đối xứng, rồi bàn với nhóm. Bản xem trước 11/17 đợt cho 20 mã mất khoảng 0,33 %.
-5. **Ch.08 và tóm tắt ch.00**: chỉ sửa nếu số mới làm đổi kết luận; nếu không, thêm một gạch đầu dòng ở ch.08.
-6. Dựng PDF 3 lượt bằng MiKTeX theo cuối `report/final/HANDOFF.md`, kiểm không còn `\dien`, tham chiếu thiếu hay `Overfull`, rồi xem lại trang có bảng mới.
-7. Cập nhật `report/final/HANDOFF.md`, `docs/progress/undone/10-bao-cao-ket-qua.md`, `01-hoan-thien-simulink.md`, `11-phan-hoa-cau-hinh.md`, `docs/progress/README.md`. Commit khi user đồng ý.
-
-## Nếu không chờ được
-
-Có thể điền ngay phần NOCT khi `exhaustive_4x4_summary_full_noct_do.csv` xuất hiện, để 25 °C là một dòng `\dien` riêng. Không bịa số và không dùng số bộ nhãn thay cho bộ số đo.
+Đã đưa [phân phối ở 13 V](../docs/info/ket-qua-mo-phong-4x4.md#phân-phối-mức-tăng-ở-13-v) vào hình 4.5 và bảng 4.3 trên trang 27. Kết luận trang 46 ghi mức tăng trên 5 % ở 66,5 % số kiểu che theo NOCT. Báo cáo giữ riêng chín ca Simulink và tập quét toàn bộ MATLAB. Các chỉ tiêu Pmax, 26 V, 28,8 V và ước tính bù chi phí quét lưu trong docs. Xem [bàn giao báo cáo](../report/final/HANDOFF.md).

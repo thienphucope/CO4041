@@ -3,7 +3,9 @@
 **Ưu tiên:** trung bình · **Phụ trách:** mô phỏng · **Chờ:** —
 **Kết quả lần chạy đầu:** [done/10](../done/10-chay-simulink.md)
 
-> **17/12/2026.** Đã có: Simulink 4 × 4 với bộ số đo ở ba mức che ([sl_run_4x4_do.m](../../../pvreconfig-sim/simulink/sl_run_4x4_do.m), `results/sl_gain_4x4_do*.csv`, 16/12); bốn hình báo cáo gồm ảnh model `pv4x4`, demo che chéo, góc 2 × 2 và quá độ ([sl_hinh_bao_cao.m](../../../pvreconfig-sim/simulink/sl_hinh_bao_cao.m), log `results/sl_hinh_*_log.txt`); sửa lỗi vẽ vạch khóa trong `sl_demo_4x4.m`. Quét toàn bộ 2^16 kiểu che × 512 mã với bộ số đo đang chạy, xem [handoff mô phỏng](../../../pvreconfig-sim/HANDOFF.md).
+> **19/12/2026.** [Quét MATLAB 4 × 4](../../info/ket-qua-mo-phong-4x4.md) hoàn tất 17/17 đợt ở cả NOCT và 25 °C. Đã đối chiếu hai tệp MAT với CSV. Ở 13 V, mức tăng trung bình so với TCT trên 65 506 kiểu che là 8,38 % và 10,06 %. Chín ca Simulink ở mức che 300 W/m² cho 3,52 % và 4,38 % tương ứng.
+
+> **17/12/2026.** Đã có: Simulink 4 × 4 với bộ số đo ở ba mức che ([sl_run_4x4_do.m](../../../pvreconfig-sim/simulink/sl_run_4x4_do.m), `results/sl_gain_4x4_do*.csv`, 16/12); bốn hình báo cáo gồm ảnh model `pv4x4`, demo che chéo, góc 2 × 2 và quá độ ([sl_hinh_bao_cao.m](../../../pvreconfig-sim/simulink/sl_hinh_bao_cao.m), log `results/sl_hinh_*_log.txt`); sửa lỗi vẽ vạch khóa trong `sl_demo_4x4.m`.
 
 ## Việc cần làm
 
@@ -24,7 +26,7 @@
 - [x] **Kiểm:** PV-01..03 với bộ số đo lệch 0,00 %; `sl_check_grid(3)` và `sl_check_grid(4)` so Simulink với `pv_grid_iv` (SP, TCT, BL, HC và mã tốt nhất theo tham chiếu, 25 °C và NOCT). Kết quả ở `results/sl_check_3x3.csv`, `sl_check_4x4.csv`.
 - [x] **Demo:** `sl_demo_4x4` (khoảng 1 phút): duyệt 512 mã bằng tham chiếu, chạy Simulink cho TCT và mã chọn, vẽ bóng, khóa đóng, P–V với dải áp pin; tuỳ chọn quá độ và mở model. Hướng dẫn ở `pvreconfig-sim/README.md`, mục Demo.
 - [ ] Chưa chạy lại `sl_run_compare`, `sl_transient_tests`, `sl_des_check` và cả `run_all` với bộ số đo và diode mới; số trong `results/` vẫn là bản theo nhãn. Chờ số đo nắng yếu (task 03) rồi chạy một lượt, sao lưu `results/` trước.
-- [ ] Gia hạn license MATLAB (trial hết hạn 16/12/2026) trước buổi demo.
+- [x] Đã gia hạn MATLAB ngày 16/12/2026 đến 15/01/2027 theo [bàn giao báo cáo](../../../report/final/HANDOFF.md).
 
 ## Tiêu chí xong
 

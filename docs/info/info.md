@@ -9,6 +9,8 @@
 
 ## Lý thuyết và mô phỏng
 
+- [Kết quả dàn 4 × 4 ngày 19/12/2026](ket-qua-mo-phong-4x4.md) · Quét 65 506 kiểu che bằng MATLAB và đối chiếu chín kịch bản Simulink.
+
 - [Cài MATLAB và các gói cần thiết](guides/cai-dat-matlab.md) · [Chạy mô phỏng trong repo](../../pvreconfig-sim/README.md)
 - [Mô hình tấm PV](guides/core-pv-model.md) · [Che bóng một phần, hotspot và diode](guides/core-partial-shading.md)
 - [Tái cấu hình dàn PV](guides/core-pv-reconfig.md) · [Thuật ngữ dự án](guides/glossary.md)

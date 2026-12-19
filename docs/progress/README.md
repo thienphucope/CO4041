@@ -6,20 +6,27 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 [Mục lục tài liệu, Q&A và ảnh thiết bị](../info/info.md) · [Cài MATLAB](../info/guides/cai-dat-matlab.md) · [Dữ liệu đo tấm PV](../../panel-characteristics/README.md)
 
+## Kết quả mô phỏng ngày 19/12/2026
+
+**Đã quét xong cả NOCT và 25 °C.** [Bảng kết quả và dữ liệu gốc](../info/ket-qua-mo-phong-4x4.md) tổng hợp 65 506 kiểu che, mỗi kiểu xét 512 mã. Ở 13 V, công suất tăng trung bình **8,38 % theo NOCT** và **10,06 % ở 25 °C** so với TCT. Theo Pmax, hai mức tăng tương ứng là 3,95 % và 5,12 %. Đây là kết quả tĩnh, chưa trừ chi phí quét.
+
 ## Phiên ngày 18/12/2026
 
 Đọc [bàn giao P10](../pcb/p10/HANDOFF.md#việc-ngày-18122026) trước. Giữ bản giãn MOSFET ngày 17/12 làm nền cho GĐ2. Chưa duyệt gia công.
 
 1. Cân nhắc hai phương án trong [khảo sát mua hàng](../pcb/p10/mua-hang-vn.md), đối chiếu mã và chi phí với BOM. Chưa đặt hàng.
-2. Rà [báo cáo](../../report/final/HANDOFF.md), kiểm tra [lượt quét 4 × 4](../../pvreconfig-sim/HANDOFF.md) và đối chiếu hình, số liệu PCB với cùng mốc thiết kế.
+2. Rà [báo cáo](../../report/final/HANDOFF.md) và đối chiếu hình, số liệu PCB với cùng mốc thiết kế.
 
 ## Handoff viết báo cáo cuối kỳ
 
-**18/12/2026 · Quét toàn bộ 4 × 4 bộ số đo: NOCT xong, 25 °C đang chạy.** Ở 13 V, đổi cấu hình hơn TCT trung bình +8,38 %, tối đa +27,0 %; ở Pmax +3,95 %. Số chưa đưa vào báo cáo. Xem [handoff mô phỏng](../../pvreconfig-sim/HANDOFF.md#kết-quả-noct-18122026).
+**19/12/2026 · [Báo cáo 56 trang](../../report/final/report.pdf#page=27).** Mục 4.6 có phân phối mức tăng ở 13 V cho 65 506 kiểu che. Hình 4.5 và bảng 4.3 so sánh NOCT với 25 °C. Kết luận ở trang 46 đã cập nhật. [Số liệu theo khoảng và ước tính riêng về chi phí quét](../info/ket-qua-mo-phong-4x4.md) · [Task 10](undone/10-bao-cao-ket-qua.md).
 
-**17/12/2026 · [Báo cáo](../../report/final/report.pdf) còn 1 chỗ `\dien` ở chương 04** chờ lần quét đủ 4 × 4 với bộ số đo. Xem [quy tắc trình bày](../../report/final/HANDOFF.md#quy-tắc-trình-bày-nhóm-yêu-cầu-1617122026-bắt-buộc) và [task 10](undone/10-bao-cao-ket-qua.md).
+<details>
+<summary>Mốc báo cáo ngày 16/12</summary>
 
 **16/12/2026 · [Báo cáo](../../report/final/report.pdf) 50 trang, còn 7 chỗ `\dien` ở chương 03, 04, 06 và 07.** [Bàn giao phiên viết tiếp](../../report/final/HANDOFF.md) có bảng đối chiếu KiCad P10 với chương 05–08 và phụ lục C–D. Việc làm được ngay là đưa kết quả [Simulink 4 × 4 theo bộ số đo](../../pvreconfig-sim/results/sl_gain_4x4_do_tonghop.csv) vào chương 04, cập nhật chương 08 và tóm tắt. Bìa và một số ngày truy cập còn chờ xác nhận. Các sửa đổi chưa commit. Theo dõi ở [task 10](undone/10-bao-cao-ket-qua.md).
+
+</details>
 
 ## Handoff PCB 4 × 4 — làm tiếp trên nền PhucPhan
 
@@ -162,7 +169,7 @@ R8 giữ mạch đệm và cách ly. Các lựa chọn cho R9 được ghi riên
 
 | # | Task | Ưu tiên | Chờ | Phụ trách |
 |---|---|---|---|---|
-| 01 | [Hoàn thiện Simulink: ca DES lệch, chạy lại tham chiếu, ảnh model; model 4 × 4 và demo xong 14/12](undone/01-hoan-thien-simulink.md) | Trung bình | Gia hạn license MATLAB (hết hạn 16/12) | Mô phỏng |
+| 01 | [Hoàn thiện Simulink](undone/01-hoan-thien-simulink.md) | Trung bình | Đã có chín ca Simulink và quét đủ MATLAB 4 × 4. Còn mô hình DES tham chiếu | Mô phỏng |
 | 02 | [Chạy đầy đủ mức 2 (ARR-05) và phân tích](undone/02-chay-muc-2-day-du.md) | Cao | — (MATLAB đã có) | Mô phỏng |
 | 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn dạng sóng PWM, tải USB và buổi đo tấm 1 | Đo lường |
 | 04 | [Chốt mẫu BL/HC; quyết định có làm DES trong GĐ1](undone/04-chot-bl-hc-va-des.md) | Trung bình | Hỏi giảng viên | Cả nhóm |
@@ -171,8 +178,8 @@ R8 giữ mạch đệm và cách ly. Các lựa chọn cho R9 được ghi riên
 | 07 | [Thực nghiệm và đối chiếu mô phỏng (M6)](undone/07-thuc-nghiem.md) | Trung bình | PCB + firmware | Cả nhóm |
 | 08 | [Phần mô phỏng còn thiếu / mở rộng](undone/08-mo-phong-mo-rong.md) | Thấp – TB | Thông số, linh kiện | Mô phỏng |
 | 09 | [Dọn dẹp tài liệu và repo](undone/09-don-dep-tai-lieu-repo.md) | Trung bình | — | Biên tập |
-| 10 | [Đưa kết quả vào báo cáo](undone/10-bao-cao-ket-qua.md) | Trung bình | Đã viết 00–10 (64 trang, có Simulink 16/12 và hình demo), còn 1 `\dien` chờ quét đủ 4 × 4 theo bộ số đo | Biên tập + mô phỏng |
-| 11 | [Phân hoá cấu hình 3 × 3 và 4 × 4 theo từng tập ca che](undone/11-phan-hoa-cau-hinh.md) | Cao | Số đo bóng và che từng cell, độ nhạy theo mức che, báo lại thầy | Mô phỏng |
+| 10 | [Đưa kết quả vào báo cáo](undone/10-bao-cao-ket-qua.md) | Trung bình | Đã thêm phân phối ở mục 4.6, cập nhật kết luận và kiểm PDF 56 trang | Biên tập + mô phỏng |
+| 11 | [Phân hoá cấu hình theo tập ca che](undone/11-phan-hoa-cau-hinh.md) | Cao | Đã có bảng 4 × 4 cho cả hai chế độ nhiệt, còn báo lại thầy | Mô phỏng |
 | 12 | [R8 thu gọn và kiểm mẫu](undone/12-pcb-4x4-ke-hoach-6-phase.md#kicad-r8) | Cao | Layout 200 × 150 mm đã kiểm, còn cơ khí, nhiệt và P1-A–G | PCB |
 
 ## Đường găng
