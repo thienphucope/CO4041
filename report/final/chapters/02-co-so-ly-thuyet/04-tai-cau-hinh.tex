@@ -40,7 +40,7 @@ Các phương pháp nhận biết tình trạng chiếu sáng trong tài liệu 
 
 Không gian tìm kiếm có thể thu gọn nhờ loại các trạng thái tương đương về điện; trên dàn \(2\times2\), Vicente và cộng sự cho thấy chỉ có 3 cấu hình khác nhau trong 24 cách xếp \cite{vicente}. Dù dùng cách đo nào, mỗi lần chuyển trạng thái đều mất thời gian chờ mạch ổn định, nên tái cấu hình chỉ có lợi về điện năng khi phần công suất tăng thêm bù được phần năng lượng mất trong lúc đo và chuyển mạch \cite{vicente,ngertugrul}.
 
-Về phần cứng chuyển mạch, \Cref{tab:loai-khoa} so sánh hai loại khóa thường dùng. Do điện áp giữa hai đầu một khóa ngang có thể đổi dấu khi bóng dịch chuyển, một MOSFET đơn không chặn được dòng ngược vì có diode thân, nên cần ghép hai MOSFET ngược chiều nhau \cite{ngertugrul}. Thiết kế mạch khóa của đề tài trình bày ở phần thiết kế PCB.
+Về phần cứng chuyển mạch, \Cref{tab:loai-khoa} so sánh hai loại khóa thường dùng. Do điện áp giữa hai đầu một khóa ngang có thể đổi dấu khi bóng dịch chuyển, một MOSFET đơn không chặn được dòng ngược vì có diode thân, nên cần ghép hai MOSFET ngược chiều nhau \cite{slva948}. Thiết kế mạch khóa của đề tài trình bày ở phần thiết kế PCB.
 
 \begin{table}[H]
 \centering
@@ -81,4 +81,4 @@ Ng, 2025 \cite{ngertugrul} & 4 tấm mô phỏng, 3 tấm thực nghiệm & Chuy
 \end{tabularx}
 \end{table}
 
-Trên cơ sở đối chiếu đó, đề tài chọn hướng tái cấu hình động dùng chín khóa ngang giữa các cột kề nhau và một cảm biến công suất chung ở đầu ra. Kiến trúc này không chuyển từng tấm sang hàng bất kỳ như ma trận đầy đủ, nhưng giảm đáng kể số khóa và cảm biến trong khi vẫn bao phủ cả SP, TCT, BL, HC cùng các trạng thái trung gian.
+Trên cơ sở đối chiếu đó, đề tài chọn hướng tái cấu hình động dùng bốn khóa ngang cho phương án~1 và chín khóa ngang cho phương án~2 giữa các cột kề nhau, kết hợp một cảm biến công suất chung ở đầu ra. Kiến trúc này không chuyển từng tấm sang hàng bất kỳ như ma trận đầy đủ, nhưng giảm đáng kể số khóa và cảm biến trong khi vẫn bao phủ cả SP, TCT, BL, HC cùng các trạng thái trung gian như \Cref{tab:pl-mask}.

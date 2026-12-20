@@ -136,7 +136,7 @@ INA228 chỉ đo dòng tổng và điện áp bus. Bo mạch hiện chưa bố t
 
 \begin{itemize}
     \item Mỗi lần đo ghi: thời điểm, mã đang dùng, \(V_{BUS}\), \(I\), \(P\), cờ lỗi.
-    \item Cứ 5~s, ESP32-S3 gửi bản tổng hợp qua Wi-Fi. Lượt quét và cảnh báo có bản tin riêng. Thuật toán kiểm tra công suất mỗi 15~phút bằng số đo tại chỗ.
+    \item Theo đề xuất ở \Cref{sec:iot}, cứ 5~s ESP32-S3 dự kiến gửi bản tổng hợp qua Wi-Fi. Lượt quét và cảnh báo có bản tin riêng. Thuật toán kiểm tra công suất mỗi 15~phút bằng số đo tại chỗ.
 \end{itemize}
 
 Các nguyên tắc trên cần kiểm trên phần cứng khi khởi động, đặt lại, mất nguồn và khi Wi-Fi phát trong lúc tất cả các khóa đóng.

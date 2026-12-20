@@ -263,23 +263,23 @@ GPIO4 điều khiển \(S_{11}\) theo bit 8 của mã cấu hình. GPIO8 và GPI
 
 \subsubsection{Mạch điều khiển khóa}
 
-Khi GPIO4 ở mức cao, dòng qua R111 cấp cho LED bên trong U11. Bộ kích quang điện tạo điện áp giữa cổng và cực nguồn chung của Q111 và Q112. Hai MOSFET cùng dẫn, nối \(N_{11}\) với \(N_{12}\). Khi GPIO4 về mức thấp, U11 xả điện tích trên hai cổng để ngắt khóa.
+Khi chân điều khiển GPIO4 ở mức cao, dòng qua điện trở hạn dòng R111 cấp cho LED trong bộ kích quang điện U11. Bộ kích tạo điện áp giữa cổng và cực nguồn chung của cặp MOSFET Q111 và Q112 để nối \(N_{11}\) với \(N_{12}\). Khi GPIO4 xuống mức thấp, U11 xả điện tích hai cổng để ngắt khóa.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{graphics/sch-p10-kenh.png}
+\includegraphics[width=0.95\linewidth]{graphics/sch-p10-kenh.png}
 \caption{Kênh \(S_{11}\) dùng VOM1271T và hai MOSFET STP55NF06L. LED D111 báo lệnh điều khiển. Tám kênh còn lại dùng cùng sơ đồ.}
 \label{fig:sch-kenh}
 \end{figure}
 
 \subsubsection{Mạch đo và bảo vệ}
 
-Cọc J51 đưa dòng từ F1 qua điện trở đo dòng trên module INA228 rồi trở về bo trước khi ra bộ sạc qua J50. Đầu nối J3 cấp nguồn và truyền tín hiệu đo. Chân J3.6 lấy điện áp sau F1, trước shunt. Cần xác nhận thứ tự chân trên module thật.
+Cọc J51 đưa dòng từ cầu chì F1 ra điện trở đo dòng trên module INA228 rồi trở về bo trước khi ra bộ sạc qua cọc J50. Đầu nối J3 cấp nguồn và truyền tín hiệu đo cho INA228. Chân đo áp J3.6 lấy áp sau cầu chì F1, trước điện trở đo dòng. Cần xác nhận thứ tự chân trên module thật.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.67\linewidth,height=0.30\textheight,keepaspectratio]{graphics/sch-p10-do.png}
-\caption{Khối đo và bảo vệ của phương án~2. F1 và D50 là lựa chọn tạm.}
+\includegraphics[width=0.67\linewidth,height=0.29\textheight,keepaspectratio]{graphics/sch-p10-do.png}
+\caption{Khối đo và bảo vệ của phương án~2. Cầu chì F1 và diode TVS D50 là lựa chọn tạm.}
 \label{fig:sch-do}
 \end{figure}
 
@@ -325,7 +325,7 @@ Hai dãy cọc đặt dọc cạnh bo để dây từ các tấm đi thẳng và
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
     \item Mỗi cạnh dọc có tám đầu nối tấm PV và tám diode bypass.
     \item Mỗi kênh khóa gồm hai MOSFET, một bộ kích quang điện và một LED báo lệnh.
-    \item Cạnh trên có cầu chì F1, TVS D50, cọc nối shunt J51 và cọc ra bộ sạc J50.
+    \item Cạnh trên có cầu chì F1, diode TVS D50, cọc J51 nối ra module INA228 và cọc J50 ra bộ sạc.
     \item Hai hàng đế ESP32-S3 nằm ở cạnh dưới. Cổng USB hướng sang trái. Vùng anten bên phải không có đồng trên cả hai lớp.
 \end{enumerate}
 
@@ -352,7 +352,7 @@ Nhánh vào drain & từ 2,5~mm \\
 Nút trung gian & 12 nút, mỗi nút 6 via đường kính 1~mm, lỗ 0,5~mm, để chia dòng khi chuyển lớp \\
 Cầu source & 9 cầu rộng 3,2~mm ở lớp dưới \\
 Đường gate & chỉ ở lớp trên, không qua via, để thu nhỏ vòng kích \\
-Vùng cấm tại VOM1271T & \(5{,}00\times4{,}90\)~mm giữa hai hàng pad trên cả hai lớp. Đường N33 rộng 4~mm đi vòng dưới U33 \\
+Vùng cấm tại VOM1271T & \(5{,}00\times4{,}90\)~mm giữa hai hàng pad trên cả hai lớp. Đường nút trung gian N33 rộng 4~mm đi vòng dưới bộ kích U33 \\
 Khe nhỏ nhất giữa các thân linh kiện & Hai MOSFET 4,75~mm, hai diode 3,60~mm, MOSFET và diode 11,50~mm \\
 Khoảng cách logic--PV & 1,50~mm \\
 Số lượng & 142 footprint, 349 pad điện, 578 đoạn đường đồng, 121 via \\
@@ -433,14 +433,14 @@ KiCad áp dụng quy tắc bề rộng 6~mm của đường công suất cho c�
 \caption{Sáu cảnh báo bề rộng của DRC.}
 \label{tab:canh-bao}
 \small
-\begin{tabular}{@{}lccl@{}}
+\begin{tabularx}{\linewidth}{@{}lcc>{\raggedright\arraybackslash}X@{}}
 \toprule
 Đường & Số đoạn & Bề rộng & Đoạn \\
 \midrule
-PV\_NEG & 1 & 0,6~mm & dài 1,45~mm, từ via tới NT1 \\
-PV\_PROT\_POS & 5 & 0,3~mm & tổng 23,76~mm, từ sau F1 tới J3.6 để đo \(V_{BUS}\) \\
+PV\_NEG & 1 & 0,6~mm & dài 1,45~mm, từ via tới cầu nối mass NT1 \\
+PV\_PROT\_POS & 5 & 0,3~mm & tổng 23,76~mm, từ sau cầu chì F1 tới chân đo áp J3.6 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 Kết quả trên chỉ xác nhận hình học và kết nối trên bản thiết kế. Nhiệt độ, quá độ khi đóng cắt và dòng qua các đường nối mass ngoài bo cần được kiểm tra trên mẫu thật theo thứ tự ở \Cref{tab:thu-bo}.

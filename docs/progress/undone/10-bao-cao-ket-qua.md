@@ -4,7 +4,8 @@
 
 - [x] Sửa trình tự PA1 rồi PA2 trong mục 1.3 và vào thẳng mục 2.1. Đã rà lại [báo cáo](../../../report/final/report.pdf) và [slide](../../../report/final/slides.pdf) sau các thay đổi ở chương 4 và 5.
 - [x] Gộp hai mục dòng và áp thành [5.2.1](../../../report/final/report.pdf#page=30). Giữ cực trị trong phần giải thích và [bảng 5.2](../../../report/final/report.pdf#page=31) chung cho hai bo. Mục 5.2.2 trình bày khóa hai chiều. Đã sửa tham chiếu ở chương 5, 6 và ghi chú diễn giả.
-- [ ] Rà lại chữ trong sơ đồ khi in, ngắt trang chương 2 và mục tiêu về chi phí, IoT ở mục 1.2 theo [bàn giao báo cáo](../../../report/final/HANDOFF.md) và [góp ý của Phúc Phan](../../info/gop-y-bao-cao-phucphan.md).
+- [x] Đã xử lý nhóm góp ý của Phúc Phan và rà dàn trang chiều 20/12: thêm danh mục từ viết tắt, bổ sung mục tiêu 1.2 và Bảng 1.1, nguyên lý cell PV, nguồn TI SLVA948, kết luận chọn PWM, ngắt trang mục 2.5.2, dời quyết định nguồn ESP32-S3 khỏi mục 3.5.2, xếp dọc Hình 4.1, diễn giải tên chức năng trước ký hiệu linh kiện ở Chương 5 và xóa chỗ sót *"cọc nối shunt J51"*. Dựng lại [báo cáo 68 trang](../../../report/final/report.pdf) 3 lượt sạch (0 lỗi, 0 `Overfull`, 0 `Underfull`).
+- [ ] Còn kiểm bản in A4 100% cho cỡ chữ schematic KiCad PA1/PA2 và cập nhật hai ảnh P10 mốc 17/12 khi cần; chi tiết ghi trong [bàn giao báo cáo](../../../report/final/HANDOFF.md).
 
 ## Nội dung đã cập nhật
 

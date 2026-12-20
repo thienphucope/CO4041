@@ -8,7 +8,7 @@
 % Ảnh từ docs/info/images/. Chuyển pv.webp sang PNG để pdfLaTeX đọc được.
 \subsection{Tấm pin TEKI 6~V, 15~W}
 
-Nhóm đo đặc tuyến I--V của tấm TEKI số 1 để tính công suất tại các điện áp trong \Cref{tab:diem-lam-viec}. Mô hình dàn giả định 16 tấm có cùng đặc tính với tấm 1. Dựa vào \Cref{fig:anh-tam}, nhóm mô hình hóa tấm bằng 12 cell nối tiếp.
+Nhóm đo đặc tuyến I--V của tấm TEKI số 1 để tính công suất tại các điện áp trong \Cref{tab:diem-lam-viec}. Mô hình dàn đối chứng \(3\times3\) và phương án~2 \(4\times4\) giả định các tấm TEKI có cùng đặc tính với tấm 1. Dựa vào \Cref{fig:anh-tam}, nhóm mô hình hóa tấm bằng 12 cell nối tiếp.
 
 \begin{figure}[H]
 \centering
@@ -48,7 +48,7 @@ Cấp ứng dụng & Cấp A & Dùng ngoài trời \\
 \clearpage
 \subsection{Bộ sạc Suoer ST-S1230}
 
-Bộ điều khiển sạc Suoer ST-S1230, minh họa ở \Cref{fig:suoer}, đảm nhận chức năng sạc và bảo vệ ắc quy trong hệ thống. \Cref{tab:suoer} tổng hợp đầy đủ thông số công bố theo mặt trước thiết bị cùng danh mục hãng \cite{suoercat} và ghi nhận thực tế khi áp dụng cho dàn \(4\times4\).
+Bộ điều khiển sạc Suoer ST-S1230, minh họa ở \Cref{fig:suoer}, đảm nhận chức năng sạc và bảo vệ ắc quy trong hệ thống. \Cref{tab:suoer} tổng hợp thông số do nhà sản xuất công bố \cite{suoercat} và kết quả đo kiểm của nhóm.
 
 \begin{figure}[H]
 \centering
@@ -72,7 +72,7 @@ Hệ điện áp ắc quy & Tự nhận 12/24~V & Dùng hệ 12~V \\
 Dòng sạc và xả định mức & 30~A & Dàn \(4\times4\) tối đa gần 11~A \\
 Điện áp PV tối đa & Dưới 50~V & Dàn \(4\times4\) ngoại suy 34,2~V lúc mát \\
 Tự tiêu thụ & Không quá 10~mA & Chưa đo riêng \\
-Cổng USB & 2 cổng, 5~V / 2~A & Không cấp cho ESP32 do mass thông BAT\(-\) \\
+Cổng USB & 2 cổng, 5~V / 2~A & Mass cổng USB nối thông BAT\(-\) khi đo nguội \\
 Chế độ chọn ắc quy & B01 axit-chì 14,3~V; B02 Li-ion 12,7~V; B03 LiFePO4 14,6~V & Chọn B01 cho ắc quy axit-chì \\
 Ngưỡng chế độ B01 hệ 12~V & Sạc 14,3~V; duy trì 13,7~V; ngắt tải 10,7~V; đóng lại 12,6~V & Khảo sát mô phỏng dải 12,5--14,3~V \\
 Khuyến nghị hãng ở hệ 12~V & Dàn 300~W/18~V; ắc quy 100--150~Ah & Dàn \(4\times4\) nhãn 240~W; bình thực tế 20~Ah \\
@@ -150,7 +150,7 @@ Ngoài ra, điện áp hở mạch của tấm giảm theo nhiệt độ, từ 8
 
 \subsubsection{Thông mạch bộ sạc}
 
-Khi ngắt nguồn bộ sạc, nhóm kiểm tra đường nối giữa các cực PV, ắc quy và cổng USB để chọn nguồn cấp cho bộ điều khiển.
+Khi ngắt nguồn bộ sạc, nhóm kiểm tra đường nối giữa các cực PV, ắc quy và cổng USB để xác định cấu trúc nối đất của thiết bị.
 
 \begin{table}[H]
 \centering
@@ -169,7 +169,7 @@ PV\(+\), BAT\(+\), LOAD\(+\) & thông nhau \\
 \end{tabular}
 \end{table}
 
-Nếu bộ sạc đóng ngắt ở nhánh âm, cấp nguồn cho ESP32-S3 từ cổng USB của bộ sạc có thể tạo đường dẫn vòng qua khóa PWM. Vì vậy, nhóm dùng nguồn USB độc lập. Phép đo khi ngắt nguồn chưa đủ để kết luận về cách ly điện khi bộ sạc hoạt động.
+Kết quả đo nguội cho thấy bộ sạc nối chung cực dương giữa ba nhánh, còn cực âm dàn PV tách khỏi cực âm ắc quy và mass cổng USB. Phép đo khi ngắt nguồn chưa đủ để kết luận về cách ly điện khi bộ sạc hoạt động; ảnh hưởng của cấu trúc nối đất này tới việc chọn nguồn cho mạch điều khiển được trình bày ở \Cref{sec:pcb-mcu}.
 
 \clearpage
 \subsection{Mô hình tấm}

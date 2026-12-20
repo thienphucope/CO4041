@@ -37,7 +37,7 @@ Xét dàn vuông \(N\times N\) gồm \(N\) cột nối tiếp, hàng 1 ở cực
     \item Cấu hình BL và HC: đóng các khóa có tổng chỉ số \(l+c\) chẵn cho BL, hoặc lẻ cho HC.
 \end{itemize}
 
-Với dàn \(4\times4\), hệ có 9 khóa ngang ứng với 512 trạng thái. Mỗi trạng thái biểu diễn bằng mã nhị phân 9 bit theo thứ tự từ trái sang phải, từ trên xuống dưới, trong đó \(S_{11}\) là bit 8, \(S_{33}\) là bit 0 và bit 1 là khóa đóng. Toàn bộ phần mô phỏng, thiết kế mạch và điều khiển dùng chung quy ước minh họa ở \Cref{fig:cau-hinh-4x4} và \Cref{tab:ma-chuan}.
+Với dàn \(3\times3\), hệ có 4 khóa ngang từ \(S_{11}\) đến \(S_{22}\) ứng với 16 trạng thái mã 4 bit, trong đó SP là 0 và TCT là 15. Với dàn \(4\times4\), hệ có 9 khóa ngang ứng với 512 trạng thái. Mỗi trạng thái biểu diễn bằng mã nhị phân theo thứ tự từ trái sang phải, từ trên xuống dưới, trong đó \(S_{11}\) ở bit cao nhất và bit 1 là khóa đóng. Toàn bộ phần mô phỏng, thiết kế mạch và điều khiển dùng chung quy ước minh họa cho dàn \(4\times4\) ở \Cref{fig:cau-hinh-4x4,tab:ma-chuan} và đối chiếu cả hai dàn ở \Cref{tab:pl-khoa,tab:pl-mask}.
 
 \input{chapters/02-co-so-ly-thuyet/figs/hinh-cau-hinh}
 

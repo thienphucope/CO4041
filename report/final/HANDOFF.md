@@ -1,5 +1,22 @@
 # Bàn giao viết báo cáo cuối kỳ CO4041
 
+## Cập nhật theo góp ý Phúc Phan và rà dàn trang ngày 20/12/2026
+
+[Báo cáo 68 trang](report.pdf) đã biên dịch lại 3 lượt sạch: 0 lỗi, 0 tham chiếu thiếu, 0 `Overfull`, 0 `Underfull`, không còn `\dien{` hay cụm `"cọc nối shunt"`. [Slide 17 trang](slides.pdf) không thay đổi số liệu nên giữ nguyên.
+
+### Đã hoàn tất trong lượt sửa này
+
+- **Từ viết tắt và cấu trúc Chương 1:** Thêm [Danh mục từ viết tắt](chapters/00-viet-tat.tex) (26 thuật ngữ) ở [trang 5](report.pdf#page=5). Bổ sung mục tiêu dự toán linh kiện và đề xuất IoT ở [mục 1.2, trang 6](report.pdf#page=6). Thêm Bảng 1.1 tóm tắt vai trò ba dàn (Đối chứng, PA1, PA2) ở [mục 1.3, trang 7](report.pdf#page=7).
+- **Chương 2 và Chương 9:** Thêm đoạn nguyên lý hoạt động cell quang điện trước mô hình một diode ở [mục 2.1.1, trang 8](report.pdf#page=8). Đã đối chiếu thông số KC200GT và SM55 với Bảng 1, trang 4 của bài Yaqoob và cộng sự (2022), ghi `[1, Bảng 1, tr. 4]` tại [trang 10](report.pdf#page=10). Cập nhật quy ước 4 khóa (PA1) và 9 khóa (PA2) ở [mục 2.3.2, trang 12](report.pdf#page=12) và [mục 2.4.3, trang 16](report.pdf#page=16). Bổ sung tài liệu Texas Instruments SLVA948 (*Achieve Bidirectional Control and Protection Through Back-to-Back Connected eFuse Devices*, 2017) vào [tài liệu tham khảo](chapters/09-tai-lieu-tham-khao.tex) và đổi trích dẫn khóa MOSFET ghép ngược ở [mục 2.4.2, trang 15](report.pdf#page=15). Nêu lý do chọn bộ sạc PWM Suoer ST-S1230 và cách so công suất với TCT cố định tại cùng điện áp ở [mục 2.5.1, trang 16](report.pdf#page=16) và ngắt trang gọn trước [mục 2.5.2, trang 17](report.pdf#page=17).
+- **Chương 3 và Chương 4:** Lời dẫn [Bảng 3.2, trang 19](report.pdf#page=19) nêu nguồn thông số hãng và kết quả đo kiểm của nhóm. [Mục 3.5.2, trang 22](report.pdf#page=22) giữ kết quả đo nguội và dẫn tới quyết định cấp nguồn ESP32-S3 ở mục 5.2.6. Nêu rõ mô hình TEKI áp dụng cho dàn đối chứng và PA2. Xếp dọc hai sơ đồ Simulink ở [Hình 4.1, trang 26](report.pdf#page=26) để tăng gấp đôi kích thước hiển thị.
+- **Chương 5, Chương 6 và Phụ lục:** Bổ sung tên chức năng trước ký hiệu linh kiện (`R111`, `U11`, `Q111/Q112`, `F1`, `J51`, `J50`, `J3`, `D31`, `NT1`, `N33/U33`) ở cả [PA1 (trang 39–42)](report.pdf#page=39) và [PA2 (trang 43–49)](report.pdf#page=43). Đổi chỗ sót cuối cùng *"cọc nối shunt J51"* thành *"cọc J51 nối ra module INA228"*. Bổ sung đối chiếu điện trở suất đồng nóng 0,021 Ω·mm²/m (4,37 mV, 23 mW) cạnh mốc 20 °C ở mục 5.3.5. Phóng lớn Hình 5.2, cắt mép đỏ thừa ở đáy Hình 5.4 và giữ Hình 5.3–5.4 gọn trên trang 40 (đối xứng Hình 5.8–5.9 trên trang 44). Đồng bộ *"dự kiến gửi mỗi 5 s"* ở [mục 6.4.3, trang 54](report.pdf#page=54). Loại hết 13 cảnh báo `Underfull \hbox` ở Chương 9 và Bảng D.1.
+
+### Còn lại / giữ nguyên (chuyển phiên sau hoặc GĐ2)
+
+- [ ] **Kiểm tra bản in A4 100% cho chữ trên schematic KiCad:** Chữ vector trong `pa1.pdf` (Hình 5.2 trang 39, Hình 5.4 trang 40) và ảnh tổng quan PA2 (Hình 5.7 trang 43, Hình 5.9 trang 44) vẫn còn nhỏ khi in A4 (1,6–2,3 pt trên bản vector PA1). Nếu bản in giấy khó đọc tên nút hoặc chân `J3`/`J51`, cần xuất lại từ KiCad theo cụm phóng to hơn.
+- [ ] **Tiêu đề in đậm đầu đoạn (tùy chọn):** Mục 4.7 (trang 31) và mục 5.2.1 (trang 33–34) đang dùng tiêu đề in đậm đầu đoạn để tóm ý ngắn gọn; có thể đổi sang gạch đầu dòng nếu muốn áp dụng cứng quy tắc trình bày số 2.
+- [ ] **Đồng bộ ảnh P10 (17/12) và dữ liệu GĐ2:** Hai ảnh chú thích bố trí P10 vẫn thuộc mốc 16/12; các hạng mục GĐ2 còn thiếu gồm đo nóng tấm 9 V, thử nghiệm hai bo mẫu, chi phí toàn hệ thống và Wh ròng trên cùng lịch che.
+
 ## Cập nhật sau khi sửa chương 4 và 5 ngày 20/12/2026
 
 [Báo cáo 65 trang](report.pdf) và [slide 17 trang](slides.pdf) đã cập nhật. Mục 1.3 trình bày PA1 trước PA2. Chương 2 vào thẳng mục 2.1. Những nhận xét bên dưới ghi theo bản cũ.
@@ -23,8 +40,8 @@
 
 ### Ưu tiên sửa trước khi chốt nội dung
 
-1. [ ] **Giới thiệu hai phương án ngay từ đầu.** [Trang 2](report.pdf#page=2) kết bằng việc dùng PA2 để xây dựng thuật toán. [Mục 1.3 trang 5](report.pdf#page=5) kể PA2 trước PA1 theo lịch sử đề tài. Trang 6, 11–12 và 15 lại tập trung vào mã 9 bit, trong khi [giả mã trang 51](report.pdf#page=51) đã dùng cho cả hai bo. Rút phần lịch sử ở mục 1.3 thành bảng ba dòng dưới đây. Ở trang 15, đổi câu “dùng chín khóa ngang” thành “dùng bốn khóa ngang cho phương án 1 và chín khóa cho phương án 2”. Dẫn tới bảng C.2 để tra mã. Trong tóm tắt, nêu một phương án được dùng để kiểm tra mô hình, còn thuật toán áp dụng cho cả hai.
-2. [ ] **Nối mục tiêu với kết luận.** Tên đề tài ở trang 1 có chi phí và IoT, nhưng [mục 1.2](report.pdf#page=5) chỉ nêu đo tấm, mô phỏng và PCB. Bổ sung phạm vi GĐ1 gồm dự toán phần mạch và đề xuất giám sát. Ở [trang 53](report.pdf#page=53), rút các con số nhiệt đã có ở chương 5, dành chỗ chốt ba ý. PA1 giảm 698.020 đ cho linh kiện và hai module. PA2 có số đo tấm làm cơ sở. Chưa thể chọn dàn khi thiếu chi phí toàn hệ thống và Wh ròng trên cùng lịch che. Dẫn sang [mục 7.3](report.pdf#page=56) và ghi rõ IoT đang ở mức đề xuất.
+1. [x] **Giới thiệu hai phương án ngay từ đầu.** Đã cập nhật mục 1.3 kèm Bảng 1.1, quy ước 4 khóa / 9 khóa ở mục 2.3.2 và 2.4.3, phạm vi tấm TEKI ở Chương 3.
+2. [x] **Nối mục tiêu với kết luận.** Đã bổ sung mục tiêu thứ 4 ở mục 1.2 (dự toán linh kiện và đề xuất IoT) và giữ kết luận nối sang mục 7.3.
 3. [x] **Tách kiểm tra mô hình khỏi đánh giá mức tăng.** [Mục 4.3 trang 25](report.pdf#page=25) đặt ba phép tính liên tiếp. Chia thành hai đoạn có tiêu đề rõ hoặc bảng ngắn. Đoạn kiểm tra mô hình dùng TEKI 6 V, khóa Simulink 0,1 mΩ, 82 và 92 trường hợp. Đoạn đánh giá mức tăng trên PA2 dùng chín kịch bản Simulink ở 20 mΩ, trung bình 3,52%. [Trang 29](report.pdf#page=29) dùng 65.506 kiểu che MATLAB, khóa lý tưởng, trung bình 8,38% theo NOCT. Giữ câu giới hạn về tấm 9 V. Tránh để người đọc lấy hai mức tăng trung bình làm sai số giữa hai mô hình.
 4. [x] **Đặt sơ đồ hệ thống trước chi tiết bo.** [Trang 30](report.pdf#page=30) đi ngay vào cọc và diode PA1. Đến [trang 36](report.pdf#page=36) mới có hình 5.5 mô tả đường công suất và điều khiển, riêng cho PA2. Chuyển phiên bản dùng chung lên đầu chương 5, ghi số tấm và khóa theo từng phương án. Đặt PA1 và PA2 ở cùng cấp mục lục, bên dưới dùng cùng thứ tự yêu cầu, sơ đồ, linh kiện, bố trí và kiểm tra. Giữ phần phân tích sâu của PA2, dẫn chiếu phần dùng chung để tránh lặp.
 5. [x] **Làm rõ phạm vi các mốc thử.** [Mục 6.4.2 trang 52](report.pdf#page=52) chỉ nêu mốc PA2 và dẫn riêng mục 5.4. Thêm dòng PA1 dẫn [bảng 5.2](report.pdf#page=33), ghi rõ 9,17 A là mức khảo sát nhiệt. Tách cột mốc tính toán và trạng thái xác minh ngưỡng bảo vệ của từng bo. Giữ trạng thái chưa xác nhận trên mẫu.
@@ -39,9 +56,9 @@ Gợi ý bảng cho mục 1.3, trình bày theo vai trò của từng dàn.
 
 ### Hình, bảng và ngắt trang
 
-- [ ] **Chữ trong hình.** Nhãn khối trong [hình 4.1](report.pdf#page=25), ký hiệu chân ở [hình 5.1](report.pdf#page=30) và [hình 5.6–5.8](report.pdf#page=42) nhỏ hơn nhiều so với chú thích. Giữ hình tổng quan để thấy cấu trúc, phóng riêng một kênh và đường đo, ưu tiên hình vector. Kiểm tra bản A4 ở 100% xem có đọc được tên nút và chân J3, J51 mà không cần phóng thêm.
-- [ ] **Ngắt trang.** [Trang 15–16](report.pdf#page=15) tách công thức (2.6), (2.7) khỏi phần lớn định nghĩa ký hiệu, trong khi trang 16 còn trống hơn nửa trang. Chuyển trọn mục 2.5.2 sang trang 16 cùng bảng 2.7. Sau khi sửa, kiểm tra lại đoạn chuyển trang 35–36 và 40–41.
-- [ ] **Bảng dày.** [Bảng 5.7 trang 41](report.pdf#page=41) có nhiều điều kiện đo và đơn vị xuống dòng giữa cụm. Rút điều kiện lặp thành ghi chú, giữ số và đơn vị cùng dòng. Ở [bảng 4.3 trang 26](report.pdf#page=26), đổi “Gain” thành “Mức tăng” hoặc “g (%)” theo công thức trang 23. Giữ các ô minh họa vị trí bóng che.
+- [ ] **Chữ trong hình.** Đã xếp dọc [Hình 4.1](report.pdf#page=26), phóng lớn Hình 5.2 và cắt mép đỏ thừa Hình 5.4. Còn kiểm bản in A4 ở 100% cho schematic PA1/PA2 (`pa1.pdf` và `sch-p10-*`) nếu cần xuất lại cụm phóng to.
+- [x] **Ngắt trang.** Đã tách gọn mục 2.5.2 sang [trang 17](report.pdf#page=17) cùng công thức (2.6)–(2.7) và Bảng 2.7; kiểm tra lại toàn bộ 68 trang không còn trang mồ côi hay hộp tràn.
+- [x] **Bảng dày.** Bảng định mức đã gộp gọn (Bảng 5.5), Bảng 4.4–4.5 đã dùng ký hiệu \(g\) thay cho “Gain”.
 
 ### Đối chiếu góp ý của Phúc Phan
 
