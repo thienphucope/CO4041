@@ -69,28 +69,30 @@ ESP32-S3 nhận nguồn USB độc lập và đọc điện áp, dòng điện t
 
 Nhóm dùng điện áp hở mạch của dàn và điện áp giữa hai đầu khóa khi mở để chọn định mức chịu áp. Để chọn linh kiện và tính bề rộng đường đồng, nhóm xác định dòng cực đại tại từng vị trí rồi cộng 25\,\% dự phòng.
 
-\noindent\textbf{Điện áp hở mạch.} Ở PA1, ba tấm 9~V giả định mắc nối tiếp cho \(V_{oc}=3\times10{,}8=32{,}4\)~V ở 25~\(^\circ\)C. Nhóm chưa đo điện áp hở mạch khi lạnh của loại tấm này.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=6pt,parsep=2pt]
+    \item \textbf{Điện áp hở mạch.} Ở 25~\(^\circ\)C, ba tấm 9~V giả định của PA1 mắc nối tiếp cho \mbox{\(V_{oc}=3\times10{,}8=32{,}4\)~V}. Nhóm chưa đo điện áp hở mạch khi lạnh của loại tấm này.
 
-Ở PA2, nhóm đo được \(V_{oc}=8{,}55\)~V trên một tấm TEKI khi nhiệt độ tấm dưới 35~\(^\circ\)C. Bốn tấm nối tiếp cho điện áp hở mạch ngoại suy 34,2~V. Với giả định nhiệt độ xuống \(-10\)~\(^\circ\)C và dự phòng 5\,\%, nhóm dùng mức 38,85~V để chọn linh kiện. Khi dàn hở mạch và các khóa đều mở ở 25~\(^\circ\)C, điện áp trên mỗi khóa ngang là 17,10~V.
+    Ở PA2, nhóm đo được \(V_{oc}=8{,}55\)~V trên một tấm TEKI khi nhiệt độ tấm dưới 35~\(^\circ\)C. Bốn tấm nối tiếp cho điện áp hở mạch ngoại suy 34,2~V. Với giả định nhiệt độ xuống \(-10\)~\(^\circ\)C và dự phòng 5\,\%, nhóm dùng mức 38,85~V để chọn linh kiện. Khi dàn hở mạch và các khóa đều mở ở 25~\(^\circ\)C, điện áp trên mỗi khóa ngang là 17,10~V.
 
-% grid/stress_3x3_9v.m, results/stress_3x3_9v.csv, ngày 20/12/2026.
-\noindent\textbf{Điều kiện mô phỏng.} Với PA1, nhóm quét 512 kiểu che nhị phân (300 hoặc 1\,000~W/m\(^2\) mỗi tấm), 16 mã và hai chế độ nhiệt (25~\(^\circ\)C và NOCT). Sáu mức điện áp gồm 0~V khi ngắn mạch và 12,5, 13, 13,5, 14, 14,3~V khi sạc. Tổng cộng có 98\,304 điểm làm việc với khóa lý tưởng và đặc tuyến diode ở 25~\(^\circ\)C. Mốc 0~V chỉ mô tả ngắn mạch dàn PV trong mô hình tĩnh.
+    % grid/stress_3x3_9v.m, results/stress_3x3_9v.csv, ngày 20/12/2026.
+    \item \textbf{Điều kiện mô phỏng.} Với PA1, nhóm quét 512 kiểu che nhị phân (300 hoặc 1\,000~W/m\(^2\) mỗi tấm), 16 mã và hai chế độ nhiệt (25~\(^\circ\)C và NOCT). Sáu mức điện áp gồm 0~V khi ngắn mạch và 12,5, 13, 13,5, 14, 14,3~V khi sạc. Tổng cộng có 98\,304 điểm làm việc với khóa lý tưởng và đặc tuyến diode ở 25~\(^\circ\)C. Mốc 0~V chỉ mô tả ngắn mạch dàn PV trong mô hình tĩnh.
 
-\noindent\textbf{Dòng trên đường bus.} Ở PA1, dòng bus lớn nhất đạt 7,285~A khi sạc và 7,332~A khi ngắn mạch. Ở PA2, dòng ngắn mạch của bốn cột song song là 10,4~A nếu ngoại suy từ số đo và 10,8~A nếu tính theo thông số trên nhãn. Mô phỏng cho cực đại 10,996~A. Nhóm dùng dòng bus có dự phòng để chọn đường đồng chính, cọc đấu dây ngõ ra và khối đo dòng.
+    \item \textbf{Dòng trên đường bus.} Ở PA1, dòng bus lớn nhất đạt 7,285~A khi sạc và 7,332~A khi ngắn mạch. Ở PA2, dòng ngắn mạch của bốn cột song song là 10,4~A nếu ngoại suy từ số đo và 10,8~A nếu tính theo thông số trên nhãn. Mô phỏng cho cực đại 10,996~A. Nhóm dùng dòng bus có dự phòng để chọn đường đồng chính, cọc đấu dây ngõ ra và khối đo dòng.
 
-\noindent\textbf{Khóa ngang.} Dòng qua khóa có thể vượt dòng ngắn mạch của một tấm vì nhiều cột cùng cấp dòng. Nhóm tính dòng qua khóa bằng cách cộng chênh lệch dòng giữa hai hàng tấm kề nhau trên các cột bên trái khóa, sau đó kiểm tra cân bằng dòng tại từng nhóm nút và cân bằng công suất toàn dàn.
+    \item \textbf{Khóa ngang.} Dòng qua khóa có thể vượt dòng ngắn mạch của một tấm vì nhiều cột cùng cấp dòng. Nhóm tính dòng qua khóa bằng cách cộng chênh lệch dòng giữa hai hàng tấm kề nhau trên các cột bên trái khóa, sau đó kiểm tra cân bằng dòng tại từng nhóm nút và cân bằng công suất toàn dàn.
 
-Khi sạc ở 12,5~V theo NOCT, khóa \(S_{21}\) của PA1 dẫn 2,543~A với mã 11. Ở PA2, dòng lớn nhất qua một khóa tại cùng điện áp và chế độ nhiệt là 5,498~A. Khi ngắn mạch PA1, dòng qua khóa đạt tối đa 2,577~A. Điện áp lớn nhất giữa hai đầu khóa mở của PA1 là 10,991~V khi sạc và 1,367~V khi ngắn mạch.
+    Khi sạc ở 12,5~V theo NOCT, khóa \(S_{21}\) của PA1 dẫn 2,543~A với mã 11. Ở PA2, dòng lớn nhất qua một khóa tại cùng điện áp và chế độ nhiệt là 5,498~A. Khi ngắn mạch PA1, dòng qua khóa đạt tối đa 2,577~A. Điện áp lớn nhất giữa hai đầu khóa mở của PA1 là 10,991~V khi sạc và 1,367~V khi ngắn mạch.
 
-\clearpage
+    \clearpage
 
-\noindent\textbf{Diode bypass.} Ở PA1, khi sạc ở 12,5~V theo NOCT với mã 9, diode \(D_{22}\) dẫn 3,327~A và tỏa 1,621~W. Khi ngắn mạch, dòng lớn nhất qua một diode là 3,428~A và tổn hao lớn nhất trên một diode là 1,675~W. Tổng tổn hao cực đại của chín diode đạt 2,231~W khi sạc và 4,628~W khi ngắn mạch.
+    \item \textbf{Diode bypass.} Ở PA1, khi sạc ở 12,5~V theo NOCT với mã 9, diode \(D_{22}\) dẫn 3,327~A và tỏa 1,621~W. Khi ngắn mạch, dòng lớn nhất qua một diode là 3,428~A và tổn hao lớn nhất trên một diode là 1,675~W. Tổng tổn hao cực đại của chín diode đạt 2,231~W khi sạc và 4,628~W khi ngắn mạch.
 
-Ở PA2, diode hàng 2, cột 2 dẫn tối đa 5,416~A và tỏa 2,82~W với mã \texttt{011\,101\,001}. Khi khảo sát nhiệt, nhóm xét thêm trường hợp tám diode cùng dẫn và tỏa tổng cộng 9,62~W.
+    Ở PA2, diode hàng 2, cột 2 dẫn tối đa 5,416~A và tỏa 2,82~W với mã \texttt{011\,101\,001}. Khi khảo sát nhiệt, nhóm xét thêm trường hợp tám diode cùng dẫn và tỏa tổng cộng 9,62~W.
 
-\noindent\textbf{Dòng nhánh từ cọc PV tới diode.} Đoạn đồng này trên bo PA1 chịu dòng của cả nhánh gồm tấm và diode. Dòng cực đại đạt 4,056~A khi sạc và 4,155~A khi ngắn mạch. Sau khi cộng dự phòng, nhóm dùng mức 5,20~A để tính độ tăng nhiệt của đoạn đồng rộng 4~mm ở \Cref{tab:ipc}.
+    \item \textbf{Dòng nhánh từ cọc PV tới diode.} Đoạn đồng này trên bo PA1 chịu dòng của cả nhánh gồm tấm và diode. Dòng cực đại đạt 4,056~A khi sạc và 4,155~A khi ngắn mạch. Sau khi cộng dự phòng, nhóm dùng mức 5,20~A để tính độ tăng nhiệt của đoạn đồng rộng 4~mm ở \Cref{tab:ipc}.
 
-\noindent\textbf{Cách tính dòng có dự phòng.} Với PA1, nhóm nhân dòng cực đại chưa làm tròn với 1,25 rồi làm tròn lên đến 0,01~A. Với PA2, nhóm làm tròn dòng bus, dòng qua khóa và dòng qua diode lần lượt thành 11~A, 5,50~A và 5,42~A trước khi nhân với 1,25.
+    \item \textbf{Cách tính dòng có dự phòng.} Với PA1, nhóm nhân dòng cực đại chưa làm tròn với 1,25 rồi làm tròn lên đến 0,01~A. Với PA2, nhóm làm tròn dòng bus, dòng qua khóa và dòng qua diode lần lượt thành 11~A, 5,50~A và 5,42~A trước khi nhân~với~1,25.
+\end{enumerate}
 
 \begin{table}[H]
 \centering
