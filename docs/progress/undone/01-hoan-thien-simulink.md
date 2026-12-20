@@ -1,4 +1,6 @@
-# Hoàn thiện phần Simulink (việc còn lại sau lần chạy 13/10)
+# Kiểm tra mô hình MATLAB và Simulink
+
+**20/12/2026.** [Mục 4.3](../../../report/final/report.pdf#page=23) kiểm tra mô hình với khóa 0,1 mΩ. Dàn đối chứng TEKI 3 × 3 có 82 trường hợp, PA1 dùng tấm 9 V giả định có 78 và PA2 có 92. Với khóa 20 mΩ ở 13 V theo NOCT, [chín kịch bản](../../../report/final/report.pdf#page=25) cho mức tăng trung bình so với TCT của từng dàn là 8,33% ở PA1 và 3,52% ở PA2. [Mã nguồn và dữ liệu](../../../pvreconfig-sim/HANDOFF.md) có cả đường P–V và quá độ của hai dàn.
 
 **Ưu tiên:** trung bình · **Phụ trách:** mô phỏng · **Chờ:** —
 **Kết quả lần chạy đầu:** [done/10](../done/10-chay-simulink.md)

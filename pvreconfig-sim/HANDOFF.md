@@ -1,6 +1,29 @@
-# Bàn giao: quét toàn bộ kiểu che 4 × 4 với bộ số đo
+# Bàn giao mô phỏng PA1, PA2 và dàn đối chứng
 
-**19/12/2026 · Hoàn tất cả hai chế độ nhiệt.** [Nhật ký](results/exhaustive_4x4_full_do_log.txt) ghi đợt 17/17 của NOCT kết thúc lúc 07:43 ngày 18/12 và của 25 °C lúc 04:16 ngày 19/12. Đã đưa [bảng kết quả và đối chiếu chín kịch bản Simulink](../docs/info/ket-qua-mo-phong-4x4.md) vào docs. [Mục 4.6 của báo cáo](../report/final/report.pdf#page=27) đã có phân phối mức tăng ở 13 V.
+[Báo cáo 65 trang](../report/final/report.pdf) · [Hướng dẫn chạy](GUIDE.md) · [Tiến độ](../docs/progress/README.md)
+
+## Dữ liệu dùng trong báo cáo ngày 20/12/2026
+
+| Mục | Đối chứng hoặc PA1 | PA2 |
+|---|---|---|
+| [4.3 · Kiểm tra mô hình](../report/final/report.pdf#page=23) | [82 ca TEKI 3 × 3](results/sl_check_3x3.csv) và [78 ca PA1 9 V giả định](results/sl_pa1_9v.csv) | [92 ca TEKI 4 × 4](results/sl_check_4x4.csv) |
+| [4.5.1 · Chín kịch bản](../report/final/report.pdf#page=25) | [PA1 tăng trung bình 8,33%](results/sl_pa1_9v.csv) | [PA2 tăng trung bình 3,52%](results/sl_gain_4x4_do_tonghop.csv) |
+| [4.5.2 · Phân phối ở 13 V theo NOCT](../report/final/report.pdf#page=26) | [512 mẫu, trung bình 8,27%](results/pa1_gain_distribution.csv) | [65.506 mẫu, trung bình 8,38%](results/exhaustive_4x4_summary_full_noct_do.csv) |
+| [5.2.1 · Dòng và áp](../report/final/report.pdf#page=30) | [Cực trị tĩnh PA1](results/stress_3x3_9v.csv) | [Khóa và bus PA2](results/stress_4x4.csv), [diode](results/candidate_4x4_diode.csv) |
+
+Mỗi dàn dùng TCT của mình làm mốc. Bảng 5.2 ở trang 31 tổng hợp dòng có dự phòng của hai bo. Mô hình PA1 cần cập nhật sau khi có số đo tấm 9 V khi nóng.
+
+**Dọn thư mục ngày 20/12.** MATLAB đã đối chiếu từng phần của ma trận công suất, mã che, bức xạ và điện áp trong 68 tệp tạm với bốn tệp MAT tổng hợp. Cả bốn bộ đều khớp 17/17 đợt. Đã dọn cache, ba nhật ký chạy dở và thư mục dò lỗi R2026b. Các lượt kiểm tra sau dùng trực tiếp MAT và CSV đã lưu. Nếu chạy quét toàn bộ từ đầu, chương trình sẽ tính lại và tạo cache mới.
+
+## PA1 và phạm vi đối chiếu ngày 20/12/2026
+
+- Từ thư mục này chạy `addpath grid; stress_3x3_9v();` để dựng [cực trị dòng, áp và tổn hao](results/stress_3x3_9v.csv). [Hàm tính](grid/stress_3x3_9v.m) dùng tấm 9 V, 20 W giả định, 512 mẫu che, 16 mã, 2 chế độ nhiệt và 6 mức áp, tổng 98.304 điểm. Đã kiểm cân bằng dòng và công suất. [PA1](../docs/pcb/pa1/mua-hang-vn.md) dùng mức bus 9,17 A gồm dự phòng. Phép tính này không chạy Simulink.
+- [Đối chiếu hai mô hình](simulink/sl_check_grid.m) dùng bộ TEKI 6 V với khóa lý tưởng bên MATLAB và 0,1 mΩ bên Simulink. Duyệt đủ mã bên MATLAB, chọn SP, TCT, BL, HC và mã tốt nhất ở đỉnh P–V hoặc 13 V để tính lại bên Simulink. So đỉnh và các mức 12,5 / 13 / 13,7 / 14,3 V. Mẫu số là giá trị lớn hơn giữa công suất tham chiếu tại điểm xét và 5% công suất cực đại tham chiếu.
+- [82 trường hợp 3×3](results/sl_check_3x3.csv) lệch tối đa 0,452%. [92 trường hợp 4×4](results/sl_check_4x4.csv) lệch tối đa 0,0008%. Bộ [72 ca chung](results/compare_pwm_arrays.csv) là MATLAB tĩnh. [PA1 với tấm 9 V giả định](results/sl_pa1_9v.csv) có 78 trường hợp kiểm tra ở 0,1 mΩ, lệch tối đa 0,001513%. Chưa có đặc tuyến đo của tấm 9 V.
+- Từ thư mục này, chạy lần lượt trong MATLAB với các mô hình đã đóng. Dùng `setup_path`, `sl_report_pa1`, `pa1_gain_distribution` và `sl_report_comparison`. [Chương trình PA1](simulink/sl_report_pa1.m) chỉ thay tham số tấm trong bộ nhớ. Hai mô hình 3×3 trên đĩa vẫn dùng TEKI. Cột `chosen` là mã chọn ở 13 V. Cột `level` chỉ thay đổi bức xạ của sáu ca che theo vùng. Lặp lại Sáng đều, Bóng dài và Ngẫu nhiên của mức 300 khi tính trung bình ở mức 50 và 500.
+- Lọc NOCT, 20 mΩ, mức 300 để lấy chín ca đánh giá. Mức tăng trung bình là 8,33% ở PA1 và 3,52% ở [PA2](results/sl_gain_4x4_do_tonghop.csv). Các cột BL và HC của PA2 lấy từ [lần chạy 20 mΩ](results/sl_pa2_standard.csv). [P–V PA1](results/sl_pa1_diagonal.csv) và [P–V PA2](results/sl_pa2_diagonal.csv) dùng bóng chéo. [Dòng PA1](results/sl_diagonal_3x3_tr.csv) và [dòng PA2](results/sl_diagonal_4x4_tr.csv) ứng với TCT sang SP lúc 10 ms. [Phân phối PA1](results/pa1_gain_distribution.csv) dùng đủ 512 mẫu của mô hình MATLAB lý tưởng.
+
+**19/12/2026 · Hoàn tất cả hai chế độ nhiệt.** [Nhật ký](results/exhaustive_4x4_full_do_log.txt) ghi đợt 17/17 của NOCT kết thúc lúc 07:43 ngày 18/12 và của 25 °C lúc 04:16 ngày 19/12. Đã đưa [bảng kết quả và đối chiếu chín kịch bản Simulink](../docs/info/ket-qua-mo-phong-4x4.md) vào docs. [Mục 4.5.2 của báo cáo ngày 20/12](../report/final/report.pdf#page=26) đã có phân phối mức tăng ở 13 V.
 
 Nhóm chốt GĐ1 không đo thêm. Lượt quét dùng mô hình tham chiếu MATLAB với bộ số đo tấm 1 và khóa lý tưởng.
 
@@ -17,15 +40,13 @@ Nhóm chốt GĐ1 không đo thêm. Lượt quét dùng mô hình tham chiếu M
 | Không ghi đè | Tên file có hậu tố `_do`; bản bộ nhãn `exhaustive_4x4_full*.mat` giữ nguyên, đang ở chế độ chỉ đọc |
 | Sao lưu trước khi chạy | `D:\Documents\261\backup_sim\truoc_quet_du_4x4_do_20261217`, chỉ đọc |
 
-**Các lần khởi chạy trước.**
-- 00:30: dừng ngay sau khi parpool kết nối 5 worker dạng tiến trình, chưa lưu đợt nào, không có crash dump hay lỗi trong Event Log; máy còn khoảng 0,4 GB RAM trống. Log `results/exhaustive_4x4_full_do_log_run1.txt`.
-- 01:18: 5 worker dạng tiến trình, nhóm dừng sau vài phút để đổi sang pool luồng cho nhanh và nhẹ RAM hơn. Log `results/exhaustive_4x4_full_do_log_run2.txt`.
+Hai lần đầu dùng 5 tiến trình đã dừng trước khi lưu đợt đầu tiên. Lần chạy hoàn tất dùng 6 luồng.
 
 ## Kiểm tra lần chạy đã lưu
 
 Mỗi chế độ nhiệt có 17 đợt và đã qua kiểm tra đối xứng. Hai tệp MAT đều có ma trận công suất kích thước 16 558 × 512 × 4. Đã tính lại mức tăng trung bình, cực đại, số kiểu tăng trên 5 % và số kiểu TCT đạt ít nhất 99,5 % tối ưu từ MAT, khớp tám dòng CSV.
 
-- Cache từng đợt ở `results/cache/exhaustive_4x4_full_noct_do/` và `results/cache/exhaustive_4x4_full_do/`, đã gitignore.
+- Bộ đo có hậu tố `_do`. Giữ cả hai MAT theo nhãn để đối chiếu kết quả cũ. Các tệp cache từng đợt đã được dọn.
 - Nếu cần chạy lại, bảo toàn log và các kết quả hiện có trước. Xem [hướng dẫn](GUIDE.md#5-quét-toàn-bộ-kiểu-che).
 
 ## Tệp kết quả
@@ -138,6 +159,8 @@ TCT chỉ thắng 166 kiểu che ở 13 V. Ở Pmax, TCT thắng nhiều nhất 
 - Đây là mức trần: chọn trạng thái tốt nhất trong 512 cho từng kiểu che, chưa trừ thời gian quét và chưa xét tần suất che thật.
 - Ở 13 V, thuật toán tham lam tìm được tập phủ gồm 240 mã theo NOCT và 287 mã ở 25 °C. Mỗi kiểu che có ít nhất một mã đạt 99,5 % mức tốt nhất. Chưa chứng minh số mã này nhỏ nhất.
 
-## Điền vào báo cáo
+## Phạm vi số liệu trong báo cáo
 
-Đã đưa [phân phối ở 13 V](../docs/info/ket-qua-mo-phong-4x4.md#phân-phối-mức-tăng-ở-13-v) vào hình 4.5 và bảng 4.3 trên trang 27. Kết luận trang 46 ghi mức tăng trên 5 % ở 66,5 % số kiểu che theo NOCT. Báo cáo giữ riêng chín ca Simulink và tập quét toàn bộ MATLAB. Các chỉ tiêu Pmax, 26 V, 28,8 V và ước tính bù chi phí quét lưu trong docs. Xem [bàn giao báo cáo](../report/final/HANDOFF.md).
+Nhóm lưu riêng [72 trường hợp so sánh tĩnh](results/compare_pwm_arrays.csv) cho dàn đối chứng, PA1 và PA2. [Kế hoạch thử nghiệm](../docs/progress/undone/07-thuc-nghiem.md) so Wh ròng trên cùng lịch che. Ví dụ ở trang 57 dùng dữ liệu giả định.
+
+Đã đưa [phân phối ở 13 V](../docs/info/ket-qua-mo-phong-4x4.md#phân-phối-mức-tăng-ở-13-v) vào hình 4.3 và bảng 4.6 trên trang 26. Kết luận trang 52 ghi mức tăng trên 5 % ở 66,5 % số kiểu che theo NOCT. Báo cáo giữ riêng chín ca Simulink và tập quét toàn bộ MATLAB. Các chỉ tiêu Pmax, 26 V, 28,8 V và ước tính bù chi phí quét lưu trong docs. Xem [bàn giao báo cáo](../report/final/HANDOFF.md).

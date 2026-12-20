@@ -22,7 +22,7 @@
 
 ## Kiểm tra mass USB của Suoer
 
-Đã chọn cổng USB 5 V của ST-S1230 cấp trực tiếp cho ESP32-S3. Kết quả dưới đây quyết định [cách ly khối đo INA228](../../pcb/4x4-plan.md#nguồn-usb-và-mass-đo) và xử lý `ISS-1.2` trong [log PCB](../../pcb/4x4-project-log.md).
+**PA1 và PA2 dùng USB độc lập cho ESP32-S3.** Các phép đo bên dưới kiểm tra chính cổng USB của bộ sạc. Cấu hình lấy nguồn USB Suoer thuộc P6. Xem [đường đo phía PV](../../pcb/4x4-nguon-do.md) và [đề xuất đo bình cách ly](13-du-lieu-suoer-va-acquy.md#khối-đo-đề-xuất).
 
 ### Bước 1 — Đo thông mạch khi mất nguồn
 
@@ -56,13 +56,15 @@ Ghi chép buổi họp 23/09 ([`qa2.md`](../../info/qa2.md), dòng 20): "về sa
 | Thông tin | Đo ở dây ngoài được không |
 |---|---|
 | V, I phía PV (để chọn cấu hình) | Được: shunt trên dây + (trên bo hoặc shunt rời trên dây) |
-| Áp pin, dòng sạc vào pin | Được: thêm 1 shunt trên dây pin |
+| Áp pin, dòng sạc vào pin | Đo áp tại hai cọc và dòng qua shunt hai chiều phía bình, cách ly nguồn và I²C với phía PV |
 | Quan hệ GND_USB, BAT− và PV− | Xem mục kiểm tra mass USB ở trên. |
-| Bộ sạc đang ở giai đoạn nào (sạc mạnh, giữ áp, ngắt) | Không, phải lấy từ bên trong |
+| Bộ sạc đang ở giai đoạn nào (sạc mạnh, giữ áp, ngắt) | Ước lượng từ áp, dòng và PWM. Muốn biết trạng thái do máy báo cần đối chiếu LCD hoặc cổng dữ liệu đã xác minh |
 | Khoảng PWM dẫn và ngắt | Có thể nhận biết gián tiếp qua chênh áp PV− so với BAT− và dòng PV nếu có chuyển mức rõ. Chưa đo trực tiếp tín hiệu gate |
-| Số liệu MCU của bộ sạc đã đo | Không, phải tìm chân UART hoặc điểm đo trên mạch |
+| Số liệu MCU của bộ sạc đã đo | Chưa xác minh được giao thức hay chức năng W1 |
 
-Thông tin có ích nhất cho đề tài là thời điểm đóng ngắt PWM: đó là thứ làm nhiễu số đo khi quét cấu hình. Biết thời điểm này thì ESP32 chỉ đo khi bộ sạc đang dẫn. GĐ1 (chọn cấu hình) chỉ cần V, I phía PV, đo ở dây là đủ.
+Đo dạng sóng PWM để chọn cửa sổ tính công suất theo [mục 6.2](../../../report/final/report.pdf#page=48). Cần đối chiếu trung bình tích áp và dòng trên cả chu kỳ với thiết bị lấy mẫu đồng bộ. Nếu chỉ đo lúc dẫn, lưu riêng kết quả đó. Khi so Wh giữa hai lượt, tính cả lúc chuyển mã và chờ ổn định.
+
+**Cập nhật 18/12/2026** — Nhóm đã mở bo. Ảnh hai mặt chưa cho thấy cổng xuất dữ liệu đã xác định, chức năng W1 còn bỏ ngỏ. Ưu tiên đo ngoài và kiểm chứng cách suy ra giai đoạn sạc, trạng thái khóa. [Task 13](13-du-lieu-suoer-va-acquy.md) có phương án cách ly INA phía bình, ước lượng SoC, SoH và so sánh Wh với TCT trên IoT.
 
 ## Voc và nhiệt độ tấm quyết định kết luận ở 13 V (30/10/2026)
 

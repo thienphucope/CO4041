@@ -1,0 +1,100 @@
+% Nguồn: kicad-pa1/PV_Reconfig_3x3 và Switch_Channel, KiCad 10.0.6, ngày 20/12/2026.
+% graphics/pa1.pdf trích sơ đồ chính, S11, bố trí và hai lớp đồng từ output/pdf/pa1.
+% Đối chiếu docs/pcb/pa1/{bom.csv,states.csv,assembly-map.csv,erc.rpt,check.rpt,audit.txt}.
+\subsection{Phương án 1 -- Mạch chuyển cấu hình dàn \texorpdfstring{\(3\times3\)}{3x3}}
+\label{sec:pcb-pa1}
+
+\subsubsection{Sơ đồ nguyên lý}
+
+Mỗi cột gồm ba tấm nối tiếp, tạo hai nút trung gian. Trên mỗi hàng nút, hai khóa nối các cột kề nhau. Bốn khóa cho phép chọn \(2^4=16\) cấu hình. Mỗi tấm có một diode STPS10L60D mắc song song ngược, với cathode nối cực dương của tấm \cite{stps10}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[page=1,height=0.56\textheight]{graphics/pa1.pdf}
+\caption{Chín đầu vào của phương án~1. Chân 1 nối cực âm và chân 2 nối cực dương của từng tấm. Hai hàng nút trung gian nối tới bốn kênh khóa.}
+\label{fig:pa1-dan}
+\end{figure}
+
+Với tấm 9~V giả định ở 25~\(^\circ\)C, ba tấm nối tiếp cho \(V_{oc}=3\times10{,}8=32{,}4\)~V và ba cột sáng đều cho \(I_{sc}=3\times2{,}40=7{,}20\)~A. Khi xét thêm nhiệt độ và bóng che, nhóm dùng dòng bus có dự phòng trong \Cref{tab:tieu-chi} để khảo sát nhiệt.
+
+\clearpage
+
+\subsubsection{Mạch điều khiển khóa}
+
+\begin{figure}[H]
+\centering
+\includegraphics[page=3,width=\linewidth]{graphics/pa1.pdf}
+\caption{Kênh \(S_{11}\) nối \(N_{11}\) với \(N_{12}\). GPIO4 điều khiển U11 để kích hai MOSFET chung cực nguồn. LED D111 hiển thị lệnh điều khiển. Ba kênh còn lại dùng cùng sơ đồ.}
+\label{fig:pa1-kenh}
+\end{figure}
+
+Theo thứ tự \(S_{11}, S_{12}, S_{21}, S_{22}\), bốn bit từ cao xuống thấp điều khiển GPIO4, GPIO5, GPIO7 và GPIO10 \cite{devkitc}. Mỗi bit có giá trị 1 ra lệnh đóng một khóa. Mã 0 là SP và mã 15 là TCT. \Cref{tab:pl-khoa} cho biết hai nút mà từng khóa nối với nhau.
+
+\subsubsection{Mạch đo và bảo vệ}
+
+Dòng từ dàn qua F1 đến J51.1, qua điện trở đo dòng trên module INA228 rồi trở về J51.2 và đi tới bộ sạc qua J50. Cả hai chân J51 đều nằm trên đường dương.
+
+\begin{figure}[H]
+\centering
+\includegraphics[page=2,height=0.32\textheight]{graphics/pa1.pdf}
+\caption{Khối đo và bảo vệ của phương án~1. J3 cấp nguồn và truyền tín hiệu đo. Chân J3.6 lấy điện áp sau F1, trước điện trở đo dòng.}
+\end{figure}
+
+\clearpage
+
+\subsubsection{Bố trí linh kiện và mô hình 3D}
+
+Bo \(120\times120\)~mm có diện tích nhỏ hơn 36\,\% so với phương án~2. Các cặp cọc và diode cách nhau 16~mm, năm cặp bên trái và bốn cặp bên phải.
+
+\begin{figure}[H]
+\centering
+\includegraphics[page=4,width=0.45\linewidth]{graphics/pa1.pdf}\hfill
+\includegraphics[width=0.46\linewidth]{graphics/pa1-3d.png}
+\caption{Bố trí linh kiện và mô hình mặt trên của phương án~1. Hai hàng đế J1 và J2 cách nhau 22,86~mm. Mô hình chưa có thân DevKit và module đo.}
+\label{fig:pa1-bo}
+\end{figure}
+
+\subsubsection{Đi dây và phân tích nhiệt}
+
+\begin{figure}[H]
+\centering
+\includegraphics[page=5,width=0.45\linewidth]{graphics/pa1.pdf}\hfill
+\includegraphics[page=6,width=0.45\linewidth]{graphics/pa1.pdf}
+\caption{Lớp đồng trên ở bên trái và lớp dưới ở bên phải, cùng nhìn từ mặt linh kiện. Mỗi lớp dày 70~\(\mu\)m. Đường gate nằm ở lớp trên, bốn cầu nối cực nguồn rộng 3,2~mm ở lớp dưới.}
+\label{fig:pa1-dong}
+\end{figure}
+
+\clearpage
+
+Bus rộng 6~mm. Mỗi đoạn cọc--diode dài 11,20~mm, rộng 4~mm. Hai đoạn song song cách nhau 1,08~mm. Thân D31 cách mép DevKit phía USB khoảng 3,06~mm theo bản vẽ tham chiếu. Cần thử đầu cáp thật ở cả hai cổng.
+
+Để khảo sát nhiệt, nhóm dùng mức 9,17~A trên bus 6~mm và kiểm tra riêng các đoạn cọc--diode rộng 4~mm. Với điện trở suất đồng giả định \(1{,}75\times10^{-8}~\Omega\,\mathrm{m}\), một đoạn dài 11,20~mm, dày 70~\(\mu\)m có điện trở khoảng 0,70~m\(\Omega\). Nếu đoạn này mang 5,20~A thì sụt áp khoảng 3,64~mV và tổn hao 19~mW. Phép tính chưa gồm lỗ xuyên lớp, mối hàn và tiếp điểm.
+
+Với lớp đồng ngoài dày 70~\(\mu\)m, công thức IPC-2221 cho độ tăng nhiệt ước tính của bus 6~mm ở 9,17~A là 3,53~\(^\circ\)C, của nhánh 4~mm ở 5,20~A là 1,90~\(^\circ\)C. Hai mức dòng ứng với hai phép tính riêng. Ảnh hưởng nhiệt giữa các linh kiện cần được kiểm tra trên bo mẫu.
+
+\subsubsection{Kiểm tra thiết kế}
+
+Nhóm kiểm tra cả 16 mã bằng cách đối chiếu từng chân điều khiển trên sơ đồ với thứ tự khóa trong mô hình mô phỏng. Phép kiểm này chưa xác nhận thời gian đóng cắt hoặc khả năng dẫn dòng của MOSFET trên bo thật.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả kiểm tra sơ đồ và PCB phương án~1 bằng KiCad 10.0.6.}
+\label{tab:pa1-kiem-tra}
+\small
+\setstretch{1.02}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Hạng mục & Kết quả \\
+\midrule
+Sơ đồ và GPIO & ERC có 0 lỗi, 0 cảnh báo. Cả 16 mã đều khớp với kết nối của bốn kênh. \\
+PCB sau đổ đồng & 78 vị trí, 201 pad điện, 279 đoạn đường đồng và 67 via. Bốn vùng cấm đồng dưới bộ kích đều trống trên hai lớp. \\
+Đối chiếu sơ đồ & DRC có 0 lỗi, 0 chân hở, 0 sai khác với sơ đồ và 12 cảnh báo do quy tắc bề rộng 6~mm. \\
+\midrule
+6 đoạn rộng 4~mm & Ba nhánh dương J11--J13 và ba nhánh âm J31--J33 nối với bus. Cần đo sụt áp và nhiệt khi chuyển mã và khi diode dẫn. \\
+1 đoạn rộng 0,60~mm & Đường dài 1,45~mm đến NT1 nối mass logic với PV\(-\). Cần kiểm tra đường hồi qua USB khi cấp nguồn, nạp chương trình và đo. \\
+5 đoạn rộng 0,30~mm & Từ F1 đến J3.6, tổng chiều dài 23,76~mm. Cần xác nhận trên module rằng chân đo áp không tạo đường dẫn dòng tải qua nhánh này \cite{ina228}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sáu cảnh báo ở các nhánh cọc--diode xuất phát từ việc nhánh rộng 4~mm dùng chung quy tắc 6~mm với bus. Sáu cảnh báo còn lại liên quan đến đường hồi và đường đo áp, cũng xuất hiện trên phương án~2.

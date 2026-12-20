@@ -1,5 +1,14 @@
 # USB độc lập và đường đo INA228
 
+**20/12/2026 · Phân biệt hai kênh đo của [PA1](pa1/README.md) và [PA2](p10/README.md).**
+
+| Kênh | Mốc điện và đường dữ liệu | Trạng thái |
+|---|---|---|
+| Dàn PV | ESP32-S3 dùng USB độc lập. NT1 nối GND_LOGIC với PV−. INA228 qua J3 dùng I²C trực tiếp, J51 nối shunt ngoài | Đã có trên sơ đồ hai bo, còn kiểm module và đường hồi |
+| Ắc quy | INA228 bổ sung lấy mốc cực âm bình, đo áp tại hai cọc và dòng hai chiều. Dự kiến cách ly I²C bằng ISO1640 và cấp nguồn qua DC–DC cách ly | [Đề xuất GĐ2](../progress/undone/13-du-lieu-suoer-va-acquy.md#khối-đo-đề-xuất), chưa có trên PCB |
+
+Giữ riêng hai mốc khi kiểm dây nạp, nguồn và thiết bị đo. Xem [phép đo thông mạch](../progress/undone/03-xac-nhan-thong-so.md#kiểm-tra-mass-usb-của-suoer) và [sơ đồ chức năng](../../report/final/report.pdf#page=55). Các tính toán P6 dưới đây dùng cấu hình nguồn khác.
+
 **14/12/2026** · [Thiết kế sau P6](4x4-plan.md#nguồn-usb-và-mass-đo) dùng USB 5 V độc lập cấp cho ESP32. Suoer sạc bình. Việc tách nguồn điều khiển giúp tránh dùng cáp USB Suoer làm đường nối giữa mass điều khiển và cực âm của bình.
 
 Có thể dùng chung tham chiếu PV− tại một điểm và nối I²C trực tiếp nếu mức logic phù hợp và đã loại trừ đường về BAT− qua nguồn, máy tính, cáp và dụng cụ đo trong mọi chế độ sử dụng. Nếu chưa xác minh được, giữ cách ly cả nguồn đo và I²C. Chín VOM vẫn phải kích theo source riêng của từng khóa. Xem [điều kiện P1-B/C](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp).

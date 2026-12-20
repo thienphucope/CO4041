@@ -1,6 +1,8 @@
 # P10 · PV 4 × 4 trên nền PhucPhan
 
-[Bàn giao và danh sách việc còn lại](HANDOFF.md)
+[Bàn giao hai phương án](HANDOFF.md) · [PA2 trong báo cáo](../../../report/final/report.pdf#page=40) · [PA1 dùng dàn 3 × 3](../pa1/README.md)
+
+P10 là PA2, dùng mã 0–511 và TCT = 511. [Kế hoạch IoT](../../progress/undone/13-du-lieu-suoer-va-acquy.md) dùng kênh PV qua J3 và J51. Khối đo bình cách ly và các đầu đo nhiệt là đề xuất GĐ2, chưa tính trong dự toán P10.
 
 **17/12/2026 · Bản rà soát 150 × 150 mm, hai lớp đồng 70 µm. Chưa duyệt gia công hoặc ghép dàn.** Mở [project KiCad 10](../../../kicad/PV_Reconfig_4x4.kicad_pro), [PCB](../../../kicad/PV_Reconfig_4x4.kicad_pcb), [sơ đồ chính](../../../kicad/PV_Reconfig_4x4.kicad_sch) và [kênh khóa](../../../kicad/Switch_Channel.kicad_sch).
 

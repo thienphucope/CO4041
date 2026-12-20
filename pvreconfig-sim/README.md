@@ -1,12 +1,8 @@
 # pvreconfig-sim — mô phỏng dàn PV 3 × 3 và 4 × 4 chuyển cấu hình
 
-> **Lệnh chạy cho dàn 4 × 4 và các kịch bản che có sẵn: xem [GUIDE.md](GUIDE.md).**
+**Báo cáo cuối kỳ, 20/12/2026.** Xem [bảng kết quả và tệp nguồn](HANDOFF.md) hoặc [hướng dẫn tái lập](GUIDE.md). Dàn TEKI 6 V 3 × 3 là đối chứng. PA1 dùng tấm 9 V giả định, PA2 dùng TEKI 6 V 4 × 4.
 
-Thư mục làm việc của toàn bộ phần mô phỏng. Trong MATLAB, `cd` vào đây rồi:
-
-```matlab
-run_all        % mọi mức; phần Simulink tự bỏ qua nếu thiếu toolbox
-```
+Trong MATLAB, chuyển đến thư mục này rồi chạy `setup_path()`. Khi chưa có các tệp SLX, dùng `sl_build_model()` để dựng chúng. Dùng `sl_report_pa1()` và `sl_report_comparison()` cho các kết quả bổ sung của chương 4. `run_all` dành cho các bài thử cũ và có thể ghi đè dữ liệu theo nhãn.
 
 Cần: MATLAB + Simulink + Simscape + Simscape Electrical. Tùy chọn: Parallel Computing Toolbox (`parsim`), Stateflow. Danh sách đầy đủ và cách kiểm tra: [`docs/info/guides/cai-dat-matlab.md`](../docs/info/guides/cai-dat-matlab.md). Đặc tả thông số và số liệu tham chiếu: [`docs/info/guides/simulink-handoff-pv3x3.md`](../docs/info/guides/simulink-handoff-pv3x3.md).
 
@@ -36,7 +32,7 @@ sl_demo_4x4('goc-2x2', struct('transient', true))     % thêm quá độ TCT -> 
 sl_demo_4x4(G, struct('open', true))                  % G là ma trận 4x4 W/m²; mở pv4x4.slx với cấu hình chọn
 ```
 
-Bước 1 duyệt đủ 512 mã bằng mô hình tham chiếu (khoảng 15–30 s), chọn mã cho P lớn nhất ở 13 V. Bước 2 chạy Simulink `pv4x4` cho TCT và mã chọn (khoảng 10 s), vẽ bản đồ bóng, khóa đóng và đường P–V với dải áp pin 12,5–14,3 V. Không ghi gì vào `results/`. Tên ca có sẵn: `pv_grid_cases(4, 4)`. Bản quét đủ 65 536 kiểu che × 512 mã (`grid/run_exhaustive_4x4_full`, khoảng 1 ngày) là số thống kê, đưa kết quả có sẵn rồi chạy lại vài kiểu che bằng demo để đối chiếu.
+Bước 1 duyệt đủ 512 mã bằng mô hình tham chiếu (khoảng 15–30 s), chọn mã cho P lớn nhất ở 13 V. Bước 2 chạy Simulink `pv4x4` cho TCT và mã chọn (khoảng 10 s), vẽ bản đồ bóng, khóa đóng và đường P–V với dải áp pin 12,5–14,3 V. Không ghi gì vào `results/`. Tên ca có sẵn: `pv_grid_cases(4, 4)`. Bản quét đủ 65 506 kiểu che sau khi lọc × 512 mã (`grid/run_exhaustive_4x4_full`, khoảng 51 giờ cho hai chế độ nhiệt) là số thống kê, đưa kết quả có sẵn rồi chạy lại vài kiểu che bằng demo để đối chiếu.
 
 ## Các mức mô phỏng
 

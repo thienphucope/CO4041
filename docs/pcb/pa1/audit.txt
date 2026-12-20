@@ -1,0 +1,15 @@
+120 x 120 mm, 2 x 70 um. 78 footprints, 201 electrical pads, 279 tracks, 67 vias.
+18 F.Cu terminal-diode links, 4.00 x 11.20 mm, nominal gap 1.08 mm. Six below 6 mm on PWR_MAIN (3 PV_POS_RAW, 3 PV_NEG).
+PV row centres: 28, 44, 60, 76 mm on both sides, 92 mm on left. Pitch 16 mm.
+9 KF301 polarity pairs. Only NT1 ties nets, 3.90 mm centre to J3.2. J1-J2 22.86 mm. RF keepout F+B.
+4 source bridges 3.2 mm on B.Cu. All 608 samples in source fills. All gates F.Cu without vias.
+4 VOM rule areas 5.00 x 4.90 mm on F+B, centred on U11..U22. No filled polygon inside.
+6 x 6 branch vias and 1 PV_NEG sense via, 1.0/0.5 mm. All via centres touch copper on both layers.
+Other PWR_MAIN below 6 mm (net, width, length in mm): [('PV_NEG', 0.6, 1.45), ('PV_PROT_POS', 0.3, 2.1), ('PV_PROT_POS', 0.3, 3.7), ('PV_PROT_POS', 0.3, 6.0), ('PV_PROT_POS', 0.3, 7.07), ('PV_PROT_POS', 0.3, 8.49)]
+Verified six narrow F.Cu segments: PV_NEG via to NT1.1 and F1.2 to J3.6.
+Q minimum same-family F.Fab gap 5.00 mm (Q111, Q112).
+D minimum same-family F.Fab gap 5.60 mm (D11, D31).
+Minimum Q to D body gap 11.50 mm (Q111, D22).
+M3 holes: 5 mm from sides, 4 mm from top or 5 mm from bottom. TP4 to TP7 on back. USB to left.
+D31 F.Fab to nominal DevKit USB board edge: 3.06 mm horizontally. Verify plug fit.
+Nominal geometry only. No thermal, transient, fault, external ground or mechanical approval.

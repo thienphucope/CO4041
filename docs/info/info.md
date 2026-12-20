@@ -1,14 +1,26 @@
 # Tài liệu dự án PV reconfiguration
 
-**GĐ1 hiện dùng dàn 4 × 4.** Xem [tiến độ PCB và mô phỏng](../progress/README.md), [thiết kế sáu phase](../pcb/4x4-plan.md#lộ-trình-sáu-phase), [lý do thiết kế cho báo cáo](../pcb/4x4-co-so-thiet-ke.md) và [KiCad R7](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#kicad-r7).
+[Báo cáo cuối kỳ 65 trang](../../report/final/report.pdf) · [Slide 17 trang](../../report/final/slides.pdf) · [Góp ý báo cáo](gop-y-bao-cao-phucphan.md) · [Tiến độ và việc còn mở](../progress/README.md) · [Bàn giao báo cáo](../../report/final/HANDOFF.md)
+
+**Cập nhật 20/12/2026.** Nhóm đã thiết kế hai PCB. PA1 dùng chín tấm 9 V với đặc tuyến giả định. PA2 dùng 16 tấm TEKI 6 V, mô hình dựa trên số đo một tấm. Dàn 3 × 3 dùng TEKI 6 V là đối chứng. Chưa duyệt đặt bo hoặc ghép dàn.
+
+## Giám sát Suoer và ắc quy
+
+- [Mục 7.3 trong báo cáo](../../report/final/report.pdf#page=55) · [Sơ đồ đo ngoài và cách ly](../progress/undone/13-du-lieu-suoer-va-acquy.md#khối-đo-đề-xuất) · [Ảnh mặt trước](images/suoer-front.jpg) và [mặt sau](images/suoer-rear.jpg) của bo sạc. Chưa xác định chức năng W1.
+- [Nhịp đo và bản tin IoT](../progress/undone/13-du-lieu-suoer-va-acquy.md#dữ-liệu-iot) · [Firmware ESP32-S3](../progress/undone/06-firmware-esp32.md) · [Đối chiếu Wh với TCT](../progress/undone/07-thuc-nghiem.md). Đây là kế hoạch GĐ2 cho cả hai phương án.
 
 ## Phần cứng và số đo
 
+- [PA1 · Bo 3 × 3](../pcb/pa1/README.md) · [Sơ đồ](../../output/pdf/pa1/schematic-PA1.pdf) · [PCB](../../output/pdf/pa1/layout-PA1.pdf) · [BOM](../pcb/pa1/bom.csv)
+- [PA2 · Bo 4 × 4 P10](../pcb/p10/README.md) · [Sơ đồ](../pcb/p10/pdf/schematic-P10.pdf) · [PCB](../pcb/p10/pdf/layout-P10.pdf) · [BOM](../pcb/p10/bom.csv)
+- [Bàn giao hai PCB](../pcb/p10/HANDOFF.md) · [Kế hoạch 4 × 4](../pcb/4x4-plan.md#lộ-trình-sáu-phase) · [Cơ sở thiết kế](../pcb/4x4-co-so-thiet-ke.md) · [KiCad R7 lưu đối chiếu](../progress/undone/12-pcb-4x4-ke-hoach-6-phase.md#kicad-r7)
+- [GĐ2 · Tấm PV cho dàn 3 × 3](../pcb/khao-sat-tam-pv-3x3.md) · [Mẫu, giá và link sản phẩm](../pcb/khao-sat-tam-pv-3x3.md#nơi-bán-và-giá-tham-khảo) · [So sánh mã cố định và tái cấu hình](../pcb/khao-sat-tam-pv-3x3.md#so-sánh-với-mã-cố-định-tốt-nhất)
 - [Tấm PV](images/pv.webp) · [Bộ sạc Suoer ST-S1230](images/charger.jpg) · [Ắc quy XUPAI](images/pin.jpg)
 - [Đặc tuyến tấm đo thực](../../panel-characteristics/README.md) · [Đo thông mạch Suoer](../progress/undone/03-xac-nhan-thong-so.md#kiểm-tra-mass-usb-của-suoer) · [Ca thử dàn 4 × 4](../pcb/4x4-ca-thu.md)
 
 ## Lý thuyết và mô phỏng
 
+- [Điều kiện để tái cấu hình tăng công suất dàn 3 × 3 và 4 × 4](dieu-kien-gain-3x3-4x4.md) · Công thức, tiêu chí chọn tấm, kết quả MATLAB và Simulink, ghi chú cho báo cáo.
 - [Kết quả dàn 4 × 4 ngày 19/12/2026](ket-qua-mo-phong-4x4.md) · Quét 65 506 kiểu che bằng MATLAB và đối chiếu chín kịch bản Simulink.
 
 - [Cài MATLAB và các gói cần thiết](guides/cai-dat-matlab.md) · [Chạy mô phỏng trong repo](../../pvreconfig-sim/README.md)

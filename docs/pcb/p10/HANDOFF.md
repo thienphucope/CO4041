@@ -1,6 +1,67 @@
-# Bàn giao PCB P10 ngày 17/12/2026
+# Bàn giao PCB PA1 và PA2 ngày 20/12/2026
 
-**Chưa duyệt đặt bo hoặc ghép dàn.** Mở [project KiCad 10](../../../kicad/PV_Reconfig_4x4.kicad_pro) trong `kicad/`. Dùng bản P10 150 × 150 mm, hai lớp đồng 2 oz. R8 và R9 chỉ để đối chiếu.
+[Mục 5.2.1](../../../report/final/report.pdf#page=30) trình bày dòng và áp của từng bo. [Bảng 5.2](../../../report/final/report.pdf#page=31) ghi dòng có dự phòng và thông số R005. [Bảng 5.11 và 5.12](../../../report/final/report.pdf#page=47) đối chiếu chi phí và tách sụt áp đường đồng khỏi shunt ngoài bo.
+
+**Chưa duyệt đặt bo hoặc ghép dàn.** [PA1](../pa1/README.md) là bo 3 × 3. [PA2](../../../kicad/PV_Reconfig_4x4.kicad_pro) là P10 dùng dàn 4 × 4, bo 150 × 150 mm hai lớp đồng 2 oz. R8 và R9 chỉ để đối chiếu. [Báo cáo 65 trang](../../../report/final/report.pdf#page=29) trình bày cả hai bo.
+
+## PA1 3 × 3 · Bàn giao ngày 20/12/2026
+
+Tiếp tục với [KiCad PA1](../../../kicad-pa1/PV_Reconfig_3x3.kicad_pro) cho chín tấm 9 V. Giữ bo vuông 120 × 120 mm, 78 vị trí, 5 cặp cọc–diode bên trái và 4 bên phải, bước 16 mm. J31–D31 nằm cạnh đầu USB của ESP32. Khung 120 × 100 mm chỉ là bản thử. Khối đo bình trong kế hoạch IoT chưa có trên bo. Giữ P10 làm PA2.
+
+Đã đồng bộ [18 đoạn cọc–diode](../../../output/pdf/pa1/copper-PA1.pdf) trên F.Cu về 4 mm, giữ bus gom dòng 6 mm. [Kiểm hình học](../pa1/audit.txt) đạt, GPIO đạt 16/16 mã. ERC và DRC có 0 lỗi, 0 chân hở và 0 sai khác sơ đồ. [12 cảnh báo độ rộng](../pa1/check.rpt) gồm 6 đoạn 4 mm trên PV_POS_RAW và PV_NEG cùng 6 cảnh báo cũ tại NT1 và VBUS. Giữ luật 6 mm.
+
+**Phiên sau** xem [bảng cảnh báo và lệnh kiểm lại](../pa1/README.md). Ưu tiên kiểm dòng và nhiệt tại các nhánh 4 mm với thông số tấm thực, rà đường hồi USB tại NT1 và nhánh đo J3.6. Thử đầu cáp thật gần D31 trên [bản in 1:1](../../../output/pdf/pa1/layout-PA1.pdf). Khe tới mép DevKit tham chiếu là 3,06 mm. Giữ F1 và D50 ở trạng thái HOLD. Chưa duyệt đặt bo hoặc ghép dàn.
+
+## Bàn giao phiên sau ngày 19/12/2026
+
+Hai việc dưới đây còn mở cho GĐ2. Giữ nguyên thiết kế P10 và kết quả 4 × 4 của GĐ1 làm mốc đối chiếu. Nhóm chưa chọn phương án phần cứng cho GĐ2.
+
+### 1. Chọn giữa dàn 3 × 3 dùng tấm mới và dàn 4 × 4 dùng tấm hiện tại
+
+#### Phân tích điều kiện để tái cấu hình có lợi
+
+[Bản phân tích cho báo cáo](../../info/dieu-kien-gain-3x3-4x4.md) tổng hợp công thức, số liệu hiện có và giới hạn so sánh. [MATLAB đã so 72 trường hợp tĩnh](../../../pvreconfig-sim/results/compare_pwm_arrays.csv). Đã [kiểm tra Simulink cho cả hai phương án](../../../report/final/report.pdf#page=23). Còn so Wh ròng trên cùng lịch che và tính tổng chi phí.
+
+- [ ] **Đối chiếu MATLAB và Simulink cho cả hai kích thước dàn.** Dùng 3 × 3 với [TEKI 6 V 15 W đã đo](../../../panel-characteristics/tam-1/2026-12-09/tom-tat.md) làm đối chứng. So với 4 × 4 giữ nguyên tấm để tách ảnh hưởng của số tấm nối tiếp, rồi so với 3 × 3 thay tấm để tách ảnh hưởng của đường I–V. Giải thích khi nào đổi mã không tăng công suất, khi nào tăng quá ít để bù chi phí quét và khi nào có lợi ròng.
+
+**Mốc đã có với TEKI cũ.** Ở cùng điện áp dàn, tính mức tăng theo từng kiểu che bằng 100 × (P tốt nhất / P TCT − 1). Các số dưới đây là trung bình của các tỉ lệ đó, trước khi trừ chi phí quét.
+
+| Dàn và nguồn | Kết quả ở 13 V theo NOCT | Phạm vi |
+|---|---:|---|
+| [3 × 3, MATLAB, bộ measured6](../../../pvreconfig-sim/results/screen_3x3_9v.csv) | +0,37% | 512 kiểu sáng/che, 16 mã. Chỉ 12 kiểu vượt 5%. Ở 14 và 14,3 V, cả 512 kiểu đều không tăng trong sai số tính toán. |
+| [4 × 4, MATLAB](../../../pvreconfig-sim/results/exhaustive_4x4_summary_full_noct_do.csv) | +8,38% | 65.506 kiểu che, 512 mã. |
+| [4 × 4, Simulink](../../info/ket-qua-mo-phong-4x4.md) | +3,52% | Chín kịch bản chuẩn, tấm che ở 300 W/m². |
+
+Với tấm cũ, **ưu tiên 4 × 4 nếu mục tiêu là thấy rõ lợi ích khi dàn nóng và sạc bình 12 V**. Ở 25 °C, mô hình 3 × 3 vẫn tăng trung bình 3,55% tại 13 V. Không kết luận tấm 6 V luôn cho mức tăng bằng 0. Ba hàng trên dùng các tập che khác nhau, cần đối chiếu trên cùng hình bóng trước khi chọn dàn.
+
+**Vì sao số tấm nối tiếp quan trọng?** Xét một chuỗi SP có một tấm được diode bypass nối tắt, các tấm còn lại sáng như nhau. Với sụt áp diode tạm lấy 0,52 V, điện áp mỗi tấm sáng xấp xỉ (V dàn + 0,52 V) / (số tấm nối tiếp − 1). Bỏ qua sụt áp dây, khóa và bộ sạc.
+
+| Điện áp dàn | 3 × 3 còn hai tấm sáng | 4 × 4 còn ba tấm sáng |
+|---|---:|---:|
+| 12,5 V | 6,51 V/tấm | 4,34 V/tấm |
+| 13,0 V | 6,76 V/tấm | 4,51 V/tấm |
+| 14,3 V | 7,41 V/tấm | 4,94 V/tấm |
+
+Với bộ số đo TEKI, mô hình cho Vmp nóng khoảng 5,06 V ở 61,25 °C. Trong chuỗi 3 × 3, dòng chỉ còn 0,71 A ở 6,76 V và 0,34 A ở 7,41 V. Trong chuỗi 4 × 4, ba tấm sáng chia nhau điện áp nên điểm làm việc vẫn dưới Vmp nóng, nơi tấm giữ được dòng lớn hơn. Đây là một ca minh họa. Khi đóng khóa ngang, phải giải lại dòng và áp trong toàn dàn.
+
+**Điều kiện sàng lọc cho 3 × 3.** Ưu tiên tấm có Vmp khoảng 9 V ở 25 °C, còn ít nhất khoảng 7,41 V khi nóng nếu muốn giữ gần Imp tới 14,3 V trong ca trên. Kiểm tra trực tiếp dòng ở 6,76 V và 7,41 V cùng phần dự phòng cho sụt áp thực. [Các mô hình 9 V](../khao-sat-tam-pv-3x3.md#cách-sàng-lọc) còn Vmp nóng 7,62–7,70 V. Vmp riêng lẻ không đảm bảo có lợi. Với từng kiểu che, phải có ít nhất một mã cho dòng tổng lớn hơn TCT tại cùng điện áp. Muốn có lợi ròng, Wh thu thêm phải bù được thời gian quét và tổn hao phần cứng.
+
+- [ ] **Kiểm chứng trên cùng điều kiện.** Trong MATLAB, khảo sát độ nhạy theo Vmp, Voc, hình dạng đường I–V và nhiệt độ. Trong Simulink, kiểm lại các ca sáng đều, che một tấm, hàng, cột và bóng cắt nhiều nhánh, gồm cả ca TCT đã tối ưu. Dùng cùng hình bóng theo tọa độ tương đối, ghi rõ phần diện tích bị che, mức bức xạ, 25 °C và NOCT, điện áp 12,5 / 13 / 14,3 V. Báo riêng kết quả theo từng ca và kết quả quét toàn bộ. Ghi rõ vùng điều kiện đã thử và các giả định còn cần đo.
+
+#### Hai hướng phần cứng cho GĐ2
+
+- [x] **Khảo sát 3 × 3 ngày 19/12.** [Các mẫu PV, link và giá chín tấm](../khao-sat-tam-pv-3x3.md#nơi-bán-và-giá-tham-khảo) · [Phân tích 16 mã](../khao-sat-tam-pv-3x3.md#so-sánh-với-mã-cố-định-tốt-nhất) · [Tập mã tối thiểu](../khao-sat-tam-pv-3x3.md#tập-mã-cho-lượt-quét-ngắn). Với giả định 9 V 20 W, Voc 10,8 V, không có mã cố định nào gần tối ưu trên mọi kiểu che ở 13 V theo NOCT. Chọn mã theo bóng tăng 7,82% theo tỉ số công suất trung bình so với mã cố định tốt nhất. Trung bình các tỉ lệ tăng so với TCT là 8,27%.
+- [ ] **Hướng A · Giữ 3 × 3, đổi sang chín tấm có Vmp khoảng 9 V, bốn khóa ngang, 16 mã.** Ưu tiên TEKI 20 W nếu cần công suất sáng đều gần dàn cũ và Hames HM15Wp-18M nếu cần minh họa tác dụng đổi mã. [Xác minh thông số](../khao-sat-tam-pv-3x3.md#nội-dung-hỏi-shop), đo I–V nóng, kiểm Voc lạnh và giới hạn đúng mẫu Suoer. Chạy lại với số đo trước khi dùng tập tám mã. Tính chi phí chín tấm cùng lô và mạch bốn khóa.
+- [ ] **Hướng B · Giữ loại TEKI 6 V 15 W đã đo, dùng 16 tấm thành dàn 4 × 4, chín khóa ngang, 512 mã.** Dùng [kết quả mô phỏng](../../info/ket-qua-mo-phong-4x4.md) làm mốc. Rà lại [BOM P10](bom.csv) theo điện áp, dòng, nhiệt, giá và khả năng mua. Chú ý MOSFET, mạch kích, diode bypass, INA228 R005, F1 và D50. Đối chiếu giới hạn đầu vào đúng mẫu Suoer.
+
+**Đầu ra cần có** là bảng đối chiếu ba trường hợp gồm 3 × 3 dùng tấm cũ làm đối chứng, hướng A và hướng B. Ghi P TCT, P tốt nhất, chênh lệch W và % ở cùng điện áp, Wh ròng sau quét theo cùng lịch che, tổng chi phí, linh kiện cần đổi và phần phải kiểm chứng. Phân biệt lợi ích đổi mã trên từng dàn với chênh lệch công suất do dùng 9 hay 16 tấm. Nêu điều kiện chọn từng hướng và đề xuất để nhóm quyết định.
+
+### 2. Chốt hướng lấy dữ liệu Suoer và ắc quy đưa lên IoT
+
+**Cập nhật 20/12.** Đã đưa đề xuất dùng chung PA1 và PA2 vào [mục 7.3, trang 55–57](../../../report/final/report.pdf#page=55). Dùng INA228 phía PV và thêm khối đo bình cách ly nguồn cùng I²C. Thử gửi dữ liệu giả lập, sau đó thử đo PV trước khi bổ sung phía bình. W1 chưa rõ chức năng. Chờ kiểm chứng và quyết định phần cứng, giữ nguyên hai PCB.
+
+- [x] Đã đối chiếu khả năng đọc W1 với [phương án đo ngoài](../../progress/undone/13-du-lieu-suoer-va-acquy.md#khối-đo-đề-xuất). Đã ghi [tín hiệu, nhịp ghi và cách kiểm chứng](../../progress/undone/13-du-lieu-suoer-va-acquy.md#tín-hiệu-và-nhịp-ghi).
+- [ ] Thử [bản tin MQTT](../../progress/undone/13-du-lieu-suoer-va-acquy.md#bản-tin-thử) cho cả hai bo. Khi có mẫu, kiểm nguồn, I²C cách ly, địa chỉ, shunt hai chiều và đường hồi USB. So Wh nạp và Wh ròng theo [kế hoạch thực nghiệm](../../progress/undone/07-thuc-nghiem.md).
 
 ## Việc ngày 18/12/2026
 
@@ -14,9 +75,11 @@
 
 ### 2. Rà lại báo cáo cuối kỳ
 
-- [ ] Đọc [bàn giao báo cáo](../../../report/final/HANDOFF.md) và [bàn giao mô phỏng](../../../pvreconfig-sim/HANDOFF.md). Kiểm tra log và CSV của lượt quét đủ 4 × 4 trước khi điền `\dien` ở chương 04. Nếu chưa đủ kết quả, giữ chỗ chờ và tiếp tục rà các phần khác. Khi có kết quả, đối chiếu tóm tắt và chương 08.
-- [ ] Đối chiếu chương 05, phụ lục C–D, hình và bảng với cùng một phiên bản P10. Bản 16/12 có 530 đoạn, Q–Q 3,60 mm, Q–D 12,20 mm. Bản 17/12 có 578 đoạn, Q–Q 4,75 mm, Q–D 11,50 mm. Cả hai có 121 via và 6 cảnh báo. Nếu cập nhật sang bản 17/12, thay đồng bộ hình và số liệu. Phân biệt dự toán với báo giá thực, giữ phạm vi GĐ1 và không đưa lịch đặt bo vào báo cáo.
-- [ ] Đối chiếu số trang PDF thực tế vì [task 10](../../progress/undone/10-bao-cao-ket-qua.md) và bàn giao báo cáo đang ghi khác nhau. Sau khi sửa, dựng lại PDF và kiểm tra tham chiếu, bố cục, hình và bảng.
+**Cập nhật 20/12.** Xem [bàn giao báo cáo](../../../report/final/HANDOFF.md) và [task 10](../../progress/undone/10-bao-cao-ket-qua.md).
+
+- [x] [Kết quả quét 4 × 4](../../../pvreconfig-sim/HANDOFF.md) đã có ở mục 4.5.2, trang 26. PDF hiện có 65 trang.
+- [x] Chương 5 ghi P10 có 578 đoạn, 121 via, khe Q–Q 4,75 mm và Q–D 11,50 mm. Phụ lục C–D đối chiếu PA1 và PA2, bảng D.2 so [PA1](../pa1/du-toan-PA1.xlsx) 1.310.620 đ với [PA2](du-toan-P10.xlsx) 2.008.640 đ gồm hai module. Xem [mức dòng tĩnh và ca thử PA1](../pa1/mua-hang-vn.md#dòng-và-nhiệt).
+- [ ] Khi thay hình P10, đối chiếu với tọa độ bản 17/12. Hai ảnh chú thích cũ thuộc mốc 16/12.
 
 ### Những việc để GĐ2
 
@@ -29,9 +92,11 @@ Từ review độc lập, chỉ giữ [hai ca thử nhiệt](README.md#giãn-cá
 > [!WARNING]
 > **Nhiệt diode và MOSFET** chưa được đo trên bo thật. Giữ nguyên hai dãy diode và BOM. Khi thử mẫu, [so sánh nhiệt lúc quét và khi giữ mã](README.md#giãn-cách-mosfet-ngày-1712).
 
-Dùng [bản in mới](pdf/layout-P10.pdf), [tọa độ](assembly-map.csv), [ảnh 3D](P10-3D-top.png) và [đồng hai lớp](pdf/copper-P10.pdf). Báo cáo cuối kỳ, hai ảnh chú thích vị trí và số liệu 530 đoạn ở phần bàn giao cũ dùng mốc 16/12.
+Dùng [bản in mới](pdf/layout-P10.pdf), [tọa độ](assembly-map.csv), [ảnh 3D](P10-3D-top.png) và [đồng hai lớp](pdf/copper-P10.pdf). Bản báo cáo hiện tại ghi 578 đoạn. Số liệu 530 đoạn thuộc mốc 16/12.
 
 ## Mốc 16/12 dùng cho báo cáo
+
+> Phần dưới ghi lịch sử bản 16/12. Các liên kết tới tệp kiểm tra trong thư mục P10 trỏ tới bản mới nhất.
 
 [R7, R8, R9 và phương án 292 × 252 mm](../../archives/README.md) đã chuyển vào `docs/archives/`. Giữ `kicad/` làm nguồn thiết kế P10 và `pvreconfig-sim/` làm nguồn mô phỏng.
 

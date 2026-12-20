@@ -1,9 +1,0 @@
-
-	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
-
-
-4 x 4, ngoài trời 30 °C, NOCT 45 °C, che 300 W/m², <= 16 tấm bị che -> exhaustive_4x4_full_noct_do
-Kiểu che gốc: 65535; sau gộp đối xứng: 16558 đại diện; bỏ 17 lớp tầm thường (29 kiểu gốc); 17 đợt
-Tự kiểm tra đối xứng: đạt
-Starting parallel pool (parpool) using the 'Processes' profile ...
-Connected to parallel pool with 5 workers.

@@ -16,6 +16,8 @@
 
 ## Repo
 
+- [x] 20/12/2026. Đã so khớp 68 tệp đệm quét 4 × 4 với bốn tệp MAT. Dọn bộ nhớ đệm MATLAB, Simulink, Python, nhật ký chạy dở và tệp dò lỗi R2026b. Giữ mã nguồn, kết quả đối chứng theo nhãn và [số liệu dùng cho báo cáo](../../../pvreconfig-sim/HANDOFF.md).
+
 - [x] Commit `pvreconfig-sim/`, `docs/info/guides/*simulink*`, `docs/info/guides/cai-dat-matlab.md`, `docs/progress/`, `pv3x3-3d.html`, `.gitignore`, `docs/info/info.md` (13/10/2026). `proteus-sim/` không commit, đã xoá.
 - [x] `docs/references/Đồ án KTMT.mov` nặng **1,6 GB**: đã thêm `docs/references/*.mov` vào `.gitignore` (13/10).
 - [x] `pvreconfig-sim/models/` (sinh ra từ code, ~1,4 MB) để trong `.gitignore`; `results/` (CSV, hình, log) có commit. Đổi lại nếu nhóm muốn lưu `.slx`.

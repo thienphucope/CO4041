@@ -27,4 +27,10 @@ Khi dàn nạp cho ắc quy qua loại bộ sạc nối thẳng dàn với ắc 
 
 % Nguồn phạm vi: docs/info/qa2.md (họp 23/09 và chốt 05/10/2026), docs/info/qa3.md (góp ý 31/10/2026),
 % docs/pcb/4x4-plan.md (chốt 4x4 ngày 13/12/2026), docs/progress/README.md (chốt 16–17/12/2026).
-Trong hệ thống microgrid của đề tài, nhóm thực hiện phần tái cấu hình dàn pin mặt trời. Giai đoạn 1 được giới hạn ở dàn \(4\times4\) gồm 16 tấm silicon đơn tinh thể TEKI 6~V/15~W. Dàn cấp điện cho ắc quy axit-chì 12~V thông qua bộ điều khiển sạc Suoer ST-S1230. Chức năng sạc và bảo vệ ắc quy do bộ điều khiển này đảm nhận, do đó không thuộc phạm vi thiết kế của đề tài.
+Nhóm dùng dàn \(3\times3\) với tấm TEKI 6~V/15~W làm đối chứng cho hai phương án.
+
+Phương án~1 giữ quy mô \(3\times3\) và dùng tấm có điện áp tại điểm công suất cực đại khoảng 9~V. Nhóm chưa đo loại tấm này nên dùng thông số giả định khi mô phỏng.
+
+Phương án~2 dùng cùng loại tấm TEKI và tăng quy mô dàn lên \(4\times4\). Mỗi chuỗi có bốn tấm nối tiếp để duy trì dòng điện khi có bóng che.
+
+Nhóm đã lập sơ đồ nguyên lý và đi dây PCB cho cả hai phương án. Bộ sạc Suoer ST-S1230 đảm nhiệm việc sạc và bảo vệ ắc quy axit-chì 12~V. Hai chức năng này nằm ngoài phạm vi thiết kế của nhóm.

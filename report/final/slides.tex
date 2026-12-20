@@ -1,647 +1,291 @@
-% ============================================================
-%  Slide báo cáo cuối kỳ CO4041 - HK261-DAGD1-133
-%  Nội dung lấy từ report.tex và chapters/. Mỗi slide: tiêu đề, hình, diễn giải.
-%  Biên dịch: pdflatex slides.tex (2 lần).
-% ============================================================
+% CO4041. Biên dịch pdflatex slides.tex hai lần từ report/final.
+% Ghi chú diễn giả và nguồn theo từng khung. Bật show notes khi cần in bản tập nói.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
 \usepackage[vietnamese]{babel}
-\usepackage{helvet}
-\usepackage{amsmath}
-\usepackage{booktabs,array}
-\usepackage[export]{adjustbox}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit,backgrounds}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-
-% ---------- Màu ----------
-\definecolor{ink}{HTML}{191919}
-\definecolor{ink2}{HTML}{666666}
-\definecolor{line}{HTML}{D0D0D0}
-\definecolor{accent}{HTML}{257DE0}
-\definecolor{accent2}{HTML}{F47230}
-\definecolor{seqA}{HTML}{0B3D7A}
-\definecolor{seqB}{HTML}{257DE0}
-\definecolor{seqC}{HTML}{8CBCF0}
-\definecolor{sunny}{HTML}{FFE9A8}
-\definecolor{shade}{HTML}{3A4A63}
-\definecolor{boxfill}{HTML}{F3F6FA}
-
-% ---------- Giao diện: không header, không footer ----------
+\usepackage{helvet,amsmath,booktabs,array,tikz}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{ink}{HTML}{0B2C42}
+\definecolor{muted}{HTML}{426074}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{copper}{HTML}{A6480C}
+\definecolor{sun}{HTML}{FFCC61}
+\definecolor{mist}{HTML}{D5E9EB}
+\definecolor{water}{HTML}{76E0CB}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{headline}{}
 \setbeamertemplate{footline}{}
-\setbeamercolor{normal text}{fg=ink}
-\setbeamercolor{frametitle}{fg=ink}
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
-\setbeamersize{text margin left=9mm,text margin right=9mm}
-\setbeamertemplate{frametitle}{%
-  \vskip6mm\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par\vskip1mm}
-\setbeamertemplate{itemize item}{\raisebox{0.25ex}{\color{accent}\rule{0.75ex}{0.75ex}}}
-\setbeamertemplate{itemize subitem}{\color{ink2}--}
-\setbeamertemplate{enumerate item}{\color{accent}\bfseries\insertenumlabel.}
-\setbeamercolor{item}{fg=accent}
-
-% Khối diễn giải
-\newenvironment{y}{\begin{itemize}\setlength{\itemsep}{7pt}}{\end{itemize}}
-
-\tikzset{
-  blk/.style={draw=ink2, fill=boxfill, rounded corners=2pt, align=center, inner sep=4pt,
-              minimum height=10mm, font=\small, text=ink},
-  fl/.style={-{Latex[length=2mm]}, thick, draw=ink2},
-  fl2/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, thick, draw=ink2},
-}
-
-% Biểu tượng bóng che 4x4: #1 cỡ ô, #2 bức xạ 16 tấm theo hàng, hàng đầu ở PV+
-\newcommand{\bong}[2]{%
-  \begin{tikzpicture}[x=#1,y=-#1,baseline={(0,2)}]
-  \foreach \g [count=\i from 0] in {#2}{
-    \pgfmathtruncatemacro{\cot}{mod(\i,4)}
-    \pgfmathtruncatemacro{\hang}{int(\i/4)}
-    \pgfmathtruncatemacro{\muc}{min(100,round((1000-\g)/7))}
-    \path[draw=white,line width=0.6pt,fill=shade!\muc!sunny] (\cot,\hang) rectangle ++(1,1);
-  }
-  \end{tikzpicture}}
-
-% Lưới cấu hình 4x4 với 9 khóa ngang
-\newcommand{\pvluoi}[2]{%
-\begin{tikzpicture}[x=0.56cm,y=0.56cm,font=\scriptsize]
-  \draw[thick] (1,-0.3) -- (4,-0.3);
-  \draw[thick] (1,-4.7) -- (4,-4.7);
-  \node[left] at (1,-0.3) {PV\(+\)};
-  \node[left] at (1,-4.7) {PV\(-\)};
-  \foreach \c in {1,...,4} {
-    \draw (\c,-0.3) -- (\c,-4.7);
-    \foreach \r in {1,...,4} {
-      \filldraw[fill=sunny,draw=ink2] (\c-0.22,-\r-0.0) rectangle (\c+0.22,-\r+0.55);
-    }
-  }
-  \foreach \b [count=\k] in {#1} {
-    \pgfmathtruncatemacro{\l}{int((\k-1)/3)+1}
-    \pgfmathtruncatemacro{\cc}{mod(\k-1,3)+1}
-    \ifnum\b=1
-      \draw[very thick,accent] (\cc,-\l-0.22) -- (\cc+1,-\l-0.22);
-      \fill[accent] (\cc,-\l-0.22) circle (0.08) (\cc+1,-\l-0.22) circle (0.08);
-    \else
-      \draw[densely dotted,ink2] (\cc,-\l-0.22) -- (\cc+1,-\l-0.22);
-    \fi
-  }
-  \node[font=\small] at (2.5,-5.35) {#2};
-\end{tikzpicture}}
-
-% Ô kịch bản che: tên, mức tăng, bức xạ
-\newcommand{\kichban}[3]{%
-  \begin{tikzpicture}[baseline=(current bounding box.center)]
-  \foreach \g [count=\i from 0] in {#3}{
-    \pgfmathtruncatemacro{\cot}{mod(\i,4)}
-    \pgfmathtruncatemacro{\hang}{int(\i/4)}
-    \pgfmathtruncatemacro{\muc}{min(100,round((1000-\g)/7))}
-    \path[draw=white,line width=0.6pt,fill=shade!\muc!sunny] (0.23*\cot,-0.23*\hang) rectangle ++(0.23,-0.23);
-  }
-  \node[anchor=north west,inner sep=0pt,font=\footnotesize,text=ink2] at (1.12,0) {#1};
-  \node[anchor=south west,inner sep=0pt] at (1.12,-0.92) {#2};
-  \path (2.75,0);
-  \end{tikzpicture}}
-
-% Ảnh mô phỏng: che dòng tiêu đề in sẵn ở mép trên. #1 rộng, #2 file, #3 x0, #4 x1, #5 y0 (tỉ lệ)
-\newcommand{\anh}[5]{%
-  \begin{tikzpicture}
-  \node[inner sep=0pt,anchor=south west] (im) at (0,0) {\includegraphics[width=#1]{#2}};
-  \begin{scope}[x={(im.south east)},y={(im.north west)}]
-    \fill[white] (#3,#5) rectangle (#4,1.002);
-  \end{scope}
-  \end{tikzpicture}}
-% Ô số liệu kết luận
-\newcommand{\so}[2]{\begin{tikzpicture}
-  \node[draw=line,fill=boxfill,rounded corners=3pt,minimum width=3.6cm,minimum height=2.5cm,align=center]
-  {{\LARGE\bfseries\color{accent}#1}\\[3pt]{\footnotesize\color{ink2}#2}};\end{tikzpicture}}
-\newcommand{\loi}[1]{{\large\bfseries\color{accent}+#1\,\%}}
-\newcommand{\khong}{{\large\bfseries\color{ink2}0\,\%}}
-
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamersize{text margin left=0mm,text margin right=0mm}
+\setbeameroption{hide notes}
+\newcommand{\spk}[2]{\note{\textbf{Gợi ý trình bày}\begin{itemize}\item #1\end{itemize}\bigskip\bigskip\textbf{Nguồn}\begin{itemize}\item #2\end{itemize}}}
+\newcommand{\puttxt}[4]{\node[anchor=north west,inner sep=0pt,text width=#3cm,align=left] at (#1,#2) {\raggedright #4};}
+\newcommand{\picat}[4]{\node[anchor=center,inner sep=0pt] at (#1,#2) {\includegraphics[#3]{#4}};}
+\newcommand{\bigtype}{\fontsize{24}{26}\selectfont\bfseries}
+\newcommand{\lead}{\fontsize{13}{16}\selectfont\bfseries}
+\newcommand{\main}{\mdseries\fontsize{11}{14}\selectfont}
+\newcommand{\detail}{\mdseries\fontsize{9}{11.5}\selectfont}
+\newcommand{\pa}{\textcolor{sea}{\bfseries PA1}}
+\newcommand{\pb}{\textcolor{copper}{\bfseries PA2}}
+\newcommand{\gridstart}{\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1cm,y=-1cm]}
+\newcommand{\titleline}[2]{%
+  \puttxt{.73}{.53}{14.65}{\fontsize{16}{19}\selectfont\bfseries #1}
+  \puttxt{.75}{1.45}{14.45}{\color{muted}\main #2}
+  \picat{.92}{8.50}{height=.44cm}{graphics/hcmut.png}
+  \node[anchor=east,inner sep=0pt,text=muted,font=\detail] at (15.24,8.50){\insertframenumber};}
+\newcommand{\slide}[2]{\gridstart\titleline{#1}{#2}}
+\newcommand{\closeart}{\end{tikzpicture}}
+\newcommand{\tabstyle}{\renewcommand{\arraystretch}{1.46}\setlength{\tabcolsep}{4pt}\main}
+\newcommand{\num}[2]{{\color{#1}\bigtype #2}}
+\newcommand{\tiegrid}[3]{%
+\begin{scope}[shift={(#1,3.06)},x=.85cm,y=-.88cm]
+\pgfmathtruncatemacro{\last}{#2-1}
+\draw[ink,thick] (1,0) -- (#2,0) (1,#2) -- (#2,#2);
+\foreach \c in {1,...,#2}{
+ \draw[ink,thick] (\c,0) -- (\c,#2);
+ \foreach \r in {1,...,#2}{
+  \filldraw[fill=sun,draw=ink] (\c-.22,\r-.79) rectangle (\c+.22,\r-.21);}}
+\foreach \r in {1,...,\last}{\foreach \c in {1,...,\last}{
+ \draw[#3,line width=1.7pt] (\c,\r) -- ++(1,0);
+ \fill[white] (\c+.5,\r) circle (.11);
+ \draw[#3,line width=.85pt] (\c+.38,\r) -- ++(.22,-.11);}}
+\end{scope}}
 \begin{document}
-
-% ============================================================ 1
+{
+\setbeamercolor{background canvas}{bg=ink}
 \begin{frame}[plain]
-\begin{columns}[c,onlytextwidth]
-\column{0.55\textwidth}
-{\Large\bfseries Thiết kế và phát triển hệ thống microgrid sử dụng năng lượng mặt trời với chi phí tối ưu kết hợp nền tảng IoT\par}
-\vskip6mm
-{\small\color{ink2} Đồ án môn học Kỹ thuật Máy tính\par CO4041 -- HK261 -- HK261-DAGD1-133\par}
-\vskip6mm
-{\small
+\gridstart
+\picat{11.5}{4.5}{width=9cm}{../../docs/pcb/pa1/PA1-angle.png}
+\puttxt{.61}{.63}{6.15}{\color{water}\detail Đồ án Kỹ thuật Máy tính CO4041\\HK261-DAGD1-133}
+\puttxt{.60}{1.94}{6.15}{\color{white}\fontsize{15.5}{18.6}\selectfont\bfseries
+Thiết kế và phát triển hệ thống microgrid sử dụng năng lượng mặt trời với chi phí tối ưu kết hợp nền tảng IoT}
+\puttxt{.62}{5.81}{6.1}{\color{white}\detail\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}ll@{}}
 Lê Thanh Phú & 2212581\\
 Phan Trần Nguyên Phúc & 2212643\\
-Hoàng Ngô Thiên Phúc & 2212612\\[4pt]
-\multicolumn{2}{@{}l}{\color{ink2}GVHD: ThS. Phạm Công Thái, TS. Lê Trọng Nhân}
-\end{tabular}\par}
-\column{0.42\textwidth}
-\centering
-\includegraphics[width=\linewidth]{graphics/p10-3d.png}
-\end{columns}
+Hoàng Ngô Thiên Phúc & 2212612
+\end{tabular}}
+\puttxt{.62}{7.36}{6.1}{\color{mist}\detail Giảng viên hướng dẫn\\ThS. Phạm Công Thái\\TS. Lê Trọng Nhân}
+\closeart
+\spk{Khi một phần dàn bị che, thay đổi cách nối có giúp bình nhận thêm điện năng sau khi tính cả thời gian tìm mã không?}{Báo cáo CO4041, trang bìa và mục 5.3. Hình phối cảnh PCB 3×3 từ KiCad.}
 \end{frame}
-
-% ============================================================ 2
-\begin{frame}{Che bóng kéo giảm công suất cả chuỗi}
-\begin{columns}[c,onlytextwidth]
-\column{0.58\textwidth}
-\centering
-\begin{tikzpicture}[x=3.25cm,y=4.4cm,>=Latex,font=\footnotesize]
-  \draw[->,ink2] (0,0) -- (2.15,0) node[right,text=ink] {\(V/V_{oc}\)};
-  \draw[->,ink2] (0,0) -- (0,1.15) node[above,text=ink] {\(I/I_{sc}\), \(P/P_{\max}\)};
-  \foreach \x in {1,2} \draw[ink2] (\x,0) -- (\x,-0.02) node[below,text=ink] {\(\x\)};
-  \foreach \y in {0.5,1} \draw[ink2] (0,\y) -- (-0.015,\y) node[left,text=ink] {\(\y\)};
-  \draw[line width=1.2pt,line] plot coordinates {(0.000,0.000) (0.600,0.384) (1.232,0.787) (1.364,0.868) (1.466,0.927) (1.549,0.968) (1.632,0.995) (1.675,1.000) (1.731,0.989) (1.786,0.950) (1.834,0.880) (1.868,0.798) (1.900,0.689) (1.930,0.545) (1.955,0.390) (1.976,0.232) (1.993,0.070) (2.000,0.000)};
-  \draw[line width=1.2pt,accent] plot coordinates {(0.000,1.000) (0.300,1.000) (0.566,0.998) (0.649,0.993) (0.733,0.973) (0.788,0.933) (0.816,0.893) (0.836,0.852) (0.850,0.812) (0.867,0.750) (0.880,0.690) (0.891,0.628) (0.900,0.567) (0.908,0.505) (0.915,0.442) (0.922,0.377) (0.928,0.312) (0.960,0.300) (1.200,0.300) (1.595,0.298) (1.679,0.293) (1.763,0.273) (1.825,0.230) (1.856,0.188) (1.879,0.145) (1.896,0.103) (1.910,0.062) (1.928,0.000)};
-  \draw[line width=1.2pt,accent2] plot coordinates {(0.000,0.000) (0.300,0.191) (0.566,0.362) (0.649,0.413) (0.733,0.456) (0.766,0.467) (0.790,0.470) (0.816,0.466) (0.836,0.455) (0.850,0.441) (0.867,0.416) (0.880,0.388) (0.891,0.358) (0.900,0.326) (0.908,0.293) (0.915,0.259) (0.922,0.222) (0.928,0.185) (0.960,0.180) (1.200,0.214) (1.595,0.304) (1.679,0.315) (1.721,0.316) (1.763,0.308) (1.825,0.268) (1.856,0.224) (1.879,0.174) (1.896,0.125) (1.910,0.075) (1.928,0.000)};
-  \node[text=ink2,anchor=south east] at (1.62,1.0) {P--V không che};
-  \node[text=ink,anchor=south] at (0.35,1.0) {I--V có che};
-  \node[text=ink,anchor=north] at (1.32,0.20) {P--V có che};
-  \fill[accent2] (0.790,0.470) circle (0.018) (1.721,0.316) circle (0.018);
-  \node[text=ink,above left] at (0.79,0.47) {đỉnh 1};
-  \node[text=ink,above] at (1.721,0.33) {đỉnh 2};
-\end{tikzpicture}
-\column{0.38\textwidth}
-\begin{y}
-\item Tấm bị che giới hạn dòng của cả chuỗi nối tiếp
-\item Diode bypass dẫn, đường P--V có nhiều đỉnh
-\item Đổi cách nối giữa các tấm để giảm phần tổn hao này
-\end{y}
-\end{columns}
+}
+\begin{frame}
+\slide{Đổi cách nối có giúp ắc quy nhận thêm điện?}{Khi bộ sạc PWM dẫn, điện áp dàn gần bằng điện áp ắc quy}
+\picat{4.16}{5.20}{width=6.75cm}{graphics/suoer-st-s1230.jpg}
+\puttxt{8.25}{2.73}{6.8}{\lead Khi một tấm bị che\par\smallskip\main
+Dòng của cả chuỗi có thể giảm. Khóa ngang cho phép dòng đi qua những nhánh khác.}
+\puttxt{8.25}{5.17}{6.7}{\lead Cách đánh giá\par\smallskip\main So công suất ở cùng điện áp với cấu hình nối ngang toàn phần (TCT). Sau đó tính cả điện năng mất trong lúc thử mã.}
+\closeart
+\spk{Bộ sạc Suoer ST-S1230 nối dàn với ắc quy XUPAI 12 V, 20 Ah. Câu hỏi cuối cùng là điện năng ròng tại bình.}{Báo cáo CO4041, mục 3, 6 và 7.3. Ảnh bộ sạc của nhóm.}
 \end{frame}
-
-% ============================================================ 3
-\begin{frame}{Chín khóa ngang tạo 512 cách nối}
-\centering
-\pvluoi{0,0,0,0,0,0,0,0,0}{SP\quad 0}\hfill
-\pvluoi{1,1,1,1,1,1,1,1,1}{TCT\quad 511}\hfill
-\pvluoi{1,0,1,0,1,0,1,0,1}{BL\quad 341}\hfill
-\pvluoi{0,1,0,1,0,1,0,1,0}{HC\quad 170}
-\vskip4mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Mỗi khóa nối hai nút cùng hàng của hai cột kề nhau
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item Mã 9 bit, mỗi bit một khóa: 1 đóng, 0 mở
-\end{y}
-\end{columns}
+\begin{frame}
+\slide{Hai phương án dùng cùng nguyên lý khóa ngang}{Mỗi khóa nối hai nút cùng tầng ở hai cột kề nhau. Một bit điều khiển một khóa}
+\tiegrid{.54}{3}{sea}
+\tiegrid{7.77}{4}{copper}
+\puttxt{3.86}{3.03}{3.62}{\lead\pa\quad Dàn \(3\times3\)\par\medskip\main 9 tấm 9~V giả định\par 4 khóa, 16 mã\par\medskip SP là mã 0.\\TCT là mã 15.}
+\puttxt{11.88}{3.03}{3.40}{\lead\pb\quad Dàn \(4\times4\)\par\medskip\main 16 tấm TEKI 6~V\par 9 khóa, 512 mã\par\medskip SP là mã 0.\\TCT là mã 511.}
+\puttxt{.77}{7.18}{14.4}{\color{muted}\main SP mở toàn bộ khóa ngang. TCT đóng toàn bộ khóa ngang.}
+\closeart
+\spk{Mỗi hình vàng là một tấm. Các khóa chỉ nối ngang, không thay đổi thứ tự dọc của các tấm.}{Báo cáo CO4041, chương 2 và phụ lục C.}
 \end{frame}
-
-% ============================================================ 4
-\begin{frame}{Hệ thống chuyển cấu hình dàn \texorpdfstring{\(4\times4\)}{4x4}}
-\centering
-\begin{tikzpicture}[node distance=9mm and 5mm, blk/.append style={text width=1.8cm,font=\footnotesize}]
-  \node[blk] (pv) {Dàn PV \(4\times4\)\\16 tấm};
-  \node[blk,right=6mm of pv] (mat) {Ma trận khóa,\\diode};
-  \node[blk,right=12mm of mat] (ina) {Bảo vệ,\\đo công suất};
-  \node[blk,right=12mm of ina] (suoer) {Bộ sạc PWM};
-  \node[blk,right=of suoer] (bat) {Ắc quy 12~V};
-  \node[blk,below=14mm of mat] (vom) {Mạch kích gate};
-  \node[blk] (esp) at (ina |- vom) {ESP32-S3};
-  \node[blk,fill=white,dashed] (iot) at (suoer |- vom) {IoT};
-  \draw[fl] (pv) -- (mat);
-  \draw[fl] (mat) -- (ina);
-  \draw[fl] (ina) -- (suoer);
-  \draw[fl] (suoer) -- (bat);
-  \draw[fl] (esp) -- node[above,font=\scriptsize] {9 kênh} (vom);
-  \draw[fl] (vom) -- node[left,font=\scriptsize] {gate} (mat);
-  \draw[fl2] (esp) -- node[right,font=\scriptsize] {I\(^2\)C} (ina);
-  \draw[fl,dashed] (esp) -- node[above,font=\scriptsize] {Wi-Fi} (iot);
-  \begin{scope}[on background layer]
-    \node[draw=accent,thick,dashed,rounded corners=4pt,inner sep=3mm,fit=(mat)(ina)(vom)(esp)] (bo) {};
-  \end{scope}
-  \node[anchor=south west,font=\scriptsize\bfseries,text=accent,inner sep=1pt] at (bo.north west) {Bo mạch thiết kế};
-\end{tikzpicture}
-\vskip5mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Bộ sạc Suoer ST-S1230 lo sạc và bảo vệ ắc quy
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item ESP32-S3 đọc công suất từ INA228, đóng cắt 9 khóa
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 5
-\begin{frame}{Bộ sạc PWM ghim điện áp dàn}
-\centering
-\begin{tabular}{@{}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{}}
-\includegraphics[height=3.7cm]{graphics/pv-mat-truoc.jpg} &
-\includegraphics[height=3.7cm]{graphics/suoer-st-s1230.jpg} &
-\includegraphics[trim=79 285 761 150,clip,height=3.7cm]{../../docs/info/images/pin.jpg}\\[2pt]
-\footnotesize\color{ink2} 16 tấm TEKI 6~V/15~W & \footnotesize\color{ink2} Suoer ST-S1230 & \footnotesize\color{ink2} Ắc quy axit-chì 12~V, 20~Ah
-\end{tabular}
-\vskip5mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Khóa sạc nối thẳng dàn với ắc quy: áp dàn bằng áp ắc quy, 12,5--14,3~V
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item So các cấu hình tại cùng điện áp, không so công suất đỉnh
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 6
-\begin{frame}{Tấm thực tế chỉ đạt một nửa công suất nhãn}
-\centering
-\includegraphics[width=0.86\textwidth]{graphics/iv-pv-tam1-09dec.pdf}
-\vskip2mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Đỉnh 7,6~W so với 15~W nhãn, vùng đỉnh phẳng 4,7--5,4~V
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item Mô hình một diode khớp 10 điểm đo, sai số dòng 48~mA
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 7
-\begin{frame}{Cột bốn tấm giữ tấm sáng gần đỉnh}
-\begin{columns}[c,onlytextwidth]
-\column{0.60\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=8.0cm, height=6.4cm,
-  xmin=0, xmax=8.4, ymin=0, ymax=112,
-  xlabel={Điện áp một tấm (V)}, ylabel={\(P/P_{\max}\) (\%)},
-  xtick={0,2,4,6,8}, ytick={0,25,50,75,100},
-  /pgf/number format/use comma,
-  axis lines=left, axis line style={ink2}, tick style={ink2},
-  ymajorgrids, grid style={line},
-  label style={font=\small}, tick label style={font=\small},
-  clip=false,
-]
-  \fill[line,opacity=0.45] (axis cs:4.7,0) rectangle (axis cs:5.4,104);
-  \node[font=\scriptsize,text=ink2,rotate=90,anchor=west] at (axis cs:5.05,3) {vùng đỉnh};
-  \addplot[ink,line width=1.2pt] coordinates {(0.00,0.0) (0.25,6.7) (0.50,13.3) (0.75,19.7) (1.00,26.0) (1.25,32.1) (1.50,38.1) (1.75,43.9) (2.00,49.6) (2.25,55.1) (2.50,60.5) (2.75,65.7) (3.00,70.7) (3.25,75.6) (3.50,80.2) (3.75,84.6) (4.00,88.7) (4.25,92.5) (4.50,95.6) (4.75,98.1) (5.00,99.6) (5.25,100.0) (5.50,99.0) (5.75,96.5) (6.00,92.5) (6.25,87.0) (6.50,79.9) (6.75,71.3) (7.00,61.2) (7.25,49.7) (7.50,36.7) (7.60,31.1) (7.65,28.3) (7.70,25.3) (7.75,22.4) (7.80,19.3) (7.85,16.2) (7.90,13.1) (7.95,9.9) (8.00,6.6) (8.05,3.3) (8.10,0.0)};
-  % Cột 4 tấm
-  \draw[-{Latex[length=2mm]},accent,thick,shorten <=3pt,shorten >=3pt] (axis cs:3.25,75.5) to[bend left=25] (axis cs:4.51,95.7);
-  \addplot[only marks,mark=*,mark size=2.6pt,accent,draw=white] coordinates {(3.25,75.5) (4.51,95.7)};
-  % Cột 3 tấm
-  \draw[-{Latex[length=2mm]},accent2,thick,shorten <=3pt,shorten >=3pt] (axis cs:4.33,93.5) to[bend left=35] (axis cs:6.76,71.0);
-  \addplot[only marks,mark=*,mark size=2.6pt,accent2,draw=white] coordinates {(4.33,93.5) (6.76,71.0)};
-  \node[font=\scriptsize,anchor=east,align=right] at (axis cs:3.05,77) {cột 4 tấm\\75,5\,\%};
-  \node[font=\scriptsize,anchor=south east,align=right] at (axis cs:3.7,97) {cột 4 tấm, 1 diode dẫn\\95,7\,\%};
-  \node[font=\scriptsize,anchor=north,align=center] (n3) at (axis cs:4.0,72) {cột 3 tấm\\93,5\,\%};
-  \draw[ink2,thin] (n3.north) -- (axis cs:4.3,91);
-  \node[font=\scriptsize,anchor=west,align=left] at (axis cs:6.95,74) {cột 3 tấm,\\1 diode dẫn\\71,0\,\%};
-\end{axis}
-\end{tikzpicture}
-\column{0.36\textwidth}
-\begin{y}
-\item Diode bypass dẫn đẩy áp tấm sáng lên
-\item Cột 3 tấm: 6,76~V, ra khỏi vùng đỉnh
-\item Cột 4 tấm: 4,51~V, đạt 95,7\,\%
-\item Dàn \(3\times3\) chỉ lợi 0,3--0,8\,\%, nên chọn \(4\times4\)
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 8
-\begin{frame}{Mô phỏng 512 mã tại cùng điện áp}
-\centering
-\includegraphics[width=0.86\textwidth]{graphics/sl-model-pv4x4.png}
-\vskip3mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item MATLAB giải cân bằng dòng nút cho 512 mã ở 13~V
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item Simulink tính lại với khóa 20~m\(\Omega\), lệch dưới 0,5\,\%
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 9
-\begin{frame}{Lợi ích phụ thuộc vị trí bóng che}
-\begin{columns}[c,onlytextwidth]
-\column{0.60\textwidth}
-\centering
-\begin{tabular}{@{}l@{\hspace{2mm}}l@{\hspace{2mm}}l@{}}
-\kichban{Sáng đều}{\khong}{1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} &
-\kichban{Một tấm}{\loi{4,18}}{1000,1000,1000,1000,1000,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} &
-\kichban{Hai tấm}{\loi{9,06}}{300,1000,1000,1000,1000,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} \\[10mm]
-\kichban{Hàng trên}{\khong}{300,300,300,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} &
-\kichban{Cột trái}{\khong}{300,1000,1000,1000,300,1000,1000,1000,300,1000,1000,1000,300,1000,1000,1000} &
-\kichban{Góc \(2\times2\)}{\loi{2,43}}{300,300,1000,1000,300,300,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000} \\[10mm]
-\kichban{Chéo}{\loi{14,21}}{300,1000,1000,1000,1000,300,1000,1000,1000,1000,300,1000,1000,1000,1000,300} &
-\kichban{Bóng dài}{\khong}{300,600,1000,1000,300,600,1000,1000,300,600,1000,1000,300,600,1000,1000} &
-\kichban{Ngẫu nhiên}{\loi{1,82}}{390,960,400,890,710,560,490,800,700,840,420,580,450,910,760,780}
-\end{tabular}
-\column{0.36\textwidth}
-\begin{y}
-\item 5/9 kịch bản có lợi, trung bình \textbf{+3,52\,\%} so với TCT
-\item Cùng 4 tấm che: cột 0\,\%, góc 2,43\,\%, chéo 14,21\,\%
-\item 13~V, NOCT, vùng che 300~W/m\(^2\)
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 10
-\begin{frame}{Che chéo: SP vượt TCT trong dải sạc}
-\centering
-\anh{0.80\textwidth}{graphics/sl-demo-cheo.png}{0.40}{0.87}{0.962}
-\vskip2mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Mỗi cột một tấm che, diode bypass dẫn, ba tấm sáng gần đỉnh
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item 82,95~W so với 72,63~W ở 13~V, tăng 14,2\,\% dù đỉnh SP thấp hơn
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 11
-\begin{frame}{Che góc \texorpdfstring{\(2\times2\)}{2x2}: cần mã trung gian}
-\centering
-\anh{0.80\textwidth}{graphics/sl-demo-goc2x2.png}{0.40}{0.87}{0.962}
-\vskip2mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Mã \texttt{011\,100\,000} đóng \(S_{12}\), \(S_{13}\), \(S_{21}\)
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item Tăng 1,59~W, tức 2,43\,\%, vượt cả bốn cấu hình chuẩn
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 12
-\begin{frame}{Bóng nhạt hoặc áp sạc cao làm giảm lợi ích}
-\begin{columns}[c,onlytextwidth]
-\column{0.60\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=7.7cm, height=6.4cm,
-  xmin=12.4, xmax=14.4, ymin=0, ymax=9,
-  xlabel={Điện áp ắc quy (V)}, ylabel={Mức tăng trung bình so với TCT (\%)},
-  xtick={12.5,13,13.7,14.3}, ytick={0,2,4,6,8},
-  /pgf/number format/use comma,
-  axis lines=left, axis line style={ink2}, tick style={ink2},
-  ymajorgrids, grid style={line},
-  label style={font=\small}, tick label style={font=\small},
-  clip=false,
-]
-  \addplot[seqA,line width=1.4pt,mark=*,mark size=2.4pt,mark options={draw=white}] coordinates {(12.5,7.89) (13,7.25) (13.7,6.18) (14.3,5.08)};
-  \addplot[seqB,line width=1.4pt,mark=*,mark size=2.4pt,mark options={draw=white}] coordinates {(12.5,3.79) (13,3.52) (13.7,3.05) (14.3,2.53)};
-  \addplot[seqC,line width=1.4pt,mark=*,mark size=2.4pt,mark options={draw=white}] coordinates {(12.5,1.90) (13,1.64) (13.7,1.19) (14.3,0.73)};
-  \node[font=\scriptsize,anchor=west] at (axis cs:14.35,5.08) {50~W/m\(^2\)};
-  \node[font=\scriptsize,anchor=west] at (axis cs:14.35,2.53) {300~W/m\(^2\)};
-  \node[font=\scriptsize,anchor=west] at (axis cs:14.35,0.73) {500~W/m\(^2\)};
-  \node[font=\scriptsize,anchor=south west] at (axis cs:12.5,7.89) {7,89\,\%};
-\end{axis}
-\end{tikzpicture}
-\column{0.36\textwidth}
-\begin{y}
-\item Bức xạ vùng che càng cao hoặc áp càng cao, mức tăng càng nhỏ
-\item Góc \(2\times2\), 500~W/m\(^2\), 14,3~V: thấp hơn TCT 0,42\,\%
-\item Bộ điều khiển phải luôn so lại với TCT
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 13
-\begin{frame}{Dòng tăng ngay khi chuyển cấu hình}
-\begin{columns}[c,onlytextwidth]
-\column{0.58\textwidth}
-\centering
-\anh{\linewidth}{graphics/sl-qua-do-cheo.png}{0.25}{0.85}{0.972}
-\column{0.38\textwidth}
-\begin{y}
-\item Che chéo, chuyển TCT sang SP tại 10~ms
-\item Dòng vào ắc quy 5,56~A lên 6,30~A
-\item Mô hình chưa có điện cảm vòng đóng cắt, cần đo xung trên bo thật
-\end{y}
-\end{columns}
-\end{frame}
-
-% ============================================================ 14
-\begin{frame}{Định mức linh kiện theo dàn \texorpdfstring{\(4\times4\)}{4x4}}
-\begin{columns}[c,onlytextwidth]
-\column{0.58\textwidth}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{@{}lll@{}}
+\begin{frame}
+\slide{Vì sao dàn \(3\times3\) cần xét tấm 9 V?}{Khi diode dẫn vòng, hai tấm sáng chia nhau điện áp bình cộng sụt áp diode}
+\picat{2.83}{5.09}{height=5.35cm}{graphics/pv-mat-truoc.jpg}
+\puttxt{5.61}{2.42}{9.6}{\tabstyle\renewcommand{\arraystretch}{1.30}
+\begin{tabular*}{\dimexpr\linewidth-4pt\relax}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Linh kiện & Định mức & Mức dùng \\
-\midrule
-18 STP55NF06L & 60~V & 17,1~V; 5,5~A \\
-16 STPS10L60D & 60~V; 10~A & 5,42~A \\
-9 VOM1271T & \(V_{OC}\ge7{,}8\)~V & 54~nC hai gate \\
-INA228 & bus 85~V & 38,85~V \\
-Shunt R005 & 163,84~mV & 68,75~mV \\
-Suoer ST-S1230 & PV dưới 50~V & 38,85~V \\
-\bottomrule
-\end{tabular}
-\column{0.36\textwidth}
-\begin{y}
-\item Hai mốc thiết kế: hở mạch lúc lạnh 38,85~V, dòng tổng 13,75~A
-\item INA219, INA226 không đủ áp bus
-\item 1N5822, SB540 không đủ dòng diode
-\end{y}
-\end{columns}
+Khi tấm nóng & TEKI 6 V & 9 V giả định\\\midrule
+Điện áp tại đỉnh công suất & 5,06 V & 7,62 V\\
+Dòng ở 6,76 V & 0,71 A & 2,37 A\\
+Dòng ở 7,41 V & 0,34 A & 2,27 A\\\bottomrule
+\end{tabular*}}
+\puttxt{5.65}{5.76}{9.47}{\main Khi bình ở 14,3~V, mỗi tấm cần 7,41~V. Mức này thấp hơn điện áp tại đỉnh công suất giả định \textbf{0,21~V}.\par\medskip\color{sea}\bfseries Cần đo tấm 9~V khi nóng.}
+\closeart
+\spk{Từ điện áp bình cộng 0,52 V sụt trên diode, chia hai để có 6,76 V ở 13 V và 7,41 V ở 14,3 V. Dữ liệu TEKI lấy từ mô hình khớp 10 điểm đo trên một tấm.}{Báo cáo CO4041, bảng 4.1 và phụ lục A. Ảnh tấm TEKI của nhóm.}
 \end{frame}
-
-% ============================================================ 15
-\begin{frame}{Khóa hai chiều kích cách ly quang}
-\centering
-\includegraphics[width=0.96\textwidth,trim=0 0 0 15,clip]{graphics/sch-p10-kenh.png}
-\vskip2mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Hai MOSFET chung cực nguồn chặn dòng cả hai chiều
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item VOM1271T tạo \(V_{GS}\) nổi trực tiếp từ GPIO 3,3~V
-\end{y}
-\end{columns}
+\begin{frame}
+\slide{PA1 tăng 28,20\% công suất khi che hai tấm}{Mô phỏng Simulink ở 13 V theo NOCT, điện trở mỗi khóa khi đóng là 20 m\(\Omega\)}
+\foreach \r in {0,1,2}{\foreach \c in {0,1,2}{
+ \fill[sun] (1+1.36*\c,2.55+1.36*\r) rectangle ++(1.26,1.26);}}
+\foreach \k in {0,1}{\fill[ink] (1+1.36*\k,2.55+1.36*\k) rectangle ++(1.26,1.26);}
+\fill[ink] (1,7.04) rectangle ++(.29,.29);
+\fill[sun] (3.32,7.04) rectangle ++(.29,.29);
+\puttxt{1.43}{7.01}{1.81}{\detail 300 W/m\(^2\)}
+\puttxt{3.75}{7.01}{2.12}{\detail 1\,000 W/m\(^2\)}
+\puttxt{6.07}{2.55}{8.95}{\lead TCT \quad\main Đóng cả bốn khóa ngang (mã 15)}
+\fill[muted] (6.07,3.32) rectangle ++(5.23,.53);
+\puttxt{11.55}{3.36}{2.28}{\lead 72,64 W}
+\puttxt{6.07}{4.40}{8.95}{\lead SP \quad\main Mở cả bốn khóa ngang (mã 0)}
+\fill[sea] (6.07,5.17) rectangle ++(6.71,.53);
+\puttxt{13.03}{5.21}{2.28}{\color{sea}\lead 93,13 W}
+\puttxt{6.07}{6.55}{8.99}{\main Trong chín kịch bản của PA1, mức tăng so với TCT cao nhất khi hai tấm bị che nằm ở hai hàng và hai cột khác nhau.}
+\closeart
+\spk{Hai ô tối là hai tấm nhận 300 W/m\(^2\). Ở vị trí che này, mã SP cho công suất cao nhất trong 16 mã của PA1. Mức tăng tính từ công suất trước khi làm tròn.}{Báo cáo CO4041, mục 4.5.1, bảng 4.4.}
 \end{frame}
-
-% ============================================================ 16
-\begin{frame}{Bo mạch \texorpdfstring{\(150\times150\)}{150x150}~mm, hai lớp đồng 2~oz}
-\begin{columns}[c,onlytextwidth]
-\column{0.52\textwidth}
-\centering
-\begin{tikzpicture}[font=\footnotesize]
-  \node[inner sep=0pt,anchor=south west] (bo) at (0,0)
-    {\includegraphics[width=6.1cm]{graphics/p10-mat-truoc.png}};
-  \begin{scope}[x={(bo.south east)},y={(bo.north west)}]
-    \tikzset{goi/.style={draw=accent,thick,-{Latex[length=1.8mm]}},
-             stt/.style={circle,fill=accent,text=white,inner sep=2pt,font=\small\bfseries}}
-    \node[stt] (m1) at (-.075,.76) {1};
-    \node[stt] (m2) at (1.075,.566) {2};
-    \node[stt] (m3) at (1.075,.84) {3};
-    \node[stt] (m4) at (-.075,.175) {4};
-    \draw[goi] (m1) -- (.107,.76);
-    \draw[goi] (m2) -- (.808,.566);
-    \draw[goi] (m3) -- (.718,.84) -- (.65,.884);
-    \draw[goi] (m4) -- (.31,.175);
-  \end{scope}
-\end{tikzpicture}
-\column{0.42\textwidth}
-\begin{enumerate}\setlength{\itemsep}{6pt}
-\item 16 cọc tấm PV và diode bypass dọc hai cạnh
-\item Chín kênh khóa ở giữa
-\item Cầu chì, TVS, cọc shunt, cọc ra bộ sạc
-\item Đế ESP32-S3, vùng anten không đồng
-\end{enumerate}
-\end{columns}
+\begin{frame}
+\slide{Mức tăng trung bình phụ thuộc vào tập bóng che}{Mỗi tỷ lệ dưới đây là trung bình mức tăng so với TCT tại 13 V theo NOCT}
+\puttxt{.77}{2.47}{14.41}{\tabstyle\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\dimexpr\linewidth-4pt\relax}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Dàn PV & Mô hình & Số kiểu che & Mức tăng\\\midrule
+\(3\times3\) TEKI 6 V đối chứng & MATLAB, khóa lý tưởng & 512 & 0,37\%\\
+\pa\quad \(3\times3\) tấm 9 V giả định & MATLAB, khóa lý tưởng & 512 & \textbf{8,27\%}\\
+\pa\quad \(3\times3\) tấm 9 V giả định & Simulink, khóa 20 m\(\Omega\) & 9 & \textbf{8,33\%}\\
+\pb\quad \(4\times4\) TEKI 6 V & MATLAB, khóa lý tưởng & 65\,506 & \textbf{8,38\%}\\
+\pb\quad \(4\times4\) TEKI 6 V & Simulink, khóa 20 m\(\Omega\) & 9 & \textbf{3,52\%}\\\bottomrule
+\end{tabular*}}
+\puttxt{.8}{6.91}{14.36}{\main Mỗi dàn dùng công suất TCT của chính mình làm mốc. Trong chín kịch bản Simulink, PA1 tăng nhiều nhất khi che hai tấm, PA2 tăng nhiều nhất khi che chéo.}
+\closeart
+\spk{Bộ 4×4 loại 30 trường hợp không phân biệt được mã. Chín kịch bản là những tình huống cụ thể. Không lấy 8,38 trừ 3,52 để tính sai lệch mô hình.}{Báo cáo CO4041, bảng 4.1, kết quả chín ca Simulink và phân bố mức tăng ở chương 4.}
 \end{frame}
-
-% ============================================================ 17
-\begin{frame}{Kiểm tra thiết kế: 0 lỗi ERC và DRC}
-\begin{columns}[c,onlytextwidth]
-\column{0.60\textwidth}
-\centering
-\includegraphics[width=0.49\linewidth]{graphics/p10-dong-trang1.png}\hfill
-\includegraphics[width=0.49\linewidth]{graphics/p10-dong-trang2.png}\\[1pt]
-\footnotesize\color{ink2}\makebox[0.49\linewidth]{Lớp trên}\hfill\makebox[0.49\linewidth]{Lớp dưới}
-\column{0.36\textwidth}
-\begin{y}
-\item 512/512 mặt nạ GPIO khớp sơ đồ
-\item 6 cảnh báo bề rộng ở hai nhánh đo, giữ có chủ đích
-\item MOSFET ước 113~\(^\circ\)C ở 5,5~A, cần đo nhiệt trên bo
-\end{y}
-\end{columns}
+\begin{frame}
+\slide{MATLAB và Simulink có cho cùng công suất?}{Hai mô hình dùng cùng thông số tấm, bóng che, nhiệt độ, điện áp và mã khóa}
+\picat{5.03}{4.25}{width=8.5cm}{graphics/sl-model-pv4x4.png}
+\puttxt{.79}{6.28}{9.00}{\detail Dàn \(4\times4\), che chéo, NOCT, mã SP ở 13~V\par\smallskip
+\main\textbf{MATLAB} 82,95358~W\quad \textbf{Simulink} 82,95318~W}
+\puttxt{9.91}{2.47}{5.37}{\lead Sai lệch lớn nhất\par\smallskip
+\detail Đối chứng, 82 trường hợp\par\main\textbf{0,4520\%}\par\medskip
+\detail PA1, 78 trường hợp\par\main\textbf{0,0015\%}\par\medskip
+\detail PA2, 92 trường hợp\par\main\textbf{0,0008\%}}
+\puttxt{.77}{7.62}{14.45}{\main\bfseries Cả ba sai lệch đều dưới 0,5\%. PA1 dùng thông số giả định, cần đo tấm 9~V.}
+\closeart
+\spk{Ví dụ che chéo 4×4, NOCT, SP tại 13 V. MATLAB cho 82,95358 W và Simulink cho 82,95318 W. Kiểm thêm công suất cực đại và ba điện áp khác. Khi công suất nhỏ, mẫu số tối thiểu bằng 5\% công suất cực đại.}{Báo cáo CO4041, chương 4. Kiểm tra với điện trở khóa đóng 0,1 m\(\Omega\) trong Simulink. Hình mô hình 4×4 của nhóm.}
 \end{frame}
-
-% ============================================================ 18
-\begin{frame}{Đo công suất dưới xung PWM}
-\begin{columns}[c,onlytextwidth]
-\column{0.58\textwidth}
-\centering
-\begin{tikzpicture}[x=1.55cm,font=\scriptsize]
-  % khoảng khóa dẫn
-  \foreach \k in {0,1,2,3} \fill[boxfill] (\k,-0.2) rectangle (\k+0.5,4.9);
-  % v(t)
-  \begin{scope}[y=0.06cm,shift={(0,2.75cm)}]
-    \draw[ink2,->] (0,0) -- (4.3,0) node[right,text=ink] {\(t\)};
-    \draw[ink2,->] (0,0) -- (0,38) node[above,text=ink] {\(v\) (V)};
-    \draw[accent,line width=1.3pt] (0,13) \foreach \k in {0,1,2,3} { -- (\k+0.5,13) -- (\k+0.5,34.2) -- (\k+1,34.2) -- (\k+1,13)};
-    \node[left] at (0,13) {13};
-    \node[left] at (0,34.2) {34,2};
-  \end{scope}
-  % i(t)
-  \begin{scope}[y=0.16cm]
-    \draw[ink2,->] (0,0) -- (4.3,0) node[right,text=ink] {\(t\)};
-    \draw[ink2,->] (0,0) -- (0,11) node[above,text=ink] {\(i\) (A)};
-    \draw[accent2,line width=1.3pt] (0,8) \foreach \k in {0,1,2,3} { -- (\k+0.5,8) -- (\k+0.5,0) -- (\k+1,0) -- (\k+1,8)};
-    \node[left] at (0,8) {8};
-    \node[left] at (0,0) {0};
-  \end{scope}
-  \draw[|-|,ink] (0,-0.55) -- node[below] {cửa sổ đo: số nguyên chu kỳ} (4,-0.55);
-\end{tikzpicture}
-\column{0.38\textwidth}
-\begin{y}
-\item Trung bình tích \(v\cdot i\): \textbf{52~W}
-\item Nhân hai trung bình riêng: 94,4~W, sai gần gấp đôi
-\item Dòng trễ 50~\(\mu\)s cho 60,48~W; INA228 đo hai kênh lần lượt
-\end{y}
-\end{columns}
+\begin{frame}
+\slide{Che chéo bốn tấm làm đổi thứ tự các cấu hình}{Dàn \(4\times4\) tại 13 V theo NOCT trong Simulink, điện trở khóa đóng 20 m\(\Omega\)}
+\picat{5.33}{5.07}{width=9.25cm,height=5.35cm,keepaspectratio}{graphics/sl-demo-cheo.png}
+\puttxt{10.29}{2.85}{4.88}{\num{copper}{+14,21\%}\par\medskip\main
+Mã 8 đạt 82,95~W. TCT đạt 72,63~W.\par\medskip SP cũng đạt 82,95~W khi làm tròn đến 0,01~W.\par\medskip Nếu che cả cột trái, đổi mã không làm tăng công suất.}
+\closeart
+\spk{Cùng số lượng tấm bị che, thay đổi vị trí có thể làm lợi ích biến mất. Trong ca che góc 2×2, mã 224 vượt cả SP lẫn TCT.}{Báo cáo CO4041, bảng kết quả chín kịch bản ở 13 V và đặc tuyến che chéo của nhóm.}
 \end{frame}
-
-% ============================================================ 19
-\begin{frame}{Thuật toán chọn cấu hình}
-\centering
-\begin{tikzpicture}[node distance=6mm and 5mm, blk/.append style={text width=2.15cm,minimum height=12mm,font=\footnotesize},
-  dec/.style={diamond,aspect=2.4,draw=ink2,fill=white,align=center,font=\footnotesize,inner sep=0pt,text width=1.9cm}]
-  \node[blk] (a1) {Khởi động\\về SP};
-  \node[blk,right=of a1] (a2) {Đo TCT};
-  \node[blk,right=of a2] (a3) {Thử từng mã,\\giữ mã mạnh nhất};
-  \node[blk,right=of a3] (a4) {Đo lại TCT,\\nội suy \(P_{\mathrm{ref}}\)};
-  \node[blk,right=of a4] (a5) {Đổi mã nếu hơn\\\(P_{\mathrm{ref}}\) quá \(\delta\)};
-  \node[blk,below=12mm of a5] (b1) {Giữ mã,\\gửi số đo IoT};
-  \coordinate (m34) at ($(a3)!0.5!(a4)$);
-  \node[dec] (b2) at (m34 |- b1) {Sau 15 phút,\\công suất giảm?};
-  \draw[fl] (a1) -- (a2);
-  \draw[fl] (a2) -- (a3);
-  \draw[fl] (a3) -- (a4);
-  \draw[fl] (a4) -- (a5);
-  \draw[fl] (a5) -- (b1);
-  \draw[fl] (b1) -- (b2);
-  \draw[fl] (b2.west) -| node[pos=0.25,above,font=\scriptsize] {có, quét lại} (a2.south);
-  \draw[fl] (b2.south) -- ++(0,-4mm) -| node[pos=0.25,below,font=\scriptsize] {không} (b1.south);
-\end{tikzpicture}
-\vskip4mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Quét đủ 512 mã mất 15,42~s, tối đa 1,7\,\% thời gian
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item Lỗi đo, mất I\(^2\)C hoặc quá ngưỡng: về SP, dừng quét
-\end{y}
-\end{columns}
+\begin{frame}
+\slide{Một khóa ngang cần hai MOSFET}{Cặp STP55NF06L chung cực nguồn chặn dòng theo cả hai chiều khi khóa mở}
+\picat{8}{4.40}{page=3,width=12.35cm,height=4.1cm,keepaspectratio}{graphics/pa1.pdf}
+\puttxt{.78}{6.82}{6.84}{\main\textbf{VOM1271T} tạo điện áp kích so với cực nguồn chung của cặp MOSFET.}
+\puttxt{8.26}{6.82}{6.88}{\main\textbf{LED đỏ} báo lệnh từ GPIO. Cần đo \(V_{GS}\) để xác nhận khóa đã dẫn.}
+\closeart
+\spk{Kênh S11 của PA1 nối N11 và N12. Mỗi transistor có điện trở cổng 10 ohm và tụ 1 nF. Đo thời gian ổn định trước khi lấy mẫu.}{Báo cáo CO4041, mục 5.2 và 5.3.2. Sơ đồ KiCad kênh S11.}
 \end{frame}
-
-% ============================================================ 20
-\begin{frame}{Kết luận}
-\begin{columns}[c,onlytextwidth]
-\column{0.56\textwidth}
-\centering
-\so{\(4\times4\)}{thay cho \(3\times3\)}\hspace{3mm}\so{+3,52\,\%}{trung bình 9 kịch bản}\\[3mm]
-\so{+14,21\,\%}{che chéo}\hspace{3mm}\so{0 lỗi}{ERC, DRC; 512/512 mã}
-\column{0.40\textwidth}
-\begin{y}
-\item Lợi ích phụ thuộc vị trí bóng, giảm khi bóng nhạt hoặc áp sạc cao
-\item Bo mạch và thuật toán đã thiết kế, chưa chạy trên phần cứng
-\item Mô hình từ số đo một tấm, cần kiểm chứng trên dàn thật
-\end{y}
-\end{columns}
+\begin{frame}
+\slide{Hai bo dùng chung loại linh kiện công suất}{Hai lớp đồng 2 oz. Mô hình 3D chưa có thân ESP32-S3 và cảm biến}
+\picat{3.77}{4.85}{height=4.86cm}{graphics/pa1-3d.png}
+\picat{11.90}{4.85}{height=4.86cm}{../../docs/pcb/p10/P10-3D-top.png}
+\puttxt{.92}{7.52}{6.99}{\main\pa\quad \(120\times120\)~mm, 66 vị trí lắp}
+\puttxt{9.03}{7.52}{6.96}{\main\pb\quad \(150\times150\)~mm, 130 vị trí lắp}
+\closeart
+\spk{Diện tích PA1 nhỏ hơn 36\%. Bảy điểm đo, bốn lỗ M3 và cầu đồng NT1 thêm 12 vị trí trên mỗi PCB. Mô hình chưa chứng minh đầu cáp USB vừa với D31.}{Báo cáo CO4041, chương 5 và phụ lục D. Hình nhìn từ trên của hai PCB trong KiCad.}
 \end{frame}
-
-% ============================================================ 21
-\begin{frame}{Kế hoạch giai đoạn 2}
-\centering
-\begin{tikzpicture}[node distance=7mm, blk/.append style={text width=3.85cm,minimum height=3.1cm,align=left,font=\footnotesize}]
-  \node[blk] (d) {\textbf{Đo bổ sung}\\[3pt]
-    -- Tần số, dạng sóng PWM\\ -- Tấm lúc mát, nắng yếu\\ -- \(V_{oc}\), \(I_{sc}\) đủ 16 tấm\\ -- Chốt F1, TVS};
-  \node[blk,right=of d] (b) {\textbf{Thử bo theo khối}\\[3pt]
-    -- Nguồn và I\(^2\)C\\ -- Thử 1 kênh, rồi 9 kênh\\ -- Hiệu chuẩn shunt\\ -- Bảo vệ, nhiệt, ghép dàn};
-  \node[blk,right=of b] (f) {\textbf{Firmware, thực nghiệm}\\[3pt]
-    -- Chốt tập mã, ngưỡng \(\delta\)\\ -- Bóng cố định\\ -- Bóng di chuyển\\ -- So điện năng với TCT};
-  \draw[fl] (d) -- (b);
-  \draw[fl] (b) -- (f);
-\end{tikzpicture}
-\vskip5mm
-\begin{columns}[t,onlytextwidth]
-\column{0.48\textwidth}
-\begin{y}
-\item Thêm INA phía ắc quy để đưa thông tin sạc lên IoT
-\end{y}
-\column{0.48\textwidth}
-\begin{y}
-\item Tính cả điện năng mất khi quét và chuyển khóa
-\end{y}
-\end{columns}
+\begin{frame}
+\slide{Dòng qua khóa và diode cần tính riêng cho từng dàn}{Mỗi dàn dùng cực trị dòng riêng, cộng 25\% dự phòng để khảo sát nhiệt}
+\puttxt{.78}{2.61}{8.28}{\tabstyle\renewcommand{\arraystretch}{1.5}
+\begin{tabular*}{\dimexpr\linewidth-4pt\relax}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Vị trí & \pa & \pb\\\midrule
+Bus chính & 9,17 A & 13,75 A\\
+Một khóa ngang & 3,23 A & 6,875 A\\
+Một diode bypass & 4,29 A & 6,775 A\\
+Công suất shunt R005 & 0,420 W & 0,945 W\\\bottomrule
+\end{tabular*}}
+\puttxt{9.73}{2.76}{5.41}{\lead Dàn \(3\times3\)\par\smallskip\main
+Trong 98\,304 điểm tĩnh, dòng bus lớn nhất đạt 7,332 A.\par\medskip
+Với mã 9 ở 12,5 V, diode \(D_{22}\) dẫn 3,327 A dù một tấm có \(I_{sc}\) danh định 2,40 A.}
+\puttxt{.78}{7.49}{14.44}{\main\color{muted}Cần đo nhiệt độ, xung đóng cắt và dòng sự cố trước khi chốt F1 và TVS D50.}
+\closeart
+\spk{Dòng trên một nhánh có thể do nhiều cột cùng cấp. Không dùng đỉnh của dàn 4×4 để thay cho kết quả dàn 3×3. Hai cột nêu mức thiết kế theo tập khảo sát riêng.}{Báo cáo CO4041, mục 5.2.1 và bảng 5.2. Tổn hao shunt bằng bình phương dòng bus nhân 5 m\(\Omega\).}
 \end{frame}
-
+\begin{frame}
+\slide{Cả hai PCB còn cảnh báo bề rộng đường đồng}{KiCad ghi nhận 0 lỗi ERC, 0 lỗi DRC và không có kết nối hở trên cả hai bo}
+\picat{3.11}{5.07}{page=5,width=4.69cm}{graphics/pa1.pdf}
+\picat{8.03}{5.07}{page=6,width=4.69cm}{graphics/pa1.pdf}
+\puttxt{10.90}{2.62}{4.33}{\lead\pa\quad 12 cảnh báo\par\smallskip\main Sáu đoạn cọc tới diode rộng 4~mm, dưới mức 6~mm của bus.\par\medskip
+\lead\pb\quad 6 cảnh báo\par\smallskip\main Cả hai bo đều có một đoạn tới NT1 và năm đoạn đo áp cần kiểm tra.}
+\puttxt{.78}{7.64}{9.64}{\detail\color{muted}Hai lớp đồng của PA1 nhìn từ phía linh kiện}
+\closeart
+\spk{Đã kiểm tra ánh xạ 16 trên 16 và 512 trên 512 mã. Cần loại trừ dòng tải qua đường đo áp và đường hồi USB.}{Báo cáo CO4041, mục 5.3.6 và 5.4.6. Hai lớp đồng KiCad PA1.}
+\end{frame}
+\begin{frame}
+\slide{PA1 giảm 698\,020 đ tiền linh kiện và module}{Giá tham khảo 16/12/2026, tỷ giá 26\,000 đ/USD, tồn kho bằng 0}
+\puttxt{.76}{2.35}{9.14}{\tabstyle\renewcommand{\arraystretch}{1.44}
+\begin{tabular*}{\dimexpr\linewidth-4pt\relax}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Số lượng lắp / mua & \pa & \pb\\\midrule
+MOSFET STP55NF06L & 8 / 10 & 18 / 18\\
+Diode STPS10L60D & 9 / 10 & 16 / 16\\
+Bộ kích VOM1271T & 4 / 4 & 9 / 10\\\midrule
+Toàn bộ linh kiện trên bo & 990\,620 đ & 1\,688\,640 đ\\
+ESP32-S3 và INA228 & 320\,000 đ & 320\,000 đ\\
+\textbf{Tổng cộng} & \textbf{1\,310\,620 đ} & \textbf{2\,008\,640 đ}\\\bottomrule
+\end{tabular*}}
+\puttxt{10.48}{2.63}{4.73}{\lead Giá theo số lượng\par\smallskip\main
+Với PA1, mua 10 MOSFET và 10 diode rẻ hơn mua đúng số lắp. Bốn bộ kích mua lẻ có lợi hơn.\par\medskip
+\detail\color{muted}Chưa gồm gia công, thuế, giao hàng, dàn PV, bộ sạc, ắc quy và khối đo IoT bổ sung.}
+\closeart
+\spk{Khoản giảm tương đương 34,8\% khi tính cả hai module. F1 và D50 mới có chi phí dự trù. Nếu mua hai bo cùng lúc phải gộp số lượng và tính lại bậc giá.}{Báo cáo CO4041, bảng D.1 và D.2. Dự toán PA1 và PA2, các dòng 15 đến 27.}
+\end{frame}
+\begin{frame}
+\slide{Đo công suất khi bộ sạc đóng ngắt}{Ví dụ giả lập với PWM 1 kHz, thời gian dẫn bằng một nửa chu kỳ}
+\begin{scope}[shift={(2.17,2.73)},x=1.75cm,y=-1cm]
+\foreach \y/\txt in {0/{34,2 V},1.40/13 V,2.43/8 A,3.83/0 A}{
+\node[anchor=east,text=muted,font=\detail] at (-.07,\y){\txt};
+\draw[mist] (0,\y)--(4,\y);}
+\foreach \x in {0,1,2,3}{\fill[mist,opacity=.56] (\x,-.15) rectangle ++(.5,4.12);}
+\draw[sea,line width=1.4pt] (0,1.4) \foreach \x in {0,1,2,3}{ -- ++(.5,0) -- ++(0,-1.4) -- ++(.5,0) \ifnum\x<3 -- ++(0,1.4)\fi };
+\draw[copper,line width=1.4pt] (0,2.43) \foreach \x in {0,1,2,3}{ -- ++(.5,0) -- ++(0,1.4) -- ++(.5,0) \ifnum\x<3 -- ++(0,-1.4)\fi };
+\foreach \x in {0,...,4}{\node[below,text=muted,font=\detail] at (\x,4.06) {\x};}
+\node[below,font=\detail] at (2,4.48){Thời gian (ms)};
+\end{scope}
+\puttxt{9.98}{2.76}{5.13}{\num{sea}{52 W}\par\smallskip\main
+Trung bình tích \(v(t)i(t)\) qua các chu kỳ PWM.\par\bigskip
+\lead 94,4 W\par\smallskip\main
+Nhân hai giá trị trung bình riêng sẽ tính thừa 42,4 W trong ví dụ này.}
+\closeart
+\spk{Trong nửa chu kỳ dẫn, 13 V nhân 8 A bằng 104 W. Trong nửa chu kỳ ngắt, dòng bằng 0. Cần đối chiếu INA228 với thiết bị lấy mẫu đồng bộ.}{Báo cáo CO4041, chương 6, ví dụ cửa sổ đo giả lập.}
+\end{frame}
+\begin{frame}
+\slide{Thời gian quét ảnh hưởng đến điện năng thu được}{Mỗi mã dự kiến cần 30 ms. Hai lần đo TCT ở đầu và cuối lượt cần thêm 60 ms}
+\puttxt{.82}{2.57}{13.96}{\lead Thời gian dự kiến khi thử đủ mã}
+\foreach \y/\clr/\tag/\n/\len/\v in {3.75/sea/PA1/16/.31/{0,54 s},5.05/copper/PA2/512/8.85/{15,42 s}}{
+ \node[anchor=west,inner sep=0pt,font=\main] at (.81,\y){\textbf{\tag}\quad \n~mã};
+ \fill[\clr] (3.82,\y-.29) rectangle ++(\len,.58);
+ \node[anchor=west,font=\lead,text=\clr] at (4+\len,\y){\v};}
+\puttxt{.81}{6.34}{14.2}{\main ESP32-S3 ước tính công suất TCT tại thời điểm thử mã tốt nhất. Nếu phần tăng không vượt độ không đảm bảo đo, bộ điều khiển giữ TCT.}
+\closeart
+\spk{Mỗi lượt mất 30 ms nhân với số mã cộng hai. Kiểm tra lại sau 15 phút nếu công suất giảm. Chỉ chốt thời gian khi đã đo PWM và dạng sóng cổng trên bo.}{Báo cáo CO4041, chương 6. Thời gian quét dự kiến, chưa đo trên bo thật.}
+\end{frame}
+\begin{frame}
+\slide{Giám sát dàn PV và ắc quy qua IoT}{Dùng cảm biến ngoài vì chưa xác nhận giao thức W1 của Suoer}
+\begin{scope}[every node/.style={align=center,inner sep=3pt,font=\main},wire/.style={-Latex,thick,draw=muted}]
+\node (p) at (2.01,2.94) {\textbf{Dàn PV}\\và bo khóa};
+\node (a) at (5.79,2.94) {\textcolor{sea}{\textbf{INA228}}\\phía PV};
+\node (s) at (9.44,2.94) {\textbf{Suoer}\\ST-S1230};
+\node (b) at (13.67,2.94) {\textbf{Ắc quy XUPAI}\\12 V, 20 Ah};
+\draw[wire] (p)--(a);\draw[wire] (a)--(s);\draw[wire,Latex-Latex] (s)--(b);
+\node (m) at (13.67,4.83) {\textcolor{copper}{\textbf{INA228 thứ hai}}\\dòng nạp và xả};
+\node (g) at (9.44,4.83) {Nguồn và I\(^2\)C\\cách ly};
+\node (e) at (5.79,4.83) {\textbf{ESP32-S3}\\ghi Wh và mã};
+\node (t) at (2.01,4.83) {Hai DS18B20\\đo nhiệt vỏ};
+\draw[wire] (b)--(m);\draw[wire] (m)--(g);\draw[wire] (g)--(e);\draw[wire] (a)--(e);\draw[wire] (t)--(e);
+\node[anchor=west,inner sep=0pt] (w) at (4.15,6.55) {\textcolor{sea}{\textbf{ThingsBoard}}};
+\draw[wire] (e)--(5.79,6.23);
+\end{scope}
+\puttxt{7.36}{6.15}{7.7}{\main Gửi qua MQTT mỗi 5 giây và khi đổi mã. Lưu cục bộ rồi gửi bù nếu mất mạng.}
+\puttxt{.78}{7.58}{14.46}{\detail\color{muted}Cảm biến phía bình, mạch cách ly và hai đầu đo nhiệt nằm ngoài BOM hiện tại.}
+\closeart
+\spk{Một cảm biến đo năng lượng đầu vào Suoer, cảm biến kia đo dòng hai chiều tại bình. Cần nguồn cách ly và ISO1640 cho phía bình. Hai đầu nhiệt gắn trên vỏ Suoer và vỏ bình.}{Báo cáo CO4041, mục 7.3, sơ đồ kết nối và bảng tín hiệu IoT.}
+\end{frame}
+{
+\setbeamercolor{background canvas}{bg=ink}
+\begin{frame}
+\gridstart
+\puttxt{.82}{.85}{14.32}{\color{white}\fontsize{18}{21}\selectfont\bfseries Chọn dàn theo Wh ròng và chi phí toàn hệ thống}
+\puttxt{.85}{2.49}{6.56}{\color{water}\lead PA1 tốn ít tiền linh kiện hơn\par\medskip\color{white}\main Cần đo tấm 9~V khi nóng rồi chạy lại mô phỏng với đặc tuyến đo được.}
+\puttxt{8.31}{2.49}{6.68}{\color{sun}\lead PA2 đã có dữ liệu tấm 6 V\par\medskip\color{white}\main Cần đo tổn hao khi quét 512 mã và kiểm tra nhiệt khi nhiều diode cùng dẫn.}
+\puttxt{.85}{5.53}{14.23}{\color{white}\lead Phép thử quyết định\par\medskip\main Với mỗi dàn, so mã tự chọn với TCT cố định trên cùng lịch che, tải và mức nạp ban đầu. Tính Wh nạp trừ Wh xả, kể cả khi quét mã.}
+\node[anchor=east,text=mist,font=\detail] at (15.31,8.48){\insertframenumber};
+\closeart
+\spk{Hai phương án đang ở mức thiết kế. Trước thử nghiệm cần kiểm tra bảo vệ, nguồn, đường hồi và giới hạn sạc của bình. Kết quả hiện có chưa đủ để chốt dàn.}{Báo cáo CO4041, chương 7 và phụ lục D.}
+\end{frame}
+}
 \end{document}

@@ -1,0 +1,29 @@
+% pa1_gain_distribution.csv and docs/info/ket-qua-mo-phong-4x4.md, NOCT.
+\definecolor{dam}{RGB}{21,68,113}
+\definecolor{nhat}{RGB}{171,70,18}
+\begin{tikzpicture}[x=2.6cm,y=.058cm,font=\small]
+\node[anchor=west] at (-.5,101) {Tỉ lệ mẫu (\%)};
+\fill[dam] (2.65,98) rectangle (2.82,104);
+\node[right] at (2.82,101) {PA1};
+\fill[nhat] (3.58,98) rectangle (3.75,104);
+\node[right] at (3.75,101) {PA2};
+\foreach \y in {0,20,40,60,80}{
+ \draw[black!15] (-.5,\y)--(4.5,\y);
+ \node[left] at (-.5,\y) {\y};
+}
+\foreach \i/\a/\b/\na/\nb in {
+0/78.32/33.51/{78,3}/{33,5},
+1/0/30.36/{0}/{30,4},
+2/0/20.11/{0}/{20,1},
+3/0/13.86/{0}/{13,9},
+4/21.68/2.16/{21,7}/{2,2}}{
+ \fill[dam] (\i-.34,0) rectangle (\i-.02,\a);
+ \fill[nhat] (\i+.02,0) rectangle (\i+.34,\b);
+ \node[above,font=\footnotesize] at (\i-.18,\a) {\na};
+ \node[above,font=\footnotesize] at (\i+.18,\b) {\nb};
+}
+\draw[black!60] (-.5,0)--(4.5,0);
+\foreach \i/\lab in {0/{0\le g\le5},1/{5<g\le10},2/{10<g\le15},3/{15<g\le20},4/{g>20}}
+ \node[below] at (\i,0) {\(\lab\)};
+\node[below] at (2,-10) {Mức tăng công suất \(g\) so với TCT (\%)};
+\end{tikzpicture}

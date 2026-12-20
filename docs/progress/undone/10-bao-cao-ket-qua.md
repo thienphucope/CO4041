@@ -1,10 +1,33 @@
 # Đưa kết quả vào báo cáo
 
-**19/12/2026 · Đã đưa [phân phối mức tăng ở 13 V](../../info/ket-qua-mo-phong-4x4.md#phân-phối-mức-tăng-ở-13-v) vào [báo cáo](../../../report/final/report.pdf#page=27).**
+## Rà soát ngày 20/12/2026
+
+- [x] Sửa trình tự PA1 rồi PA2 trong mục 1.3 và vào thẳng mục 2.1. Đã rà lại [báo cáo](../../../report/final/report.pdf) và [slide](../../../report/final/slides.pdf) sau các thay đổi ở chương 4 và 5.
+- [x] Gộp hai mục dòng và áp thành [5.2.1](../../../report/final/report.pdf#page=30). Giữ cực trị trong phần giải thích và [bảng 5.2](../../../report/final/report.pdf#page=31) chung cho hai bo. Mục 5.2.2 trình bày khóa hai chiều. Đã sửa tham chiếu ở chương 5, 6 và ghi chú diễn giả.
+- [ ] Rà lại chữ trong sơ đồ khi in, ngắt trang chương 2 và mục tiêu về chi phí, IoT ở mục 1.2 theo [bàn giao báo cáo](../../../report/final/HANDOFF.md) và [góp ý của Phúc Phan](../../info/gop-y-bao-cao-phucphan.md).
+
+## Nội dung đã cập nhật
+
+- [x] Đã bổ sung [78 trường hợp kiểm tra PA1](../../../report/final/report.pdf#page=23), bảng chín kịch bản, đường P–V, phân phối mức tăng, ảnh hưởng điện áp và quá độ của cả hai dàn. [Mục 5.5](../../../report/final/report.pdf#page=47) so sánh hai bo và tách sụt áp shunt khỏi đường đồng. Đã đồng bộ slide 6 và 7. [Mục 4.4](../../../report/final/report.pdf#page=24) trình bày đặc tuyến khi sạc, [mục 4.5](../../../report/final/report.pdf#page=25) đánh giá mức tăng so với TCT của từng dàn. [Slide 5](../../../report/final/slides.pdf#page=5) minh họa PA1 khi che hai tấm.
+
+**20/12/2026 · [Báo cáo 65 trang](../../../report/final/report.pdf#page=55) đã có kế hoạch IoT ở mục 7.3.**
+
+- [x] Bổ sung sơ đồ đo ngoài Suoer và ắc quy, bảng tín hiệu, chu kỳ gửi và ví dụ Wh ròng. Cập nhật chương điều khiển và tài liệu tham khảo. Dựng ba lượt và kiểm tra PDF. Phần thực nghiệm theo [task 13](13-du-lieu-suoer-va-acquy.md).
+
+[Phần PCB](../../../report/final/report.pdf#page=29) và [phụ lục C–D](../../../report/final/report.pdf#page=63) đã cập nhật cho cả hai phương án.
+
+- [x] Mục 5.3 trang 36–39 trình bày sơ đồ và mạch in PA1. Đã kiểm lại [kết nối và hình học](../../pcb/pa1/README.md), nêu rõ 12 cảnh báo và giới hạn kiểm chứng. PA2 bắt đầu ở trang 40.
+- [x] Đồng bộ tóm tắt, phạm vi, thời gian quét và kết luận. Đối chiếu các bảng C.1, C.2 và D.1 với hai bo. Dựng ba lượt, kiểm hình và bảng, không thiếu tham chiếu, trùng nhãn hoặc tràn hộp.
+- [x] [Bảng D.2](../../../report/final/report.pdf#page=65), giả mã và bảng thử bo đã có cả PA1 và PA2. [Bài trình chiếu](../../../report/final/slides.pdf) có 17 trang và [nguồn Beamer](../../../report/final/slides.tex).
+- [ ] Trước khi chọn phần cứng giai đoạn 2, đo tấm 9 V và so điện năng ròng trên cùng lịch che. Chưa duyệt gia công.
+
+## Kết quả ngày 19/12/2026 trong bản hiện tại
+
+**19/12/2026 · Đã đưa [phân phối mức tăng ở 13 V](../../info/ket-qua-mo-phong-4x4.md#phân-phối-mức-tăng-ở-13-v) vào [báo cáo](../../../report/final/report.pdf#page=26).**
 
 - [x] Đối chiếu MAT, CSV và log. Ở 13 V, mức tăng trung bình so với TCT là 8,38 % theo NOCT và 10,06 % ở 25 °C. Theo Pmax, hai mức tăng là 3,95 % và 5,12 %.
-- [x] Thêm mục 4.6 trang 27, hình 4.5 và bảng 4.3. Đã phân biệt tập quét đủ MATLAB với chín kịch bản Simulink, cập nhật kết luận ở mục 7.1, giữ nguyên tóm tắt và thiết kế quét 512 mã. Ước tính chi phí quét và điện nuôi chỉ lưu trong docs.
-- [x] Dựng ba lượt và kiểm [PDF 56 trang](../../../report/final/report.pdf). Không có tham chiếu thiếu, nhãn trùng hoặc hộp tràn.
+- [x] Mục 4.5.2 trang 26 gồm hình 4.3 và bảng 4.6. Đã phân biệt tập quét đủ MATLAB với chín kịch bản Simulink, cập nhật kết luận ở mục 7.1, giữ nguyên tóm tắt và thiết kế quét 512 mã. Ước tính chi phí quét và điện nuôi chỉ lưu trong docs.
+- [x] Bản ngày 19/12 có 56 trang. Không có tham chiếu thiếu, nhãn trùng hoặc hộp tràn.
 
 ## Lịch sử biên tập
 

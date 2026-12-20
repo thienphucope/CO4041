@@ -1,14 +1,40 @@
 # Tiến độ dự án — HK261-DAGD1-133
 
-GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng MATLAB**. Nhóm chốt 4 × 4 ngày 13/12/2026 theo [kế hoạch PCB](../pcb/4x4-plan.md). Dàn 3 × 3 trong [phạm vi ban đầu](../info/qa2.md) dùng để đối chiếu.
+**20/12/2026 · [Báo cáo cuối kỳ 65 trang](../../report/final/report.pdf)**. GĐ1 gồm đo một tấm TEKI, mô phỏng MATLAB và Simulink, thiết kế và kiểm tra hai PCB trên KiCad. Dàn 3 × 3 dùng tấm TEKI 6 V là đối chứng. PA1 dùng mô hình tấm 9 V chưa đo. Nhóm chưa chọn phần cứng cho GĐ2.
 
-**17/12/2026 · Nhóm chốt phạm vi phần cứng:** GĐ1 dừng ở thiết kế P10, không có bo thật. Kỳ sau nhóm mới mua linh kiện và đặt làm bo. Firmware, thử bo và thử dàn (task 05 phần gia công, 06, 07) chuyển sang kỳ sau. GĐ1 cũng không đo tấm thêm; mô phỏng chạy theo mô hình lý thuyết hiện có. Báo cáo cuối kỳ không nhắc lịch đặt bo.
+| Thiết kế | PCB và số vị trí | Khóa và mã được kiểm | Cảnh báo bề rộng |
+|---|---|---|---|
+| [PA1 · 3 × 3](../pcb/pa1/README.md) | 120 × 120 mm, 78 vị trí | 4 khóa, 16/16 mã | [12 đoạn](../pcb/pa1/check.rpt) gồm 6 nhánh cọc–diode, 1 đoạn đến NT1 và 5 đoạn đo áp |
+| [PA2 · 4 × 4, P10](../pcb/p10/README.md) | 150 × 150 mm, 142 vị trí | 9 khóa, 512/512 mã | [6 đoạn](../pcb/p10/check.rpt) tại NT1 và J3.6 |
+
+Cả hai thiết kế có 0 lỗi ERC và DRC. **Chưa duyệt gia công hoặc ghép dàn.** F1 và D50 vẫn HOLD. Việc đo bổ sung, viết firmware, thử bo và thử dàn thuộc GĐ2. Báo cáo GĐ1 không ghi lịch đặt bo.
 
 [Mục lục tài liệu, Q&A và ảnh thiết bị](../info/info.md) · [Cài MATLAB](../info/guides/cai-dat-matlab.md) · [Dữ liệu đo tấm PV](../../panel-characteristics/README.md)
+
+## Ưu tiên ngày 20/12/2026
+
+- [x] Rà [báo cáo và slide](undone/10-bao-cao-ket-qua.md). [Chương 4](../../report/final/report.pdf#page=23) tách kiểm tra mô hình, đặc tuyến khi sạc và mức tăng so với TCT của từng dàn. [Mục 5.2.1](../../report/final/report.pdf#page=30) dùng một bảng chung cho dòng thiết kế và shunt ở trang 31.
+- [x] Đối chiếu đủ 68 đợt lưu tạm với bốn tệp MAT rồi dọn bộ nhớ đệm và nhật ký chạy dở. Xem [dữ liệu và cách tái lập](../../pvreconfig-sim/HANDOFF.md).
+- [x] Đưa [sơ đồ và PCB PA1](../../report/final/report.pdf#page=36) cùng [PA2](../../report/final/report.pdf#page=40) vào báo cáo. [Phụ lục C và D](../../report/final/report.pdf#page=63) đối chiếu GPIO, mã và số lượng linh kiện. [Bảng D.2](../../report/final/report.pdf#page=65) so hai dự toán gồm module.
+- [x] Bổ sung [linh kiện và dự toán PA1](../pcb/pa1/mua-hang-vn.md) và [98.304 điểm khảo sát tĩnh](../../pvreconfig-sim/results/stress_3x3_9v.csv). [Slide mới](../../report/final/slides.pdf) gồm 17 trang.
+- [x] So sánh tĩnh [72 trường hợp MATLAB](../../pvreconfig-sim/results/compare_pwm_arrays.csv) trên ba dàn, bốn hình bóng, hai chế độ nhiệt và ba mức áp. Kết quả này được lưu riêng trong CSV.
+- [x] Viết [kế hoạch giám sát Suoer và ắc quy](../../report/final/report.pdf#page=55) cho cả hai bo. Chưa xác minh W1, chưa thử khối đo bình hoặc đường truyền.
+
+## Việc tiếp theo sau khi rà báo cáo ngày 20/12/2026
+
+[Khảo sát ngày 19/12](../pcb/khao-sat-tam-pv-3x3.md) dùng mô hình 9 V 20 W. Ở 13 V theo NOCT, công suất trung bình là 65,48 W khi chọn mã theo bóng và 60,73 W khi giữ TCT. [Tập tám mã](../pcb/khao-sat-tam-pv-3x3.md#tập-mã-cho-lượt-quét-ngắn) đạt ít nhất 99,5% mức tối ưu trên 512 kiểu che trong mười điều kiện đã thử. Cần chạy lại với số đo tấm thực.
+
+**Cập nhật 20/12.** Ngoài việc [rà soát báo cáo](../../report/final/HANDOFF.md), hai việc kỹ thuật sau có thể làm song song.
+
+1. [ ] **So sánh PA1 và PA2.** Xác minh [tấm 9 V](../pcb/khao-sat-tam-pv-3x3.md), đo I–V khi nóng, cập nhật mô hình từ số đo rồi tính chi phí toàn hệ thống. Đã kiểm [78 trường hợp với tấm 9 V giả định](../../pvreconfig-sim/results/sl_pa1_9v.csv). Kiểm cơ khí, dòng, nhiệt, bảo vệ và đường hồi theo [bàn giao PCB](../pcb/p10/HANDOFF.md). Dùng [cùng lịch che](undone/07-thuc-nghiem.md) để so Wh ròng sau quét.
+2. [ ] **Thử đường truyền IoT.** Dùng [bản tin giả lập](undone/13-du-lieu-suoer-va-acquy.md#dữ-liệu-iot) để thử gửi, mất mạng và gửi bù. Khi có bo, kiểm kênh PV và nhật ký mã trước. Sau đó mới đối chiếu Wh nạp và xả bằng [khối đo bình cách ly](undone/13-du-lieu-suoer-va-acquy.md#khối-đo-đề-xuất).
 
 ## Kết quả mô phỏng ngày 19/12/2026
 
 **Đã quét xong cả NOCT và 25 °C.** [Bảng kết quả và dữ liệu gốc](../info/ket-qua-mo-phong-4x4.md) tổng hợp 65 506 kiểu che, mỗi kiểu xét 512 mã. Ở 13 V, công suất tăng trung bình **8,38 % theo NOCT** và **10,06 % ở 25 °C** so với TCT. Theo Pmax, hai mức tăng tương ứng là 3,95 % và 5,12 %. Đây là kết quả tĩnh, chưa trừ chi phí quét.
+
+<details>
+<summary>Ghi chú phiên 18/12/2026</summary>
 
 ## Phiên ngày 18/12/2026
 
@@ -16,10 +42,13 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 1. Cân nhắc hai phương án trong [khảo sát mua hàng](../pcb/p10/mua-hang-vn.md), đối chiếu mã và chi phí với BOM. Chưa đặt hàng.
 2. Rà [báo cáo](../../report/final/HANDOFF.md) và đối chiếu hình, số liệu PCB với cùng mốc thiết kế.
+3. [Khảo sát bo Suoer và dữ liệu ắc quy](undone/13-du-lieu-suoer-va-acquy.md) chưa xác định được cổng xuất dữ liệu từ ảnh hai mặt. Ưu tiên đo ngoài và so Wh nạp, Wh ròng với TCT. Cần bàn [khối đo bình cách ly](undone/13-du-lieu-suoer-va-acquy.md#khối-đo-đề-xuất) vì BAT− có thể âm so với PV− vào ban đêm. Đã ghi [phương án IoT](undone/13-du-lieu-suoer-va-acquy.md#dữ-liệu-iot) để cân nhắc ở GĐ2.
+
+</details>
 
 ## Handoff viết báo cáo cuối kỳ
 
-**19/12/2026 · [Báo cáo 56 trang](../../report/final/report.pdf#page=27).** Mục 4.6 có phân phối mức tăng ở 13 V cho 65 506 kiểu che. Hình 4.5 và bảng 4.3 so sánh NOCT với 25 °C. Kết luận ở trang 46 đã cập nhật. [Số liệu theo khoảng và ước tính riêng về chi phí quét](../info/ket-qua-mo-phong-4x4.md) · [Task 10](undone/10-bao-cao-ket-qua.md).
+[Mục 4.5.2 trang 26](../../report/final/report.pdf#page=26) có hình 4.3 và bảng 4.6 về phân phối mức tăng ở 13 V. [Kết luận trang 52](../../report/final/report.pdf#page=52) tách số liệu hai dàn. [Mục 7.3 trang 55–57](../../report/final/report.pdf#page=55) có sơ đồ IoT, cách kiểm chứng và ví dụ Wh giả định. Xem [bàn giao báo cáo](../../report/final/HANDOFF.md) và [task 10](undone/10-bao-cao-ket-qua.md).
 
 <details>
 <summary>Mốc báo cáo ngày 16/12</summary>
@@ -30,7 +59,7 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 
 ## Handoff PCB 4 × 4 — làm tiếp trên nền PhucPhan
 
-**Mốc hiện tại 17/12/2026.** [P10 sau khi dời 18 MOSFET](../pcb/p10/README.md#giãn-cách-mosfet-ngày-1712) có 578 đoạn, 121 via, khe thân Q–Q 4,75 mm, D–D 3,60 mm, Q–D 11,50 mm. Đã kiểm lại trên bản sao bằng KiCad 10.0.6. Sơ đồ và BOM giữ nguyên. Số liệu dự toán dưới đây thuộc mốc 16/12.
+**PA2 · Mốc thiết kế 17/12/2026.** [P10 sau khi dời 18 MOSFET](../pcb/p10/README.md#giãn-cách-mosfet-ngày-1712) có 578 đoạn, 121 via, khe thân Q–Q 4,75 mm, D–D 3,60 mm, Q–D 11,50 mm. Đã kiểm lại trên bản sao bằng KiCad 10.0.6. Sơ đồ và BOM giữ nguyên. Số liệu dự toán dưới đây thuộc mốc 16/12.
 
 **Cập nhật 16/12/2026 · [P10 trong kicad/](../../kicad/PV_Reconfig_4x4.kicad_pro) trên nhánh `main` sau merge `42fe31d`, còn sửa đổi local.** Bo 150 × 150 mm, hai lớp đồng 2 oz. [Bố trí, sơ đồ và cách kiểm](../pcb/p10/README.md) · [Mặt trước 1:1](../pcb/p10/pdf/layout-P10.pdf) · [Mặt sau](../pcb/p10/pdf/back-P10.pdf) · [Hai lớp đồng](../pcb/p10/pdf/copper-P10.pdf).
 
@@ -78,6 +107,9 @@ GĐ1 (môn CO4041) gồm **PCB tái cấu hình dàn PV 4 × 4 và mô phỏng M
 3. Đặt linh kiện thật lên bản in 100% của PCB mới, kiểm khoảng hàng socket, tab, vít, dây, anten và USB. Mốc 22,86 mm và [hai cảnh báo R9](../pcb/r9/README.md#đường-đồng-và-hai-cảnh-báo) chỉ là dữ liệu đối chiếu. Rà lại cổ đồng và nhiệt. Khi dựng 3D dùng tọa độ xuất từ đúng PCB đang xét.
 
 Ghi kết quả vào [task 05](undone/05-thiet-ke-pcb.md) và [P1-A đến P1-G của task 12](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp).
+
+<details>
+<summary>Lịch sử PCB và mô phỏng ngày 14/12, gồm cấu hình nguồn P6 đã thay đổi</summary>
 
 ## PCB 4 × 4 — KiCad R8 ngày 14/12/2026
 
@@ -137,6 +169,8 @@ R8 giữ mạch đệm và cách ly. Các lựa chọn cho R9 được ghi riên
 
 </details>
 
+</details>
+
 ## Lịch sử cập nhật
 
 **Cập nhật:** 15/12/2026 ([R9 giữ sạc Suoer, ESP32 dùng USB độc lập](../pcb/4x4-so-sanh-phucphan.md), sơ đồ, BOM và kiểm 512 mã) · 14/12/2026 ([Simulink 4 × 4 và demo](undone/01-hoan-thien-simulink.md#cập-nhật-14122026-simulink-4--4-và-demo), bộ số tấm mặc định theo số đo 09/12, diode bypass STPS10L60D, dọn `pvreconfig-sim/`; [Phase 6](done/15-pcb-4x4-phase-6.md), layout và hồ sơ rà soát, [Phase 5](done/14-pcb-4x4-phase-5.md), schematic và đồng bộ PCB, [bàn giao Phase 4](done/13-pcb-4x4-phase-4.md), DRC và dự phòng đồng 1 oz) · 13/12/2026 ([Phase 2](done/11-pcb-4x4-phase-2.md) và [Phase 3 PCB 4 × 4](done/12-pcb-4x4-phase-3.md), còn kiểm chứng phần cứng Phase 1 ở task 12) · 12/12/2026 (**chốt danh sách đo buổi tới trên tấm 1**: quét Voc–Isc, bóng đặc, che từng cell; L9 tuỳ chọn; bỏ điểm 1,52 Ω vì không ghép được trở; quy ước ghi bóng bằng tỉ lệ r = Isc bóng / Isc nắng; sửa số tấm 1 lượt 09/12; dựng khung báo cáo `report/final/`, xem 03, 10, 11) · 10/12/2026 (che bằng vật đục: tấm không rò, loại cả hai nghiệm A/B; **danh sách đo tiếp trên tấm 1** cho buổi tới: quét Voc–Isc, L9, bóng đặc, bóng cây, xem 03) · 09/12/2026 tối (số đo tấm 1 nóng vuông góc: Vmp khoảng 5,2 V, Imp 1,45 A, khớp thử 1 diode ra hai nghiệm A/B, danh sách đo tiếp cho 4 × 4 và quy ước góc, xem 03; ước nhanh theo đường đo: **3 × 3 nóng gần như không lợi, 4 × 4 lợi khoảng 8 %**, xem 11) · 09/12/2026 (buổi đo tấm 09/12, mới có 2 tấm; phiếu đo, bộ tải theo hướng và bàn giao cho lượt sau ở 03) · 07/12/2026 (đo tấm thật: Vmp lúc nóng 5,0–5,5 V, FF khoảng 0,5, kết quả +7 % ngày 01/12 không còn đứng, xem 03; rà schematic 4 × 4 `docs/archives/PV_Reconfig_4x4/`, xem 05; đính chính kết luận 4 × 4, xem 11) · **Cài MATLAB:** [`docs/info/guides/cai-dat-matlab.md`](../info/guides/cai-dat-matlab.md)
@@ -169,26 +203,23 @@ R8 giữ mạch đệm và cách ly. Các lựa chọn cho R9 được ghi riên
 
 | # | Task | Ưu tiên | Chờ | Phụ trách |
 |---|---|---|---|---|
-| 01 | [Hoàn thiện Simulink](undone/01-hoan-thien-simulink.md) | Trung bình | Đã có chín ca Simulink và quét đủ MATLAB 4 × 4. Còn mô hình DES tham chiếu | Mô phỏng |
+| 01 | [Hoàn thiện Simulink](undone/01-hoan-thien-simulink.md) | Trung bình | Đã kiểm 82 ca đối chứng, 78 ca PA1 và 92 ca PA2. Còn mô hình DES tham chiếu | Mô phỏng |
 | 02 | [Chạy đầy đủ mức 2 (ARR-05) và phân tích](undone/02-chay-muc-2-day-du.md) | Cao | — (MATLAB đã có) | Mô phỏng |
-| 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn dạng sóng PWM, tải USB và buổi đo tấm 1 | Đo lường |
+| 03 | [Xác nhận thông số ST-S1230 (PWM/MPPT) và tấm PV; đo theo kế hoạch `panel-characteristics/`](undone/03-xac-nhan-thong-so.md) | Cao | Đã đo thông mạch. Còn PWM, đường hồi USB, giới hạn sạc và đo tấm 9 V | Đo lường |
 | 04 | [Chốt mẫu BL/HC; quyết định có làm DES trong GĐ1](undone/04-chot-bl-hc-va-des.md) | Trung bình | Hỏi giảng viên | Cả nhóm |
-| 05 | [Thiết kế PCB (M4), layout và kiểm thử 4 × 4](undone/05-thiet-ke-pcb.md) | Cao | [P10 đã kiểm 9 vùng cấm](../pcb/p10/HANDOFF.md), còn xác nhận yêu cầu, bảo vệ và thử mẫu | PCB |
-| 06 | [Firmware ESP32 (M5)](undone/06-firmware-esp32.md) | Trung bình | PCB | Firmware |
+| 05 | [Kiểm tra PCB PA1 và PA2 (M4)](undone/05-thiet-ke-pcb.md) | Cao | Còn xác nhận cơ khí, nhiệt, bảo vệ và thử mẫu | PCB |
+| 06 | [Firmware ESP32 (M5)](undone/06-firmware-esp32.md) | Trung bình | Thử bản tin giả trước, đo thời gian thật khi có bo | Firmware |
 | 07 | [Thực nghiệm và đối chiếu mô phỏng (M6)](undone/07-thuc-nghiem.md) | Trung bình | PCB + firmware | Cả nhóm |
 | 08 | [Phần mô phỏng còn thiếu / mở rộng](undone/08-mo-phong-mo-rong.md) | Thấp – TB | Thông số, linh kiện | Mô phỏng |
 | 09 | [Dọn dẹp tài liệu và repo](undone/09-don-dep-tai-lieu-repo.md) | Trung bình | — | Biên tập |
-| 10 | [Đưa kết quả vào báo cáo](undone/10-bao-cao-ket-qua.md) | Trung bình | Đã thêm phân phối ở mục 4.6, cập nhật kết luận và kiểm PDF 56 trang | Biên tập + mô phỏng |
+| 10 | [Đưa kết quả vào báo cáo](undone/10-bao-cao-ket-qua.md) | Trung bình | Đã kiểm PDF 65 trang có cả hai PCB và kế hoạch IoT | Biên tập + mô phỏng |
 | 11 | [Phân hoá cấu hình theo tập ca che](undone/11-phan-hoa-cau-hinh.md) | Cao | Đã có bảng 4 × 4 cho cả hai chế độ nhiệt, còn báo lại thầy | Mô phỏng |
-| 12 | [R8 thu gọn và kiểm mẫu](undone/12-pcb-4x4-ke-hoach-6-phase.md#kicad-r8) | Cao | Layout 200 × 150 mm đã kiểm, còn cơ khí, nhiệt và P1-A–G | PCB |
+| 12 | [Kiểm mẫu PA2](undone/12-pcb-4x4-ke-hoach-6-phase.md#việc-phase-1-chuyển-tiếp) | Cao | P10 150 × 150 mm đã kiểm, còn cơ khí, nhiệt và P1-A–G | PCB |
+| 13 | [Đo ngoài Suoer và ắc quy](undone/13-du-lieu-suoer-va-acquy.md#những-gì-lấy-được) · [6 tính năng demo IoT](undone/13-du-lieu-suoer-va-acquy.md#sáu-tính-năng-demo) | Thấp (GĐ2) | Thử MQTT, kiểm cách ly và đo hai chiều tại bình | Chưa phân công |
 
 ## Đường găng
 
-```
-MATLAB ✓ ──> Simulink ✓ (done/10) ──> undone/02 mức 2 ──────┐
-                                                             ├──> undone/10 báo cáo
-undone/03 thông số ──> chạy lại mọi mức ─────────────────────┘
-done/11–15 PCB → undone/12 + 05 PCB ──> undone/06 firmware ──> undone/07 thực nghiệm ──> undone/10
-```
+- [Thông số thực](undone/03-xac-nhan-thong-so.md) → [kiểm tra PCB và bảo vệ](undone/05-thiet-ke-pcb.md) → [firmware trên bo](undone/06-firmware-esp32.md).
+- [Thử dữ liệu giả và hiệu chuẩn đo bình](undone/13-du-lieu-suoer-va-acquy.md) cùng với firmware → [thực nghiệm TCT và thuật toán](undone/07-thuc-nghiem.md) → báo cáo Wh ròng.
 
 [Ứng suất 9 khóa](../pcb/4x4-stress.md) và [BOM P6](../pcb/phase5/bom.csv) phục vụ đối chiếu. Xem [tính toán sơ bộ cho cặp ST](../pcb/4x4-phan-tich-phase-1.md). [done/05](done/05-ung-suat-cong-tac.md) lưu kết quả 3 × 3.

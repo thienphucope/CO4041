@@ -1,8 +1,20 @@
-# Thực nghiệm dàn 4 × 4 và đối chiếu mô phỏng (mốc M6)
+# Thực nghiệm dàn PV và đối chiếu mô phỏng (mốc M6)
 
 **Ưu tiên:** trung bình (sau PCB + firmware) · **Phụ trách:** cả nhóm · Kế hoạch: tuần 9–11
 
-> **17/12/2026 · Chuyển sang kỳ sau:** GĐ1 không có bo thật, kỳ sau mới đặt làm bo. Báo cáo ch.07 đã bỏ hai chỗ `\dien` về số lần lặp, thời lượng ca, tải thay thế và bảng công suất đo; mốc so sánh khi có số đo dàn là bảng Simulink `tab:sl-4x4-ca`.
+**20/12/2026 · Kế hoạch GĐ2.** [Mục 7.2](../../../report/final/report.pdf#page=53) nêu ca thử riêng cho cả hai bo. [Mục 7.3](../../../report/final/report.pdf#page=55) áp dụng cho cả PA1 và PA2. Chưa có kết quả trên dàn thật.
+
+## So sánh điện năng trên từng dàn
+
+1. [ ] Khi đã kiểm tra bảo vệ và đường hồi, đối chiếu kênh PV và [kênh bình cách ly](13-du-lieu-suoer-va-acquy.md#khối-đo-đề-xuất) với máy đo tham chiếu. Kiểm điểm 0, chỉ nạp, chỉ xả và vừa cấp tải vừa có PV. Nếu thiếu kênh bình, chỉ kết luận về phía PV.
+2. [ ] Chạy xen kẽ A/B rồi B/A. A giữ TCT, mã 15 cho PA1 hoặc 511 cho PA2. B chạy thuật toán trên cùng bo. Giữ lịch che, thời lượng và tải như nhau, ghi bức xạ, nhiệt độ và mức nạp ban đầu. Tách các lượt bị giới hạn sạc hoặc biến động lớn.
+3. [ ] Đối chiếu Wh nạp, Wh xả và Wh ròng tại cọc bình từ đầu đến cuối lượt. Tính chênh lệch B trừ A, ghi sai số, số lần lặp và thời gian có mẫu hợp lệ. Không trừ chi phí quét lần thứ hai. [Ví dụ 22 Wh](../../../report/final/report.pdf#page=57) chỉ minh họa cách tính.
+4. [ ] So mức tăng của từng dàn cùng chi phí triển khai. Phân biệt phần tăng do đổi mã với phần chênh do khác số lượng và loại tấm.
+
+## Ca thử theo phương án
+
+- [PA1](../../pcb/pa1/README.md) cần số đo tấm 9 V, kiểm 16 mã, đo dòng và nhiệt từng nhánh 4 mm khi chuyển và khi giữ mã. Ở 12,5 V theo NOCT, thử [cặp bóng và mã](../../pcb/pa1/mua-hang-vn.md#dòng-và-nhiệt) 92 và 11 cho S21, 124 và 9 cho D22, 56 và 0 cho tổng nhiệt diode.
+- [PA2](../../pcb/p10/README.md) cần kiểm 512 mã và thử nhiệt riêng mã 233 và 194. Các ca 4 × 4 bên dưới chỉ áp dụng cho PA2.
 
 ## Việc cần làm
 

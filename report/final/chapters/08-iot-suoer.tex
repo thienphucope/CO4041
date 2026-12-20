@@ -1,0 +1,122 @@
+% Kế hoạch GĐ2 dùng chung hai bo. Nguồn: docs/progress/undone/13-du-lieu-suoer-va-acquy.md,
+% 03-xac-nhan-thong-so.md, docs/info/images/suoer-{front,rear}.jpg và sơ đồ PA1, PA2.
+\subsection{Kế hoạch giám sát bộ sạc Suoer và ắc quy qua IoT}
+\label{sec:iot}
+
+Khi dàn PV đang phát điện, ắc quy vẫn có thể phải cấp thêm dòng cho tải. Để biết việc đổi cấu hình giúp nạp thêm bao nhiêu Wh, nhóm cần đo đồng thời công suất phía PV và dòng hai chiều tại bình, kể cả trong lúc quét mã.
+
+\subsubsection{Vị trí đo và đường truyền dữ liệu}
+
+Qua ảnh hai mặt bo Suoer ST-S1230, nhóm nhận thấy cụm năm điểm tiếp xúc W1 nhưng chưa xác định được chức năng, mức điện áp hay giao thức. Nhóm đề xuất đo tại các cọc ngoài. Nếu sau này xác nhận được cổng dữ liệu, nhóm sẽ đối chiếu trạng thái và mã lỗi do bộ sạc báo với nhật ký đo.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  box/.style={blk,text width=3.05cm,minimum height=1.03cm,inner sep=3pt},
+  pow/.style={box,fill=black!5},
+  sig/.style={box,draw=blue!55!black,fill=blue!4},
+  link/.style={fl,draw=blue!55!black},
+  tag/.style={font=\scriptsize,fill=white,inner sep=2pt}]
+  \node[pow] (pv) at (0,0) {Dàn PV và bo\\chuyển cấu hình};
+  \node[pow] (su) at (5.45,0) {Bộ sạc PWM\\Suoer ST-S1230};
+  \node[pow] (bat) at (10.9,0) {Ắc quy XUPAI\\12~V, 20~Ah};
+  \draw[fl] (pv) -- node[tag,above]{PV} (su);
+  \draw[fl2] (su) -- node[tag,above]{BAT} (bat);
+  \node[sig] (a) at (0,-1.95) {INA228 phía PV\\J3 và J51};
+  \node[sig] (t) at (5.45,-1.95) {Hai DS18B20\\gắn trên hai vỏ};
+  \node[sig] (b) at (10.9,-1.95) {INA228 phía bình\\đo tại cọc bình};
+  \node[sig] (iso) at (10.9,-4.05) {Cách ly I\(^2\)C\\ISO1640};
+  \node[sig] (esp) at (5.45,-4.05) {ESP32-S3\\ghi và tính Wh};
+  \node[sig] (tb) at (5.45,-6.05) {ThingsBoard\\đồ thị và sự kiện};
+  \draw[link] (pv) -- (a);
+  \draw[link] (su) -- (t);
+  \draw[link] (bat) -- (b);
+  \draw[link] (bat.south west) -- (t.north east);
+  \draw[link] (a) |- node[tag,pos=.76,above]{I\(^2\)C} (esp);
+  \draw[link] (t) -- node[tag,right]{1-Wire} (esp);
+  \draw[link] (b) -- node[tag,right]{I\(^2\)C} (iso);
+  \draw[link] (iso) -- (esp);
+  \draw[link] (esp) -- node[tag,right]{Wi-Fi, MQTT} (tb);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Sơ đồ chức năng đề xuất cho cả hai dàn. Hàng trên là đường công suất. Các mũi tên phía dưới chỉ chiều thu thập và gửi dữ liệu.}
+\label{fig:suoiot}
+\end{figure}
+
+ESP32-S3 dùng nguồn USB độc lập. NT1 nối mass logic với PV\(-\), còn mass USB của Suoer thông với BAT\(-\) khi đo nguội. Nhóm dự kiến cách ly I\(^2\)C bằng ISO1640 và cấp nguồn cho phía bình qua bộ DC--DC cách ly \cite{iso1640}. Cần kiểm tra đường hồi qua cáp nạp và thiết bị đo khi PWM hoạt động và khi thiếu sáng.
+
+INA228 thứ hai đo áp trực tiếp giữa hai cọc bình để tránh sai lệch khi trừ hai số đo khác thời điểm. Shunt đặt sát cực âm sao cho mọi dòng nạp và xả đều đi qua nó \cite{shuntbat}. Khối đo lấy cực âm bình làm mốc cục bộ. Cần xác nhận chân đo áp độc lập với hai đầu shunt, kiểm dải điện áp vào và nhiệt của shunt. Nếu dùng chung bus qua bộ cách ly, hai INA228 phải có địa chỉ khác nhau \cite{ina228}.
+
+\clearpage
+\subsubsection{Tín hiệu, chu kỳ gửi và cách kiểm chứng}
+
+Nhóm dự kiến thử đường truyền bằng dữ liệu giả lập, sau đó trình diễn công suất PV và mã khóa trên bo mẫu. Đo Wh tại bình cần thêm khối đo cách ly. Hai đầu đo nhiệt độ vỏ dùng chung đường 1-Wire và phải cách điện với bề mặt tiếp xúc \cite{tempbat}. Các phần bổ sung này chưa có trong danh mục linh kiện của hai PCB.
+
+\begin{table}[H]
+\centering
+\caption{Tín hiệu giám sát và cách kiểm chứng từng kênh.}
+\label{tab:suoiot}
+\footnotesize
+\setstretch{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Đại lượng & Nguồn & Nhịp ghi & Đối chiếu \\
+\midrule
+Áp, dòng, công suất PV (V, A, W) & INA228 phía dàn & Mỗi cửa sổ 20 chu kỳ PWM & So với máy đo đồng bộ ở nhiều hệ số lấp đầy. \\
+Áp, dòng, công suất bình (V, A, W) và chiều dòng & INA228 phía bình và shunt hai chiều & Cùng cửa sổ với PV & Kiểm điểm 0, áp tại cọc, chiều và độ lớn dòng khi nạp, xả và có tải. \\
+Điện năng PV, nạp, xả và ròng (Wh) & ESP32-S3 tích phân công suất & Từng khoảng đo hợp lệ & So với máy đo Wh trong cùng thời gian, kể cả lúc quét. \\
+Nhiệt độ hai vỏ (\(^\circ\)C) & Hai DS18B20 & Mỗi 1~s & So từng đầu đo với nhiệt kế tại cùng vị trí. \\
+Mã lệnh, thời gian quét (ms), mức tăng (W, \%) & Nhật ký ESP32-S3 và hai lần đo TCT & Mỗi lần thử mã & Đối chiếu GPIO và tính lại mức tăng từ các cửa sổ đã lưu. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nhóm sẽ đo tần số PWM và kiểm tra độ lệch thời gian giữa các kênh theo \Cref{sec:firmware-do}. Ở tần số giả định 1~kHz, cửa sổ 20 chu kỳ kéo dài 20~ms. Khi không nhận diện được PWM, thiết bị tiếp tục ghi dòng bình theo thời gian thực và để trống tần số.
+
+ESP32-S3 gửi bản tổng hợp mỗi 5~s qua Wi-Fi bằng MQTT đến ThingsBoard \cite{mqtttb}. Bản tin gửi đến chủ đề \texttt{v1/devices/me/telemetry}. Thiết bị gửi thêm sự kiện khi kết thúc lượt quét, đổi mã, đổi chiều dòng hoặc có cảnh báo. Chu kỳ 15~phút chỉ dùng để quyết định có quét lại hay không.
+
+Mỗi bản tin có thời điểm đo, mã lượt, số thứ tự và cờ hợp lệ. Các giá trị Wh là số cộng dồn theo lượt. Máy chủ dùng giá trị mới nhất của từng lượt để tránh cộng lặp khi nhận lại bản tin. Khi mất mạng, thiết bị lưu tại chỗ rồi gửi bù theo thời điểm gốc. Nhóm sẽ thử ngắt mạng và khởi động lại để kiểm tra mất mẫu và đếm trùng. Khoảng thiếu dữ liệu được đánh dấu riêng, không điền giá trị 0.
+
+Mức nạp còn lại (SoC) và giai đoạn sạc là các giá trị ước lượng. Để tính SoC từ dòng hai chiều, nhóm cần xác định dung lượng thực, mốc đầy và hiệu suất nạp theo Ah. Nhóm sẽ đối chiếu giai đoạn sạc suy ra từ áp và dòng với màn hình Suoer trước khi hiển thị.
+
+\clearpage
+\subsubsection{Điện năng ròng tại cọc bình}
+
+Quy ước dòng nạp dương, dòng xả âm. Với công suất có dấu \(P_k\) tính bằng W và khoảng đo hợp lệ \(\Delta t_k\) tính bằng giờ, ESP32-S3 cộng riêng từng chiều trước khi gửi dữ liệu. Thanh ghi năng lượng của INA228 không có dấu \cite{ina228}.
+\[
+ E_{\text{nạp}}=\sum_k\max(P_k,0)\,\Delta t_k,\qquad
+ E_{\text{xả}}=\sum_k\max(-P_k,0)\,\Delta t_k,\qquad
+ E_{\text{ròng}}=E_{\text{nạp}}-E_{\text{xả}}.
+\]
+
+Với mỗi dàn, nhóm sẽ xen kẽ lượt A giữ TCT cố định và lượt B chạy thuật toán, sau đó đảo thứ tự. Mã TCT là 15 cho phương án~1 và 511 cho phương án~2. Hai lượt cần có cùng lịch che, tải và thời lượng, với bức xạ, nhiệt độ và mức nạp ban đầu tương đương. Phép đo kéo dài từ đầu tới cuối lượt nên đã tính cả thời gian quét và chờ ổn định.
+
+\begin{table}[H]
+\centering
+\caption{Ví dụ minh họa bằng số liệu giả định cho hai lượt dài 2~giờ trên cùng một dàn.}
+\label{tab:iot-wh}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Điện năng (Wh) & A, giữ TCT & B, đổi mã & Chênh lệch B trừ A \\
+\midrule
+Phía PV & 160 & 190 & \(+30\) \\
+Nạp vào bình & 140 & 165 & \(+25\) \\
+Xả từ bình & 5 & 8 & \(+3\) \\
+\midrule
+Ròng tại cọc bình & 135 & 157 & \(+22\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trong ví dụ này, bình nhận thêm 25~Wh nhưng cũng xả thêm 3~Wh. Điện năng ròng qua cọc bình tăng 22~Wh, tương đương \(22/135\approx16{,}3\,\%\). Nếu giá trị tham chiếu không dương hoặc quá gần sai số đo, nhóm chỉ báo chênh lệch Wh. Muốn tính hiệu suất bộ sạc khi có tải, cần đo thêm công suất ở nhánh tải và tính cả sụt áp dây.
+
+\subsubsection{Nội dung hiển thị trên bảng giám sát}
+
+\begin{itemize}
+  \item Đồ thị công suất PV đánh dấu khoảng quét, mã được chọn và mức tăng so với TCT. Bên cạnh là nhiệt độ vỏ Suoer và thời điểm cập nhật cuối.
+  \item Ô ắc quy hiển thị áp, dòng có dấu, công suất, nhiệt độ vỏ và Wh từng chiều. Nhóm hiệu chuẩn dòng gần 0 để phân biệt nạp, xả và nghỉ. Khi thiếu mẫu, trạng thái là chưa xác định.
+  \item Bảng so sánh ghi Wh ròng, chênh lệch so với TCT và tỷ lệ thời gian có mẫu hợp lệ. Các lượt có biến động tải hoặc bức xạ lớn được đánh dấu riêng.
+\end{itemize}

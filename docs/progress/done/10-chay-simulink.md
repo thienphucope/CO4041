@@ -26,7 +26,7 @@
 | `sl_post_extract.m`, `sl_calibrate_ports.m`, **`sl_log_v.m`** (mới) | Solar Cell không log biến `v` (chỉ có nút `p`, `n`) → lần quét đầu ra toàn NaN | Lấy điện áp = `p.v − n.v` |
 | `sl_config.m`, `sl_sweep_batch.m` | `parsim` mở 6 worker → máy treo, mất kết nối | `cfg.parallel = false` (mặc định chạy tuần tự) |
 
-Các file dò lỗi (danh sách tham số block, enum, nút log) để ở `results/_debug_r2026b/`.
+Đã dọn các tệp dò lỗi R2026b ngày 20/12. Có thể tra lại trong lịch sử Git tại `5f623a9:pvreconfig-sim/results/_debug_r2026b/`.
 
 ## Checklist ban đầu
 

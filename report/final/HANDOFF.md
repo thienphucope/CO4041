@@ -1,5 +1,61 @@
 # Bàn giao viết báo cáo cuối kỳ CO4041
 
+## Cập nhật sau khi sửa chương 4 và 5 ngày 20/12/2026
+
+[Báo cáo 65 trang](report.pdf) và [slide 17 trang](slides.pdf) đã cập nhật. Mục 1.3 trình bày PA1 trước PA2. Chương 2 vào thẳng mục 2.1. Những nhận xét bên dưới ghi theo bản cũ.
+
+- [Kiểm tra mô hình](report.pdf#page=23) đã có 78 trường hợp PA1 với tấm 9 V giả định, tách khỏi 82 trường hợp đối chứng và 92 trường hợp PA2. Sai lệch lớn nhất của PA1 là 0,0015%. [Hướng dẫn tái lập và CSV](../../pvreconfig-sim/HANDOFF.md).
+- [Mục 4.4](report.pdf#page=24) giải thích đặc tuyến P–V và điểm làm việc khi sạc. Mục 4.5 gồm [chín kịch bản từng dàn](report.pdf#page=25), [phân phối mức tăng](report.pdf#page=26) và [ảnh hưởng điện áp, bức xạ](report.pdf#page=27). [Mục 4.6 và 4.7](report.pdf#page=28) trình bày quá độ và nhận xét. Đã bỏ hai bảng về cùng hình bóng. Mỗi dàn dùng TCT của chính mình làm mốc. Mục 4.7 nêu ưu điểm và hạn chế của từng phương án. [Slide 5](slides.pdf#page=5) minh họa PA1 khi che hai tấm.
+- [Kiến trúc và lựa chọn linh kiện](report.pdf#page=29) dùng chung. [Mục 5.2.1, trang 30–31](report.pdf#page=30) trình bày điện áp và dòng điện của hai dàn theo từng đại lượng. [Bảng 5.2](report.pdf#page=31) tổng hợp dòng có dự phòng và thông số shunt cho cả PA1 và PA2. [Mục 5.2.2](report.pdf#page=32) trình bày khóa hai chiều. [PA1](report.pdf#page=36) và [PA2](report.pdf#page=40) có cùng sáu tiểu mục. [Bảng 5.11 và 5.12](report.pdf#page=47) so chi phí và tách sụt áp đồng với shunt. Đã bổ sung mốc khảo sát nhiệt PA1 ở trang 51, kết luận trang 52 và bức xạ PA1 ở trang 62.
+- Còn thiếu số đo tấm 9 V khi nóng, thử nghiệm hai bo, chi phí toàn hệ thống và Wh ròng cùng lịch che. Các đỉnh dòng quá độ là kết quả mô hình khóa tức thời.
+
+## Kiểm tra bản hiện tại và việc tiếp theo
+
+- Đã dựng lại báo cáo ba lượt và slide hai lượt. Các tham chiếu tới dòng có dự phòng ở trang 36, 51 và ghi chú slide dẫn tới bảng 5.2. Bảng 5.6 ở trang 39 ghi kết quả kiểm tra PA1. Các số bảng từ 5.3 trở đi đã giảm một sau khi bỏ bảng riêng của PA1.
+- Đã kiểm tra liên kết nội bộ, tham chiếu và bố cục trang 30–31. Không còn bảng so sánh cùng hình bóng ở chương 4 hay phụ lục B. Dữ liệu MATLAB của 72 trường hợp vẫn [lưu riêng](../../pvreconfig-sim/results/compare_pwm_arrays.csv).
+- Còn rà chữ trên schematic ở kích thước in, ngắt trang chương 2 và sự thống nhất giữa mục tiêu 1.2 với kết luận về chi phí, IoT. Xem [tiến độ](../../docs/progress/undone/10-bao-cao-ket-qua.md) và [góp ý của Phúc Phan](../../docs/info/gop-y-bao-cao-phucphan.md).
+
+## Nhận xét trình bày ngày 20/12/2026
+
+Đã xem toàn bộ [bản PDF 66 trang](report.pdf) và đối chiếu với [góp ý của Phúc Phan](../../docs/info/gop-y-bao-cao-phucphan.md). Các mục dưới đây ghi lại đề xuất trước khi sửa. Số trang trong nhận xét thuộc bản cũ.
+
+**Đánh giá chung.** Nên giữ bố cục bảy chương. Đoạn dễ theo dõi nhất là [trang 22–24](report.pdf#page=22). Bảng 3.6 giải thích vì sao số tấm nối tiếp ảnh hưởng đến điểm làm việc, bảng 4.1 cho thấy ảnh hưởng của loại tấm, rồi bảng 4.2 đặt hai phương án dưới cùng hình bóng. Giữ cách so sánh song song này ở [phụ lục C và D](report.pdf#page=63), nhất là hai cột lắp và mua. Mục lục và số trang khớp với các phần chính. Không thấy hình hoặc bảng bị cắt mép, tham chiếu hiện “??” hay liên kết nội bộ trỏ ra ngoài PDF.
+
+### Ưu tiên sửa trước khi chốt nội dung
+
+1. [ ] **Giới thiệu hai phương án ngay từ đầu.** [Trang 2](report.pdf#page=2) kết bằng việc dùng PA2 để xây dựng thuật toán. [Mục 1.3 trang 5](report.pdf#page=5) kể PA2 trước PA1 theo lịch sử đề tài. Trang 6, 11–12 và 15 lại tập trung vào mã 9 bit, trong khi [giả mã trang 51](report.pdf#page=51) đã dùng cho cả hai bo. Rút phần lịch sử ở mục 1.3 thành bảng ba dòng dưới đây. Ở trang 15, đổi câu “dùng chín khóa ngang” thành “dùng bốn khóa ngang cho phương án 1 và chín khóa cho phương án 2”. Dẫn tới bảng C.2 để tra mã. Trong tóm tắt, nêu một phương án được dùng để kiểm tra mô hình, còn thuật toán áp dụng cho cả hai.
+2. [ ] **Nối mục tiêu với kết luận.** Tên đề tài ở trang 1 có chi phí và IoT, nhưng [mục 1.2](report.pdf#page=5) chỉ nêu đo tấm, mô phỏng và PCB. Bổ sung phạm vi GĐ1 gồm dự toán phần mạch và đề xuất giám sát. Ở [trang 53](report.pdf#page=53), rút các con số nhiệt đã có ở chương 5, dành chỗ chốt ba ý. PA1 giảm 698.020 đ cho linh kiện và hai module. PA2 có số đo tấm làm cơ sở. Chưa thể chọn dàn khi thiếu chi phí toàn hệ thống và Wh ròng trên cùng lịch che. Dẫn sang [mục 7.3](report.pdf#page=56) và ghi rõ IoT đang ở mức đề xuất.
+3. [x] **Tách kiểm tra mô hình khỏi đánh giá mức tăng.** [Mục 4.3 trang 25](report.pdf#page=25) đặt ba phép tính liên tiếp. Chia thành hai đoạn có tiêu đề rõ hoặc bảng ngắn. Đoạn kiểm tra mô hình dùng TEKI 6 V, khóa Simulink 0,1 mΩ, 82 và 92 trường hợp. Đoạn đánh giá mức tăng trên PA2 dùng chín kịch bản Simulink ở 20 mΩ, trung bình 3,52%. [Trang 29](report.pdf#page=29) dùng 65.506 kiểu che MATLAB, khóa lý tưởng, trung bình 8,38% theo NOCT. Giữ câu giới hạn về tấm 9 V. Tránh để người đọc lấy hai mức tăng trung bình làm sai số giữa hai mô hình.
+4. [x] **Đặt sơ đồ hệ thống trước chi tiết bo.** [Trang 30](report.pdf#page=30) đi ngay vào cọc và diode PA1. Đến [trang 36](report.pdf#page=36) mới có hình 5.5 mô tả đường công suất và điều khiển, riêng cho PA2. Chuyển phiên bản dùng chung lên đầu chương 5, ghi số tấm và khóa theo từng phương án. Đặt PA1 và PA2 ở cùng cấp mục lục, bên dưới dùng cùng thứ tự yêu cầu, sơ đồ, linh kiện, bố trí và kiểm tra. Giữ phần phân tích sâu của PA2, dẫn chiếu phần dùng chung để tránh lặp.
+5. [x] **Làm rõ phạm vi các mốc thử.** [Mục 6.4.2 trang 52](report.pdf#page=52) chỉ nêu mốc PA2 và dẫn riêng mục 5.4. Thêm dòng PA1 dẫn [bảng 5.2](report.pdf#page=33), ghi rõ 9,17 A là mức khảo sát nhiệt. Tách cột mốc tính toán và trạng thái xác minh ngưỡng bảo vệ của từng bo. Giữ trạng thái chưa xác nhận trên mẫu.
+
+Gợi ý bảng cho mục 1.3, trình bày theo vai trò của từng dàn.
+
+| Vai trò | Dàn và cơ sở dữ liệu | Khóa và mã |
+|---|---|---|
+| Đối chứng | 3 × 3, TEKI 6 V, mô hình khớp số đo một tấm | 4 khóa, 16 mã |
+| PA1 | 3 × 3, tấm 9 V giả định, chưa đo | 4 khóa, 16 mã |
+| PA2 | 4 × 4, TEKI 6 V, mô hình khớp số đo một tấm | 9 khóa, 512 mã |
+
+### Hình, bảng và ngắt trang
+
+- [ ] **Chữ trong hình.** Nhãn khối trong [hình 4.1](report.pdf#page=25), ký hiệu chân ở [hình 5.1](report.pdf#page=30) và [hình 5.6–5.8](report.pdf#page=42) nhỏ hơn nhiều so với chú thích. Giữ hình tổng quan để thấy cấu trúc, phóng riêng một kênh và đường đo, ưu tiên hình vector. Kiểm tra bản A4 ở 100% xem có đọc được tên nút và chân J3, J51 mà không cần phóng thêm.
+- [ ] **Ngắt trang.** [Trang 15–16](report.pdf#page=15) tách công thức (2.6), (2.7) khỏi phần lớn định nghĩa ký hiệu, trong khi trang 16 còn trống hơn nửa trang. Chuyển trọn mục 2.5.2 sang trang 16 cùng bảng 2.7. Sau khi sửa, kiểm tra lại đoạn chuyển trang 35–36 và 40–41.
+- [ ] **Bảng dày.** [Bảng 5.7 trang 41](report.pdf#page=41) có nhiều điều kiện đo và đơn vị xuống dòng giữa cụm. Rút điều kiện lặp thành ghi chú, giữ số và đơn vị cùng dòng. Ở [bảng 4.3 trang 26](report.pdf#page=26), đổi “Gain” thành “Mức tăng” hoặc “g (%)” theo công thức trang 23. Giữ các ô minh họa vị trí bóng che.
+
+### Đối chiếu góp ý của Phúc Phan
+
+| Trang | Nhận xét trên bản hiện tại | Việc cần làm |
+|---|---|---|
+| [6–9](report.pdf#page=6), [11](report.pdf#page=11) | Đã có mô hình một diode, đặc tuyến I–V, P–V và bảng tên cấu hình. Chưa có bảng viết tắt chung. | Thêm đoạn ngắn giải thích cách ánh sáng tạo dòng điện trước hình 2.1. Gom PV, MPP, MPPT, PWM, NOCT, SP, TCT, BL, HC, ERC và DRC vào bảng tra sau mục lục. |
+| [9](report.pdf#page=9), [14](report.pdf#page=14) | Câu về Yaqoob đã dẫn [1] ở cuối câu, chưa có chú thích chân trang riêng. Câu về hai MOSFET vẫn dẫn [9]. | Nếu cần chú thích riêng, ghi vị trí bảng hoặc trang gốc sau khi tra. Đối chiếu tài liệu eFuse ghép ngược trong góp ý trước khi đổi nguồn [9]. |
+| [15](report.pdf#page=15), [18](report.pdf#page=18) | Sau bảng 2.6 đã giải thích vì sao so ở cùng điện áp, còn lý do dùng PWM trong đề tài nằm rải rác. | Thêm một câu gắn lựa chọn mô hình với Suoer ST-S1230 mà nhóm khảo sát, dẫn bảng 3.2. |
+| [21](report.pdf#page=21), [40](report.pdf#page=40) | Quyết định cấp nguồn USB cho ESP32-S3 nằm ngay sau kết quả đo thông mạch. | Giữ kết quả đo và giới hạn phép đo ở mục 3.5.2. Gom quyết định cấp nguồn và giải thích đường hồi vào mục 5.4.5. |
+| [39–43](report.pdf#page=39) | Các mục 5.3.4–5.3.6 trong góp ý cũ nay tương ứng 5.4.4–5.4.6. Trang 43 vẫn dùng “cọc nối shunt J51”. | Giới thiệu chức năng trước mã linh kiện. Có thể viết “Cọc J51 đưa dòng qua điện trở đo dòng trên module INA228 rồi trở về bo. Đầu J3 cấp nguồn và truyền tín hiệu đo.” |
+| [33](report.pdf#page=33), [46](report.pdf#page=46) | Bảng 5.9 mang tên tổn hao đường đồng nhưng hai dòng cuối cộng cả R005 ngoài bo. Trang 33 ghi điện trở suất 0,0175 Ω·mm²/m, còn [phép tính PA2](../../docs/pcb/4x4-phase-4.md) dùng 0,021 Ω·mm²/m khi nóng. | Ghi giả thiết của từng ví dụ và tách phần đồng, shunt, tổng. Với hai đoạn 100 mm rộng 6 mm ở 13,75 A, đồng sụt 137,50 mV và R005 sụt 68,75 mV, tổng 206,25 mV. |
+
+Sau khi sửa, dựng lại mục lục và tham chiếu, kiểm tra hình ở khổ A4, cập nhật các đường dẫn theo số trang mới và đồng bộ những slide có số liệu hoặc kết luận thay đổi.
+
 ## Quy tắc trình bày (nhóm yêu cầu 16–17/12/2026, bắt buộc)
 
 1. **Báo cáo phải standalone.** Phần hiển thị không tham chiếu thư mục, file, script, CSV, task hay commit của repo; nguồn chỉ ghi trong comment `%`. Tên ca che dùng tên tiếng Việt: Sáng đều, Một tấm, Hai tấm, Hàng trên, Cột trái, Chéo, Góc 2×2, Bóng dài, Ngẫu nhiên.
@@ -8,6 +64,41 @@
 4. **Hạn chế ngoặc đơn** trong văn xuôi.
 5. **Chỉ dùng kết quả cuối cho từng phép so sánh.** Trình bày theo câu hỏi kỹ thuật, bỏ các bảng liệt kê phiên bản PCB, lịch sử chạy mô phỏng và ước tính sơ bộ. Giữ điều kiện đo và giả thiết cần thiết để hiểu kết quả.
 6. **Không nhắc lịch đặt làm bo** trong báo cáo; GĐ1 không đo thêm, mô phỏng theo số lý thuyết; ngày truy cập thiếu thì điền ngày viết.
+
+## Linh kiện PA1 và slide ngày 20/12/2026
+
+[Báo cáo 65 trang](report.pdf) · [Slide 17 trang](slides.pdf) · [Nguồn Beamer](slides.tex). Chạy `pdflatex report.tex` ba lần và `pdflatex slides.tex` hai lần từ thư mục này. Ghi chú diễn giả và nguồn nằm trong từng khung.
+
+- [Mục 5.2](report.pdf#page=30) có [cực trị PA1](../../pvreconfig-sim/results/stress_3x3_9v.csv), định mức và [dự toán linh kiện](../../docs/pcb/pa1/mua-hang-vn.md). Dòng bus 9,17 A gồm 25% dự phòng theo cực trị tĩnh 7,332 A, chưa tính lỗi hay xung.
+- [Bảng D.2](report.pdf#page=65) tính tiền mua mới theo cùng giá 16/12, từng bo mua riêng. Gồm ESP32-S3 và INA228, PA1 là 1.310.620 đ và PA2 là 2.008.640 đ. Cần giá tấm và gia công để so toàn hệ thống.
+- [Chương 6](report.pdf#page=48) dùng chung giả mã với TCT 15 hoặc 511. [Bảng 7.1](report.pdf#page=54) nêu ca thử cho từng bo. [Phép đối chiếu](report.pdf#page=23) gồm 82 và 92 trường hợp dùng TEKI 6 V cùng 78 trường hợp PA1 dùng thông số 9 V giả định.
+
+## Kế hoạch IoT ngày 20/12/2026
+
+[Báo cáo 65 trang, mục 7.3](report.pdf#page=55) dùng [kế hoạch đo ngoài](chapters/08-iot-suoer.tex) cho cả PA1 và PA2. Trang 55 có sơ đồ chức năng, trang 56 có bảng tín hiệu, trang 57 có ví dụ Wh giả định và nội dung giám sát. Phụ lục C ở trang 63, phụ lục D ở trang 64–65.
+
+Đã thay cách trừ hai số đo VBUS bằng đề xuất đo trực tiếp tại cọc bình và cách ly nguồn cùng I²C. [Khảo sát Suoer và ắc quy](../../docs/progress/undone/13-du-lieu-suoer-va-acquy.md) còn các bước kiểm tra trên mẫu. Chưa xác minh W1, chưa thêm khối này vào PCB hoặc BOM. MQTT, ThingsBoard, chu kỳ gửi 5 giây và đầu đo nhiệt là đề xuất giai đoạn 2.
+
+## Đã đưa PCB phương án 1 vào báo cáo ngày 20/12/2026
+
+[Báo cáo 65 trang](report.pdf#page=29) trình bày sơ đồ, kênh S11, kiểm tra và bố trí của PA1 ở mục 5.3, trang 36–39. PA2 bắt đầu ở trang 40. [Phụ lục C và D](report.pdf#page=63) đối chiếu chân điều khiển, bốn mã chuẩn và số lượng linh kiện. Dự toán D.2 và giả mã đã bao quát cả hai phương án. J1.21 để hở trên cả hai bo.
+
+Nguồn PA1 ở [05-phuong-an-1.tex](chapters/05-phuong-an-1.tex). Sáu trang hình trong [pa1.pdf](graphics/pa1.pdf) lần lượt trích dàn PV, mạch đo, kênh S11, bố trí, lớp trên và lớp dưới từ [các bản xuất KiCad](../../output/pdf/pa1/). Khi đổi bo, xuất lại cả hình và [mô hình mặt trên](graphics/pa1-3d.png).
+
+Chạy lại KiCad 10.0.6 trên bản sao theo [quy trình PA1](../../docs/pcb/pa1/README.md). ERC sạch, 16/16 mã khớp, DRC không có lỗi, hở hoặc sai khác sơ đồ. Giữ 12 cảnh báo bề rộng trong bảng 5.6. Chưa có kết quả đo tấm 9 V hay bo thật. F1 và D50 vẫn HOLD. Chưa duyệt đặt bo hoặc ghép dàn.
+
+## Đã cập nhật lựa chọn dàn PV ngày 19/12/2026
+
+[Báo cáo 58 trang](report.pdf#page=23) giải thích từ số đo tấm TEKI đến điều kiện chọn dàn ở trang 22–25. Bảng 4.1 dùng hai bộ `measured6` và `assumed20` trong [kết quả quét 3 × 3](../../pvreconfig-sim/results/screen_3x3_9v.csv). Bảng 4.2 so sánh cùng hình bóng ở 13 V theo NOCT. Phân phối 4 × 4 chuyển đến trang 29, kết luận ở trang 48 và điều kiện mô phỏng ở trang 54.
+
+Để dựng lại [72 trường hợp](../../pvreconfig-sim/results/compare_pwm_arrays.csv), chạy `addpath grid; compare_pwm_arrays();` trong MATLAB từ thư mục `pvreconfig-sim`. [Hàm so sánh](../../pvreconfig-sim/grid/compare_pwm_arrays.m) ghi lại CSV này. Lọc `thermal=noct` và `Vbat=13` để lấy 12 dòng của bảng 4.2. Các hình bóng có cùng tỉ lệ diện tích trên ba dàn. Bức xạ từng tấm là trung bình theo diện tích, chưa xét che từng cell.
+
+Phương án 1 dùng mô hình giả định 9 V 20 W. Phương án 2 dùng tấm TEKI 6 V đã đo và là cơ sở thiết kế PCB giai đoạn 1. Phần so sánh mới là mô phỏng tĩnh MATLAB. Nhóm còn cần đo tấm 9 V, kiểm tra trên cùng lịch che và tính Wh ròng sau quét trước khi chốt phần cứng giai đoạn 2.
+
+## Ghi chú trước lần cập nhật lựa chọn dàn PV
+
+- [ ] Dùng [phân tích điều kiện tăng công suất của dàn 3 × 3 và 4 × 4](../../docs/info/dieu-kien-gain-3x3-4x4.md) và [ghi chú nguồn theo chương](../../docs/info/dieu-kien-gain-3x3-4x4.md#ghi-chú-biên-tập-và-nguồn-đối-chiếu). Chương 2 đã có công thức chia áp. Chương 3 dùng điểm làm việc ở 54 °C, còn mô phỏng NOCT cho tấm sáng ở 61,25 °C.
+- [ ] Đồng bộ phần mở đầu chương 4 và kết luận chương 8. Thay ước tính 0,3–0,8% của dàn 3 × 3 bằng mức tăng trung bình 0,37% so với TCT tại 13 V theo NOCT, từ 512 mẫu MATLAB với bộ số đo TEKI. Tách riêng kết quả 4 × 4 trên 65.506 kiểu che và chín kịch bản Simulink. Giữ các tấm 9 V ở phần hướng phát triển nếu báo cáo vẫn theo phạm vi GĐ1.
 
 ## Cập nhật ngày 19/12/2026
 
@@ -37,9 +128,9 @@ PDF hiện có **45 trang**. Chương 3 đặt hình ở từng mục thiết b�
 - **Ch.05** thêm bảng phiên bản P6 → P10 (`tab:phien-ban`), bảng tóm tắt chọn linh kiện (`tab:chon-tong`), bảng so ba MOSFET (`tab:mosfet`) và bảng ba shunt (`tab:shunt`). Mỗi khối nêu yêu cầu, phương án đã xét, lý do chọn và phần còn phải kiểm.
 - **Ch.01** thêm mục trình tự thực hiện (`sec:trinh-tu`). Ch.00 và ch.08 đã đồng bộ số Simulink. `report.tex` đổi tên số nhiều của cleveref và thêm liên từ "và" để tham chiếu nhiều nhãn đọc thành "Bảng 4.9 và 4.10".
 - **17/12, nhóm chốt: không đo thêm trong GĐ1, mô phỏng chạy theo mô hình lý thuyết hiện có.** Chỗ `\dien` đo tấm ở ch.03 đã đổi thành câu nêu GĐ1 dừng đo, các phép đo còn thiếu chuyển sang GĐ2. Ngày truy cập CSD18533KCS và catalogue Suoer điền 17/12/2026.
-- **Quét toàn bộ kiểu che 4 × 4 với bộ số đo đang chạy** từ 17/12 khoảng 01:25, 22 giờ với 6 worker dạng luồng. Cách theo dõi, đọc CSV kết quả và các chỗ cần sửa trong báo cáo ở **[handoff mô phỏng](../../pvreconfig-sim/HANDOFF.md)**. Lần khởi chạy 00:30 bị dừng không rõ lý do, log ở `pvreconfig-sim/results/exhaustive_4x4_full_do_log_run1.txt`.
+- Đợt quét đủ 4 × 4 từ 17/12 kết thúc ngày 19/12. Xem [bàn giao mô phỏng](../../pvreconfig-sim/HANDOFF.md).
 - **17/12, nhóm chốt: GĐ1 không có bo thật, kỳ sau mới đặt làm bo. Báo cáo không nhắc lịch đặt bo.** Ch.06 thay hai `\dien` bằng giả mã thuật toán 4 × 4 (`fig:gia-ma`), bảng tham số khởi đầu (`tab:tham-so-fw`) và đoạn ngưỡng bảo vệ, nhật ký. Ch.07 bỏ hai `\dien` về thử dàn.
-- **Còn 1 chỗ `\dien`:** ch.04, chờ lần quét đủ trên.
+- Chương 4 đã có kết quả của cả hai chế độ nhiệt tại trang 26.
 - **Đã commit 17/12** báo cáo, mô phỏng, docs và các thay đổi KiCad P10 ngày 16/12. Ảnh `kicad/1797428190350_…jpg` không rõ nguồn nên để ngoài commit, chờ nhóm.
 
 ## Tình trạng 16/12/2026

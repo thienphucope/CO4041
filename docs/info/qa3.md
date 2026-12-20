@@ -253,7 +253,7 @@ Kèm 1–2 hình kiểu bóng làm TCT thua.
 
     Nếu chỉ chạy qua đêm (khoảng 8–10 h/đêm) với 5 worker thì cần khoảng 3–4 đêm. Mỗi lần ngắt chỉ mất đợt đang dở (tối đa khoảng 1–1,5 h).
   - **Lần chạy lại thử 17/11 20:01 (đã dừng, chưa tính thêm đợt nào):** `parpool(c, 5)` báo lỗi khởi động, script chuyển sang chạy tuần tự, rồi `parfor` tự mở pool mặc định **6 worker** (profile `Processes` có NumWorkers = 6). Nguyên nhân có thể là thiếu RAM: 18/11 lúc mở Chrome và VS Code chỉ còn 1,2 GB RAM trống, bộ nhớ cam kết 24,8 / 28,3 GB.
-  - **Đang chạy lại từ 18/11/2026 00:20**, 5 worker, ưu tiên Below Normal. Đã đóng Chrome trước khi chạy (còn 4,7 GB trống). Pool mở đúng 5 worker, đợt 1–9 nạp lại từ cache, đang tính đợt 10/17. Log của lần chạy 17/11 01:26–10:14 lưu ở `results/exhaustive_4x4_full_log_run1.txt`.
+  - **Đang chạy lại từ 18/11/2026 00:20**, 5 worker, ưu tiên Below Normal. Đã đóng Chrome trước khi chạy (còn 4,7 GB trống). Pool mở đúng 5 worker, đợt 1–9 nạp lại từ cache, đang tính đợt 10/17. Nhật ký chạy dở ngày 17/11 đã lưu trong lịch sử Git tại `5f623a9:pvreconfig-sim/results/exhaustive_4x4_full_log_run1.txt`.
   - MATLAB được mở bằng WMI (`Win32_Process.Create`) nên không phụ thuộc phiên Claude Code. Lần 20:01 mở bằng `start` trong tool PowerShell, và MATLAB tắt theo khi tool bị ngắt.
   - 65 535 kiểu che, gộp đối xứng còn 16 558 đại diện (bỏ 29 kiểu tầm thường), chia 17 đợt, × 512 trạng thái, tức khoảng 8,5 triệu đường I-V.
   - Chạy tách khỏi Claude Code, ưu tiên Below Normal, log ở `results/exhaustive_4x4_full_log.txt`. Log in thời gian ước còn lại sau mỗi đợt.

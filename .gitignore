@@ -16,6 +16,8 @@ report/final/*.out
 report/final/*.toc
 report/final/*.lof
 report/final/*.lot
+report/final/*.nav
+report/final/*.snm
 report/final/*.fls
 report/final/*.fdb_latexmk
 report/final/*.synctex.gz
@@ -34,6 +36,8 @@ pvreconfig-sim/models/
 
 # Bảng công suất mức 2 lưu đệm (arr05_table dựng lại được)
 pvreconfig-sim/results/cache/
+pvreconfig-sim/results/_debug_r2026b/
+pvreconfig-sim/results/*_log_run[0-9]*.txt
 
 # KiCad: file khoá khi đang mở, cài đặt hiển thị cục bộ, bản sao lưu của KiCad MCP
 ~*.lck

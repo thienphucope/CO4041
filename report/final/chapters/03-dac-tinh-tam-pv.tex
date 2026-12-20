@@ -197,7 +197,7 @@ Dòng tại MPP \(I_{mp}\) & 1,45~A & Dòng quang sinh \(I_{\mathrm{ph}}\) & 2,3
 
 Trên 10 điểm dùng để xác định tham số, sai số dòng hiệu dụng là 48~mA, lớn nhất là 82~mA tại 7,05~V. Điện trở song song 9,8~\(\Omega\) có thể khiến mô hình dự báo thấp công suất khi nắng yếu và cần kiểm tra bằng một lượt đo độc lập.
 
-\subsection{Lựa chọn dàn \texorpdfstring{\(4\times4\)}{4x4} cho bộ sạc PWM}
+\subsection{Ảnh hưởng của số tấm nối tiếp khi sạc bằng PWM}
 
 Áp dụng mô hình trên cho hai mức áp cột ở \Cref{tab:diem-lam-viec} tại 13~V cho kết quả ở \Cref{tab:diem-pwm}.
 
@@ -219,6 +219,6 @@ Số tấm nối tiếp & Điện áp & Công suất & Điện áp & Công suấ
 \end{tabular}
 \end{table}
 
-Khi một diode bypass dẫn, hai tấm sáng của cột ba tấm chịu 6,76~V mỗi tấm, vượt vùng đỉnh 4,7--5,4~V nên công suất giảm còn 71,0\,\% \(P_{\max}\). Ngược lại, cột bốn tấm giữ mỗi tấm sáng ở 4,51~V và đạt 95,7\,\% \(P_{\max}\), là cơ sở để chọn dàn \(4\times4\); mức tăng thực của cả dàn còn phụ thuộc phân bố dòng giữa các cột.
+Khi cả cột đủ sáng, ba tấm nối tiếp cho điểm làm việc gần đỉnh công suất hơn. Khi một diode bypass dẫn, thứ tự đảo lại. Ở cột ba tấm, hai tấm sáng phải làm việc tại 6,76~V mỗi tấm, cao hơn cả điểm 6,60~V mà nhóm đo được dòng quy đổi chỉ còn 0,93~A. Ở cột bốn tấm, ba tấm sáng chia đều điện áp, mỗi tấm chỉ chịu 4,51~V.
 
-Theo mô hình trên, công suất cực đại ước tính của dàn \(4\times4\) khi nắng đều đạt khoảng 120,6~W ở 54~\(^\circ\)C và 118,0~W ở điều kiện NOCT, bằng khoảng một nửa mức 240~W theo nhãn. Khi ghim qua bộ sạc PWM trong dải 12,5--14,3~V ở NOCT, công suất ước tính của dàn đạt 88,5--98,5~W và bằng 91,37~W tại 13~V, tương đương khoảng 77\,\% công suất cực đại.
+Các tỉ lệ 71,0\,\% và 95,7\,\% chỉ mô tả một tấm sáng trong cột không nối ngang. Khi đóng khóa ngang, dòng có thể đi sang cột khác. Để biết đổi cách nối có lợi hay không, nhóm tính lại dòng của toàn dàn ở từng mã khóa trong \Cref{sec:mo-phong}.

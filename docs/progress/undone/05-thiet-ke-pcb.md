@@ -2,11 +2,16 @@
 
 **Ưu tiên:** cao (gia công là rủi ro tiến độ chính) · **Phụ trách:** PCB (Lê Thanh Phú) · Kế hoạch: tuần 3–5, làm song song với mô phỏng
 
-> **17/12/2026 · Nhóm chốt:** GĐ1 dừng ở thiết kế P10. Kỳ sau mới mua linh kiện và đặt làm bo, nên các mục HOLD (D50, F1), xác nhận khe VOM, pinout module INA228 và P1-A–G là việc của kỳ sau, trước khi gửi xưởng. Báo cáo cuối kỳ không nhắc lịch đặt bo.
+**20/12/2026 · GĐ1 đã có sơ đồ và PCB cho cả hai phương án.** [PA1](../../pcb/pa1/README.md) dùng bo 120 × 120 mm, 78 vị trí, 16 mã và còn 12 cảnh báo bề rộng. [PA2](../../pcb/p10/README.md) dùng P10 150 × 150 mm, 142 vị trí, 512 mã và còn 6 cảnh báo. Cả hai chưa duyệt gia công hoặc ghép dàn.
 
 ## Phiên tiếp theo
 
-Đọc [bàn giao ngày 18/12](../../pcb/p10/HANDOFF.md#việc-ngày-18122026). Phiên này tập trung vào nguồn mua và đối chiếu báo cáo. Các việc cần mẫu thật chuyển sang GĐ2.
+Theo [bàn giao PCB](../../pcb/p10/HANDOFF.md) và [kế hoạch IoT](13-du-lieu-suoer-va-acquy.md#khối-đo-đề-xuất), hai bo đều có kết nối đo PV qua J3 và J51. Khối đo bình cách ly và đầu đo nhiệt chưa nằm trong BOM.
+
+- [x] Đã chạy lại ERC, DRC, đối chiếu kết nối và hình học PA1. Xem [bảng 5.6](../../../report/final/report.pdf#page=39).
+- [x] Tính [dòng qua khóa và diode PA1](../../pcb/pa1/mua-hang-vn.md#dòng-và-nhiệt) theo tấm giả định. [BOM và dự toán](../../../report/final/report.pdf#page=64) có cả hai bo.
+- [ ] PA1 cần kiểm dòng và nhiệt ở nhánh 4 mm, thử đầu cáp USB gần D31 và đối chiếu thông số tấm 9 V.
+- [ ] Cả hai bo cần kiểm đường hồi tại NT1, chân đo J3.6, shunt và pinout INA228 thực. F1 và D50 giữ HOLD. Bổ sung chi phí khối đo bình riêng sau khi xác minh phần cứng.
 
 - [x] 17/12/2026 · Giữ [P10 sau khi giãn MOSFET](../../pcb/p10/README.md#giãn-cách-mosfet-ngày-1712) làm nền. Đã kiểm lại 578 đoạn, 121 via, 512/512 mã GPIO và sáu cảnh báo cũ.
 - [ ] 18/12/2026 · Đối chiếu [khảo sát mua hàng](../../pcb/p10/mua-hang-vn.md) với BOM và dự toán. Ghi riêng các mã thay thế, chi phí chưa xác minh và linh kiện HOLD.

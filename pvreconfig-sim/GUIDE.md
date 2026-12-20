@@ -1,4 +1,4 @@
-# Hướng dẫn chạy mô phỏng dàn 4 × 4
+# Hướng dẫn chạy mô phỏng dàn 3 × 3 và 4 × 4
 
 Tài liệu này gom các lệnh cho những kịch bản đã dựng sẵn. Mọi lệnh gõ trong Command Window của MATLAB R2026b, cần Simulink, Simscape và Simscape Electrical.
 
@@ -12,6 +12,19 @@ setup_path();
 - Luôn chạy `setup_path()` trước. Lệnh này thêm `common/`, `grid/`, `simulink/`, `models/`… vào path và cho cache Simulink ghi vào `models/cache`, không sinh rác ở thư mục gốc.
 - MATLAB desktop cần khoảng 2–3 GB RAM. Nếu đang có lượt quét dài chạy nền, đóng bớt Chrome trước khi mở.
 - Khi đóng model mà MATLAB hỏi lưu, chọn **No**. Model được dựng bằng script, không sửa tay.
+
+### Tái lập kết quả báo cáo
+
+Đọc [bảng dữ liệu đã lưu](HANDOFF.md) trước khi chạy. Các lệnh tạo kết quả ghi lại CSV tương ứng. Nếu mới tải kho mã và chưa có các tệp SLX trong `models/`, chạy `sl_build_model()` sau `setup_path()`. Đóng các mô hình trước khi chạy bộ PA1 để thông số 9 V chỉ được áp dụng trong bộ nhớ.
+
+| Nội dung | Lệnh MATLAB | Kết quả trong `results/` |
+|---|---|---|
+| PA1, kiểm tra mô hình và chín kịch bản | `sl_report_pa1()` | `sl_pa1_9v.csv`, `sl_pa1_diagonal.csv`, `sl_diagonal_3x3_tr.csv` và `sl_diagonal_4x4_tr.csv` |
+| PA1, phân phối mức tăng | `pa1_gain_distribution()` | `pa1_gain_distribution.csv`. Dùng `screen_3x3_9v.csv` có sẵn để đối chiếu |
+| PA1, cực trị dòng, áp và tổn hao | `stress_3x3_9v()` | `stress_3x3_9v.csv` |
+| PA2, các mã chuẩn và đường P–V | `sl_report_comparison()` | `sl_pa2_standard.csv` và `sl_pa2_diagonal.csv` |
+
+Các ca kiểm tra dùng khóa 0,1 mΩ. Khi tính mức tăng của chín kịch bản, dùng khóa 20 mΩ và TCT của chính dàn đang xét. Các lệnh còn lại của PA2 ở mục 4.
 
 ## 2. Xem model Simulink
 
@@ -90,11 +103,11 @@ Get-ChildItem $d -Recurse -File | ForEach-Object { $_.IsReadOnly = $true }
 
 ## 5. Quét toàn bộ kiểu che
 
-Quét đủ 65 536 kiểu che × 512 mã, NOCT rồi 25 °C, mất khoảng 1 ngày. Chạy tách session, ưu tiên thấp, từ PowerShell:
+Trong 65.536 mẫu, còn 65.506 mẫu sau lọc và 16.558 mẫu đại diện sau khi gộp đối xứng. Lượt chạy NOCT rồi 25 °C mất khoảng 51 giờ. Các tệp tạm đã được dọn sau khi kiểm tra với MAT tổng hợp. Chạy lại sẽ tính từ đầu. Chạy tách session, ưu tiên thấp, từ PowerShell:
 
 ```powershell
 cd D:\Documents\261\4041\pvreconfig-sim
-Start-Process matlab -WindowStyle Minimized -ArgumentList '-batch "cd(''D:/Documents/261/4041/pvreconfig-sim''); parpool(''Threads'', 6); run(''grid/run_exhaustive_4x4_full.m'')" -logfile results/exhaustive_4x4_full_do_log.txt'
+Start-Process matlab -WindowStyle Hidden -ArgumentList '-batch "cd(''D:/Documents/261/4041/pvreconfig-sim''); parpool(''Threads'', 6); run(''grid/run_exhaustive_4x4_full.m'')" -logfile results/exhaustive_4x4_full_do_log.txt'
 Start-Sleep 20; Get-Process MATLAB | ForEach-Object { $_.PriorityClass = 'BelowNormal' }
 ```
 

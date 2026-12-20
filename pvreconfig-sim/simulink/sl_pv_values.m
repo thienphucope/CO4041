@@ -1,4 +1,4 @@
-function v = sl_pv_values()
+function v = sl_pv_values(p)
 %SL_PV_VALUES  Giá trị tham số block Solar Cell / Diode, suy từ pv_module_params().
 %   v.cell : nhập theo 1 cell, dùng khi block có ô "Number of series cells" (Ns = 12)
 %   v.lump : gộp cả tấm vào 1 "cell", dùng khi block không có ô đó
@@ -7,7 +7,7 @@ function v = sl_pv_values()
 %   Nhiệt độ (theo mô tả block): Is(T) = Is*(T/T1)^(TXIS1/N)*exp(EG/(N*Vt)*(T/T1 - 1))
 %   => TXIS1 = 3*N, EG = Eg*(số cell gộp) để khớp I0(T) của mô hình tham chiếu.
 
-p = pv_module_params();
+if nargin == 0, p = pv_module_params(); end
 if ~p.bp_Tfix
     warning('sl_pv_values:bp', 'Simulink giữ diode bypass ở 25 °C; diode "%s" của tham chiếu đổi theo nhiệt độ tấm.', p.bypass);
 end

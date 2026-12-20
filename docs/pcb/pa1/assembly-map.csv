@@ -1,0 +1,79 @@
+Ref,Value,Footprint,X_mm_from_left,Y_mm_from_top,Rotation_deg,Side
+C1,100nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,61.5,26.9,0.0,F
+CGSA11,1nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,34.06,36.6,0.0,F
+CGSA12,1nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,69.06,36.6,0.0,F
+CGSA21,1nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,34.06,62.6,0.0,F
+CGSA22,1nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,69.06,62.6,0.0,F
+CGSB11,1nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,49.94,36.6,180.0,F
+CGSB12,1nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,84.94,36.6,180.0,F
+CGSB21,1nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,49.94,62.6,180.0,F
+CGSB22,1nF,PV_Reconfig_3x3:C_1206_3216Metric_HandSolder,84.94,62.6,180.0,F
+D11,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,16.5,78.54,90.0,F
+D111,LED_1206_Red,PV_Reconfig_3x3:LED_1206_3216Metric_HandSolder,43.0,51.2,180.0,F
+D12,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,16.5,46.54,90.0,F
+D121,LED_1206_Red,PV_Reconfig_3x3:LED_1206_3216Metric_HandSolder,78.0,51.2,180.0,F
+D13,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,103.5,25.46,-90.0,F
+D21,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,16.5,62.54,90.0,F
+D211,LED_1206_Red,PV_Reconfig_3x3:LED_1206_3216Metric_HandSolder,43.0,77.2,180.0,F
+D22,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,16.5,30.54,90.0,F
+D221,LED_1206_Red,PV_Reconfig_3x3:LED_1206_3216Metric_HandSolder,78.0,77.2,180.0,F
+D23,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,103.5,41.46,-90.0,F
+D31,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,16.5,94.54,90.0,F
+D32,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,103.5,73.46,-90.0,F
+D33,STPS10L60D,PV_Reconfig_3x3:TO220AC_STPS10L60D,103.5,57.46,-90.0,F
+D50,1.5KE43A,PV_Reconfig_3x3:D_DO-201AD_P15.24mm_Horizontal,107.5,10.5,0.0,F
+F1,15A 6x30 Ceramic,PV_Reconfig_3x3:Fuseholder_6x30mm_IC20074_PRELIM,39.0,10.5,0.0,F
+H1,M3_NPTH,PV_Reconfig_3x3:MountingHole_3.2mm_M3,5.0,4.0,0.0,F
+H2,M3_NPTH,PV_Reconfig_3x3:MountingHole_3.2mm_M3,115.0,4.0,0.0,F
+H3,M3_NPTH,PV_Reconfig_3x3:MountingHole_3.2mm_M3,5.0,115.0,0.0,F
+H4,M3_NPTH,PV_Reconfig_3x3:MountingHole_3.2mm_M3,115.0,115.0,0.0,F
+J1,ESP32-S3_V2_J1 (Left),PV_Reconfig_3x3:PinSocket_1x22_P2.54mm_Vertical_H8.5mm,82.0,94.0,-90.0,F
+J11,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,5.3,76.0,-90.0,F
+J12,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,5.3,44.0,-90.0,F
+J13,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,114.7,28.0,90.0,F
+J2,ESP32-S3_V2_J2 (Right),PV_Reconfig_3x3:PinSocket_1x22_P2.54mm_Vertical_H8.5mm,82.0,116.86,-90.0,F
+J21,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,5.3,60.0,-90.0,F
+J22,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,5.3,28.0,-90.0,F
+J23,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,114.7,44.0,90.0,F
+J3,INA228_SIG_1x6,PV_Reconfig_3x3:PinSocket_1x06_P2.54mm_Vertical,60.0,23.6,90.0,F
+J31,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,5.3,92.0,-90.0,F
+J32,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,114.7,76.0,90.0,F
+J33,KF301-2,PV_Reconfig_3x3:TerminalBlock_KF301_1x02_P5.08mm,114.7,60.0,90.0,F
+J50,KF7.62-2 (PV_OUT),PV_Reconfig_3x3:KF7.62_1x02_P7.62mm_D1.65mm,89.5,10.5,180.0,F
+J51,KF7.62-2 (TO INA228),PV_Reconfig_3x3:KF7.62_1x02_P7.62mm_D1.65mm,70.5,10.5,180.0,F
+NT1,Star_GND (<=5mm J3.2),PV_Reconfig_3x3:NetTie-2_SMD_Pad2.0mm,62.54,19.7,-90.0,F
+Q111,STP55NF06L,PV_Reconfig_3x3:TO-220-3_Vertical_D1.30mm,34.3,32.0,0.0,F
+Q112,STP55NF06L,PV_Reconfig_3x3:TO-220-3_Vertical_D1.30mm,49.7,32.0,180.0,F
+Q121,STP55NF06L,PV_Reconfig_3x3:TO-220-3_Vertical_D1.30mm,69.3,32.0,0.0,F
+Q122,STP55NF06L,PV_Reconfig_3x3:TO-220-3_Vertical_D1.30mm,84.7,32.0,180.0,F
+Q211,STP55NF06L,PV_Reconfig_3x3:TO-220-3_Vertical_D1.30mm,34.3,58.0,0.0,F
+Q212,STP55NF06L,PV_Reconfig_3x3:TO-220-3_Vertical_D1.30mm,49.7,58.0,180.0,F
+Q221,STP55NF06L,PV_Reconfig_3x3:TO-220-3_Vertical_D1.30mm,69.3,58.0,0.0,F
+Q222,STP55NF06L,PV_Reconfig_3x3:TO-220-3_Vertical_D1.30mm,84.7,58.0,180.0,F
+R111,180R 1%,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,37.0,47.2,0.0,F
+R112,1.0k 1%,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,37.0,51.2,0.0,F
+R121,180R 1%,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,72.0,47.2,0.0,F
+R122,1.0k 1%,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,72.0,51.2,0.0,F
+R211,180R 1%,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,37.0,73.2,0.0,F
+R212,1.0k 1%,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,37.0,77.2,0.0,F
+R221,180R 1%,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,72.0,73.2,0.0,F
+R222,1.0k 1%,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,72.0,77.2,0.0,F
+RGA11,10R,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,36.0,40.8,180.0,F
+RGA12,10R,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,71.0,40.8,180.0,F
+RGA21,10R,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,36.0,66.8,180.0,F
+RGA22,10R,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,71.0,66.8,180.0,F
+RGB11,10R,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,48.0,40.8,0.0,F
+RGB12,10R,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,83.0,40.8,0.0,F
+RGB21,10R,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,48.0,66.8,0.0,F
+RGB22,10R,PV_Reconfig_3x3:R_1206_3216Metric_HandSolder,83.0,66.8,0.0,F
+TP1,PV_POS_RAW,PV_Reconfig_3x3:TestPoint_Pad_D1.5mm,18.0,6.0,0.0,F
+TP2,PV_PROT_POS,PV_Reconfig_3x3:TestPoint_Pad_D1.5mm,58.8,3.7,0.0,F
+TP3,PV_NEG,PV_Reconfig_3x3:TestPoint_Pad_D1.5mm,102.0,18.0,0.0,F
+TP4,GND_LOGIC,PV_Reconfig_3x3:TestPoint_Pad_D1.5mm,63.0,98.0,180.0,B
+TP5,3V3,PV_Reconfig_3x3:TestPoint_Pad_D1.5mm,79.46,98.0,180.0,B
+TP6,SDA:IO8,PV_Reconfig_3x3:TestPoint_Pad_D1.5mm,54.06,98.0,180.0,B
+TP7,SCL:IO9,PV_Reconfig_3x3:TestPoint_Pad_D1.5mm,46.44,98.0,180.0,B
+U11,VOM1271T,PV_Reconfig_3x3:VOM1271T_SOP-4_P2.54mm_HandSolder,42.0,44.0,90.0,F
+U12,VOM1271T,PV_Reconfig_3x3:VOM1271T_SOP-4_P2.54mm_HandSolder,77.0,44.0,90.0,F
+U21,VOM1271T,PV_Reconfig_3x3:VOM1271T_SOP-4_P2.54mm_HandSolder,42.0,70.0,90.0,F
+U22,VOM1271T,PV_Reconfig_3x3:VOM1271T_SOP-4_P2.54mm_HandSolder,77.0,70.0,90.0,F
