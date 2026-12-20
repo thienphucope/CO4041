@@ -70,9 +70,9 @@ ESP32-S3 nhận nguồn USB độc lập và đọc điện áp, dòng điện t
 Nhóm dùng điện áp hở mạch của dàn và điện áp giữa hai đầu khóa khi mở để chọn định mức chịu áp. Để chọn linh kiện và tính bề rộng đường đồng, nhóm xác định dòng cực đại tại từng vị trí rồi cộng 25\,\% dự phòng.
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=6pt,parsep=2pt]
-    \item \textbf{Điện áp hở mạch.} Ở 25~\(^\circ\)C, ba tấm 9~V giả định của PA1 mắc nối tiếp cho \mbox{\(V_{oc}=3\times10{,}8=32{,}4\)~V}. Nhóm chưa đo điện áp hở mạch khi lạnh của loại tấm này.
+    \item \textbf{Điện áp hở mạch.} Ở 25~\(^\circ\)C, ba tấm 9~V giả định của PA1 mắc nối tiếp cho \mbox{\(V_{oc}=3\times10{,}8=32{,}4\)~V}.
 
-    Ở PA2, nhóm đo được \(V_{oc}=8{,}55\)~V trên một tấm TEKI khi nhiệt độ tấm dưới 35~\(^\circ\)C. Bốn tấm nối tiếp cho điện áp hở mạch ngoại suy 34,2~V. Với giả định nhiệt độ xuống \(-10\)~\(^\circ\)C và dự phòng 5\,\%, nhóm dùng mức 38,85~V để chọn linh kiện. Khi dàn hở mạch và các khóa đều mở ở 25~\(^\circ\)C, điện áp trên mỗi khóa ngang là 17,10~V.
+    Ở PA2, nhóm đo được \(V_{oc}=8{,}55\)~V trên một tấm TEKI khi nhiệt độ tấm dưới 35~\(^\circ\)C. Bốn tấm nối tiếp cho điện áp hở mạch ngoại suy 34,2~V. Khi dàn hở mạch và các khóa đều mở ở 25~\(^\circ\)C, điện áp trên mỗi khóa ngang là 17,10~V.
 
     % grid/stress_3x3_9v.m, results/stress_3x3_9v.csv, ngày 20/12/2026.
     \item \textbf{Điều kiện mô phỏng.} Với PA1, nhóm quét 512 kiểu che nhị phân (300 hoặc 1\,000~W/m\(^2\) mỗi tấm), 16 mã và hai chế độ nhiệt (25~\(^\circ\)C và NOCT). Sáu mức điện áp gồm 0~V khi ngắn mạch và 12,5, 13, 13,5, 14, 14,3~V khi sạc. Tổng cộng có 98\,304 điểm làm việc với khóa lý tưởng và đặc tuyến diode ở 25~\(^\circ\)C. Mốc 0~V chỉ mô tả ngắn mạch dàn PV trong mô hình tĩnh.
@@ -165,7 +165,7 @@ Nhóm không gắn tản nhiệt rời cho các diode nhằm giữ kích thướ
 \clearpage
 \subsubsection{Mạch đo công suất}
 
-Cả hai bo dùng INA228 để đo công suất trước bộ sạc \cite{ina228}. Giới hạn áp bus 85~V cao hơn mức 38,85~V của PA2 trong kịch bản lạnh. INA219 và INA226 giới hạn ở 26 và 36~V. Đầu nối J3 đưa nguồn, mass, I\(^2\)C, tín hiệu ALERT và điện áp trước shunt tới module. Tụ C1 100~nF đặt sát chân nguồn 3,3~V.
+Cả hai bo dùng INA228 để đo công suất trước bộ sạc \cite{ina228}. INA228 có giới hạn điện áp bus 85~V, cao hơn mức 26~V của INA219 và 36~V của INA226. Đầu nối J3 đưa nguồn, mass, I\(^2\)C, tín hiệu ALERT và điện áp trước shunt tới module. Tụ C1 100~nF đặt sát chân nguồn 3,3~V.
 
 Với dải đo \(\pm163{,}84\)~mV, shunt R015 vượt dải ở 13,75~A. Nhóm chọn R005 vì sụt áp ở cùng dòng là 68,75~mV, lớn hơn tín hiệu của R002 và vẫn nằm trong dải đo. Trước khi dùng, nhóm cần xác nhận sơ đồ chân, công suất cho phép của shunt và hệ số hiệu chuẩn.
 
@@ -196,7 +196,7 @@ Theo \Cref{tab:suoer-mass}, bộ sạc nối thông PV\(+\) với BAT\(+\) và m
 \subsubsection{Bảo vệ và đầu nối}
 \label{sec:pcb-bao-ve}
 
-PA1 dùng đế cầu chì \(6\times30\)~mm và dự kiến dùng TVS 1.5KE43A. Với PA2, nhóm chọn tạm TVS 1.5KE43A cho D50 và cầu chì 15~A cho F1. Điện áp làm việc của 1.5KE36A là 30,8~V, thấp hơn mức hở mạch dự kiến 34,2~V. Với 1.5KE43A, mức 36,8~V vẫn thấp hơn 2,05~V so với kịch bản lạnh. Điện áp kẹp tối đa 59,3~V tại 25,3~A vượt giới hạn đầu vào 50~V của bộ sạc \cite{tvs15ke}.
+PA1 dùng đế cầu chì \(6\times30\)~mm và dự kiến dùng TVS 1.5KE43A. Với PA2, nhóm chọn tạm TVS 1.5KE43A cho D50 và cầu chì 15~A cho F1. Điện áp làm việc của 1.5KE36A là 30,8~V, thấp hơn mức hở mạch dự kiến 34,2~V. TVS 1.5KE43A có điện áp làm việc 36,8~V, nhưng điện áp kẹp tối đa 59,3~V tại 25,3~A vượt giới hạn đầu vào 50~V của bộ sạc \cite{tvs15ke}.
 
 Dòng ngắn mạch dự kiến 11~A có thể không làm đứt cầu chì 15~A. Dòng ngược giữa các cột cũng có thể không qua F1.
 
@@ -223,7 +223,7 @@ STPS10L60D \cite{stps10} & 9 diode, xét 4,29~A & 16 diode, xét 6,775~A & 60~V 
 INA228 \cite{ina228} và R005 & 45,85~mV ở 9,17~A & 68,75~mV ở 13,75~A & ADC 20~bit, bus tới 85~V. Xác nhận công suất shunt và thứ tự chân của module. \\[3pt]
 ESP32-S3 \cite{esp32s3p10} & 44,8~mA & 100,8~mA & Tính ở 11,2~mA mỗi GPIO. Đo nguồn 3,3~V khi phát Wi-Fi và đóng hết khóa. \\[3pt]
 Cọc KF301-2 & 9 cọc & 16 cọc & Đo nhiệt tiếp điểm. Kiểm tra riêng hai cọc KF7.62-2 theo dòng bus của từng bo. \\[3pt]
-Suoer ST-S1230 \cite{suoercat} & 32,4~V ở 25~\(^\circ\)C & 38,85~V khi lạnh, kể cả dự phòng & Đầu PV dưới 50~V. Hai mức áp có điều kiện khác nhau. Cần xác nhận điện áp khi lạnh của PA1. \\[3pt]
+Suoer ST-S1230 \cite{suoercat} & 32,4~V ở 25~\(^\circ\)C & 34,2~V ngoại suy từ một tấm & Đầu vào PV dưới 50~V. Cần kiểm tra điện áp hở mạch thực tế của dàn trước khi nối bộ sạc. \\[3pt]
 F1 và D50 \cite{tvs15ke} & Chưa chốt mã & 15~A và 1.5KE43A dự kiến & Kiểm tra khả năng cắt DC, dòng sự cố và điện áp kẹp trước khi chốt cho từng bo. \\
 \bottomrule
 \end{tabularx}
